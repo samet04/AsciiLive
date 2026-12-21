@@ -32,6 +32,15 @@
     double: ["\u2554", "\u2550", "\u2557", "\u2551", "\u255A", "\u255D"],
     ascii: ["+", "-", "+", "|", "+", "+"],
   };
+  // dieselben Rahmenstile in reinem ASCII
+  const FRAMES_ASCII = {
+    line: ["+", "-", "+", "|", "+", "+"],
+    round: [".", "-", ".", "|", "'", "'"],
+    double: ["#", "=", "#", "H", "#", "#"],
+    ascii: ["+", "-", "+", "|", "+", "+"],
+  };
+  const MATRIX_UNI = "01\uFF71\uFF72\uFF73\uFF74\uFF75\uFF76\uFF77\uFF78\uFF79\uFF7A";
+  const MATRIX_ASCII = "01<>{}[]/\\|=+*:";
 
   AW.run({
     props: { fontSize: 12, glow: 0.35, layout: "" },
@@ -46,6 +55,8 @@
       const pal = (cols, n) => { const k = cols.join() + n; let p = S.pals.get(k); if (!p) { p = AS.pal(s, cols, n || 16); S.pals.set(k, p); } return p; };
 
       s.clear();
+      const uni = (layout.bg && layout.bg.charset) === "unicode";
+      T.setCharset(uni ? "unicode" : "ascii");
       drawBackground(s, t, dt, layout.bg || {}, pal, col);
 
       const now = new Date();
@@ -85,7 +96,7 @@
         if (fr !== "none") {
           // Fläche hinter der Kachel freiräumen, damit sie gut lesbar ist
           for (let y = Math.max(0, by0); y <= Math.min(R - 1, by1); y++) for (let x = Math.max(0, bx0); x <= Math.min(C - 1, bx1); x++) { const i = y * C + x; s.chars[i] = 32; s.alpha[i] = 0; }
-          const f = FRAMES[fr];
+          const f = (uni ? FRAMES : FRAMES_ASCII)[fr];
           if (f) {
             const fc = col(AW.shade(main, -0.45));
             for (let x = bx0 + 1; x < bx1; x++) { s.put(x, by0, f[1], fc, 0.9); s.put(x, by1, f[1], fc, 0.9); }
@@ -153,7 +164,8 @@
         for (let k = 0; k < len; k++) {
           const y = Math.floor(head - k);
           if (y < 0 || y >= R) continue;
-          const ch = "01ｱｲｳｴｵｶｷｸｹｺ"[(AS.hash(x, y, (t * 4) | 0) * 14) | 0];
+          const set = T.isUnicode() ? MATRIX_UNI : MATRIX_ASCII;
+          const ch = set[(AS.hash(x, y, (t * 4) | 0) * set.length) | 0];
           s.put(x, y, ch, AS.pick(g, 1 - k / len), dim * (1 - k / len) * (k === 0 ? 1 : 0.7));
         }
       }

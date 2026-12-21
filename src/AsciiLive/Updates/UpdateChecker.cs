@@ -44,23 +44,27 @@ public static class UpdateChecker
         var json = JsonNode.Parse(await resp.Content.ReadAsStringAsync());
         var tag = json?["tag_name"]?.GetValue<string>() ?? "";
         if (!TryParseVersion(tag, out var version)) return null;
-        string? download = null;
+        // Mit Installer installiert → Setup laden, sonst die ZIP
+        string? zip = null, setup = null;
         if (json?["assets"] is JsonArray assets)
             foreach (var a in assets)
             {
                 var name = a?["name"]?.GetValue<string>() ?? "";
-                if (name.EndsWith("win-x64.zip", StringComparison.OrdinalIgnoreCase))
-                {
-                    download = a?["browser_download_url"]?.GetValue<string>();
-                    break;
-                }
+                var url = a?["browser_download_url"]?.GetValue<string>();
+                if (name.EndsWith("win-x64.zip", StringComparison.OrdinalIgnoreCase)) zip ??= url;
+                else if (name.StartsWith("AsciiLive-Setup", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) setup ??= url;
             }
+        var download = (IsInstalled && setup != null) ? setup : zip ?? setup;
         return new ReleaseInfo(
             version, tag,
             json?["html_url"]?.GetValue<string>() ?? $"https://github.com/{Repo}/releases/latest",
             (json?["body"]?.GetValue<string>() ?? "").Trim(),
             download);
     }
+
+    /// <summary>Wurde AsciiLive mit dem Installer installiert? (Inno Setup legt unins000.exe neben die .exe.)</summary>
+    public static bool IsInstalled =>
+        File.Exists(Path.Combine(AppContext.BaseDirectory, "unins000.exe"));
 
     /// <summary>"v1.2.0", "1.2", "v1.2.0-beta" → 1.2.0</summary>
     public static bool TryParseVersion(string tag, out Version version)

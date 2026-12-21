@@ -31,13 +31,28 @@ jobs:
           Copy-Item README.md, LICENSE dist/AsciiLive/
           Compress-Archive -Path dist/AsciiLive/* -DestinationPath dist/AsciiLive-win-x64.zip
 
+      - name: Installer bauen (Inno Setup)
+        shell: pwsh
+        run: |
+          # Inno Setup 7 (für Dark Mode und PNG-Bilder) aus dem NuGet-Paket Tools.InnoSetup
+          Invoke-WebRequest "https://www.nuget.org/api/v2/package/Tools.InnoSetup/7.1.1" -OutFile innosetup.zip
+          Expand-Archive innosetup.zip -DestinationPath innosetup -Force
+          $iscc = "$PWD\innosetup\tools\ISCC.exe"
+          $version = ([xml](Get-Content src/AsciiLive/AsciiLive.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          & $iscc "/DAppVersion=$version" "/DSourceDir=$PWD\dist\AsciiLive" "/DOutDir=$PWD\dist" installer\AsciiLive.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC fehlgeschlagen ($LASTEXITCODE)" }
+
       - uses: actions/upload-artifact@v4
         with:
           name: AsciiLive-win-x64
-          path: dist/AsciiLive-win-x64.zip
+          path: |
+            dist/AsciiLive-win-x64.zip
+            dist/AsciiLive-Setup-win-x64.exe
 
       - name: Release anlegen (bei Tags wie v1.0.0)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/AsciiLive-win-x64.zip
+          files: |
+            dist/AsciiLive-win-x64.zip
+            dist/AsciiLive-Setup-win-x64.exe

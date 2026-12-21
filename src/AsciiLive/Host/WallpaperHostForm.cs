@@ -116,6 +116,15 @@ public sealed class WallpaperHostForm : Form
 
     public bool IsPaused => _paused;
 
+    /// <summary>Aktuelles Bild des Wallpapers als PNG speichern (in voller Monitorauflösung).</summary>
+    public async Task<bool> CaptureAsync(string path)
+    {
+        if (!Ready || IsDisposed) return false;
+        await using var fs = File.Create(path);
+        await _web.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, fs);
+        return fs.Length > 0;
+    }
+
     public void Reload()
     {
         if (Ready && !IsDisposed) _web.CoreWebView2.Reload();

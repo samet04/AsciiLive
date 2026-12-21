@@ -23,7 +23,11 @@
     view: "library",
     values: {},
     version: "",
+    playlist: { enabled: false, items: [], interval: 30, shuffle: false, perMonitor: false },
+    hotkeys: {},
+    hotkeyStatus: {},
   };
+  const PLAYLIST = "__playlist"; // Pseudo-Kategorie in der Seitenleiste
 
   // ------------------------------------------------------------------ Kommunikation
   function send(cmd, data) {
@@ -39,12 +43,15 @@
       state.paused = !!msg.paused;
       state.settings = msg.settings || {};
       state.version = msg.version || "";
+      if (msg.playlist) state.playlist = Object.assign(state.playlist, msg.playlist);
+      if (msg.hotkeys) state.hotkeys = msg.hotkeys;
+      state.hotkeyStatus = msg.hotkeyStatus || {};
       const langChanged = msg.lang && msg.lang !== state.lang;
       state.lang = msg.lang || state.lang;
       I18N.set(state.lang);
       for (const w of state.wallpapers) state.values[w.id] = Object.assign({}, w.values || {});
       if (state.target !== "all" && !state.monitors.some((m) => m.id === state.target)) state.target = "all";
-      if (state.category !== "all" && !state.wallpapers.some((w) => cat(w) === state.category)) state.category = "all";
+      if (state.category !== "all" && state.category !== PLAYLIST && !state.wallpapers.some((w) => cat(w) === state.category)) state.category = "all";
       if (msg.select && byId(msg.select)) state.selected = msg.select;
       if (!state.selected || !byId(state.selected)) state.selected = firstActive() || (sorted()[0] && sorted()[0].id);
       applyTheme();
@@ -56,6 +63,13 @@
       renderMonitors(); renderNow(); renderTileStates(); renderDetailState();
     } else if (msg.type === "toast") {
       toast(msg.text);
+    } else if (msg.type === "hotkeys") {
+      state.hotkeys = msg.hotkeys || state.hotkeys;
+      state.hotkeyStatus = msg.hotkeyStatus || {};
+      if ("hotkeysEnabled" in msg) state.settings.hotkeysEnabled = msg.hotkeysEnabled;
+      renderSettings();
+    } else if (msg.type === "perf") {
+      renderPerf(msg);
     }
   }
   if (host) host.addEventListener("message", (e) => onMessage(e.data));
@@ -154,6 +168,7 @@
     $("detail").hidden = state.view !== "library";
     document.querySelector(".app").style.gridTemplateColumns = state.view === "library" ? "" : "232px 1fr";
     $("btnSettings").classList.toggle("active", state.view === "settings");
+    watchPerf(state.view === "settings");
   }
 
   /** Animation neu starten (Klasse entfernen, Layout erzwingen, wieder setzen). */
@@ -204,10 +219,11 @@
       nav.appendChild(li);
     };
     item("all", t("all"), state.wallpapers.length);
+    item(PLAYLIST, t("playlist"), playlistIds().length);
     const sep = document.createElement("li"); sep.className = "sep"; nav.appendChild(sep);
     for (const c of cats) item(c, I18N.category(c), counts.get(c));
     moveIndicator(ind);
-    $("pageTitle").textContent = state.category === "all" ? t("all") : I18N.category(state.category);
+    $("pageTitle").textContent = state.category === "all" ? t("all") : state.category === PLAYLIST ? t("playlist") : I18N.category(state.category);
   }
 
   function renderMonitors() {
@@ -253,10 +269,26 @@
   function renderGrid(animate) {
     const grid = $("grid");
     const q = $("search").value.trim().toLowerCase();
-    const list = sorted().filter((w) => (state.category === "all" || cat(w) === state.category) && matches(w, q));
+    const inPl = state.category === PLAYLIST;
+    const list = inPl
+      ? playlistIds().map(byId).filter((w) => matches(w, q))
+      : sorted().filter((w) => (state.category === "all" || cat(w) === state.category) && matches(w, q));
     $("empty").hidden = list.length > 0;
+    $("empty").textContent = inPl && !q ? t("plEmpty") : t("noResults");
+    $("plBar").hidden = !inPl;
+    if (inPl) renderPlaylistBar();
+    grid.classList.toggle("reorder", inPl && !q);
     grid.textContent = "";
-    list.forEach((w, i) => { const el = makeTile(w); el.style.setProperty("--i", Math.min(i, 16)); grid.appendChild(el); });
+    list.forEach((w, i) => {
+      const el = makeTile(w);
+      el.style.setProperty("--i", Math.min(i, 16));
+      if (inPl) {
+        const n = document.createElement("span"); n.className = "pl-num"; n.textContent = i + 1;
+        el.querySelector(".thumb").appendChild(n);
+        if (!q) makeDraggable(el);
+      }
+      grid.appendChild(el);
+    });
     if (animate) replay(grid, "enter");
     else grid.classList.remove("enter");
     renderTileStates();
@@ -302,7 +334,7 @@
     const nm = document.createElement("span"); nm.textContent = wName(w);
     name.append(dot, nm);
     tile.append(thumb, name);
-    if (state.category === "all" || w.source === "user") {
+    if (state.category === "all" || state.category === PLAYLIST || w.source === "user") {
       const sub = document.createElement("div");
       sub.className = "sub";
       sub.textContent = w.source === "user" ? t("custom") : I18N.category(cat(w));
@@ -356,6 +388,7 @@
     $("dMeta").textContent = [m.author && t("by", m.author), I18N.category(cat(w)), m.mouse && t("mouseHint")].filter(Boolean).join(" · ");
     $("dDesc").textContent = wDesc(w);
     $("btnDelete").hidden = w.source !== "user";
+    $("btnPlaylist").textContent = inPlaylist(w.id) ? t("plRemove") : t("plAdd");
     $("bigPreview").src = previewUrl(w);
     renderProps(w);
     renderDetailState();
@@ -456,6 +489,184 @@
       else if (state.settings[k] != null) el.value = state.settings[k];
     });
     $("about").textContent = t("about", state.version || "");
+    renderHotkeys();
+  }
+
+  // ------------------------------------------------------------------ Playlist
+  function playlistIds() { return state.playlist.items.filter((id) => byId(id)); }
+  function inPlaylist(id) { return state.playlist.items.includes(id); }
+  function sendPlaylist() { send("playlist", { playlist: state.playlist }); }
+
+  const INTERVALS = [0, 5, 15, 30, 60, 180, 720, 1440];
+  function intervalLabel(m) {
+    if (m === 0) return t("plStart");
+    if (m === 1440) return t("plDay");
+    if (m === 60) return t("plHour");
+    if (m > 60) return t("plHours", m / 60);
+    return t("plMin", m);
+  }
+  function renderPlaylistBar() {
+    const pl = state.playlist, sel = $("plInterval");
+    sel.textContent = "";
+    const vals = INTERVALS.includes(pl.interval) ? INTERVALS : INTERVALS.concat(pl.interval).sort((a, b) => a - b);
+    for (const m of vals) { const o = document.createElement("option"); o.value = m; o.textContent = intervalLabel(m); sel.appendChild(o); }
+    sel.value = String(pl.interval);
+    $("plOn").checked = !!pl.enabled;
+    $("plShuffle").checked = !!pl.shuffle;
+    $("plPerMonitor").checked = !!pl.perMonitor;
+    $("plPerMonitorWrap").hidden = !multi();
+    const n = playlistIds().length;
+    $("plPrev").disabled = $("plNext").disabled = n < 2;
+    $("plNote").textContent = pl.enabled && n < 2 && pl.interval > 0 ? t("plNeedTwo") : n > 1 ? t("plHint") : "";
+  }
+  function togglePlaylist(id) {
+    const items = state.playlist.items;
+    const i = items.indexOf(id);
+    if (i >= 0) items.splice(i, 1); else { items.push(id); toast(t("plAdded")); }
+    sendPlaylist();
+    renderNav();
+    if (state.category === PLAYLIST) renderGrid(false);
+    renderDetail();
+  }
+
+  /** Reihenfolge der Playlist per Ziehen ändern */
+  let dragId = null;
+  function makeDraggable(el) {
+    el.draggable = true;
+    el.addEventListener("dragstart", (e) => { dragId = el.dataset.id; el.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", dragId); });
+    el.addEventListener("dragend", () => { dragId = null; document.querySelectorAll(".tile").forEach((x) => x.classList.remove("dragging", "drop-before", "drop-after")); });
+    el.addEventListener("dragover", (e) => {
+      if (!dragId || dragId === el.dataset.id) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect(), after = e.clientX > r.left + r.width / 2;
+      el.classList.toggle("drop-after", after); el.classList.toggle("drop-before", !after);
+    });
+    el.addEventListener("dragleave", () => el.classList.remove("drop-before", "drop-after"));
+    el.addEventListener("drop", (e) => {
+      e.preventDefault();
+      if (!dragId || dragId === el.dataset.id) return;
+      const after = el.classList.contains("drop-after");
+      const items = state.playlist.items.filter((x) => x !== dragId);
+      let at = items.indexOf(el.dataset.id);
+      if (after) at++;
+      items.splice(at, 0, dragId);
+      state.playlist.items = items;
+      dragId = null;
+      sendPlaylist();
+      renderGrid(false);
+    });
+  }
+
+  // ------------------------------------------------------------------ Tastenkürzel
+  const HK_ACTIONS = [["next", "hkNext"], ["prev", "hkPrev"], ["pause", "hkPause"], ["gallery", "hkGallery"], ["lockscreen", "hkLock"]];
+  const KEY_NAMES = { Right: "\u2192", Left: "\u2190", Up: "\u2191", Down: "\u2193", Oemplus: "+", OemMinus: "-", Oemcomma: ",", OemPeriod: "." };
+  let recording = null; // Aktion, für die gerade eine Kombination aufgenommen wird
+
+  function comboParts(combo) {
+    const de = state.lang === "de";
+    return combo.split("+").filter(Boolean).map((p) => {
+      if (p === "Ctrl") return de ? "Strg" : "Ctrl";
+      if (p === "Shift") return de ? "Umschalt" : "Shift";
+      if (/^D\d$/.test(p)) return p.slice(1);
+      if (/^NumPad\d$/.test(p)) return "Num " + p.slice(6);
+      return KEY_NAMES[p] || p;
+    });
+  }
+  /** KeyboardEvent → "Ctrl+Alt+Right" (Tastennamen wie im .NET-Enum Keys); null, wenn ungültig */
+  function comboFromEvent(e) {
+    const c = e.code;
+    let key = null;
+    if (/^Key[A-Z]$/.test(c)) key = c.slice(3);
+    else if (/^Digit\d$/.test(c)) key = "D" + c.slice(5);
+    else if (/^Numpad\d$/.test(c)) key = "NumPad" + c.slice(6);
+    else if (/^F\d{1,2}$/.test(c)) key = c;
+    else key = ({ ArrowLeft: "Left", ArrowRight: "Right", ArrowUp: "Up", ArrowDown: "Down", PageUp: "PageUp", PageDown: "PageDown", Home: "Home", End: "End",
+      Insert: "Insert", Delete: "Delete", Space: "Space", Pause: "Pause", NumpadAdd: "Add", NumpadSubtract: "Subtract", NumpadMultiply: "Multiply",
+      NumpadDivide: "Divide", Minus: "OemMinus", Equal: "Oemplus", Comma: "Oemcomma", Period: "OemPeriod" })[c] || null;
+    if (!key) return null;
+    const mods = [e.ctrlKey && "Ctrl", e.altKey && "Alt", e.shiftKey && "Shift", e.metaKey && "Win"].filter(Boolean);
+    return mods.length ? mods.concat(key).join("+") : null;
+  }
+  function stopRecording(save, combo) {
+    if (!recording) return;
+    const action = recording;
+    recording = null;
+    send("hotkeyRecord", { on: false });
+    if (save) { state.hotkeys[action] = combo; send("hotkey", { action, combo }); }
+    renderHotkeys();
+  }
+  document.addEventListener("keydown", (e) => {
+    if (!recording) return;
+    e.preventDefault(); e.stopPropagation();
+    if (e.key === "Escape") { stopRecording(false); return; }
+    if (["Control", "Alt", "Shift", "Meta", "AltGraph"].includes(e.key)) return;
+    const combo = comboFromEvent(e);
+    if (combo) stopRecording(true, combo);
+  }, true);
+
+  function renderHotkeys() {
+    const group = $("hkGroup");
+    group.classList.toggle("off", !state.settings.hotkeysEnabled);
+    group.querySelectorAll(".hk-row").forEach((r) => r.remove());
+    for (const [action, label] of HK_ACTIONS) {
+      const combo = state.hotkeys[action] || "";
+      const row = document.createElement("div"); row.className = "row hk-row";
+      const left = document.createElement("div");
+      const title = document.createElement("div"); title.className = "row-title"; title.textContent = t(label);
+      left.appendChild(title);
+      if (combo && state.settings.hotkeysEnabled && state.hotkeyStatus[action] === false) {
+        const sub = document.createElement("div"); sub.className = "row-sub hk-taken"; sub.textContent = t("hkTaken") + " – " + t("hkTakenSub");
+        left.appendChild(sub);
+      }
+      const right = document.createElement("div"); right.className = "row-actions";
+      if (combo && recording !== action) {
+        const clr = document.createElement("button"); clr.className = "link"; clr.textContent = t("hkClear");
+        clr.addEventListener("click", () => { state.hotkeys[action] = ""; send("hotkey", { action, combo: "" }); renderHotkeys(); });
+        right.appendChild(clr);
+      }
+      const b = document.createElement("button");
+      b.className = "hk-key" + (recording === action ? " recording" : combo ? "" : " none");
+      if (recording === action) b.textContent = t("hkPress");
+      else if (combo) comboParts(combo).forEach((p, i) => { if (i) b.appendChild(document.createTextNode("+")); const k = document.createElement("kbd"); k.textContent = p; b.appendChild(k); });
+      else b.textContent = t("hkNone");
+      b.addEventListener("click", () => {
+        if (recording === action) { stopRecording(false); return; }
+        if (recording) stopRecording(false);
+        recording = action;
+        send("hotkeyRecord", { on: true }); // Kürzel kurz abmelden, damit sie hier ankommen
+        renderHotkeys();
+      });
+      right.appendChild(b);
+      row.append(left, right);
+      group.appendChild(row);
+    }
+  }
+
+  // ------------------------------------------------------------------ Leistungsanzeige
+  let perfOn = false;
+  const perfHist = [];
+  function watchPerf(on) {
+    if (on === perfOn) return;
+    perfOn = on;
+    if (on) { perfHist.length = 0; $("perfSub").textContent = t("perfWait"); }
+    send("perf", { on });
+  }
+  function renderPerf(p) {
+    const nf = (v, d) => Number(v).toLocaleString(state.lang, { minimumFractionDigits: d, maximumFractionDigits: d });
+    $("perfCpu").textContent = nf(p.cpu, 1) + " %";
+    $("perfRam").textContent = p.ram >= 1024 ? nf(p.ram / 1024, 2) + " GB" : nf(p.ram, 0) + " MB";
+    $("perfSub").textContent = t("perfRunning", p.running, p.total) + " · " + t("perfNowSub", p.procs);
+    $("perfCpu").parentElement.title = t("perfApp") + ": " + nf(p.appCpu, 1) + " % · " + t("perfWeb") + ": " + nf(p.webCpu, 1) + " %";
+    $("perfRam").parentElement.title = t("perfApp") + ": " + nf(p.appRam, 0) + " MB · " + t("perfWeb") + ": " + nf(p.webRam, 0) + " MB";
+    perfHist.push(p.cpu);
+    if (perfHist.length > 60) perfHist.shift();
+    const max = Math.max(5, ...perfHist) * 1.15, W = 120, H = 36, step = W / 59;
+    const x0 = W - (perfHist.length - 1) * step;
+    const pts = perfHist.map((v, i) => [x0 + i * step, H - 1 - (v / max) * (H - 2)]);
+    const line = pts.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" ");
+    const svg = $("perfSpark");
+    svg.querySelector(".line").setAttribute("d", line);
+    svg.querySelector(".area").setAttribute("d", pts.length ? line + " L" + W + " " + H + " L" + x0.toFixed(1) + " " + H + " Z" : "");
   }
 
   // ------------------------------------------------------------------ Aktionen
@@ -496,6 +707,15 @@
   $("btnUserFolder").addEventListener("click", () => send("openFolder", { target: "user" }));
   $("btnRescan").addEventListener("click", () => send("rescan"));
   $("btnCheckNow").addEventListener("click", () => send("checkUpdates"));
+  $("btnPlaylist").addEventListener("click", () => { if (state.selected) togglePlaylist(state.selected); });
+  $("plOn").addEventListener("change", () => { state.playlist.enabled = $("plOn").checked; sendPlaylist(); renderPlaylistBar(); });
+  $("plShuffle").addEventListener("change", () => { state.playlist.shuffle = $("plShuffle").checked; sendPlaylist(); });
+  $("plPerMonitor").addEventListener("change", () => { state.playlist.perMonitor = $("plPerMonitor").checked; sendPlaylist(); });
+  $("plInterval").addEventListener("change", () => { state.playlist.interval = parseInt($("plInterval").value, 10) || 0; sendPlaylist(); renderPlaylistBar(); });
+  $("plPrev").addEventListener("click", () => send("playlistStep", { dir: -1 }));
+  $("plNext").addEventListener("click", () => send("playlistStep", { dir: 1 }));
+  $("hkReset").addEventListener("click", () => send("hotkeysReset"));
+  $("btnLockNow").addEventListener("click", () => send("lockscreen"));
   $("search").addEventListener("input", renderGrid);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.view === "settings") { state.view = "library"; renderNav(); renderView(); } });
   document.querySelectorAll("[data-setting]").forEach((el) => {
@@ -503,6 +723,7 @@
       const v = el.type === "checkbox" ? el.checked : el.value;
       state.settings[el.dataset.setting] = v;
       if (el.dataset.setting === "theme") applyTheme();
+      if (el.dataset.setting === "hotkeysEnabled") renderHotkeys();
       send("setting", { key: el.dataset.setting, value: v });
     });
   });
@@ -510,7 +731,10 @@
   // ------------------------------------------------------------------ Browser-Modus (ohne Windows-App)
   const dev = {
     lang: (new URLSearchParams(location.search).get("lang")) || "de",
-    settings: { checkUpdates: true, language: "auto", theme: (new URLSearchParams(location.search).get("theme")) || "system", pauseOnFullscreen: true, pauseWhenCovered: true, pauseOnBattery: true, performance: "ausgewogen", embedMode: "auto" },
+    playlist: { enabled: false, items: ["builtin/kirschbluete", "builtin/kacheln"], interval: 30, shuffle: false, perMonitor: false },
+    hotkeys: { next: "Ctrl+Alt+Right", prev: "Ctrl+Alt+Left", pause: "Ctrl+Alt+P", gallery: "Ctrl+Alt+G", lockscreen: "" },
+    perfTimer: 0, perfCpu: 3,
+    settings: { hotkeysEnabled: true, lockScreenAuto: false, checkUpdates: true, language: "auto", theme: (new URLSearchParams(location.search).get("theme")) || "system", pauseOnFullscreen: true, pauseWhenCovered: true, pauseOnBattery: true, performance: "ausgewogen", embedMode: "auto" },
     monitors: [
       { id: "\\\\.\\DISPLAY1", label: "Monitor 1", primary: true, x: 0, y: 0, w: 2560, h: 1440, wallpaper: null },
       { id: "\\\\.\\DISPLAY2", label: "Monitor 2", primary: false, x: 2560, y: 200, w: 1920, h: 1080, wallpaper: null },
@@ -522,7 +746,7 @@
       case "init": case "rescan":
         try {
           const list = await (await fetch("/api/wallpapers", { cache: "no-store" })).json();
-          onMessage({ type: "state", wallpapers: list, monitors: dev.monitors, paused: false, version: "dev", lang: dev.lang, settings: dev.settings });
+          onMessage({ type: "state", wallpapers: list, monitors: dev.monitors, paused: false, version: "dev", lang: dev.lang, settings: dev.settings, playlist: dev.playlist, hotkeys: dev.hotkeys, hotkeyStatus: { next: true, prev: true, pause: true, gallery: false } });
         } catch (e) { toast(t("devServer")); }
         break;
       case "apply":
@@ -536,7 +760,24 @@
       case "setting":
         if (msg.key === "language") { dev.lang = msg.value === "auto" ? (navigator.language || "de").slice(0, 2) : msg.value; dev.settings.language = msg.value; devHandle({ cmd: "init" }); }
         break;
-      case "values": case "titlebar": break;
+      case "values": case "titlebar": case "hotkeyRecord": break;
+      case "playlist": dev.playlist = Object.assign({}, msg.playlist, { items: msg.playlist.items.slice() }); break;
+      case "playlistStep": {
+        const ids = dev.playlist.items; if (!ids.length) break;
+        const cur = ids.indexOf(dev.monitors[0].wallpaper);
+        const next = ids[((cur < 0 ? 0 : cur + msg.dir) % ids.length + ids.length) % ids.length];
+        for (const m of dev.monitors) m.wallpaper = next;
+        devStatus(); break;
+      }
+      case "hotkey": dev.hotkeys[msg.action] = msg.combo; onMessage({ type: "hotkeys", hotkeys: dev.hotkeys, hotkeyStatus: {} }); break;
+      case "hotkeysReset": dev.hotkeys = { next: "Ctrl+Alt+Right", prev: "Ctrl+Alt+Left", pause: "Ctrl+Alt+P", gallery: "Ctrl+Alt+G", lockscreen: "" }; onMessage({ type: "hotkeys", hotkeys: Object.assign({}, dev.hotkeys), hotkeyStatus: {} }); break;
+      case "perf":
+        clearInterval(dev.perfTimer);
+        if (msg.on) dev.perfTimer = setInterval(() => {
+          dev.perfCpu = Math.max(0.4, Math.min(12, dev.perfCpu + (Math.random() - 0.5) * 1.6));
+          onMessage({ type: "perf", cpu: dev.perfCpu, appCpu: 0.3, webCpu: dev.perfCpu - 0.3, ram: 412 + Math.random() * 8, appRam: 96, webRam: 318, procs: 7, running: 2, total: 2, fps: 24 });
+        }, 1000);
+        break;
       default: toast(t("browserOnly"));
     }
   }

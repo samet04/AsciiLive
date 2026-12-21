@@ -34,6 +34,27 @@ public sealed class AppSettings
     /// <summary>Leistungsprofil: "sparsam" (15 FPS), "ausgewogen" (24), "fluessig" (30), "maximal" (60).</summary>
     public string Performance { get; set; } = "ausgewogen";
 
+    /// <summary>Playlist: wechselt das Wallpaper automatisch.</summary>
+    public PlaylistSettings Playlist { get; set; } = new();
+
+    /// <summary>Systemweite Tastenkürzel ein/aus.</summary>
+    public bool HotkeysEnabled { get; set; } = true;
+
+    /// <summary>Aktion → Tastenkombination (z. B. "Ctrl+Alt+Right"); leer = keine.</summary>
+    public Dictionary<string, string> Hotkeys { get; set; } = DefaultHotkeys();
+
+    public static Dictionary<string, string> DefaultHotkeys() => new()
+    {
+        ["next"] = "Ctrl+Alt+Right",
+        ["prev"] = "Ctrl+Alt+Left",
+        ["pause"] = "Ctrl+Alt+P",
+        ["gallery"] = "Ctrl+Alt+G",
+        ["lockscreen"] = "",
+    };
+
+    /// <summary>Nach jedem Wallpaper-Wechsel ein Standbild als Sperrbildschirm setzen.</summary>
+    public bool LockScreenAuto { get; set; }
+
     public int FpsMax => Performance switch { "sparsam" => 15, "fluessig" => 30, "maximal" => 60, _ => 24 };
 
     /// <summary>Nur zum Einlesen alter Einstellungen (Version 1.0).</summary>
@@ -117,4 +138,24 @@ public sealed class AppSettings
         "window" => EmbedMode.Window,
         _ => EmbedMode.Auto,
     };
+}
+
+/// <summary>Einstellungen der Playlist.</summary>
+public sealed class PlaylistSettings
+{
+    public bool Enabled { get; set; }
+
+    /// <summary>Wallpaper-Ids in der gewünschten Reihenfolge.</summary>
+    public List<string> Items { get; set; } = new();
+
+    /// <summary>Minuten bis zum nächsten Wechsel; 0 = bei jedem Start von AsciiLive.</summary>
+    public int Interval { get; set; } = 30;
+
+    public bool Shuffle { get; set; }
+
+    /// <summary>Bei mehreren Monitoren auf jedem ein anderes Wallpaper der Playlist zeigen.</summary>
+    public bool PerMonitor { get; set; }
+
+    /// <summary>Aktuelle Position in der Playlist.</summary>
+    public int Position { get; set; }
 }

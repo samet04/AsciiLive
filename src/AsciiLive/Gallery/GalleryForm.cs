@@ -125,13 +125,34 @@ public sealed class GalleryForm : Form
             case "checkUpdates":
                 BeginInvoke(new Action(async () => await _app.CheckForUpdates(manual: true)));
                 break;
+            case "playlist" when msg["playlist"] is JsonObject pl:
+                _app.SetPlaylist(pl);
+                break;
+            case "playlistStep":
+                _app.PlaylistStep(msg["dir"]?.GetValue<int>() ?? 1);
+                break;
+            case "hotkey":
+                _app.SetHotkey(Str(msg, "action") ?? "", Str(msg, "combo") ?? "");
+                break;
+            case "hotkeyRecord":
+                _app.PauseHotkeys(msg["on"]?.GetValue<bool>() ?? false);
+                break;
+            case "hotkeysReset":
+                _app.ResetHotkeys();
+                break;
+            case "perf":
+                _app.WatchPerf(msg["on"]?.GetValue<bool>() ?? false);
+                break;
+            case "lockscreen":
+                BeginInvoke(new Action(async () => await _app.SetLockScreen(manual: true)));
+                break;
         }
     }
 
     private static string? Str(JsonObject o, string key) =>
         o[key] is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
 
-    private void Post(JsonObject obj)
+    public void Post(JsonObject obj)
     {
         if (!_ready || IsDisposed || _web.CoreWebView2 == null) return;
         _web.CoreWebView2.PostWebMessageAsJson(obj.ToJsonString());
@@ -150,7 +171,7 @@ public sealed class GalleryForm : Form
 
     protected override void Dispose(bool disposing)
     {
-        if (disposing) _web.Dispose();
+        if (disposing) { _app.WatchPerf(false); _web.Dispose(); }
         base.Dispose(disposing);
     }
 }

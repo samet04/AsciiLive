@@ -236,3 +236,42 @@ input[type=text] { height: 32px; border-radius: 8px; border: 1px solid var(--lin
 .ed-guide.h { top: 50%; left: 0; right: 0; height: 1px; }
 .ed-hint { color: var(--faint); font-size: 12px; margin: 12px 0 0; text-align: center; }
 #editorView .props { gap: 12px; }
+
+/* ------------------------------------------------------------------ Playlist */
+.foot-links { flex-wrap: wrap; gap: 6px 16px; }
+.pl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 12px 16px; margin: 0 0 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; animation: aw-rise .3s ease both; }
+.pl-item { display: flex; align-items: center; gap: 9px; font-weight: 500; cursor: pointer; }
+.pl-label { color: var(--muted); font-weight: 400; }
+.pl-item select { height: 30px; }
+.pl-steps { display: flex; gap: 6px; margin-left: auto; }
+.pl-steps .btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; }
+.pl-steps svg { width: 14px; height: 14px; }
+.pl-note { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 12px; }
+.pl-note:empty { display: none; }
+.grid.reorder .tile { cursor: grab; }
+.tile.dragging { opacity: .35; }
+.tile.drop-before .thumb { box-shadow: -4px 0 0 0 var(--brand); }
+.tile.drop-after .thumb { box-shadow: 4px 0 0 0 var(--brand); }
+.tile .pl-num { position: absolute; top: 8px; left: 8px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: rgba(0,0,0,.6); color: #fff; font: 600 11px/20px ui-monospace, "Cascadia Mono", Consolas, monospace; text-align: center; pointer-events: none; z-index: 2; }
+
+/* ------------------------------------------------------------------ Leistungsanzeige */
+.perf-row { align-items: center; }
+.perf-live { display: flex; align-items: center; gap: 18px; }
+.perf-stat { display: flex; flex-direction: column; align-items: flex-end; min-width: 64px; }
+.perf-val { font: 600 17px/1.1 ui-monospace, "Cascadia Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
+.perf-cap { color: var(--muted); font-size: 11px; }
+.perf-spark { width: 120px; height: 36px; flex: none; }
+.perf-spark .line { fill: none; stroke: var(--brand); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.perf-spark .area { fill: var(--brand); opacity: .12; }
+
+/* ------------------------------------------------------------------ Tastenkürzel */
+.hk-key { min-width: 150px; height: 30px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg, transparent); color: var(--text); font: 500 12px ui-monospace, "Cascadia Mono", Consolas, monospace; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.hk-key:hover { background: var(--hover); }
+.hk-key.recording { border-color: var(--brand); color: var(--brand); }
+.hk-key.none { color: var(--faint); }
+.hk-key kbd { font: inherit; padding: 1px 5px; border-radius: 4px; background: var(--hover); }
+.hk-taken { color: var(--danger); font-size: 11.5px; }
+.group.off .hk-row { opacity: .45; pointer-events: none; }
+.section-foot { color: var(--faint); font-size: 12px; margin: 8px 2px 0; }
+.section-foot .link { font-size: 12px; }
+.perf-text { min-width: 0; }

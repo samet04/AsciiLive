@@ -35,6 +35,13 @@ public sealed class TrayApp : ApplicationContext
     private Updates.UpdateForm? _updateForm;
     private string? _snoozedTag; // "Später": in dieser Sitzung nicht noch einmal fragen
     private readonly Dictionary<string, string> _lastMouse = new();
+    private readonly Features.HotkeyManager _hotkeys = new();
+    private readonly System.Windows.Forms.Timer _playlistTimer = new();
+    private readonly System.Windows.Forms.Timer _perfTimer = new() { Interval = 1000 };
+    private readonly System.Windows.Forms.Timer _lockTimer = new() { Interval = 6000 };
+    private readonly Features.PerfMonitor _perf = new();
+    private readonly Random _rng = new();
+    private bool _lockBusy;
     private readonly EventWaitHandle _showEvent;
 
     /// <summary>Wallpaper-Fenster je Monitor (Schlüssel: Gerätename, z. B. \\.\DISPLAY1).</summary>
@@ -79,6 +86,11 @@ public sealed class TrayApp : ApplicationContext
         _updateTimer.Start();
 
         _displayDebounce.Tick += (_, _) => { _displayDebounce.Stop(); Sync(rebuild: true); };
+        _playlistTimer.Tick += (_, _) => { if (!Settings.Paused) PlaylistStep(1); };
+        _perfTimer.Tick += (_, _) => PumpPerf();
+        _lockTimer.Tick += async (_, _) => { _lockTimer.Stop(); await SetLockScreen(manual: false); };
+        _hotkeys.Pressed += OnHotkey;
+        ApplyHotkeys();
         SystemEvents.DisplaySettingsChanged += OnDisplayChanged;
 
         // Zweite Instanz gestartet → Galerie zeigen
@@ -91,6 +103,10 @@ public sealed class TrayApp : ApplicationContext
                 _ui.Post(_ => ShowGallery(), null);
             }
         }) { IsBackground = true, Name = "ShowGalleryListener" }.Start();
+
+        // Playlist "bei jedem Start": gleich zum nächsten Wallpaper wechseln
+        if (Settings.Playlist.Enabled && Settings.Playlist.Interval <= 0 && PlaylistItems().Count > 1) PlaylistStep(1, sync: false);
+        RestartPlaylistTimer();
 
         Sync();
         if (showGallery || firstRun) ShowGallery();
@@ -346,6 +362,8 @@ public sealed class TrayApp : ApplicationContext
         foreach (var (mid, h) in _hosts)
             if (h.WallpaperId == id && (monitor is null or "all" || monitor == mid)) h.Reload();
         Sync();
+        RestartPlaylistTimer(); // eigene Wahl bleibt ein volles Intervall stehen
+        ScheduleLockScreen();
     }
 
     /// <summary>Eigenschaften speichern und alle Monitore mit diesem Wallpaper neu laden.</summary>
@@ -420,6 +438,16 @@ public sealed class TrayApp : ApplicationContext
             case "checkUpdates":
                 Settings.CheckUpdates = value?.GetValue<bool>() ?? true;
                 break;
+            case "hotkeysEnabled":
+                Settings.HotkeysEnabled = value?.GetValue<bool>() ?? true;
+                Settings.Save();
+                ApplyHotkeys();
+                PostHotkeys();
+                return;
+            case "lockScreenAuto":
+                Settings.LockScreenAuto = value?.GetValue<bool>() ?? false;
+                if (Settings.LockScreenAuto) ScheduleLockScreen();
+                break;
             case "embedMode":
                 Settings.EmbedMode = AppSettings.EmbedModeFromString(value?.GetValue<string>());
                 Settings.Save();
@@ -492,6 +520,220 @@ public sealed class TrayApp : ApplicationContext
         DesktopEmbedder.RefreshSystemWallpaper();
     }
 
+    // ================================================================== Playlist
+
+    private static readonly string[] CategoryOrder = { "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Fotos", "Eigene" };
+
+    /// <summary>Gültige Einträge der Playlist (gelöschte Wallpaper fallen heraus).</summary>
+    private List<string> PlaylistItems() =>
+        Settings.Playlist.Items.Where(id => Library.Find(id) != null).Distinct().ToList();
+
+    /// <summary>In der Playlist weiterschalten. dir: +1 nächstes, -1 vorheriges, 0 aktuelles erneut anwenden.</summary>
+    public void PlaylistStep(int dir, bool sync = true)
+    {
+        var items = PlaylistItems();
+        if (items.Count == 0) return;
+        var pl = Settings.Playlist;
+        int n = items.Count;
+        int cur = ((pl.Position % n) + n) % n;
+        if (dir > 0 && pl.Shuffle && n > 1)
+        {
+            int next;
+            do next = _rng.Next(n); while (next == cur);
+            pl.Position = next;
+        }
+        else pl.Position = ((cur + dir) % n + n) % n;
+
+        var monitors = Monitors();
+        Settings.MonitorWallpapers.Clear();
+        Settings.DefaultWallpaper = items[pl.Position];
+        if (pl.PerMonitor && monitors.Count > 1)
+            for (int i = 0; i < monitors.Count; i++)
+                Settings.MonitorWallpapers[monitors[i].Screen.DeviceName] = items[(pl.Position + i) % n];
+        Settings.Save();
+        if (!sync) return;
+        _restartAttempts = 0;
+        Sync();
+        RestartPlaylistTimer();
+        ScheduleLockScreen();
+    }
+
+    private void RestartPlaylistTimer()
+    {
+        _playlistTimer.Stop();
+        var pl = Settings.Playlist;
+        if (_exiting || !pl.Enabled || pl.Interval <= 0 || PlaylistItems().Count < 2) return;
+        _playlistTimer.Interval = (int)Math.Min(int.MaxValue, pl.Interval * 60_000L);
+        _playlistTimer.Start();
+    }
+
+    /// <summary>Playlist-Einstellungen aus der Galerie übernehmen.</summary>
+    public void SetPlaylist(JsonObject o)
+    {
+        var pl = Settings.Playlist;
+        bool wasOn = pl.Enabled;
+        if (o["items"] is JsonArray arr) pl.Items = arr.Select(x => x?.GetValue<string>()).Where(x => !string.IsNullOrEmpty(x)).Cast<string>().Distinct().ToList();
+        if (o["enabled"] is JsonValue en) pl.Enabled = en.GetValue<bool>();
+        if (o["interval"] is JsonValue iv) pl.Interval = Math.Max(0, iv.GetValue<int>());
+        if (o["shuffle"] is JsonValue sh) pl.Shuffle = sh.GetValue<bool>();
+        if (o["perMonitor"] is JsonValue pm) pl.PerMonitor = pm.GetValue<bool>();
+        Settings.Save();
+        // Beim Einschalten sofort mit der Playlist beginnen
+        if (pl.Enabled && !wasOn && PlaylistItems().Count > 0) PlaylistStep(0);
+        else RestartPlaylistTimer();
+    }
+
+    /// <summary>
+    /// Nächstes / vorheriges Wallpaper (Tastenkürzel, Tray): mit mindestens zwei Einträgen durch die Playlist,
+    /// sonst durch die ganze Bibliothek in der Reihenfolge der Galerie.
+    /// </summary>
+    public void NextWallpaper(int dir)
+    {
+        if (PlaylistItems().Count > 1) { PlaylistStep(dir); return; }
+        int Rank(string c) { int i = Array.IndexOf(CategoryOrder, c); return i < 0 ? 100 : i; }
+        var list = Library.Items
+            .OrderBy(w => Rank(w.Manifest["category"]?.GetValue<string>() ?? "Eigene"))
+            .ThenBy(w => w.Manifest["category"]?.GetValue<string>() ?? "")
+            .ThenBy(w => w.LocalName(Loc.Lang), StringComparer.CurrentCultureIgnoreCase)
+            .Select(w => w.Id).ToList();
+        if (list.Count == 0) return;
+        var current = Settings.DefaultWallpaper ?? Monitors().Select(m => Settings.WallpaperFor(m.Screen.DeviceName)).FirstOrDefault(x => x != null);
+        int idx = current == null ? -1 : list.IndexOf(current);
+        int next = idx < 0 ? (dir > 0 ? 0 : list.Count - 1) : ((idx + dir) % list.Count + list.Count) % list.Count;
+        Apply(list[next], null, "all");
+    }
+
+    // ================================================================== Tastenkürzel
+
+    private void ApplyHotkeys() => _hotkeys.Apply(Settings.Hotkeys, Settings.HotkeysEnabled);
+
+    public void SetHotkey(string action, string combo)
+    {
+        Settings.Hotkeys[action] = combo.Trim();
+        Settings.Save();
+        ApplyHotkeys();
+        PostHotkeys();
+    }
+
+    /// <summary>Während der Aufnahme eines neuen Kürzels in der Galerie alle Kürzel kurz abmelden.</summary>
+    public void PauseHotkeys(bool paused)
+    {
+        if (paused) _hotkeys.Apply(new Dictionary<string, string>(), enabled: false);
+        else { ApplyHotkeys(); PostHotkeys(); }
+    }
+
+    public void ResetHotkeys()
+    {
+        Settings.Hotkeys = AppSettings.DefaultHotkeys();
+        Settings.Save();
+        ApplyHotkeys();
+        PostHotkeys();
+    }
+
+    private void PostHotkeys() => _gallery?.Post(new JsonObject
+    {
+        ["type"] = "hotkeys",
+        ["hotkeys"] = HotkeysJson(),
+        ["hotkeyStatus"] = HotkeyStatusJson(),
+        ["hotkeysEnabled"] = Settings.HotkeysEnabled,
+    });
+
+    private JsonObject HotkeysJson()
+    {
+        var o = new JsonObject();
+        foreach (var (k, v) in AppSettings.DefaultHotkeys()) o[k] = Settings.Hotkeys.TryGetValue(k, out var c) ? c : v;
+        return o;
+    }
+
+    private JsonObject HotkeyStatusJson()
+    {
+        var o = new JsonObject();
+        foreach (var (k, v) in _hotkeys.Status) o[k] = v;
+        return o;
+    }
+
+    private void OnHotkey(string action)
+    {
+        if (_exiting) return;
+        switch (action)
+        {
+            case "next": NextWallpaper(1); break;
+            case "prev": NextWallpaper(-1); break;
+            case "pause": SetPaused(!Settings.Paused); break;
+            case "gallery": ShowGallery(); break;
+            case "lockscreen": _ = SetLockScreen(manual: true); break;
+        }
+    }
+
+    // ================================================================== Leistungsanzeige
+
+    /// <summary>Messung nur, solange die Einstellungen der Galerie offen sind.</summary>
+    public void WatchPerf(bool on)
+    {
+        if (on && !_exiting) { _perf.Read(); _perfTimer.Start(); PumpPerf(); }
+        else _perfTimer.Stop();
+    }
+
+    private void PumpPerf()
+    {
+        if (_gallery == null || _gallery.IsDisposed) { _perfTimer.Stop(); return; }
+        Features.PerfMonitor.Sample s;
+        try { s = _perf.Read(); } catch (Exception ex) { WebViewSetup.Log("Leistung: " + ex.Message); return; }
+        static double R(double v) => Math.Round(v, 1);
+        _gallery.Post(new JsonObject
+        {
+            ["type"] = "perf",
+            ["cpu"] = R(s.Cpu),
+            ["appCpu"] = R(s.AppCpu),
+            ["webCpu"] = R(s.WebCpu),
+            ["ram"] = R(s.RamBytes / 1048576.0),
+            ["appRam"] = R(s.AppRamBytes / 1048576.0),
+            ["webRam"] = R(s.WebRamBytes / 1048576.0),
+            ["procs"] = s.Processes,
+            ["running"] = _hosts.Values.Count(h => !h.IsDisposed && !h.IsPaused),
+            ["total"] = _hosts.Count,
+            ["fps"] = Settings.FpsMax,
+        });
+    }
+
+    // ================================================================== Sperrbildschirm
+
+    private void ScheduleLockScreen()
+    {
+        if (!Settings.LockScreenAuto || _exiting) return;
+        _lockTimer.Stop();
+        _lockTimer.Start(); // kurz warten, bis das neue Wallpaper gezeichnet ist
+    }
+
+    /// <summary>Standbild des Wallpapers auf dem Hauptmonitor als Sperrbildschirm setzen.</summary>
+    public async Task SetLockScreen(bool manual)
+    {
+        if (_lockBusy || _exiting) return;
+        var primary = Monitors().Select(m => m.Screen).FirstOrDefault(sc => sc.Primary);
+        WallpaperHostForm? host = null;
+        if (primary != null && _hosts.TryGetValue(primary.DeviceName, out var h) && !h.IsDisposed && h.Ready) host = h;
+        host ??= _hosts.Values.FirstOrDefault(x => !x.IsDisposed && x.Ready);
+        if (host == null)
+        {
+            if (manual) Notify(Loc.Get("lockNoWallpaper"));
+            return;
+        }
+        _lockBusy = true;
+        try
+        {
+            var path = Features.LockScreenSetter.NewPath();
+            if (!await host.CaptureAsync(path)) throw new InvalidOperationException("leeres Bild");
+            await Features.LockScreenSetter.SetAsync(path);
+            if (manual) Notify(Loc.Get("lockDone"));
+        }
+        catch (Exception ex)
+        {
+            WebViewSetup.Log("Sperrbildschirm: " + ex.Message);
+            if (manual) Notify(Loc.Get("lockFailed") + ex.Message);
+        }
+        finally { _lockBusy = false; }
+    }
+
     // ================================================================== Zustand für die Galerie
 
     public JsonArray BuildMonitors()
@@ -549,6 +791,18 @@ public sealed class TrayApp : ApplicationContext
                 ["theme"] = Settings.Theme,
                 ["checkUpdates"] = Settings.CheckUpdates,
                 ["embedMode"] = AppSettings.EmbedModeToString(Settings.EmbedMode),
+                ["hotkeysEnabled"] = Settings.HotkeysEnabled,
+                ["lockScreenAuto"] = Settings.LockScreenAuto,
+            },
+            ["hotkeys"] = HotkeysJson(),
+            ["hotkeyStatus"] = HotkeyStatusJson(),
+            ["playlist"] = new JsonObject
+            {
+                ["enabled"] = Settings.Playlist.Enabled,
+                ["items"] = new JsonArray(PlaylistItems().Select(x => (JsonNode?)JsonValue.Create(x)).ToArray()),
+                ["interval"] = Settings.Playlist.Interval,
+                ["shuffle"] = Settings.Playlist.Shuffle,
+                ["perMonitor"] = Settings.Playlist.PerMonitor,
             },
         };
     }
@@ -656,7 +910,14 @@ public sealed class TrayApp : ApplicationContext
         _menu.Items.Clear();
         _menu.Items.Add(new ToolStripMenuItem(Loc.Get("openGallery"), null, (_, _) => ShowGallery()) { Font = new Font(_menu.Font, FontStyle.Bold) });
         bool anyActive = Monitors().Any(m => Settings.WallpaperFor(m.Screen.DeviceName) != null);
-        _menu.Items.Add(new ToolStripMenuItem(Settings.Paused ? Loc.Get("resume") : Loc.Get("pause"), null, (_, _) => SetPaused(!Settings.Paused)) { Enabled = anyActive });
+        _menu.Items.Add(new ToolStripMenuItem(Settings.Paused ? Loc.Get("resume") : Loc.Get("pause"), null, (_, _) => SetPaused(!Settings.Paused)) { Enabled = anyActive, ShortcutKeyDisplayString = HotkeyText("pause") });
+        _menu.Items.Add(new ToolStripMenuItem(Loc.Get("nextWallpaper"), null, (_, _) => NextWallpaper(1)) { Enabled = Library.Items.Count > 0, ShortcutKeyDisplayString = HotkeyText("next") });
+        if (Settings.Playlist.Items.Count > 0)
+            _menu.Items.Add(new ToolStripMenuItem(Loc.Get("playlist"), null, (_, _) =>
+            {
+                SetPlaylist(new JsonObject { ["enabled"] = !Settings.Playlist.Enabled });
+                _gallery?.PostState();
+            }) { Checked = Settings.Playlist.Enabled });
 
         var monitors = Monitors();
         if (monitors.Count <= 1)
@@ -670,10 +931,18 @@ public sealed class TrayApp : ApplicationContext
                 _menu.Items.Add(WallpaperMenu(label + (s.Primary ? " (" + Loc.Get("primary") + ")" : ""), s.DeviceName));
         }
 
+        _menu.Items.Add(new ToolStripMenuItem(Loc.Get("setLockScreen"), null, async (_, _) => await SetLockScreen(manual: true)) { Enabled = _hosts.Count > 0, ShortcutKeyDisplayString = HotkeyText("lockscreen") });
         _menu.Items.Add(new ToolStripMenuItem(Loc.Get("reembed"), null, (_, _) => Sync(rebuild: true)));
         _menu.Items.Add(new ToolStripMenuItem(Loc.Get("checkUpdates"), null, async (_, _) => await CheckForUpdates(manual: true)));
         _menu.Items.Add(new ToolStripSeparator());
         _menu.Items.Add(new ToolStripMenuItem(Loc.Get("exit"), null, (_, _) => ExitApp()));
+    }
+
+    /// <summary>Kürzel fürs Menü, z. B. "Strg+Alt+Rechts" (nur wenn aktiv).</summary>
+    private string? HotkeyText(string action)
+    {
+        if (!Settings.HotkeysEnabled || !_hotkeys.Status.TryGetValue(action, out var ok) || !ok) return null;
+        return Settings.Hotkeys.TryGetValue(action, out var c) && !string.IsNullOrEmpty(c) ? c.Replace("Ctrl", Loc.Lang == "de" ? "Strg" : "Ctrl") : null;
     }
 
     private ToolStripMenuItem WallpaperMenu(string title, string monitor)
@@ -705,6 +974,10 @@ public sealed class TrayApp : ApplicationContext
         _mouseTimer.Stop();
         _systemTimer.Stop();
         _updateTimer.Stop();
+        _playlistTimer.Stop();
+        _perfTimer.Stop();
+        _lockTimer.Stop();
+        _hotkeys.Dispose();
         _updateForm?.Close();
         _audio.Stop();
         CloseAllHosts();
@@ -728,6 +1001,10 @@ public sealed class TrayApp : ApplicationContext
             _mouseTimer.Dispose();
             _systemTimer.Dispose();
             _updateTimer.Dispose();
+            _playlistTimer.Dispose();
+            _perfTimer.Dispose();
+            _lockTimer.Dispose();
+            _hotkeys.Dispose();
             _audio.Dispose();
             _tray.Dispose();
             _menu.Dispose();

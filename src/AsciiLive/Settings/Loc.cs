@@ -37,6 +37,12 @@ public static class Loc
         ["exit"] = new[] { "Beenden", "Exit", "Çıkış", "Salir", "Quitter" },
         ["paused"] = new[] { "pausiert", "paused", "duraklatıldı", "en pausa", "en pause" },
         ["noDesktop"] = new[] { "Der Desktop wurde nicht gefunden. AsciiLive versucht es gleich erneut.", "The desktop could not be found. AsciiLive will try again shortly.", "Masaüstü bulunamadı. AsciiLive birazdan tekrar deneyecek.", "No se encontró el escritorio. AsciiLive lo intentará de nuevo.", "Le bureau est introuvable. AsciiLive va réessayer." },
+        ["nextWallpaper"] = new[] { "Nächstes Wallpaper", "Next wallpaper", "Sonraki duvar kâğıdı", "Siguiente fondo", "Fond suivant" },
+        ["playlist"] = new[] { "Playlist", "Playlist", "Çalma listesi", "Lista", "Playlist" },
+        ["setLockScreen"] = new[] { "Als Sperrbildschirm setzen", "Set as lock screen", "Kilit ekranı yap", "Usar como pantalla de bloqueo", "Définir comme écran de verrouillage" },
+        ["lockDone"] = new[] { "Sperrbildschirm aktualisiert.", "Lock screen updated.", "Kilit ekranı güncellendi.", "Pantalla de bloqueo actualizada.", "Écran de verrouillage mis à jour." },
+        ["lockFailed"] = new[] { "Sperrbildschirm konnte nicht gesetzt werden: ", "Could not set the lock screen: ", "Kilit ekranı ayarlanamadı: ", "No se pudo establecer la pantalla de bloqueo: ", "Impossible de définir l'écran de verrouillage : " },
+        ["lockNoWallpaper"] = new[] { "Es läuft gerade kein Wallpaper.", "No wallpaper is running right now.", "Şu anda çalışan bir duvar kâğıdı yok.", "No hay ningún fondo activo.", "Aucun fond d'écran n'est actif." },
         ["testWindow"] = new[] { "AsciiLive – Testfenster", "AsciiLive – test window", "AsciiLive – test penceresi", "AsciiLive – ventana de prueba", "AsciiLive – fenêtre de test" },
         ["webview2Missing"] = new[] {
             "Für AsciiLive wird die Microsoft Edge WebView2 Runtime benötigt.\n\nSie ist auf Windows 11 und aktuellen Windows-10-Systemen normalerweise schon installiert.\nSoll die Download-Seite geöffnet werden?",

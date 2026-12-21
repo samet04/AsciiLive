@@ -27,6 +27,13 @@
   const pad2 = (n) => String(n).padStart(2, "0");
 
   /**
+   * Zeichensatz: "ascii" (Standard, nur druckbare ASCII-Zeichen) oder "unicode"
+   * (Vollblöcke, Linien, Punkte, Gradzeichen). main.js setzt ihn pro Bild aus layout.bg.charset.
+   */
+  let UNI = false;
+  const deg = () => (UNI ? "\u00B0" : "");
+
+  /**
    * Text groß darstellen: mit einer echten Schrift auf ein Canvas zeichnen und pro Zelle
    * abtasten. Ergebnis wird zwischengespeichert, ändert sich also nur, wenn der Text sich ändert.
    */
@@ -69,7 +76,12 @@
       const c = r.cov[y * r.w + x];
       if (c < 0.08) continue;
       // volle Blöcke, Helligkeit nach Abdeckung → weiche Kanten, gut lesbar auch bei kleiner Höhe
-      out.put(ox + x - r.x0, oy + y - r.y0, "\u2588", pal((y - r.y0) / Math.max(1, r.y1 - r.y0)), Math.min(1, Math.pow(c, 0.8) * 1.15));
+      const p = pal((y - r.y0) / Math.max(1, r.y1 - r.y0));
+      if (UNI) out.put(ox + x - r.x0, oy + y - r.y0, "\u2588", p, Math.min(1, Math.pow(c, 0.8) * 1.15));
+      // ASCII: gefüllte Zellen "#", Kanten "+" und "." – so bleibt die Form ruhig und lesbar
+      else if (c >= 0.45) out.put(ox + x - r.x0, oy + y - r.y0, "#", p, Math.min(1, 0.6 + c * 0.45));
+      else if (c >= 0.2) out.put(ox + x - r.x0, oy + y - r.y0, "+", p, 0.45 + c);
+      else out.put(ox + x - r.x0, oy + y - r.y0, ".", p, 0.55);
     }
     return { w: r.x1 - r.x0 + 1, h: r.y1 - r.y0 + 1 };
   }
@@ -94,7 +106,7 @@
         const g = PIX[c] || PIX[" "];
         for (let r = 0; r < 7; r++) for (let k = 0; k < g[r].length; k++) {
           if (g[r][k] !== "1" || (c === ":" && !colonOn)) continue;
-          for (let yy = 0; yy < bh; yy++) for (let xx = 0; xx < bw; xx++) out.put(x + k * bw + xx, r * bh + yy, "\u2588", pal((r * bh + yy) / (7 * bh)), 1);
+          for (let yy = 0; yy < bh; yy++) for (let xx = 0; xx < bw; xx++) out.put(x + k * bw + xx, r * bh + yy, UNI ? "\u2588" : "#", pal((r * bh + yy) / (7 * bh)), 1);
         }
         x += (g[0].length + 1) * bw;
       }
@@ -185,8 +197,10 @@
 
   // ------------------------------------------------------------------ Kacheln
   const BAR = { blocks: ["\u2588", "\u2591"], ascii: ["#", "-"], dots: ["\u25CF", "\u00B7"] };
+  const BAR_ASCII = { blocks: ["#", "."], ascii: ["#", "-"], dots: ["o", "."] };
   function bar(out, x, y, width, frac, style, pal, dim) {
-    const [on, off] = BAR[style] || BAR.blocks;
+    const set = UNI ? BAR : BAR_ASCII;
+    const [on, off] = set[style] || set.blocks;
     const n = Math.round(AW.clamp(frac, 0, 1) * width);
     for (let i = 0; i < width; i++) out.put(x + i, y, i < n ? on : off, i < n ? pal(0.35 + 0.6 * i / width) : dim, i < n ? 1 : 0.7);
   }
@@ -307,7 +321,7 @@
         if (!w.data) { out.text(0, 0, tr(w.err ? WX.failed : WX.loading), c.dim, 1); if (tile.place) out.text(0, 1, tile.place, c.dim, 0.7); return; }
         const d = w.data, kind = wxKind(d.code);
         const conv = (v) => (tile.unit === "f" ? v * 9 / 5 + 32 : v);
-        const unit = tile.unit === "f" ? "°F" : "°C";
+        const unit = deg() + (tile.unit === "f" ? "F" : "C");
         let x = 0;
         if (tile.icon !== false) {
           const ic = ICON[kind];
@@ -327,7 +341,7 @@
             try { wd = new Date(d.daily.time[k] + "T12:00").toLocaleDateString(AW.lang, { weekday: "short" }).replace(".", ""); } catch (e) { wd = d.daily.time[k].slice(5); }
             const col = (k - 1) * 12;
             out.text(col, y0, wd, c.pal(0.6), 1);
-            out.text(col, y0 + 1, Math.round(conv(d.daily.temperature_2m_max[k])) + "°/" + Math.round(conv(d.daily.temperature_2m_min[k])) + "°", c.pal(0.85), 1);
+            out.text(col, y0 + 1, Math.round(conv(d.daily.temperature_2m_max[k])) + deg() + "/" + Math.round(conv(d.daily.temperature_2m_min[k])) + deg(), c.pal(0.85), 1);
           }
         }
       },
@@ -530,12 +544,15 @@
     color1: { key: "color1", type: "color", label: L("Farbe 1", "Color 1", "Renk 1", "Color 1", "Couleur 1") },
     color2: { key: "color2", type: "color", label: L("Farbe 2", "Color 2", "Renk 2", "Color 2", "Couleur 2") },
     dim: { key: "dim", type: "slider", min: 0.1, max: 1, step: 0.05, label: L("Helligkeit", "Brightness", "Parlaklık", "Brillo", "Luminosité") },
+    charset: { key: "charset", type: "select", label: L("Zeichensatz", "Character set", "Karakter seti", "Juego de caracteres", "Jeu de caractères"), options: [
+      opt("ascii", L("Reines ASCII", "Pure ASCII", "Saf ASCII", "ASCII puro", "ASCII pur")),
+      opt("unicode", L("Unicode (Blöcke, Linien)", "Unicode (blocks, lines)", "Unicode (bloklar, çizgiler)", "Unicode (bloques, líneas)", "Unicode (blocs, lignes)"))] },
   };
 
   function defaultLayout() {
     return {
       v: 1,
-      bg: { style: "sterne", color1: "#0a1428", color2: "#3a4a7a", dim: 0.6 },
+      bg: { style: "sterne", color1: "#0a1428", color2: "#3a4a7a", dim: 0.6, charset: "ascii" },
       tiles: [
         Object.assign({ id: "t1", type: "clock", x: 0.5, y: 0.4, frame: "none" }, TYPES.clock.defaults),
         Object.assign({ id: "t2", type: "date", x: 0.5, y: 0.56, frame: "none" }, TYPES.date.defaults),
@@ -546,11 +563,13 @@
 
   window.AsciiTiles = {
     TYPES, SCHEMA, BG, defaultLayout, tr, L,
+    setCharset(cs) { UNI = cs === "unicode"; },
+    isUnicode: () => UNI,
     /** Schema für den Editor: alles serialisierbar */
     schema() {
       const types = {};
       for (const k in TYPES) types[k] = { name: TYPES[k].name, defaults: TYPES[k].defaults, fields: SCHEMA[k] };
-      return { types, bg: [BG.style, BG.color1, BG.color2, BG.dim], defaultLayout: defaultLayout() };
+      return { types, bg: [BG.style, BG.color1, BG.color2, BG.dim, BG.charset], defaultLayout: defaultLayout() };
     },
   };
 })();

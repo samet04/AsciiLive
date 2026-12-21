@@ -33,6 +33,9 @@ and you can extend everything yourself.
 - [Features](#-features)
 - [Quick start](#-quick-start)
 - [My desktop – the tile editor](#-my-desktop--the-tile-editor)
+- [Playlist](#-playlist)
+- [Keyboard shortcuts](#-keyboard-shortcuts)
+- [Lock screen](#-lock-screen)
 - [Mouse interaction](#-mouse-interaction)
 - [Live wallpapers](#-live-wallpapers)
 - [Updates](#-updates)
@@ -65,14 +68,18 @@ and you can extend everything yourself.
 
 ## ✨ Features
 
-- 🧱 **Tile editor** – build your own wallpaper from a clock, date, calendar, weather, countdown, system monitor and more
+- 🧱 **Tile editor** – build your own wallpaper from a clock, date, calendar, weather, countdown, system monitor and more – in pure ASCII or with Unicode blocks
+- 🔁 **Playlist** – changes the wallpaper automatically (every few minutes, hourly, daily or at every start), in order or shuffled, optionally a different one per monitor
+- ⌨️ **Global keyboard shortcuts** – next / previous wallpaper, pause, open the gallery, set the lock screen; freely assignable
+- 🔒 **Lock screen** – a still image of the current wallpaper as your Windows lock screen, on demand or automatically
+- 📦 **Installer** – per-user setup without admin rights, Start menu entry, clean uninstall
 - 🖱 **Mouse interaction** – ripples, fireflies following the pointer, a flashlight, fireworks on click. Desktop icons keep working as usual
 - 🖥 **A different wallpaper on every monitor** – pick a monitor at the top of the gallery (or "All") and apply
 - 📷 **Import your own photos** – turns any image into an animated ASCII wallpaper
 - 🎛 **Per-wallpaper settings** – colors, speed, character size, glow and more, applied live on the desktop
 - 🌍 **5 languages** – English, German, Turkish, Spanish, French; follows Windows or set it in the settings
 - 🌗 **Light and dark** – follows Windows, or set it yourself
-- 🔋 **Light on resources** – pauses per monitor in fullscreen or when the desktop is covered, FPS limit, previews only play on hover
+- 🔋 **Light on resources** – pauses per monitor in fullscreen or when the desktop is covered, FPS limit, previews only play on hover, live CPU and memory display in the settings
 - 🔔 **Update check** – tells you about new releases, with "Skip this version"
 - 🧩 **Behind the desktop icons** – icons and the right-click menu keep working, including the new desktop layout of **Windows 11 24H2**
 - 🛠 **Custom wallpapers** in HTML/JavaScript with a small ASCII engine – see [docs/CUSTOM-WALLPAPERS.md](docs/CUSTOM-WALLPAPERS.md)
@@ -81,8 +88,9 @@ and you can extend everything yourself.
 
 ## 🚀 Quick start
 
-1. Download `AsciiLive-win-x64.zip` from the [latest release](https://github.com/samet04/AsciiLive/releases/latest) and unzip it.
-2. Run `AsciiLive.exe` → the gallery opens.
+1. Download **`AsciiLive-Setup-win-x64.exe`** from the [latest release](https://github.com/samet04/AsciiLive/releases/latest) and run it – no admin rights needed.
+   *Portable instead:* download `AsciiLive-win-x64.zip`, unzip it anywhere and run `AsciiLive.exe`.
+2. Start AsciiLive → the gallery opens.
 3. With several screens, choose the monitor at the top (or "All").
 4. Click a wallpaper, adjust its settings, click **"Set as wallpaper"**.
 
@@ -107,7 +115,40 @@ The app keeps running in the system tray. Left-click the icon to open the galler
 | **Music spectrum** | reacts to system audio · bars, line or dots |
 | **Text** | your own text, several lines, small or large |
 
-Every tile also has a size, colors and an optional frame (panel, line, rounded, double, ASCII). Backgrounds: starry sky, gradient, dot grid, rain, waves, digital rain or empty. The preview in the editor is true to scale for the selected monitor. System data and audio are only collected while a system monitor or spectrum tile is actually on the desktop.
+Every tile also has a size, colors and an optional frame (panel, line, rounded, double, ASCII). Backgrounds: starry sky, gradient, dot grid, rain, waves, digital rain or empty.
+
+**Character set:** by default everything is drawn with plain ASCII characters (`# + . - = | o`). Switch the background option *Character set* to **Unicode** for solid blocks (`█ ░`), box-drawing frames (`┌─┐ ╭─╮ ╔═╗`), dots, the degree sign and katakana in the digital rain. Dates and weather words use the letters of your language either way. The preview in the editor is true to scale for the selected monitor. System data and audio are only collected while a system monitor or spectrum tile is actually on the desktop.
+
+## 🔁 Playlist
+
+Select a wallpaper and click **"Add to playlist"** below the apply button. The **Playlist** entry in the sidebar shows all entries; drag them to change the order.
+
+| Option | |
+|---|---|
+| **Playlist on** | starts with the current entry right away |
+| **Change** | at every start of AsciiLive · every 5, 15 or 30 minutes · hourly · every 3 or 12 hours · daily |
+| **Shuffle** | random order, never the same wallpaper twice in a row |
+| **Different per monitor** | with several screens, each monitor shows a different entry |
+
+Choosing a wallpaper by hand keeps it for a full interval before the playlist continues. The playlist doesn't switch while AsciiLive is paused. "Previous" / "Next" in the playlist view and the keyboard shortcuts step through it by hand.
+
+## ⌨️ Keyboard shortcuts
+
+Work anywhere in Windows, even when the gallery is closed:
+
+| Action | Default |
+|---|---|
+| Next wallpaper | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>→</kbd> |
+| Previous wallpaper | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>←</kbd> |
+| Pause / resume | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd> |
+| Open gallery | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>G</kbd> |
+| Set lock screen | – (assign one in the settings) |
+
+"Next" / "previous" step through the playlist when it has at least two entries, otherwise through the whole library. In **Settings → Keyboard shortcuts**, click a shortcut and press a new combination (with Ctrl, Alt, Shift or Win). If another program already uses a combination, it is marked as *in use*.
+
+## 🔒 Lock screen
+
+**Settings → Lock screen → Set now** takes a still image of the wallpaper on your main monitor at full resolution and sets it as the Windows lock screen. With **Automatically on every change**, this happens a few seconds after every wallpaper change – including changes by the playlist. Also available in the tray menu and as a shortcut. The images are kept in `%APPDATA%\AsciiLive\lockscreen` (only the latest one). Windows uses this as the *Picture* lock screen; Windows Spotlight is switched off by that.
 
 ## 🖱 Mouse interaction
 
@@ -135,7 +176,7 @@ AsciiLive checks for a new version at startup and every 6 hours, with a single r
 <details>
 <summary>Publishing a new version</summary>
 
-Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.2.0`). The GitHub Action builds `AsciiLive-win-x64.zip` and attaches it; the release text appears in the update window.
+Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.3.0`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies download the installer, portable copies the ZIP.
 
 </details>
 
@@ -145,6 +186,7 @@ Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a releas
 - **Caching:** mountains, trees and noise patterns are computed once; clouds and mist at most ~10 times per second.
 - **Performance profile** (settings): Saver 15 FPS · Balanced 24 FPS (default) · Smooth 30 FPS · Maximum 60 FPS.
 - **Gallery:** previews show a still image and only play while you hover over them. Closing the gallery after setting things up is the most efficient – the app keeps running in the tray.
+- **Live usage display:** *Settings → Performance* shows the current CPU and memory of AsciiLive and all its WebView2 processes (wallpapers and the gallery), with a one-minute CPU graph. It is only measured while the settings are open.
 
 <details>
 <summary>When does it pause?</summary>
@@ -178,6 +220,15 @@ dotnet publish src/AsciiLive/AsciiLive.csproj -c Release -r win-x64 --self-conta
   -o dist/AsciiLive
 ```
 
+Installer (needs [Inno Setup 7](https://jrsoftware.org/isinfo.php), e.g. from the NuGet package `Tools.InnoSetup`), after the publish step above:
+
+```powershell
+ISCC.exe /DAppVersion=1.3.0 installer\AsciiLive.iss
+# → dist\AsciiLive-Setup-win-x64.exe
+```
+
+The installer puts AsciiLive into `%LOCALAPPDATA%\Programs\AsciiLive` (no admin rights), adds a Start menu entry, optionally a desktop icon and autostart, and offers to remove the settings on uninstall.
+
 **Developing wallpapers without Windows:** wallpapers are plain web pages. With the dev server, the gallery runs in any browser:
 
 ```bash
@@ -200,6 +251,7 @@ AsciiLive/
 │  ├─ Desktop/               embedding behind the icons, pause detection, mouse tracking, Win32 calls
 │  ├─ Host/                  wallpaper window per monitor, shared WebView2 environment, crash recovery
 │  ├─ Gallery/               gallery window (bridge between the HTML UI and the app)
+│  ├─ Features/              keyboard shortcuts, usage measurement, lock screen
 │  ├─ Updates/               update check and update window
 │  ├─ Wallpapers/            library (folders with wallpaper.json) and photo import
 │  └─ Settings/              settings.json, autostart, app texts (Loc.cs)
@@ -211,6 +263,7 @@ AsciiLive/
 │  ├─ _shared/photo.js       photo → animated ASCII art
 │  ├─ _vorlage/              template for your own wallpapers
 │  └─ kirschbluete/, teich/, matrix/, …   built-in scenes and animations
+├─ installer/AsciiLive.iss   Inno Setup script for the installer
 ├─ tools/                    dev server and translation scripts
 └─ docs/                     documentation and images
 ```
@@ -260,9 +313,12 @@ To add a language: add a column in all three files, run both scripts and add the
 
 ## 🗺 Roadmap
 
-- [ ] Wallpaper playlist / automatic change over time
+- [x] Wallpaper playlist / automatic change over time
+- [x] Installer (Inno Setup)
+- [x] Global keyboard shortcuts
+- [x] Lock screen from the current wallpaper
 - [ ] Automatic location detection for live weather
-- [ ] Installer (e.g. with Inno Setup or WiX)
+- [ ] Share wallpapers and tile layouts as a file
 
 ## 🤝 Contributing
 

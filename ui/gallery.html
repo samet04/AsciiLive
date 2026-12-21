@@ -55,6 +55,17 @@
         </div>
       </header>
       <div class="scroll" id="scroll">
+        <div class="pl-bar" id="plBar" hidden>
+          <label class="pl-item"><input type="checkbox" class="switch" id="plOn"><span data-i18n="plOn"></span></label>
+          <label class="pl-item"><span class="pl-label" data-i18n="plInterval"></span><select id="plInterval"></select></label>
+          <label class="pl-item"><input type="checkbox" class="switch" id="plShuffle"><span data-i18n="plShuffle"></span></label>
+          <label class="pl-item" id="plPerMonitorWrap"><input type="checkbox" class="switch" id="plPerMonitor"><span data-i18n="plPerMonitor"></span></label>
+          <div class="pl-steps">
+            <button class="btn" id="plPrev"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="plPrev"></span></button>
+            <button class="btn" id="plNext"><span data-i18n="plNext"></span><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <p class="pl-note" id="plNote"></p>
+        </div>
         <div class="grid" id="grid"></div>
         <p class="empty" id="empty" hidden data-i18n="noResults"></p>
       </div>
@@ -86,6 +97,12 @@
           <section>
             <h2 data-i18n="performance"></h2>
             <div class="group">
+            <div class="row perf-row"><div class="perf-text"><div class="row-title" data-i18n="perfNow"></div><div class="row-sub" id="perfSub" data-i18n="perfWait"></div></div>
+              <div class="perf-live">
+                <div class="perf-stat"><span class="perf-val" id="perfCpu">–</span><span class="perf-cap" data-i18n="perfCpu"></span></div>
+                <div class="perf-stat"><span class="perf-val" id="perfRam">–</span><span class="perf-cap" data-i18n="perfRam"></span></div>
+                <svg class="perf-spark" id="perfSpark" viewBox="0 0 120 36" preserveAspectRatio="none"><path class="area" d=""/><path class="line" d=""/></svg>
+              </div></div>
             <div class="row"><div><div class="row-title" data-i18n="framerate"></div><div class="row-sub" data-i18n="framerateSub"></div></div>
               <select data-setting="performance">
                 <option value="sparsam" data-i18n="perfSaver"></option><option value="ausgewogen" data-i18n="perfBalanced"></option>
@@ -94,6 +111,21 @@
             <label class="row"><div><div class="row-title" data-i18n="pauseFullscreen"></div></div><input type="checkbox" class="switch" data-setting="pauseOnFullscreen"></label>
             <label class="row"><div><div class="row-title" data-i18n="pauseCovered"></div><div class="row-sub" data-i18n="pauseCoveredSub"></div></div><input type="checkbox" class="switch" data-setting="pauseWhenCovered"></label>
             <label class="row"><div><div class="row-title" data-i18n="pauseBattery"></div><div class="row-sub" data-i18n="pauseBatterySub"></div></div><input type="checkbox" class="switch" data-setting="pauseOnBattery"></label>
+            </div>
+          </section>
+          <section>
+            <h2 data-i18n="hotkeys"></h2>
+            <div class="group" id="hkGroup">
+            <label class="row"><div><div class="row-title" data-i18n="hotkeysOn"></div><div class="row-sub" data-i18n="hotkeysOnSub"></div></div><input type="checkbox" class="switch" data-setting="hotkeysEnabled"></label>
+            </div>
+            <p class="section-foot"><span data-i18n="hkHelp"></span> <button class="link" id="hkReset" data-i18n="hkReset"></button></p>
+          </section>
+          <section>
+            <h2 data-i18n="lockscreen"></h2>
+            <div class="group">
+            <div class="row"><div><div class="row-title" data-i18n="lockNow"></div><div class="row-sub" data-i18n="lockNowSub"></div></div>
+              <button class="btn" id="btnLockNow" data-i18n="lockSet"></button></div>
+            <label class="row"><div><div class="row-title" data-i18n="lockAuto"></div><div class="row-sub" data-i18n="lockAutoSub"></div></div><input type="checkbox" class="switch" data-setting="lockScreenAuto"></label>
             </div>
           </section>
           <section>
@@ -165,6 +197,7 @@
       <div class="detail-foot">
         <button class="btn primary" id="btnApply"></button>
         <div class="foot-links">
+          <button class="link" id="btnPlaylist"></button>
           <button class="link" id="btnReset" data-i18n="reset"></button>
           <button class="link" id="btnFolder" data-i18n="openFolder"></button>
           <button class="link danger" id="btnDelete" data-i18n="delete" hidden></button>
