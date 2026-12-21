@@ -31,16 +31,12 @@ jobs:
           Copy-Item README.md, LICENSE dist/AsciiLive/
           Compress-Archive -Path dist/AsciiLive/* -DestinationPath dist/AsciiLive-win-x64.zip
 
-      - name: Installer bauen (Inno Setup)
+      - name: Installer bauen (eigener Installer, .NET Framework 4.8)
         shell: pwsh
         run: |
-          # Inno Setup 7 (für Dark Mode und PNG-Bilder) aus dem NuGet-Paket Tools.InnoSetup
-          Invoke-WebRequest "https://www.nuget.org/api/v2/package/Tools.InnoSetup/7.1.1" -OutFile innosetup.zip
-          Expand-Archive innosetup.zip -DestinationPath innosetup -Force
-          $iscc = "$PWD\innosetup\tools\ISCC.exe"
+          dotnet build installer/Setup/AsciiLiveSetup.csproj -c Release -o dist/setup-stub
           $version = ([xml](Get-Content src/AsciiLive/AsciiLive.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
-          & $iscc "/DAppVersion=$version" "/DSourceDir=$PWD\dist\AsciiLive" "/DOutDir=$PWD\dist" installer\AsciiLive.iss
-          if ($LASTEXITCODE -ne 0) { throw "ISCC fehlgeschlagen ($LASTEXITCODE)" }
+          ./tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version $version -Out dist/AsciiLive-Setup-win-x64.exe
 
       - uses: actions/upload-artifact@v4
         with:

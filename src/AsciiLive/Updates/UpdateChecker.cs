@@ -62,9 +62,9 @@ public static class UpdateChecker
             download);
     }
 
-    /// <summary>Wurde AsciiLive mit dem Installer installiert? (Inno Setup legt unins000.exe neben die .exe.)</summary>
+    /// <summary>Wurde AsciiLive mit dem Installer installiert? (Er legt Uninstall.exe neben die .exe.)</summary>
     public static bool IsInstalled =>
-        File.Exists(Path.Combine(AppContext.BaseDirectory, "unins000.exe"));
+        File.Exists(Path.Combine(AppContext.BaseDirectory, "Uninstall.exe"));
 
     /// <summary>"v1.2.0", "1.2", "v1.2.0-beta" → 1.2.0</summary>
     public static bool TryParseVersion(string tag, out Version version)

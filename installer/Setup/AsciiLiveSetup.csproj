@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Eigener Installer für AsciiLive. Läuft auf .NET Framework 4.8 (in Windows 10/11 enthalten),
+    braucht also keine zusätzliche Laufzeit. Die App-Dateien werden als ZIP an die .exe angehängt
+    (siehe tools/pack-installer.ps1 bzw. tools/pack_installer.py).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>AsciiLiveSetup</AssemblyName>
+    <RootNamespace>AsciiLiveSetup</RootNamespace>
+    <ApplicationIcon>..\..\src\AsciiLive\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.3.0</Version>
+    <Product>AsciiLive Setup</Product>
+    <Copyright>CC BY-NC-SA 4.0</Copyright>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+  </ItemGroup>
+
+</Project>

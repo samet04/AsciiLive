@@ -72,7 +72,7 @@ and you can extend everything yourself.
 - 🔁 **Playlist** – changes the wallpaper automatically (every few minutes, hourly, daily or at every start), in order or shuffled, optionally a different one per monitor
 - ⌨️ **Global keyboard shortcuts** – next / previous wallpaper, pause, open the gallery, set the lock screen; freely assignable
 - 🔒 **Lock screen** – a still image of the current wallpaper as your Windows lock screen, on demand or automatically
-- 📦 **Installer** – per-user setup without admin rights, Start menu entry, clean uninstall
+- 📦 **Own installer** – a minimal dark setup with a spinning ASCII donut, per-user without admin rights, Start menu entry, clean uninstall
 - 🖱 **Mouse interaction** – ripples, fireflies following the pointer, a flashlight, fireworks on click. Desktop icons keep working as usual
 - 🖥 **A different wallpaper on every monitor** – pick a monitor at the top of the gallery (or "All") and apply
 - 📷 **Import your own photos** – turns any image into an animated ASCII wallpaper
@@ -220,14 +220,15 @@ dotnet publish src/AsciiLive/AsciiLive.csproj -c Release -r win-x64 --self-conta
   -o dist/AsciiLive
 ```
 
-Installer (needs [Inno Setup 7](https://jrsoftware.org/isinfo.php), e.g. from the NuGet package `Tools.InnoSetup`), after the publish step above:
+**Installer:** AsciiLive has its own installer (`installer/Setup`, .NET Framework 4.8 – already part of Windows 10/11, so it adds almost nothing to the download). The window is drawn entirely by hand: no standard wizard pages, just the AsciiLive look with a spinning ASCII torus. The app files are attached to the end of the setup `.exe` as a ZIP; without that attachment the same program works as the uninstaller (`Uninstall.exe` in the program folder).
 
 ```powershell
-ISCC.exe /DAppVersion=1.3.0 installer\AsciiLive.iss
-# → dist\AsciiLive-Setup-win-x64.exe
+dotnet build installer/Setup/AsciiLiveSetup.csproj -c Release -o dist/setup-stub
+pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.3.0 -Out dist/AsciiLive-Setup-win-x64.exe
+# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.3.0 dist/AsciiLive-Setup-win-x64.exe
 ```
 
-The installer puts AsciiLive into `%LOCALAPPDATA%\Programs\AsciiLive` (no admin rights), adds a Start menu entry, optionally a desktop icon and autostart, and offers to remove the settings on uninstall.
+It installs into `%LOCALAPPDATA%\Programs\AsciiLive` (no admin rights), adds a Start menu entry, optionally a desktop shortcut and autostart, registers itself under *Settings → Apps* and asks a running AsciiLive to close before updating. `/S` installs or uninstalls silently. `--preview <folder>` renders all pages as PNG files (also works with Mono on Linux).
 
 **Developing wallpapers without Windows:** wallpapers are plain web pages. With the dev server, the gallery runs in any browser:
 
@@ -263,7 +264,7 @@ AsciiLive/
 │  ├─ _shared/photo.js       photo → animated ASCII art
 │  ├─ _vorlage/              template for your own wallpapers
 │  └─ kirschbluete/, teich/, matrix/, …   built-in scenes and animations
-├─ installer/AsciiLive.iss   Inno Setup script for the installer
+├─ installer/Setup/         own installer and uninstaller (.NET Framework 4.8, hand-drawn UI)
 ├─ tools/                    dev server and translation scripts
 └─ docs/                     documentation and images
 ```
@@ -314,7 +315,7 @@ To add a language: add a column in all three files, run both scripts and add the
 ## 🗺 Roadmap
 
 - [x] Wallpaper playlist / automatic change over time
-- [x] Installer (Inno Setup)
+- [x] Own installer
 - [x] Global keyboard shortcuts
 - [x] Lock screen from the current wallpaper
 - [ ] Automatic location detection for live weather

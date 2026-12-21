@@ -10,6 +10,9 @@ internal static class Program
     private const string MutexName = "AsciiLive.SingleInstance";
     public const string ShowEventName = "AsciiLive.ShowGallery";
 
+    /// <summary>Signal des Installers: AsciiLive sauber beenden (vor Update oder Deinstallation).</summary>
+    public const string ExitEventName = "AsciiLive.Exit";
+
     [STAThread]
     private static void Main(string[] args)
     {

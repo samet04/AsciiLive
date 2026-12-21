@@ -43,6 +43,7 @@ public sealed class TrayApp : ApplicationContext
     private readonly Random _rng = new();
     private bool _lockBusy;
     private readonly EventWaitHandle _showEvent;
+    private readonly EventWaitHandle _exitEvent;
 
     /// <summary>Wallpaper-Fenster je Monitor (Schlüssel: Gerätename, z. B. \\.\DISPLAY1).</summary>
     private readonly Dictionary<string, WallpaperHostForm> _hosts = new();
@@ -103,6 +104,13 @@ public sealed class TrayApp : ApplicationContext
                 _ui.Post(_ => ShowGallery(), null);
             }
         }) { IsBackground = true, Name = "ShowGalleryListener" }.Start();
+
+        // Installer bittet um Beenden (Update oder Deinstallation)
+        _exitEvent = new EventWaitHandle(false, EventResetMode.AutoReset, Program.ExitEventName);
+        new Thread(() =>
+        {
+            if (_exitEvent.WaitOne() && !_exiting) _ui.Post(_ => ExitApp(), null);
+        }) { IsBackground = true, Name = "ExitListener" }.Start();
 
         // Playlist "bei jedem Start": gleich zum nächsten Wallpaper wechseln
         if (Settings.Playlist.Enabled && Settings.Playlist.Interval <= 0 && PlaylistItems().Count > 1) PlaylistStep(1, sync: false);
@@ -994,6 +1002,8 @@ public sealed class TrayApp : ApplicationContext
             SystemEvents.DisplaySettingsChanged -= OnDisplayChanged;
             try { _showEvent.Set(); } catch { /* Listener-Thread beenden */ }
             _showEvent.Dispose();
+            try { _exitEvent.Set(); } catch { /* Listener-Thread beenden */ }
+            _exitEvent.Dispose();
             _health.Dispose();
             _displayDebounce.Dispose();
             _watcher.Dispose();

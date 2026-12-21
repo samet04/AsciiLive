@@ -1,0 +1,277 @@
+using System;
+using System.Drawing;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace AsciiLiveSetup
+{
+    /// <summary>Randloses Fenster, das nur die selbst gezeichnete Oberfläche (Ui) zeigt.</summary>
+    internal sealed class SetupForm : Form
+    {
+        private readonly Installer _inst;
+        private readonly Ui _ui = new Ui();
+        private readonly Timer _timer = new Timer { Interval = 33 };
+        private DateTime _last = DateTime.UtcNow;
+        private float _scale = 1;
+        private bool _busy;
+        private bool _uninstallMode;
+
+        public SetupForm(Installer inst, bool uninstallMode)
+        {
+            _inst = inst;
+            _uninstallMode = uninstallMode;
+            Text = uninstallMode ? "AsciiLive – Deinstallation" : "AsciiLive Setup";
+            FormBorderStyle = FormBorderStyle.None;
+            StartPosition = FormStartPosition.CenterScreen;
+            BackColor = Ui.Bg;
+            DoubleBuffered = true;
+            KeyPreview = true;
+            ShowInTaskbar = true;
+            try { Icon = Icon.ExtractAssociatedIcon(inst.ExePath); } catch { }
+            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+
+            _ui.Version = inst.Version;
+            _ui.IsUpdate = inst.IsUpdate;
+            _ui.OptDesktop = inst.DesktopShortcut;
+            _ui.OptAutostart = inst.Autostart;
+            _ui.Folder = inst.InstallDir;
+            if (uninstallMode) _ui.SetPage(Page.UConfirm);
+
+            _inst.Progress += (p, text) =>
+            {
+                if (IsDisposed) return;
+                BeginInvoke(new Action(() => { _ui.ProgressTarget = p; if (!string.IsNullOrEmpty(text)) _ui.ProgressText = text; }));
+            };
+            _timer.Tick += (s, e) =>
+            {
+                var now = DateTime.UtcNow;
+                _ui.Tick(Math.Min(0.1, (now - _last).TotalSeconds));
+                _last = now;
+                Invalidate();
+            };
+        }
+
+        protected override CreateParams CreateParams
+        {
+            get
+            {
+                var cp = base.CreateParams;
+                cp.ClassStyle |= 0x20000; // CS_DROPSHADOW
+                cp.Style |= 0x00020000;   // WS_MINIMIZEBOX: Minimieren über die Taskleiste
+                return cp;
+            }
+        }
+
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            ApplyScale(DeviceDpiSafe());
+            try
+            {
+                int round = 2; // DWMWCP_ROUND (Windows 11)
+                DwmSetWindowAttribute(Handle, 33, ref round, 4);
+                int dark = 1;
+                DwmSetWindowAttribute(Handle, 20, ref dark, 4);
+                int border = 0x002E2A2A; // #2a2a2e als COLORREF
+                DwmSetWindowAttribute(Handle, 34, ref border, 4);
+            }
+            catch { /* Windows 10: eckig, mit eigenem Rahmen */ }
+        }
+
+        private int DeviceDpiSafe()
+        {
+            try { return DeviceDpi; } catch { using (var g = CreateGraphics()) return (int)g.DpiX; }
+        }
+
+        private void ApplyScale(int dpi)
+        {
+            _scale = dpi / 96f;
+            var size = new Size((int)Math.Round(Ui.W * _scale), (int)Math.Round(Ui.H * _scale));
+            var center = new Point(Left + Width / 2, Top + Height / 2);
+            ClientSize = size;
+            if (Visible) Location = new Point(center.X - Width / 2, center.Y - Height / 2);
+            else
+            {
+                var wa = Screen.FromPoint(Cursor.Position).WorkingArea;
+                Location = new Point(wa.X + (wa.Width - Width) / 2, wa.Y + (wa.Height - Height) / 2);
+            }
+        }
+
+        protected override void OnDpiChanged(DpiChangedEventArgs e)
+        {
+            base.OnDpiChanged(e);
+            ApplyScale(e.DeviceDpiNew);
+        }
+
+        protected override void OnShown(EventArgs e)
+        {
+            base.OnShown(e);
+            _last = DateTime.UtcNow;
+            _timer.Start();
+            Activate();
+        }
+
+        protected override void OnPaint(PaintEventArgs e) => _ui.Paint(e.Graphics, _scale);
+
+        private PointF Logical(Point p) => new PointF(p.X / _scale, p.Y / _scale);
+
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            base.OnMouseMove(e);
+            var id = _ui.HitAt(Logical(e.Location));
+            if (id != _ui.Hovered) { _ui.Hovered = id; Invalidate(); }
+            Cursor = id != null ? Cursors.Hand : Cursors.Default;
+        }
+
+        protected override void OnMouseLeave(EventArgs e)
+        {
+            base.OnMouseLeave(e);
+            _ui.Hovered = null;
+            _ui.Pressed = null;
+        }
+
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            base.OnMouseDown(e);
+            if (e.Button != MouseButtons.Left) return;
+            var id = _ui.HitAt(Logical(e.Location));
+            if (id == null)
+            {
+                // überall außerhalb der Bedienelemente lässt sich das Fenster ziehen
+                ReleaseCapture();
+                SendMessage(Handle, 0xA1 /* WM_NCLBUTTONDOWN */, (IntPtr)2 /* HTCAPTION */, IntPtr.Zero);
+                return;
+            }
+            _ui.Pressed = id;
+        }
+
+        protected override void OnMouseUp(MouseEventArgs e)
+        {
+            base.OnMouseUp(e);
+            var id = _ui.HitAt(Logical(e.Location));
+            var pressed = _ui.Pressed;
+            _ui.Pressed = null;
+            if (id != null && id == pressed) Act(id);
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (e.KeyCode == Keys.Enter)
+            {
+                switch (_ui.Page)
+                {
+                    case Page.Welcome: Act("primary"); break;
+                    case Page.Done: Act("launch"); break;
+                    case Page.Error: Act("retry"); break;
+                    case Page.UConfirm: Act("remove"); break;
+                    case Page.UDone: Act("close2"); break;
+                }
+            }
+            else if (e.KeyCode == Keys.Escape && !_busy) Act("close");
+        }
+
+        private void Act(string id)
+        {
+            switch (id)
+            {
+                case "min": WindowState = FormWindowState.Minimized; break;
+                case "close": case "cancel": case "close2": if (!_busy) Close(); break;
+                case "desktop": _ui.OptDesktop = !_ui.OptDesktop; break;
+                case "autostart": _ui.OptAutostart = !_ui.OptAutostart; break;
+                case "data": _ui.OptRemoveData = !_ui.OptRemoveData; break;
+                case "folder": PickFolder(); break;
+                case "primary": case "retry":
+                    if (_uninstallMode) StartUninstall(); else StartInstall();
+                    break;
+                case "remove": StartUninstall(); break;
+                case "launch":
+                    try { _inst.Launch(); } catch { }
+                    Close();
+                    break;
+                case "webview":
+                    try { System.Diagnostics.Process.Start("https://developer.microsoft.com/microsoft-edge/webview2/"); } catch { }
+                    break;
+            }
+            Invalidate();
+        }
+
+        private void PickFolder()
+        {
+            using (var dlg = new FolderBrowserDialog { Description = S.Get("pickFolder"), ShowNewFolderButton = true })
+            {
+                try { dlg.SelectedPath = Path.GetDirectoryName(_ui.Folder); } catch { }
+                if (dlg.ShowDialog(this) != DialogResult.OK || string.IsNullOrEmpty(dlg.SelectedPath)) return;
+                var p = dlg.SelectedPath.TrimEnd('\\');
+                if (!string.Equals(Path.GetFileName(p), Installer.AppName, StringComparison.OrdinalIgnoreCase)) p = Path.Combine(p, Installer.AppName);
+                _ui.Folder = p;
+            }
+        }
+
+        private async void StartInstall()
+        {
+            if (_busy) return;
+            _busy = true;
+            _inst.InstallDir = _ui.Folder;
+            _inst.DesktopShortcut = _ui.OptDesktop;
+            _inst.Autostart = _ui.OptAutostart;
+            _ui.Progress = _ui.ProgressTarget = 0;
+            _ui.ProgressText = "";
+            _ui.SetPage(Page.Progress);
+            try
+            {
+                await Task.Run(() => _inst.Install());
+                await Task.Delay(350); // Fortschrittsbalken sichtbar volllaufen lassen
+                _ui.WebViewMissing = !Installer.WebView2Installed();
+                _ui.SetPage(Page.Done);
+            }
+            catch (Exception ex)
+            {
+                _ui.ErrorText = ex.Message;
+                _ui.SetPage(Page.Error);
+            }
+            finally { _busy = false; }
+        }
+
+        private async void StartUninstall()
+        {
+            if (_busy) return;
+            _busy = true;
+            _ui.Progress = _ui.ProgressTarget = 0;
+            _ui.ProgressText = "";
+            _ui.SetPage(Page.UProgress);
+            try
+            {
+                bool data = _ui.OptRemoveData;
+                await Task.Run(() => _inst.Uninstall(data));
+                await Task.Delay(350);
+                _ui.SetPage(Page.UDone);
+            }
+            catch (Exception ex)
+            {
+                _ui.ErrorText = ex.Message;
+                _ui.SetPage(Page.Error);
+            }
+            finally { _busy = false; }
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (_busy) { e.Cancel = true; return; }
+            base.OnFormClosing(e);
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            _timer.Stop();
+            if (_uninstallMode && _ui.Page == Page.UDone) _inst.ScheduleSelfDelete();
+            base.OnFormClosed(e);
+        }
+
+        [DllImport("user32.dll")] private static extern bool ReleaseCapture();
+        [DllImport("user32.dll")] private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wp, IntPtr lp);
+        [DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
+    }
+}
