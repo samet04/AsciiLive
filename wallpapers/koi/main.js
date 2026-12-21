@@ -46,8 +46,10 @@
         f.turn += (P.rnd() - 0.5) * dt * 2;
         f.turn *= 0.98;
         // vom Rand weg lenken
-        const cx = W / 2 - f.x, cy = H / 2 - f.y;
-        const edge = Math.max(0, Math.hypot(cx / W, cy / H) - 0.3);
+        let cx = W / 2 - f.x, cy = H / 2 - f.y;
+        let edge = Math.max(0, Math.hypot(cx / W, cy / H) - 0.3);
+        // Maus über dem Teich: Koi schwimmen neugierig hin (wie beim Füttern)
+        if (s.mouse.active) { cx = s.mouse.px - f.x; cy = s.mouse.py - f.y; edge = Math.max(edge, Math.min(0.6, Math.hypot(cx, cy) / Math.min(W, H) * 0.8)); }
         const want = Math.atan2(cy, cx);
         let da = ((want - f.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
         f.a += (f.turn + da * edge * 2) * dt;

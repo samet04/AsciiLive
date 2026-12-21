@@ -122,6 +122,9 @@ public sealed class GalleryForm : Form
             case "rescan":
                 _app.Rescan();
                 break;
+            case "checkUpdates":
+                BeginInvoke(new Action(async () => await _app.CheckForUpdates(manual: true)));
+                break;
         }
     }
 

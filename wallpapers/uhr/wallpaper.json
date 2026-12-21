@@ -1,0 +1,125 @@
+{
+  "name": "Uhr",
+  "description": "Große Uhrzeit aus Zeichen mit Datum – schlicht, ruhig und immer aktuell.",
+  "category": "Live & Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "uhr",
+    "minimal",
+    "live"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "color": {
+      "type": "color",
+      "label": "Farbe",
+      "default": "#e8e8ec"
+    },
+    "h24": {
+      "type": "bool",
+      "label": "24-Stunden-Format",
+      "default": true
+    },
+    "seconds": {
+      "type": "bool",
+      "label": "Sekunden",
+      "default": true
+    },
+    "date": {
+      "type": "bool",
+      "label": "Datum",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 12
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 15
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Clock",
+      "description": "The time in big characters with the date – simple, calm and always up to date.",
+      "labels": {
+        "color": "Color",
+        "h24": "24-hour format",
+        "seconds": "Seconds",
+        "date": "Date",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Saat",
+      "description": "Büyük karakterlerle saat ve tarih; sade, sakin ve hep güncel.",
+      "labels": {
+        "color": "Renk",
+        "h24": "24 saat biçimi",
+        "seconds": "Saniyeler",
+        "date": "Tarih",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Reloj",
+      "description": "La hora en grandes caracteres con la fecha: simple, tranquila y siempre al día.",
+      "labels": {
+        "color": "Color",
+        "h24": "Formato 24 horas",
+        "seconds": "Segundos",
+        "date": "Fecha",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Horloge",
+      "description": "L'heure en grands caractères avec la date : simple, calme et toujours à jour.",
+      "labels": {
+        "color": "Couleur",
+        "h24": "Format 24 heures",
+        "seconds": "Secondes",
+        "date": "Date",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

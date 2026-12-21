@@ -23,6 +23,8 @@
 
   const query = new URLSearchParams(location.search);
   const PREVIEW = query.get("preview") === "1";
+  /** Standbild: kurz vorrechnen, dann anhalten, bis setPaused(false) kommt (Galerie: erst beim Darüberfahren abspielen). */
+  const STILL = query.get("still") === "1";
 
   const AW = (window.AsciiLive = {
     paused: false,
@@ -51,6 +53,37 @@
     const d = e.data;
     if (d && d.asciilive === "pause") AW.setPaused(!!d.paused);
   });
+
+  // ---------------------------------------------------------------- Maus
+  // Drei Quellen, ein Zustand:
+  //  - die Windows-App (Wallpaper hinter den Symbolen bekommt selbst keine Mausereignisse): {type:"mouse", x, y, inside, down} in Gerätepixeln
+  //  - die Galerie (Vorschauen): {asciilive:"mouse", fx, fy, inside, down} als Anteil 0..1
+  //  - normale Mausereignisse (Browser, Testfenster)
+  // Im Wallpaper steht er als s.mouse bereit (siehe AsciiLive.run).
+  const M = (AW.mouse = { px: 0, py: 0, fx: 0.5, fy: 0.5, useF: false, inside: false, down: false, moved: -1e9, clicks: [] });
+  function mouseInput(inside, down, setPos) {
+    const wasDown = M.down;
+    if (inside) { setPos(); M.moved = performance.now(); }
+    M.inside = !!inside;
+    M.down = !!down && !!inside;
+    if (M.down && !wasDown) M.clicks.push(1);
+  }
+  if (window.chrome && window.chrome.webview) {
+    window.chrome.webview.addEventListener("message", (e) => {
+      const d = e.data;
+      if (d && d.type === "mouse") mouseInput(d.inside, d.down, () => { M.useF = false; M.px = d.x; M.py = d.y; });
+    });
+  }
+  window.addEventListener("message", (e) => {
+    const d = e.data;
+    if (d && d.asciilive === "mouse") mouseInput(d.inside, d.down, () => { M.useF = true; M.fx = d.fx; M.fy = d.fy; });
+  });
+  const domPos = (e) => () => { const r = PREVIEW ? 1 : (window.devicePixelRatio || 1); M.useF = false; M.px = e.clientX * r; M.py = e.clientY * r; };
+  window.addEventListener("pointermove", (e) => mouseInput(true, M.down, domPos(e)));
+  window.addEventListener("pointerdown", (e) => mouseInput(true, true, domPos(e)));
+  window.addEventListener("pointerup", (e) => mouseInput(true, false, domPos(e)));
+  document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) mouseInput(false, false); });
+  window.addEventListener("blur", () => { M.down = false; });
 
   /** true, wenn in den letzten 1,5 s Audiodaten vom Host kamen. */
   AW.hasAudio = () => AW.audio !== null && performance.now() - AW.audioAt < 1500;
@@ -223,6 +256,11 @@
 
     const s = {
       props, cols: 0, rows: 0, cw: 0, ch: 0, preview: PREVIEW,
+      /**
+       * Maus in Zellen: x, y; px, py in Gerätepixeln; inside (über dem Desktop / Fenster),
+       * active (in den letzten 4 s bewegt), down, vx/vy (Zellen pro Sekunde), clicks (Klicks seit dem letzten Frame, je {x, y}).
+       */
+      mouse: { x: 0, y: 0, px: 0, py: 0, inside: false, active: false, down: false, vx: 0, vy: 0, clicks: [] },
       chars: null, fg: null, alpha: null,
       color,
       clear() { s.chars.fill(32); s.alpha.fill(0); },
@@ -509,12 +547,26 @@
     let resizeTimer = 0;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(layout, 150);
+      resizeTimer = setTimeout(() => { layout(); if (AW.paused) AW._step(60, 0.05); }, 150);
     });
 
     let simT = 0, last = performance.now(), acc = 0;
     const frameMs = 1000 / AW.clamp(+props.fps || 30, 1, 144);
     let raf = 0;
+
+    function updateMouse(now, dt) {
+      const m = s.mouse;
+      const px = M.useF ? M.fx * s.cols * s.cw : M.px, py = M.useF ? M.fy * s.rows * s.ch : M.py;
+      const x = px / s.cw, y = py / s.ch;
+      const k = Math.min(1, dt * 12);
+      m.vx += ((x - m.x) / dt - m.vx) * k; m.vy += ((y - m.y) / dt - m.vy) * k;
+      if (!M.inside) m.vx = m.vy = 0;
+      m.x = x; m.y = y; m.px = px; m.py = py;
+      m.inside = M.inside; m.down = M.down;
+      m.active = M.inside && now - M.moved < 4000;
+      m.clicks = M.clicks.map(() => ({ x, y }));
+      M.clicks.length = 0;
+    }
 
     function tick(now) {
       raf = 0;
@@ -526,7 +578,9 @@
         const dt = Math.min(0.1, (acc / 1000)) * (+props.speed || 1);
         acc = 0;
         simT += dt;
+        updateMouse(now, Math.max(0.001, dt));
         def.frame(s, simT, dt);
+        s.mouse.clicks = [];
         render();
       }
       raf = requestAnimationFrame(tick);
@@ -546,6 +600,7 @@
     AW._ready = true;
     // Zum Testen/Aufnehmen: n Schritte simulieren und einmal zeichnen.
     AW._step = (n, dt) => { for (let i = 0; i < n; i++) { simT += dt; def.frame(s, simT, dt); } render(); };
+    if (STILL) { AW.paused = true; AW._step(60, 0.05); }
     raf = requestAnimationFrame(tick);
 
     document.addEventListener("visibilitychange", () => { if (!document.hidden) AW._wake(); });

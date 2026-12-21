@@ -9,7 +9,7 @@
   const $ = (id) => document.getElementById(id);
   const t = (...a) => I18N.t(...a);
 
-  const CATEGORY_ORDER = ["Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Live & Interaktiv", "Animationen", "Eigene Fotos", "Eigene"];
+  const CATEGORY_ORDER = ["Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Fotos", "Eigene"];
 
   const state = {
     wallpapers: [],
@@ -93,8 +93,10 @@
     for (const k in v) if (JSON.stringify(v[k]) !== JSON.stringify(d[k])) out[k] = v[k];
     return out;
   }
-  function previewUrl(w) {
+  /** still: als Standbild laden, abgespielt wird erst beim Darüberfahren (spart CPU). */
+  function previewUrl(w, still) {
     const q = new URLSearchParams({ preview: "1", lang: state.lang });
+    if (still) q.set("still", "1");
     const vals = diffValues(w);
     if (Object.keys(vals).length) q.set("p", JSON.stringify(vals));
     return w.url + "?" + q.toString();
@@ -136,7 +138,14 @@
     renderView();
   }
 
+  let lastView = null;
   function renderView() {
+    if (lastView && lastView !== state.view) {
+      // beim Wechsel die neue Seite weich hereingleiten lassen
+      replay(state.view === "settings" ? $("settingsView") : $("libraryView"), "page-enter");
+      if (state.view === "library") replay($("detail"), "fade-enter");
+    }
+    lastView = state.view;
     $("libraryView").hidden = state.view !== "library";
     $("settingsView").hidden = state.view !== "settings";
     $("detail").hidden = state.view !== "library";
@@ -144,9 +153,31 @@
     $("btnSettings").classList.toggle("active", state.view === "settings");
   }
 
+  /** Animation neu starten (Klasse entfernen, Layout erzwingen, wieder setzen). */
+  function replay(el, cls) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  /** Markierung in der Seitenleiste zur aktiven Kategorie gleiten lassen. */
+  function moveIndicator(ind) {
+    const active = $("nav").querySelector("button.active");
+    if (!active) { ind.style.opacity = "0"; return; }
+    const first = !ind.dataset.ready;
+    if (first) ind.style.transition = "none";
+    ind.style.transform = "translateY(" + active.offsetTop + "px)";
+    ind.style.height = active.offsetHeight + "px";
+    ind.style.opacity = "1";
+    if (first) { void ind.offsetWidth; ind.style.transition = ""; ind.dataset.ready = "1"; }
+  }
+
   function renderNav() {
     const nav = $("nav");
-    nav.textContent = "";
+    let ind = nav.querySelector(".nav-indicator");
+    if (!ind) { ind = document.createElement("li"); ind.className = "nav-indicator"; ind.setAttribute("aria-hidden", "true"); nav.appendChild(ind); }
+    nav.querySelectorAll("li:not(.nav-indicator)").forEach((el) => el.remove());
     const counts = new Map();
     for (const w of state.wallpapers) counts.set(cat(w), (counts.get(cat(w)) || 0) + 1);
     const cats = [...counts.keys()].sort((a, b) => {
@@ -160,13 +191,19 @@
       const s1 = document.createElement("span"); s1.textContent = label;
       const s2 = document.createElement("span"); s2.className = "count"; s2.textContent = count;
       b.append(s1, s2);
-      b.addEventListener("click", () => { state.category = key; state.view = "library"; renderNav(); renderGrid(); renderView(); $("scroll").scrollTop = 0; });
+      b.addEventListener("click", () => {
+        const changed = state.category !== key || state.view !== "library";
+        state.category = key; state.view = "library";
+        renderNav(); renderGrid(changed); renderView(); $("scroll").scrollTop = 0;
+        if (changed) replay($("pageTitle"), "fade-enter");
+      });
       li.appendChild(b);
       nav.appendChild(li);
     };
     item("all", t("all"), state.wallpapers.length);
     const sep = document.createElement("li"); sep.className = "sep"; nav.appendChild(sep);
     for (const c of cats) item(c, I18N.category(c), counts.get(c));
+    moveIndicator(ind);
     $("pageTitle").textContent = state.category === "all" ? t("all") : I18N.category(state.category);
   }
 
@@ -197,24 +234,50 @@
     return [wName(w), wDesc(w), m.name, m.author, (m.tags || []).join(" "), I18N.category(cat(w))].join(" ").toLowerCase().includes(q);
   }
 
-  // Vorschauen außerhalb des sichtbaren Bereichs anhalten (spart CPU)
-  const visibility = new IntersectionObserver((entries) => {
-    for (const en of entries) {
-      const f = en.target.querySelector("iframe");
-      if (f && f.contentWindow) f.contentWindow.postMessage({ asciilive: "pause", paused: !en.isIntersecting }, "*");
-      en.target.dataset.visible = en.isIntersecting ? "1" : "0";
-    }
-  }, { rootMargin: "120px" });
+  /**
+   * Vorschauen sind Standbilder und laufen nur, solange die Maus darüber ist.
+   * el: Bereich, der auf die Maus reagiert; getFrame: das Iframe darin.
+   */
+  function playOnHover(el, getFrame) {
+    const set = (paused) => { const f = getFrame(); if (f && f.contentWindow) f.contentWindow.postMessage({ asciilive: "pause", paused }, "*"); };
+    el.addEventListener("pointerenter", () => set(false));
+    el.addEventListener("pointerleave", () => set(true));
+    // falls die Maus schon darüber ist, während die Vorschau lädt
+    const f = getFrame();
+    if (f) f.addEventListener("load", () => { if (el.matches(":hover")) set(false); });
+  }
 
-  function renderGrid() {
+  function renderGrid(animate) {
     const grid = $("grid");
     const q = $("search").value.trim().toLowerCase();
     const list = sorted().filter((w) => (state.category === "all" || cat(w) === state.category) && matches(w, q));
     $("empty").hidden = list.length > 0;
-    grid.querySelectorAll(".tile").forEach((el) => visibility.unobserve(el));
     grid.textContent = "";
-    for (const w of list) grid.appendChild(makeTile(w));
+    list.forEach((w, i) => { const el = makeTile(w); el.style.setProperty("--i", Math.min(i, 16)); grid.appendChild(el); });
+    if (animate) replay(grid, "enter");
+    else grid.classList.remove("enter");
     renderTileStates();
+  }
+
+  /**
+   * Maus an eine Vorschau weiterreichen (Anteil 0..1), damit Wallpaper mit Maus-Interaktion
+   * schon in der Galerie reagieren. Die Iframes selbst bleiben ohne Mausereignisse, damit Klicks die Kachel auswählen.
+   */
+  function forwardMouse(el, getFrame) {
+    let down = false, pending = null;
+    const send = (inside, e) => {
+      const r = el.getBoundingClientRect();
+      pending = { asciilive: "mouse", inside, down: inside && down, fx: e ? (e.clientX - r.left) / r.width : 0.5, fy: e ? (e.clientY - r.top) / r.height : 0.5 };
+      if (pending && !send.raf) send.raf = requestAnimationFrame(() => {
+        send.raf = 0;
+        const f = getFrame();
+        if (f && f.contentWindow && pending) f.contentWindow.postMessage(pending, "*");
+      });
+    };
+    el.addEventListener("pointermove", (e) => send(true, e));
+    el.addEventListener("pointerdown", (e) => { down = true; send(true, e); });
+    el.addEventListener("pointerup", (e) => { down = false; send(true, e); });
+    el.addEventListener("pointerleave", () => { down = false; send(false, null); });
   }
 
   function makeTile(w) {
@@ -226,9 +289,10 @@
     const frame = document.createElement("iframe");
     frame.loading = "lazy"; frame.tabIndex = -1; frame.title = "";
     frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
-    frame.src = previewUrl(w);
-    frame.addEventListener("load", () => { if (tile.dataset.visible === "0") frame.contentWindow.postMessage({ asciilive: "pause", paused: true }, "*"); });
+    frame.src = previewUrl(w, true);
     thumb.appendChild(frame);
+    forwardMouse(thumb, () => frame);
+    playOnHover(tile, () => frame);
     const name = document.createElement("div");
     name.className = "name";
     const dot = document.createElement("span"); dot.className = "live-dot"; dot.hidden = true;
@@ -243,7 +307,6 @@
     }
     tile.addEventListener("click", () => select(w.id));
     tile.addEventListener("dblclick", () => apply(w.id));
-    visibility.observe(tile);
     return tile;
   }
 
@@ -263,7 +326,7 @@
     $("nowName").textContent = wName(w);
     const label = document.querySelector("#now .now-label");
     label.textContent = state.paused ? t("pausedLabel") : t("nowPlaying");
-    const url = previewUrl(w);
+    const url = previewUrl(w, true);
     if ($("nowFrame").dataset.src !== url) { $("nowFrame").src = url; $("nowFrame").dataset.src = url; }
     $("btnPause").classList.toggle("paused", state.paused);
     $("btnPause").title = state.paused ? t("resume") : t("pause");
@@ -287,7 +350,7 @@
     if (!w) { $("dName").textContent = ""; $("props").textContent = ""; return; }
     const m = w.manifest;
     $("dName").textContent = wName(w);
-    $("dMeta").textContent = [m.author && t("by", m.author), I18N.category(cat(w))].filter(Boolean).join(" · ");
+    $("dMeta").textContent = [m.author && t("by", m.author), I18N.category(cat(w)), m.mouse && t("mouseHint")].filter(Boolean).join(" · ");
     $("dDesc").textContent = wDesc(w);
     $("btnDelete").hidden = w.source !== "user";
     $("bigPreview").src = previewUrl(w);
@@ -300,7 +363,7 @@
     if (!w) return;
     $("bigPreview").src = previewUrl(w);
     const f = document.querySelector('.tile[data-id="' + CSS.escape(w.id) + '"] iframe');
-    if (f) f.src = previewUrl(w);
+    if (f) f.src = previewUrl(w, true);
   }, 300);
   const pushValues = debounce(() => { const w = byId(state.selected); if (w) send("values", { id: w.id, values: state.values[w.id] }); }, 500);
 
@@ -403,6 +466,8 @@
   }
 
   $("btnApply").addEventListener("click", () => apply(state.selected));
+  forwardMouse($("bigPreview").parentElement, () => $("bigPreview"));
+  playOnHover(document.querySelector(".now"), () => $("nowFrame"));
   $("btnReset").addEventListener("click", () => {
     const w = byId(state.selected);
     if (!w) return;
@@ -417,6 +482,7 @@
   $("btnSettings").addEventListener("click", () => { state.view = state.view === "settings" ? "library" : "settings"; renderNav(); renderView(); });
   $("btnUserFolder").addEventListener("click", () => send("openFolder", { target: "user" }));
   $("btnRescan").addEventListener("click", () => send("rescan"));
+  $("btnCheckNow").addEventListener("click", () => send("checkUpdates"));
   $("search").addEventListener("input", renderGrid);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.view === "settings") { state.view = "library"; renderNav(); renderView(); } });
   document.querySelectorAll("[data-setting]").forEach((el) => {
@@ -431,7 +497,7 @@
   // ------------------------------------------------------------------ Browser-Modus (ohne Windows-App)
   const dev = {
     lang: (new URLSearchParams(location.search).get("lang")) || "de",
-    settings: { language: "auto", theme: (new URLSearchParams(location.search).get("theme")) || "system", pauseOnFullscreen: true, pauseWhenCovered: true, pauseOnBattery: true, performance: "ausgewogen", embedMode: "auto" },
+    settings: { checkUpdates: true, language: "auto", theme: (new URLSearchParams(location.search).get("theme")) || "system", pauseOnFullscreen: true, pauseWhenCovered: true, pauseOnBattery: true, performance: "ausgewogen", embedMode: "auto" },
     monitors: [
       { id: "\\\\.\\DISPLAY1", label: "Monitor 1", primary: true, x: 0, y: 0, w: 2560, h: 1440, wallpaper: null },
       { id: "\\\\.\\DISPLAY2", label: "Monitor 2", primary: false, x: 2560, y: 200, w: 1920, h: 1080, wallpaper: null },
@@ -449,6 +515,7 @@
       case "apply":
         for (const m of dev.monitors) if (msg.monitor === "all" || msg.monitor === m.id) m.wallpaper = msg.id;
         devStatus(); toast(t("browserApply")); break;
+      case "checkUpdates": toast("Update-Prüfung läuft nur in der Windows-App."); break;
       case "stop":
         for (const m of dev.monitors) if (msg.monitor === "all" || msg.monitor === m.id) m.wallpaper = null;
         devStatus(); break;

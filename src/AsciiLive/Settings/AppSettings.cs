@@ -25,6 +25,12 @@ public sealed class AppSettings
     /// <summary>"system", "dark" oder "light".</summary>
     public string Theme { get; set; } = "system";
 
+    /// <summary>Beim Start und alle 6 Stunden auf GitHub nach einer neuen Version suchen.</summary>
+    public bool CheckUpdates { get; set; } = true;
+
+    /// <summary>Version, die der Nutzer überspringen möchte (Tag, z. B. "v1.2.0").</summary>
+    public string? SkippedVersion { get; set; }
+
     /// <summary>Leistungsprofil: "sparsam" (15 FPS), "ausgewogen" (24), "fluessig" (30), "maximal" (60).</summary>
     public string Performance { get; set; } = "ausgewogen";
 

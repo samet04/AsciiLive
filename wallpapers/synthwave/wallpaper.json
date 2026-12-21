@@ -1,0 +1,116 @@
+{
+  "name": "Synthwave",
+  "description": "Retro-Gitter, das auf dich zurast, gestreifte Sonne, violette Berge – Achtziger pur.",
+  "category": "Stadt & Sci-Fi",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "retro",
+    "neon",
+    "80er"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "color1": {
+      "type": "color",
+      "label": "Gitterfarbe",
+      "default": "#ff3cc7"
+    },
+    "color2": {
+      "type": "color",
+      "label": "Sonnenfarbe",
+      "default": "#ffd23c"
+    },
+    "mountains": {
+      "type": "bool",
+      "label": "Berge",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 10
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.7
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Synthwave",
+      "description": "A retro grid racing toward you, a striped sun, purple mountains – pure eighties.",
+      "labels": {
+        "color1": "Grid color",
+        "color2": "Sun color",
+        "mountains": "Mountains",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Synthwave",
+      "description": "Sana doğru akan retro ızgara, çizgili güneş, mor dağlar; tam bir seksenler havası.",
+      "labels": {
+        "color1": "Izgara rengi",
+        "color2": "Güneş rengi",
+        "mountains": "Dağlar",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Synthwave",
+      "description": "Una cuadrícula retro que se acerca, un sol a rayas, montañas violetas: puros años ochenta.",
+      "labels": {
+        "color1": "Color de la cuadrícula",
+        "color2": "Color del sol",
+        "mountains": "Montañas",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Synthwave",
+      "description": "Une grille rétro qui fonce vers vous, un soleil rayé, des montagnes violettes : les années 80.",
+      "labels": {
+        "color1": "Couleur de la grille",
+        "color2": "Couleur du soleil",
+        "mountains": "Montagnes",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

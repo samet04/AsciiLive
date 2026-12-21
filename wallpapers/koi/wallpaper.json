@@ -10,6 +10,7 @@
     "fische"
   ],
   "entry": "index.html",
+  "mouse": true,
   "properties": {
     "count": {
       "type": "slider",

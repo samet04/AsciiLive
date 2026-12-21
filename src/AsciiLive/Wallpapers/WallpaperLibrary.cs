@@ -19,6 +19,9 @@ public sealed class WallpaperInfo
         Manifest["i18n"]?[lang]?["name"] is JsonValue v && v.TryGetValue<string>(out var n) && !string.IsNullOrEmpty(n) ? n : Name;
 
     /// <summary>Braucht das Wallpaper die Audio-Bänder des Systemtons?</summary>
+    /// <summary>Reagiert das Wallpaper auf die Maus? Dann reicht die App die Mausposition weiter.</summary>
+    public bool UsesMouse => Manifest["mouse"] is JsonValue m && m.TryGetValue<bool>(out var mb) && mb;
+
     public bool UsesAudio => Manifest["audio"] is JsonValue v && v.TryGetValue<bool>(out var b) && b;
 
     /// <summary>URL inklusive der Eigenschaften als ?p={json}.</summary>

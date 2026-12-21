@@ -37,6 +37,7 @@ AsciiLive.run({
 | `put(x, y, char, colorIndex, alpha)` | set one character (`alpha` 0..1) |
 | `text(x, y, "Text", colorIndex, alpha)` | write text |
 | `color("#rrggbb")` | returns a color index (best created up front in `init`) |
+| `mouse` | `{ x, y }` in cells, `px`, `py` in pixels, `inside`, `active` (moved in the last 4 s), `down`, `vx`/`vy`, `clicks` (clicks since the last frame, each `{x, y}`) – only filled when `"mouse": true` is set |
 | `chars`, `fg`, `alpha` | raw buffers (`Uint32Array`/`Uint16Array`/`Float32Array`) for fast loops |
 
 Helpers on `AsciiLive.`: `rng(seed)`, `noise(seed)` (with `.fbm(x, y, octaves)`), `gradient([colors], n)`, `shade(color, ±amount)`, `clamp`, `lerp`, and `lang` (the app language: `de`, `en`, `tr`, `es` or `fr`).
@@ -101,6 +102,8 @@ For landscapes there are ready-made building blocks in `AsciiScene` (include it 
 Good examples to learn from: `polarlicht`, `bergsee`, `torii`.
 
 **Audio:** with `"audio": true` in `wallpaper.json`, the app sends 48 frequency bands (0..1) about 30 times per second. They are available as `AsciiLive.audio`; `AsciiLive.hasAudio()` tells whether data is currently arriving (see `musik/main.js`).
+
+**Mouse:** with `"mouse": true` in `wallpaper.json`, the app passes the cursor position on (see the README). `AsciiScene.pointer(s, t, dt)` returns a pointer that follows the real mouse and wanders on its own when there is none – use it so the wallpaper never stands still (see `teich/main.js` or `schwarm/main.js`).
 
 **Hiding:** `"hidden": true` in `wallpaper.json` hides a wallpaper in the app without deleting it.
 

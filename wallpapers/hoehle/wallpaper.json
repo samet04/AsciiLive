@@ -1,0 +1,123 @@
+{
+  "name": "Höhle mit Taschenlampe",
+  "description": "Eine dunkle Tropfsteinhöhle – nur dort, wo die Maus hinleuchtet, wird es hell. Kristalle glimmen, Staub tanzt im Licht.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "dunkel",
+    "abenteuer",
+    "maus"
+  ],
+  "entry": "index.html",
+  "mouse": true,
+  "properties": {
+    "radius": {
+      "type": "slider",
+      "label": "Lichtkegel",
+      "min": 0.1,
+      "max": 0.6,
+      "step": 0.02,
+      "default": 0.26
+    },
+    "ambient": {
+      "type": "slider",
+      "label": "Restlicht",
+      "min": 0,
+      "max": 0.3,
+      "step": 0.01,
+      "default": 0.05
+    },
+    "warm": {
+      "type": "bool",
+      "label": "Warmes Licht",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 12
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Cave with a flashlight",
+      "description": "A dark stalactite cave – only where your mouse shines does it light up. Crystals glimmer, dust dances in the beam.",
+      "labels": {
+        "radius": "Light cone",
+        "ambient": "Ambient light",
+        "warm": "Warm light",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "El feneriyle mağara",
+      "description": "Karanlık bir sarkıt mağarası; yalnızca farenin aydınlattığı yer görünür. Kristaller parıldar, toz ışıkta dans eder.",
+      "labels": {
+        "radius": "Işık konisi",
+        "ambient": "Ortam ışığı",
+        "warm": "Sıcak ışık",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Cueva con linterna",
+      "description": "Una cueva oscura de estalactitas: solo se ilumina donde apunta el ratón. Brillan cristales y baila el polvo.",
+      "labels": {
+        "radius": "Haz de luz",
+        "ambient": "Luz ambiente",
+        "warm": "Luz cálida",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Grotte à la lampe torche",
+      "description": "Une grotte sombre : seul l'endroit éclairé par la souris devient visible. Des cristaux scintillent, la poussière danse.",
+      "labels": {
+        "radius": "Faisceau",
+        "ambient": "Lumière ambiante",
+        "warm": "Lumière chaude",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

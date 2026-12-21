@@ -27,6 +27,12 @@ public sealed class TrayApp : ApplicationContext
     private readonly SynchronizationContext _ui;
     private readonly Audio.AudioSpectrum _audio = new();
     private readonly System.Windows.Forms.Timer _audioTimer = new() { Interval = 33 };
+    private readonly System.Windows.Forms.Timer _mouseTimer = new() { Interval = 33 };
+    private readonly System.Windows.Forms.Timer _updateTimer = new() { Interval = 15_000 }; // erste Prüfung 15 s nach dem Start
+    private bool _updateBusy;
+    private Updates.UpdateForm? _updateForm;
+    private string? _snoozedTag; // "Später": in dieser Sitzung nicht noch einmal fragen
+    private readonly Dictionary<string, string> _lastMouse = new();
     private readonly EventWaitHandle _showEvent;
 
     /// <summary>Wallpaper-Fenster je Monitor (Schlüssel: Gerätename, z. B. \\.\DISPLAY1).</summary>
@@ -61,6 +67,13 @@ public sealed class TrayApp : ApplicationContext
         _health.Tick += (_, _) => CheckHealth();
         _health.Start();
         _audioTimer.Tick += (_, _) => PumpAudio();
+        _mouseTimer.Tick += (_, _) => PumpMouse();
+        _updateTimer.Tick += async (_, _) =>
+        {
+            _updateTimer.Interval = 6 * 60 * 60 * 1000; // danach alle 6 Stunden
+            if (Settings.CheckUpdates) await CheckForUpdates(manual: false);
+        };
+        _updateTimer.Start();
 
         _displayDebounce.Tick += (_, _) => { _displayDebounce.Stop(); Sync(rebuild: true); };
         SystemEvents.DisplaySettingsChanged += OnDisplayChanged;
@@ -221,6 +234,34 @@ public sealed class TrayApp : ApplicationContext
         bool needed = !_exiting && _hosts.Values.Any(h => !h.IsDisposed && !h.IsPaused && Library.Find(h.WallpaperId)?.UsesAudio == true);
         if (needed && !_audio.Running) { _audio.Start(); _audioTimer.Start(); }
         else if (!needed && _audio.Running) { _audioTimer.Stop(); _audio.Stop(); }
+        UpdateMouse();
+    }
+
+    /// <summary>Maus nur abfragen, wenn ein sichtbares Wallpaper sie braucht ("mouse": true im Manifest).</summary>
+    private void UpdateMouse()
+    {
+        bool needed = !_exiting && Settings.EmbedMode != EmbedMode.Window &&
+                      _hosts.Values.Any(h => !h.IsDisposed && !h.IsPaused && Library.Find(h.WallpaperId)?.UsesMouse == true);
+        if (needed && !_mouseTimer.Enabled) { _lastMouse.Clear(); _mouseTimer.Start(); }
+        else if (!needed && _mouseTimer.Enabled) _mouseTimer.Stop();
+    }
+
+    private void PumpMouse()
+    {
+        var m = MouseTracker.Read();
+        foreach (var (id, h) in _hosts)
+        {
+            if (h.IsDisposed || h.IsPaused || Library.Find(h.WallpaperId)?.UsesMouse != true) continue;
+            var b = h.Screen.Bounds;
+            bool inside = m.OverDesktop && b.Contains(m.X, m.Y);
+            var json = inside
+                ? $"{{\"type\":\"mouse\",\"inside\":true,\"down\":{(m.Down ? "true" : "false")},\"x\":{m.X - b.X},\"y\":{m.Y - b.Y}}}"
+                : "{\"type\":\"mouse\",\"inside\":false,\"down\":false}";
+            // nur bei Änderungen senden
+            if (_lastMouse.TryGetValue(id, out var last) && last == json) continue;
+            _lastMouse[id] = json;
+            h.PostJson(json);
+        }
     }
 
     private void PumpAudio()
@@ -347,6 +388,9 @@ public sealed class TrayApp : ApplicationContext
                 return;
             case "theme":
                 Settings.Theme = value?.GetValue<string>() ?? "system";
+                break;
+            case "checkUpdates":
+                Settings.CheckUpdates = value?.GetValue<bool>() ?? true;
                 break;
             case "embedMode":
                 Settings.EmbedMode = AppSettings.EmbedModeFromString(value?.GetValue<string>());
@@ -475,6 +519,7 @@ public sealed class TrayApp : ApplicationContext
                 ["performance"] = Settings.Performance,
                 ["language"] = Settings.Language,
                 ["theme"] = Settings.Theme,
+                ["checkUpdates"] = Settings.CheckUpdates,
                 ["embedMode"] = AppSettings.EmbedModeToString(Settings.EmbedMode),
             },
         };
@@ -494,6 +539,63 @@ public sealed class TrayApp : ApplicationContext
     }
 
     // ================================================================== Fenster & Menü
+
+    /// <summary>
+    /// Fragt GitHub nach dem neuesten Release. Automatisch: still, nur bei neuer, nicht übersprungener Version ein Fenster.
+    /// Von Hand (Galerie / Tray): zeigt auch "aktuell" und Fehler an und fragt übersprungene Versionen trotzdem.
+    /// </summary>
+    public async Task CheckForUpdates(bool manual)
+    {
+        if (_updateBusy || _exiting) return;
+        if (_updateForm != null && !_updateForm.IsDisposed) { _updateForm.Activate(); return; }
+        _updateBusy = true;
+        Updates.ReleaseInfo? rel;
+        try { rel = await Updates.UpdateChecker.GetLatestAsync(); }
+        catch (Exception ex)
+        {
+            WebViewSetup.Log("Update-Prüfung: " + ex.Message);
+            if (manual) Notify(Loc.Get("updateFailed"));
+            return;
+        }
+        finally { _updateBusy = false; }
+
+        if (rel == null || rel.Version <= Updates.UpdateChecker.Current)
+        {
+            if (manual) Notify(Loc.Get("upToDate", Updates.UpdateChecker.Current.ToString(3)));
+            return;
+        }
+        if (!manual && (rel.Tag == Settings.SkippedVersion || rel.Tag == _snoozedTag)) return;
+        if (_exiting) return;
+
+        _updateForm = new Updates.UpdateForm(rel, Settings.Theme);
+        _updateForm.FormClosed += (_, _) =>
+        {
+            var choice = _updateForm?.Choice ?? Updates.UpdateChoice.Later;
+            _updateForm = null;
+            switch (choice)
+            {
+                case Updates.UpdateChoice.Download:
+                    try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(rel.DownloadUrl ?? rel.PageUrl) { UseShellExecute = true }); }
+                    catch (Exception ex) { WebViewSetup.Log("Download öffnen: " + ex.Message); }
+                    break;
+                case Updates.UpdateChoice.Skip:
+                    Settings.SkippedVersion = rel.Tag;
+                    Settings.Save();
+                    break;
+                default:
+                    _snoozedTag = rel.Tag;
+                    break;
+            }
+        };
+        _updateForm.Show();
+    }
+
+    /// <summary>Kurze Meldung: in der Galerie als Hinweis, sonst als Sprechblase am Tray-Symbol.</summary>
+    private void Notify(string text)
+    {
+        if (_gallery != null && !_gallery.IsDisposed && _gallery.Visible) _gallery.PostToast(text);
+        else _tray.ShowBalloonTip(4000, "AsciiLive", text, ToolTipIcon.Info);
+    }
 
     /// <summary>Browser-Prozess weg: Wallpaper-Fenster neu aufbauen, Galerie neu öffnen.</summary>
     private void RecoverFromBrowserCrash()
@@ -541,6 +643,7 @@ public sealed class TrayApp : ApplicationContext
         }
 
         _menu.Items.Add(new ToolStripMenuItem(Loc.Get("reembed"), null, (_, _) => Sync(rebuild: true)));
+        _menu.Items.Add(new ToolStripMenuItem(Loc.Get("checkUpdates"), null, async (_, _) => await CheckForUpdates(manual: true)));
         _menu.Items.Add(new ToolStripSeparator());
         _menu.Items.Add(new ToolStripMenuItem(Loc.Get("exit"), null, (_, _) => ExitApp()));
     }
@@ -571,6 +674,9 @@ public sealed class TrayApp : ApplicationContext
         Settings.Save();
         _gallery?.Close();
         _audioTimer.Stop();
+        _mouseTimer.Stop();
+        _updateTimer.Stop();
+        _updateForm?.Close();
         _audio.Stop();
         CloseAllHosts();
         DesktopEmbedder.RefreshSystemWallpaper();
@@ -590,6 +696,8 @@ public sealed class TrayApp : ApplicationContext
             _displayDebounce.Dispose();
             _watcher.Dispose();
             _audioTimer.Dispose();
+            _mouseTimer.Dispose();
+            _updateTimer.Dispose();
             _audio.Dispose();
             _tray.Dispose();
             _menu.Dispose();

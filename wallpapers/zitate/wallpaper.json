@@ -1,0 +1,119 @@
+{
+  "name": "Eigener Text",
+  "description": "Zeichen fallen herab und setzen sich zu deinen eigenen Texten zusammen – Sprüche, Ziele, Notizen. Mehrere Texte wechseln sich ab.",
+  "category": "Animationen",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "text",
+    "ruhig",
+    "minimal"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "text": {
+      "type": "text",
+      "label": "Eigener Text (mehrere mit | trennen)",
+      "default": ""
+    },
+    "hold": {
+      "type": "slider",
+      "label": "Anzeigedauer (s)",
+      "min": 4,
+      "max": 30,
+      "step": 1,
+      "default": 10
+    },
+    "color": {
+      "type": "color",
+      "label": "Farbe",
+      "default": "#f0e6d2"
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 22
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.4
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Your text",
+      "description": "Characters fall and assemble into your own texts – sayings, goals, notes. Several texts take turns.",
+      "labels": {
+        "text": "Custom text (separate several with |)",
+        "hold": "Display time (s)",
+        "color": "Color",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Kendi metnin",
+      "description": "Karakterler düşer ve kendi metinlerine dönüşür: sözler, hedefler, notlar. Birden fazla metin sırayla gösterilir.",
+      "labels": {
+        "text": "Özel metin (birden fazlasını | ile ayırın)",
+        "hold": "Gösterim süresi (sn)",
+        "color": "Renk",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Tu texto",
+      "description": "Los caracteres caen y forman tus propios textos: frases, metas, notas. Varios textos se van alternando.",
+      "labels": {
+        "text": "Texto propio (separa varios con |)",
+        "hold": "Tiempo en pantalla (s)",
+        "color": "Color",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Ton texte",
+      "description": "Des caractères tombent et forment tes propres textes : citations, objectifs, notes. Plusieurs textes alternent.",
+      "labels": {
+        "text": "Texte personnalisé (séparer avec |)",
+        "hold": "Durée d'affichage (s)",
+        "color": "Couleur",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

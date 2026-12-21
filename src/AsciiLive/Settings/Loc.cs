@@ -54,6 +54,15 @@ public static class Loc
         ["importedN"] = new[] { "{0} Fotos importiert.", "{0} photos imported.", "{0} fotoğraf içe aktarıldı.", "{0} fotos importadas.", "{0} photos importées." },
         ["confirmDelete"] = new[] { "„{0}“ in den Papierkorb verschieben?", "Move “{0}” to the Recycle Bin?", "“{0}” Geri Dönüşüm Kutusu'na taşınsın mı?", "¿Mover «{0}» a la papelera?", "Placer « {0} » dans la corbeille ?" },
         ["deleteFailed"] = new[] { "Löschen fehlgeschlagen: ", "Delete failed: ", "Silme başarısız: ", "Error al eliminar: ", "Échec de la suppression : " },
+        ["checkUpdates"] = new[] { "Nach Updates suchen", "Check for updates", "Güncellemeleri denetle", "Buscar actualizaciones", "Rechercher des mises à jour" },
+        ["updateTitle"] = new[] { "Update verfügbar", "Update available", "Güncelleme mevcut", "Actualización disponible", "Mise à jour disponible" },
+        ["updateText"] = new[] { "AsciiLive {0} ist verfügbar – du nutzt Version {1}.", "AsciiLive {0} is available – you are using version {1}.", "AsciiLive {0} çıktı – şu an {1} sürümünü kullanıyorsun.", "AsciiLive {0} ya está disponible; usas la versión {1}.", "AsciiLive {0} est disponible – vous utilisez la version {1}." },
+        ["updateNotes"] = new[] { "Neu in dieser Version", "What's new", "Bu sürümdeki yenilikler", "Novedades", "Nouveautés" },
+        ["updateDownload"] = new[] { "Herunterladen", "Download", "İndir", "Descargar", "Télécharger" },
+        ["updateLater"] = new[] { "Später", "Later", "Sonra", "Más tarde", "Plus tard" },
+        ["updateSkip"] = new[] { "Diese Version überspringen", "Skip this version", "Bu sürümü atla", "Omitir esta versión", "Ignorer cette version" },
+        ["upToDate"] = new[] { "Du nutzt die neueste Version ({0}).", "You're using the latest version ({0}).", "En yeni sürümü kullanıyorsun ({0}).", "Tienes la versión más reciente ({0}).", "Vous utilisez la dernière version ({0})." },
+        ["updateFailed"] = new[] { "Konnte nicht nach Updates suchen. Bitte Internetverbindung prüfen.", "Could not check for updates. Please check your internet connection.", "Güncellemeler denetlenemedi. Lütfen internet bağlantını kontrol et.", "No se pudo buscar actualizaciones. Comprueba tu conexión a internet.", "Impossible de rechercher des mises à jour. Vérifiez votre connexion Internet." },
         ["autostartFailed"] = new[] { "Autostart konnte nicht gesetzt werden: ", "Could not set autostart: ", "Otomatik başlatma ayarlanamadı: ", "No se pudo configurar el inicio automático: ", "Impossible de définir le démarrage automatique : " },
     };
 

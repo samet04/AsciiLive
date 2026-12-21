@@ -9,6 +9,7 @@
     "klassiker"
   ],
   "entry": "index.html",
+  "mouse": true,
   "properties": {
     "color": {
       "type": "color",

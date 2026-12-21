@@ -52,6 +52,29 @@
     return e.f;
   }
   AS._cacheOf = cacheOf;
+
+  /**
+   * Zeiger für Maus-Wallpaper: folgt der echten Maus, solange sie über dem Desktop bewegt wird.
+   * Sonst wandert er von selbst (Vorschau, Maus woanders), damit das Wallpaper nie stillsteht.
+   * Rückgabe { x, y (Zellen), px, py (Pixel), real (echte Maus) }. auto(t) → [fx, fy] als Anteil 0..1 (optional).
+   */
+  const pointers = new WeakMap();
+  AS.pointer = function (s, t, dt, auto) {
+    let p = pointers.get(s);
+    if (!p) { p = { x: s.cols / 2, y: s.rows / 2, px: 0, py: 0, real: false }; pointers.set(s, p); }
+    const m = s.mouse || {};
+    let tx, ty;
+    if (m.active) { tx = m.x; ty = m.y; }
+    else {
+      const a = auto ? auto(t) : [0.5 + 0.32 * Math.sin(t * 0.21) + 0.08 * Math.sin(t * 0.57), 0.5 + 0.27 * Math.sin(t * 0.29 + 1.3) + 0.06 * Math.cos(t * 0.71)];
+      tx = a[0] * s.cols; ty = a[1] * s.rows;
+    }
+    const k = m.active ? Math.min(1, dt * 25) : Math.min(1, dt * 1.8);
+    p.x += (tx - p.x) * k; p.y += (ty - p.y) * k;
+    p.px = (p.x + 0.5) * s.cw; p.py = (p.y + 0.5) * s.ch;
+    p.real = !!m.active;
+    return p;
+  };
   AS.slowField = slowField;
 
   /** Palette aus Farbstopps als Farbindizes. */

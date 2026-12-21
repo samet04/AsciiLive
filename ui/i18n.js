@@ -58,7 +58,11 @@
   "off": "aus",
   "active": "Aktiv",
   "activeOn": "Aktiv · {0}",
+  "checkUpdates": "Automatisch nach Updates suchen",
+  "checkUpdatesSub": "Beim Start und alle 6 Stunden. Fragt nur GitHub nach der neuesten Version.",
+  "checkNow": "Jetzt prüfen",
   "by": "von {0}",
+  "mouseHint": "reagiert auf die Maus",
   "custom": "Eigenes",
   "about": "AsciiLive {0} · CC BY-NC-SA 4.0",
   "browserApply": "Vorschau-Modus: In der App wäre das jetzt dein Hintergrund.",
@@ -121,7 +125,11 @@
   "off": "off",
   "active": "Active",
   "activeOn": "Active · {0}",
+  "checkUpdates": "Check for updates automatically",
+  "checkUpdatesSub": "At startup and every 6 hours. Only asks GitHub for the latest version.",
+  "checkNow": "Check now",
   "by": "by {0}",
+  "mouseHint": "reacts to the mouse",
   "custom": "Custom",
   "about": "AsciiLive {0} · CC BY-NC-SA 4.0",
   "browserApply": "Preview mode: in the app this would now be your wallpaper.",
@@ -184,7 +192,11 @@
   "off": "kapalı",
   "active": "Etkin",
   "activeOn": "Etkin · {0}",
+  "checkUpdates": "Güncellemeleri otomatik denetle",
+  "checkUpdatesSub": "Açılışta ve 6 saatte bir. Yalnızca GitHub'a en yeni sürümü sorar.",
+  "checkNow": "Şimdi denetle",
   "by": "{0} tarafından",
+  "mouseHint": "fareye tepki verir",
   "custom": "Özel",
   "about": "AsciiLive {0} · CC BY-NC-SA 4.0",
   "browserApply": "Önizleme modu: Uygulamada bu artık duvar kâğıdınız olurdu.",
@@ -247,7 +259,11 @@
   "off": "apagado",
   "active": "Activo",
   "activeOn": "Activo · {0}",
+  "checkUpdates": "Buscar actualizaciones automáticamente",
+  "checkUpdatesSub": "Al iniciar y cada 6 horas. Solo consulta a GitHub la última versión.",
+  "checkNow": "Comprobar ahora",
   "by": "de {0}",
+  "mouseHint": "reacciona al ratón",
   "custom": "Propio",
   "about": "AsciiLive {0} · CC BY-NC-SA 4.0",
   "browserApply": "Modo vista previa: en la app ahora sería tu fondo.",
@@ -310,7 +326,11 @@
   "off": "éteint",
   "active": "Actif",
   "activeOn": "Actif · {0}",
+  "checkUpdates": "Rechercher les mises à jour automatiquement",
+  "checkUpdatesSub": "Au démarrage et toutes les 6 heures. Interroge uniquement GitHub.",
+  "checkNow": "Vérifier",
   "by": "par {0}",
+  "mouseHint": "réagit à la souris",
   "custom": "Perso",
   "about": "AsciiLive {0} · CC BY-NC-SA 4.0",
   "browserApply": "Mode aperçu : dans l'app, ce serait maintenant ton fond.",
@@ -328,7 +348,8 @@
   "Live & Interaktiv": "Live & Interaktiv",
   "Animationen": "Animationen",
   "Eigene Fotos": "Eigene Fotos",
-  "Eigene": "Eigene"
+  "Eigene": "Eigene",
+  "Maus-Interaktiv": "Maus-Interaktiv"
  },
  "en": {
   "Landschaften": "Landscapes",
@@ -339,7 +360,8 @@
   "Live & Interaktiv": "Live & interactive",
   "Animationen": "Animations",
   "Eigene Fotos": "My photos",
-  "Eigene": "Custom"
+  "Eigene": "Custom",
+  "Maus-Interaktiv": "Mouse-interactive"
  },
  "tr": {
   "Landschaften": "Manzaralar",
@@ -350,7 +372,8 @@
   "Live & Interaktiv": "Canlı ve etkileşimli",
   "Animationen": "Animasyonlar",
   "Eigene Fotos": "Fotoğraflarım",
-  "Eigene": "Özel"
+  "Eigene": "Özel",
+  "Maus-Interaktiv": "Fare ile etkileşimli"
  },
  "es": {
   "Landschaften": "Paisajes",
@@ -361,7 +384,8 @@
   "Live & Interaktiv": "En vivo e interactivo",
   "Animationen": "Animaciones",
   "Eigene Fotos": "Mis fotos",
-  "Eigene": "Personalizados"
+  "Eigene": "Personalizados",
+  "Maus-Interaktiv": "Interactivo con ratón"
  },
  "fr": {
   "Landschaften": "Paysages",
@@ -372,7 +396,8 @@
   "Live & Interaktiv": "En direct et interactif",
   "Animationen": "Animations",
   "Eigene Fotos": "Mes photos",
-  "Eigene": "Personnalisés"
+  "Eigene": "Personnalisés",
+  "Maus-Interaktiv": "Interactif à la souris"
  }
 };
   const SUPPORTED = ["de", "en", "tr", "es", "fr"];

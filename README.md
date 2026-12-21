@@ -5,18 +5,20 @@
 **Source-available live wallpapers for Windows – made entirely of ASCII characters.**
 Like Wallpaper Engine, except every background is built from animated characters, and you can extend everything yourself.
 
-![36 wallpapers](docs/wallpapers.jpg)
+![51 wallpapers](docs/wallpapers.jpg)
 
 ## Features
 
-- **36 built-in ASCII live wallpapers** in seven categories:
-  - *Landscapes*: Northern lights, Mountain lake at sunrise, Desert at night, Lighthouse on the coast, Rice terraces in the rain, Volcano at night, Jungle waterfall, Ocean at night
-  - *Cozy*: Rainy window, Cabin in a snowstorm, Campfire under the stars, Candle, Fireplace
+- **51 built-in ASCII live wallpapers** in eight categories:
+  - *Landscapes*: Northern lights, Mountain lake at sunrise, Desert at night, Lighthouse on the coast, Rice terraces in the rain, Volcano at night, Jungle waterfall, Ocean at night, Caravan at sunset, Pirate ship in a storm
+  - *Cozy*: Rainy window, Cabin in a snowstorm, Campfire under the stars, Candle, Fireplace, Aquarium
   - *Japan*: Cherry blossom & Fuji, Torii in the water, Bamboo forest in the wind, Koi pond, Neon alley in the rain
-  - *City & sci-fi*: Rainy night, Cyberpunk skyline, Night train, Ringed planet, Black hole
-  - *Nature*: Firefly meadow, Underwater, Misty autumn forest, Thunderstorm over the prairie
-  - *Live & interactive*: Time-of-day landscape (real time, sun position, moon phase), Live weather (the real weather at your location), Seasons tree (real date), Music visualizer (reacts to system audio)
-  - *Animations*: Digital rain, Hyperspace, Torus, Game of Life, Plasma
+  - *City & sci-fi*: Rainy night, Cyberpunk skyline, Night train, Ringed planet, Black hole, Synthwave, Space station
+  - *Nature*: Firefly meadow, Underwater, Misty autumn forest, Thunderstorm over the prairie, Constellations
+  - *Live & interactive*: Time-of-day landscape (real time, sun position, moon phase), Live weather (the real weather at your location), Seasons tree (real date), Music visualizer (reacts to system audio), Clock
+  - *Mouse-interactive*: Pond at night, Firefly swarm, Magnetic field, Cave with a flashlight, Fireworks, Cat, Gravity
+  - *Animations*: Digital rain, Hyperspace, Torus, Game of Life, Plasma, Your text (characters fall and form your own words)
+- **Mouse interaction**: some wallpapers react to your mouse on the desktop – ripples, fireflies following the pointer, a flashlight, fireworks on click. Digital rain parts around the pointer, koi swim towards it. Desktop icons keep working as usual
 - **Import your own photos**: "Import photo" turns any image into an animated ASCII wallpaper (category "My photos")
 - **A different wallpaper on every monitor**: pick a monitor at the top of the gallery (or "All") and apply
 - **Gallery with live previews**: a clean, minimal interface with sidebar, search and detail panel; click to select, double-click to apply
@@ -131,6 +133,25 @@ This is detected automatically. If the desktop doesn't look right on a particula
 | Live weather | [Open-Meteo](https://open-meteo.com) (free, no account or key) | Enter your location in the settings. Updates every 15 minutes; only the place name or coordinates are sent. Needs internet. |
 | Seasons tree | PC date | Smooth transitions through the year; the season can also be fixed. |
 | Music visualizer | System audio via WASAPI loopback ([NAudio](https://github.com/naudio/NAudio), MIT) | **Only what plays through your speakers is read** – no microphone. Capture only runs while the wallpaper is visible, and nothing is stored. Without sound, a demo plays. |
+
+## Updates
+
+AsciiLive checks for a new version at startup and every 6 hours. It does this with a single request to the GitHub API for the latest release of [samet04/AsciiLive](https://github.com/samet04/AsciiLive/releases), and no other data is sent. If a newer version exists, a small window appears with three choices:
+
+- **Download** opens the `AsciiLive-win-x64.zip` of the new release in the browser.
+- **Later** asks again on the next start.
+- **Skip this version** stays quiet until an even newer version comes out.
+
+The check can be turned off in the settings, and "Check now" (also in the tray menu) runs it by hand. To publish an update, raise `<Version>` in `src/AsciiLive/AsciiLive.csproj` and create a release with the matching tag (e.g. `v1.2.0`). The GitHub Action builds and attaches the ZIP.
+
+## Mouse interaction
+
+Wallpapers sit behind the desktop icons, so Windows never sends them mouse events. Like Wallpaper Engine and Lively, AsciiLive reads the cursor position about 30 times per second (`GetCursorPos`, no global hook) and passes it on – but only
+
+- while a wallpaper with `"mouse": true` is running and not paused, and
+- where the desktop itself is under the cursor (the window there belongs to `Progman`/`WorkerW`); over other windows, the wallpaper sees no mouse.
+
+Clicks are detected from the left mouse button state and still reach the desktop icons normally. Without a mouse, the interactive wallpapers move on their own; in the gallery, they already react when you hover over the preview.
 
 ## Performance
 
