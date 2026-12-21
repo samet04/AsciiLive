@@ -1,0 +1,93 @@
+{
+  "name": "Meine Vorlage",
+  "description": "Ein minimales Beispiel zum Kopieren.",
+  "category": "Eigene",
+  "author": "Dein Name",
+  "version": "0.1.0",
+  "tags": [
+    "vorlage"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "color": {
+      "type": "color",
+      "label": "Farbe",
+      "default": "#7cfcb0"
+    },
+    "text": {
+      "type": "text",
+      "label": "Text",
+      "default": "Hallo AsciiLive"
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "default": 14
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.4
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "My template",
+      "description": "A minimal example to copy.",
+      "labels": {
+        "color": "Color",
+        "text": "Text",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed"
+      }
+    },
+    "tr": {
+      "name": "Şablonum",
+      "description": "Kopyalamak için küçük bir örnek.",
+      "labels": {
+        "color": "Renk",
+        "text": "Metin",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız"
+      }
+    },
+    "es": {
+      "name": "Mi plantilla",
+      "description": "Un ejemplo mínimo para copiar.",
+      "labels": {
+        "color": "Color",
+        "text": "Texto",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad"
+      }
+    },
+    "fr": {
+      "name": "Mon modèle",
+      "description": "Un exemple minimal à copier.",
+      "labels": {
+        "color": "Couleur",
+        "text": "Texte",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse"
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+AsciiLivescape({ weather: "auto" });

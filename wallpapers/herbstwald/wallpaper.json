@@ -1,0 +1,125 @@
+{
+  "name": "Herbstwald im Nebel",
+  "description": "Bunte Laubbäume im Dunst, Sonnenstrahlen fallen schräg herein, Blätter segeln zu Boden.",
+  "category": "Natur",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "herbst",
+    "wald",
+    "warm"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "leaves": {
+      "type": "slider",
+      "label": "Fallende Blätter",
+      "min": 0,
+      "max": 4,
+      "step": 0.1,
+      "default": 1
+    },
+    "rays": {
+      "type": "slider",
+      "label": "Sonnenstrahlen",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "mist": {
+      "type": "slider",
+      "label": "Nebel",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 12
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Autumn forest in the mist",
+      "description": "Colorful trees in the haze, sunbeams slanting in and leaves drifting to the ground.",
+      "labels": {
+        "leaves": "Falling leaves",
+        "rays": "Sun rays",
+        "mist": "Fog",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Sisli sonbahar ormanı",
+      "description": "Puslu renkli ağaçlar, eğik güneş ışınları ve yere süzülen yapraklar.",
+      "labels": {
+        "leaves": "Düşen yapraklar",
+        "rays": "Güneş ışınları",
+        "mist": "Sis",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Bosque otoñal en la niebla",
+      "description": "Árboles de colores en la bruma, rayos de sol oblicuos y hojas que caen.",
+      "labels": {
+        "leaves": "Hojas cayendo",
+        "rays": "Rayos de sol",
+        "mist": "Niebla",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Forêt d'automne dans la brume",
+      "description": "Arbres colorés dans la brume, rayons obliques et feuilles qui tombent.",
+      "labels": {
+        "leaves": "Feuilles qui tombent",
+        "rays": "Rayons de soleil",
+        "mist": "Brouillard",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "name": "Wasserfall im Dschungel",
+  "description": "Ein Wasserfall stürzt zwischen dichtem Grün in ein Becken, Gischt steigt auf, Lianen wiegen sich, Glühwürmchen schweben.",
+  "category": "Landschaften",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "wasser",
+    "grün",
+    "natur"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "flow": {
+      "type": "slider",
+      "label": "Wassermenge",
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fireflies": {
+      "type": "slider",
+      "label": "Glühwürmchen",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 12
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Jungle waterfall",
+      "description": "A waterfall plunges into a pool between dense greenery, spray rises, vines sway and fireflies drift.",
+      "labels": {
+        "flow": "Water flow",
+        "fireflies": "Fireflies",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Ormanda şelale",
+      "description": "Yoğun yeşillik arasında şelale bir havuza dökülür, sarmaşıklar sallanır, ateş böcekleri süzülür.",
+      "labels": {
+        "flow": "Su miktarı",
+        "fireflies": "Ateş böcekleri",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Cascada en la selva",
+      "description": "Una cascada cae entre el verde espeso, sube la espuma, las lianas se mecen y flotan luciérnagas.",
+      "labels": {
+        "flow": "Caudal",
+        "fireflies": "Luciérnagas",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Cascade dans la jungle",
+      "description": "Une cascade plonge dans un bassin au milieu de la verdure, lianes et lucioles en mouvement.",
+      "labels": {
+        "flow": "Débit d'eau",
+        "fireflies": "Lucioles",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

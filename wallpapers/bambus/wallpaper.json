@@ -1,0 +1,113 @@
+{
+  "name": "Bambuswald im Wind",
+  "description": "Hohe Bambushalme wiegen sich, Lichtflecken wandern über den Waldboden.",
+  "category": "Japan",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "japan",
+    "grün",
+    "ruhig"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "wind": {
+      "type": "slider",
+      "label": "Wind",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "light": {
+      "type": "slider",
+      "label": "Licht",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 12
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.45
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Bamboo forest in the wind",
+      "description": "Tall bamboo stalks sway while patches of light drift across the forest floor.",
+      "labels": {
+        "wind": "Wind",
+        "light": "Light",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Rüzgârda bambu ormanı",
+      "description": "Uzun bambu gövdeleri sallanır, ışık lekeleri orman zemininde gezinir.",
+      "labels": {
+        "wind": "Rüzgâr",
+        "light": "Işık",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Bosque de bambú al viento",
+      "description": "Altos tallos de bambú se mecen y manchas de luz recorren el suelo.",
+      "labels": {
+        "wind": "Viento",
+        "light": "Luz",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Bambouseraie dans le vent",
+      "description": "De hautes tiges de bambou se balancent, des taches de lumière glissent sur le sol.",
+      "labels": {
+        "wind": "Vent",
+        "light": "Lumière",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

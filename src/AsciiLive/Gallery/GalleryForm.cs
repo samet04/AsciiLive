@@ -1,0 +1,153 @@
+using System.Text.Json.Nodes;
+using AsciiLive.Desktop;
+using AsciiLive.Host;
+using AsciiLive.Wallpapers;
+using Microsoft.Web.WebView2.Core;
+using Microsoft.Web.WebView2.WinForms;
+
+namespace AsciiLive.Gallery;
+
+/// <summary>
+/// Das Hauptfenster mit der Galerie. Die Oberfläche selbst ist HTML (ui/gallery.html) –
+/// hier werden nur die Nachrichten zwischen Oberfläche und App weitergereicht.
+/// </summary>
+public sealed class GalleryForm : Form
+{
+    private readonly TrayApp _app;
+    private readonly WebView2 _web = new() { Dock = DockStyle.Fill, DefaultBackgroundColor = Color.FromArgb(15, 15, 16) };
+    private bool _ready;
+
+    public GalleryForm(TrayApp app)
+    {
+        _app = app;
+        Text = "AsciiLive";
+        Icon = Program.AppIcon;
+        BackColor = Color.FromArgb(15, 15, 16);
+        StartPosition = FormStartPosition.CenterScreen;
+        AutoScaleMode = AutoScaleMode.Dpi;
+        Size = new Size(1320, 840);
+        MinimumSize = new Size(960, 600);
+        Controls.Add(_web);
+    }
+
+    protected override void OnResize(EventArgs e)
+    {
+        base.OnResize(e);
+        // Minimiert: Vorschauen anhalten. Die App startet Chromium ohne Hintergrund-Drosselung
+        // (nötig für die Wallpaper), deshalb schalten wir die Galerie hier selbst ab.
+        _web.Visible = WindowState != FormWindowState.Minimized;
+    }
+
+    protected override void OnHandleCreated(EventArgs e)
+    {
+        base.OnHandleCreated(e);
+        SetDarkTitleBar(true);
+    }
+
+    protected override async void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+        try
+        {
+            var env = await WebViewSetup.GetEnvironmentAsync();
+            await _web.EnsureCoreWebView2Async(env);
+            WebViewSetup.Configure(_web.CoreWebView2, isWallpaper: false);
+            WebViewSetup.WatchCrashes(_web.CoreWebView2, "Galerie", () => { if (!IsDisposed) _web.CoreWebView2.Reload(); });
+            _web.CoreWebView2.WebMessageReceived += OnWebMessage;
+            _web.CoreWebView2.Navigate($"https://{WallpaperLibrary.UiHost}/gallery.html");
+            _ready = true;
+        }
+        catch (WebView2RuntimeNotFoundException)
+        {
+            Program.ShowWebView2Missing();
+            Close();
+        }
+    }
+
+    /// <summary>Titelleiste passend zur Darstellung der Galerie (Windows 10 20H1+ / 11).</summary>
+    private void SetDarkTitleBar(bool dark)
+    {
+        if (!IsHandleCreated) return;
+        int on = dark ? 1 : 0;
+        NativeMethods.DwmSetWindowAttribute(Handle, 20, ref on, sizeof(int));
+        int caption = dark ? 0x00100F0F : 0x00F1EFEF; // COLORREF (BGR): #0f0f10 bzw. #efeff1
+        NativeMethods.DwmSetWindowAttribute(Handle, 35, ref caption, sizeof(int));
+        BackColor = dark ? Color.FromArgb(15, 15, 16) : Color.FromArgb(247, 247, 248);
+    }
+
+    private void OnWebMessage(object? sender, CoreWebView2WebMessageReceivedEventArgs e)
+    {
+        JsonObject? msg;
+        try { msg = JsonNode.Parse(e.WebMessageAsJson) as JsonObject; }
+        catch { return; }
+        if (msg == null) return;
+
+        var cmd = Str(msg, "cmd");
+        var id = Str(msg, "id");
+        var monitor = Str(msg, "monitor");
+        var values = msg["values"] as JsonObject;
+
+        switch (cmd)
+        {
+            case "init":
+                PostState();
+                break;
+            case "apply" when id != null:
+                _app.Apply(id, values?.DeepClone() as JsonObject, monitor);
+                break;
+            case "values" when id != null:
+                _app.SetValues(id, values?.DeepClone() as JsonObject);
+                break;
+            case "stop":
+                _app.StopWallpaper(monitor);
+                break;
+            case "titlebar":
+                SetDarkTitleBar(msg["dark"]?.GetValue<bool>() ?? true);
+                break;
+            case "importPhoto":
+                BeginInvoke(new Action(_app.ImportPhotos)); // Dialog nicht im WebView-Callback öffnen
+                break;
+            case "delete" when id != null:
+                BeginInvoke(new Action(() => _app.DeleteWallpaper(id)));
+                break;
+            case "pause":
+                _app.SetPaused(msg["value"]?.GetValue<bool>() ?? false);
+                break;
+            case "setting":
+                _app.SetSetting(msg["key"]?.GetValue<string>() ?? "", msg["value"]);
+                break;
+            case "openFolder":
+                _app.OpenFolder(msg["target"]?.GetValue<string>());
+                break;
+            case "rescan":
+                _app.Rescan();
+                break;
+        }
+    }
+
+    private static string? Str(JsonObject o, string key) =>
+        o[key] is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
+
+    private void Post(JsonObject obj)
+    {
+        if (!_ready || IsDisposed || _web.CoreWebView2 == null) return;
+        _web.CoreWebView2.PostWebMessageAsJson(obj.ToJsonString());
+    }
+
+    public void PostState(string? select = null) => Post(_app.BuildState(select));
+
+    public void PostStatus() => Post(new JsonObject
+    {
+        ["type"] = "status",
+        ["monitors"] = _app.BuildMonitors(),
+        ["paused"] = _app.Settings.Paused,
+    });
+
+    public void PostToast(string text) => Post(new JsonObject { ["type"] = "toast", ["text"] = text });
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) _web.Dispose();
+        base.Dispose(disposing);
+    }
+}

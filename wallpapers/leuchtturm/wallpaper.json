@@ -1,0 +1,122 @@
+{
+  "name": "Leuchtturm an der Küste",
+  "description": "Der Lichtstrahl kreist durch Regen und Nebel, Wellen brechen an den Felsen.",
+  "category": "Landschaften",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "meer",
+    "nacht",
+    "regen"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "beamColor": {
+      "type": "color",
+      "label": "Lichtfarbe",
+      "default": "#fff0b3"
+    },
+    "rotation": {
+      "type": "slider",
+      "label": "Drehgeschwindigkeit",
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "rain": {
+      "type": "slider",
+      "label": "Regen",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 0.6
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 12
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Lighthouse on the coast",
+      "description": "The beam circles through rain and mist while waves break against the rocks.",
+      "labels": {
+        "beamColor": "Light color",
+        "rotation": "Rotation speed",
+        "rain": "Rain",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Kıyıda deniz feneri",
+      "description": "Işık huzmesi yağmur ve sis içinde döner, dalgalar kayalara çarpar.",
+      "labels": {
+        "beamColor": "Işık rengi",
+        "rotation": "Dönüş hızı",
+        "rain": "Yağmur",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Faro en la costa",
+      "description": "El haz gira entre lluvia y niebla mientras las olas rompen en las rocas.",
+      "labels": {
+        "beamColor": "Color de la luz",
+        "rotation": "Velocidad de giro",
+        "rain": "Lluvia",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Phare sur la côte",
+      "description": "Le faisceau tourne dans la pluie et la brume, les vagues se brisent sur les rochers.",
+      "labels": {
+        "beamColor": "Couleur de la lumière",
+        "rotation": "Vitesse de rotation",
+        "rain": "Pluie",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

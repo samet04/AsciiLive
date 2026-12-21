@@ -1,0 +1,214 @@
+{
+  "name": "Tageszeit-Landschaft",
+  "description": "Die Landschaft folgt deiner echten Uhrzeit: Sonnenaufgang, Mittag, Abendrot und Nacht mit Sternen und der aktuellen Mondphase.",
+  "category": "Live & Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "uhrzeit",
+    "landschaft",
+    "live"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "weather": {
+      "type": "select",
+      "label": "Wetter",
+      "default": "klar",
+      "options": [
+        {
+          "value": "klar",
+          "label": "Klar"
+        },
+        {
+          "value": "wolkig",
+          "label": "Wolkig"
+        },
+        {
+          "value": "bedeckt",
+          "label": "Bedeckt"
+        },
+        {
+          "value": "nebel",
+          "label": "Nebel"
+        },
+        {
+          "value": "regen",
+          "label": "Regen"
+        },
+        {
+          "value": "schnee",
+          "label": "Schnee"
+        },
+        {
+          "value": "gewitter",
+          "label": "Gewitter"
+        }
+      ]
+    },
+    "latitude": {
+      "type": "slider",
+      "label": "Breitengrad (für Sonnenzeiten)",
+      "min": -60,
+      "max": 70,
+      "step": 1,
+      "default": 51
+    },
+    "longitude": {
+      "type": "slider",
+      "label": "Längengrad",
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "default": 10
+    },
+    "showInfo": {
+      "type": "bool",
+      "label": "Uhrzeit anzeigen",
+      "default": true
+    },
+    "demo": {
+      "type": "bool",
+      "label": "Zeitraffer (1 Tag = 2 Minuten)",
+      "default": false
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 12
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Time-of-day landscape",
+      "description": "The landscape follows your real clock: sunrise, noon, sunset and night with stars and the current moon phase.",
+      "labels": {
+        "weather": "Weather",
+        "latitude": "Latitude (for sun times)",
+        "longitude": "Longitude",
+        "showInfo": "Show time",
+        "demo": "Time-lapse (1 day = 2 minutes)",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "weather": {
+          "klar": "Clear",
+          "wolkig": "Cloudy",
+          "bedeckt": "Overcast",
+          "nebel": "Fog",
+          "regen": "Rain",
+          "schnee": "Snow",
+          "gewitter": "Thunderstorm"
+        }
+      }
+    },
+    "tr": {
+      "name": "Günün saati manzarası",
+      "description": "Manzara gerçek saatinize uyar: gün doğumu, öğle, gün batımı ve yıldızlı gece ile güncel ay evresi.",
+      "labels": {
+        "weather": "Hava durumu",
+        "latitude": "Enlem (güneş saatleri için)",
+        "longitude": "Boylam",
+        "showInfo": "Saati göster",
+        "demo": "Hızlandırılmış (1 gün = 2 dakika)",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "weather": {
+          "klar": "Açık",
+          "wolkig": "Bulutlu",
+          "bedeckt": "Kapalı",
+          "nebel": "Sis",
+          "regen": "Yağmur",
+          "schnee": "Kar",
+          "gewitter": "Fırtına"
+        }
+      }
+    },
+    "es": {
+      "name": "Paisaje según la hora",
+      "description": "El paisaje sigue tu reloj: amanecer, mediodía, atardecer y noche con estrellas y la fase lunar actual.",
+      "labels": {
+        "weather": "Tiempo",
+        "latitude": "Latitud (para horas de sol)",
+        "longitude": "Longitud",
+        "showInfo": "Mostrar la hora",
+        "demo": "Cámara rápida (1 día = 2 minutos)",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "weather": {
+          "klar": "Despejado",
+          "wolkig": "Nuboso",
+          "bedeckt": "Nublado",
+          "nebel": "Niebla",
+          "regen": "Lluvia",
+          "schnee": "Nieve",
+          "gewitter": "Tormenta"
+        }
+      }
+    },
+    "fr": {
+      "name": "Paysage selon l'heure",
+      "description": "Le paysage suit ton horloge : lever, midi, coucher et nuit étoilée avec la phase de lune actuelle.",
+      "labels": {
+        "weather": "Météo",
+        "latitude": "Latitude (pour les heures du soleil)",
+        "longitude": "Longitude",
+        "showInfo": "Afficher l'heure",
+        "demo": "Accéléré (1 jour = 2 minutes)",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "weather": {
+          "klar": "Dégagé",
+          "wolkig": "Nuageux",
+          "bedeckt": "Couvert",
+          "nebel": "Brouillard",
+          "regen": "Pluie",
+          "schnee": "Neige",
+          "gewitter": "Orage"
+        }
+      }
+    }
+  }
+}

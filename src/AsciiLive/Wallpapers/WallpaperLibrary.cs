@@ -1,0 +1,136 @@
+using System.Text.Json;
+using System.Text.Json.Nodes;
+
+namespace AsciiLive.Wallpapers;
+
+/// <summary>Ein gefundenes Wallpaper (Ordner mit wallpaper.json).</summary>
+public sealed class WallpaperInfo
+{
+    public required string Id { get; init; }          // z. B. "builtin/kirschbluete" oder "user/meinbaum"
+    public required string Source { get; init; }      // "builtin" | "user"
+    public required string Folder { get; init; }      // absoluter Pfad
+    public required string Url { get; init; }         // https://builtin.asciilive.example/kirschbluete/index.html
+    public required JsonObject Manifest { get; init; }
+
+    public string Name => Manifest["name"]?.GetValue<string>() ?? Path.GetFileName(Folder);
+
+    /// <summary>Name in der gewünschten Sprache (aus "i18n" im Manifest), sonst der deutsche Name.</summary>
+    public string LocalName(string lang) =>
+        Manifest["i18n"]?[lang]?["name"] is JsonValue v && v.TryGetValue<string>(out var n) && !string.IsNullOrEmpty(n) ? n : Name;
+
+    /// <summary>Braucht das Wallpaper die Audio-Bänder des Systemtons?</summary>
+    public bool UsesAudio => Manifest["audio"] is JsonValue v && v.TryGetValue<bool>(out var b) && b;
+
+    /// <summary>URL inklusive der Eigenschaften als ?p={json}.</summary>
+    public string BuildUrl(JsonObject? values, int fpsMax = 0, string? lang = null)
+    {
+        var q = new List<string>();
+        if (values != null && values.Count > 0) q.Add("p=" + Uri.EscapeDataString(values.ToJsonString()));
+        if (fpsMax > 0) q.Add("fpsMax=" + fpsMax);
+        if (!string.IsNullOrEmpty(lang)) q.Add("lang=" + lang);
+        return q.Count == 0 ? Url : Url + "?" + string.Join("&", q);
+    }
+}
+
+/// <summary>
+/// Sucht Wallpaper in zwei Ordnern:
+///  - mitgeliefert:  &lt;Programmordner&gt;\wallpapers
+///  - eigene:        %USERPROFILE%\Documents\AsciiLive\wallpapers
+/// Jeder Unterordner mit einer wallpaper.json ist ein Wallpaper. Ordner, die mit "_" beginnen, werden übersprungen.
+/// </summary>
+public sealed class WallpaperLibrary
+{
+    public const string BuiltinHost = "builtin.asciilive.example";
+    public const string UserHost = "user.asciilive.example";
+    public const string UiHost = "ui.asciilive.example";
+
+    public static string BuiltinDir => Path.Combine(AppContext.BaseDirectory, "wallpapers");
+    public static string UiDir => Path.Combine(AppContext.BaseDirectory, "ui");
+    public static string UserDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "AsciiLive", "wallpapers");
+
+    public IReadOnlyList<WallpaperInfo> Items { get; private set; } = Array.Empty<WallpaperInfo>();
+
+    public WallpaperInfo? Find(string? id) => id == null ? null : Items.FirstOrDefault(w => w.Id == id);
+
+    public void Scan()
+    {
+        EnsureUserDir();
+        var list = new List<WallpaperInfo>();
+        list.AddRange(ScanDir(BuiltinDir, "builtin", BuiltinHost));
+        list.AddRange(ScanDir(UserDir, "user", UserHost));
+        Items = list;
+    }
+
+    /// <summary>
+    /// Legt den Ordner für eigene Wallpaper an und kopiert die gemeinsame Engine (_shared) hinein,
+    /// damit eigene Wallpaper genauso "../_shared/ascii.js" einbinden können.
+    /// </summary>
+    private static void EnsureUserDir()
+    {
+        try
+        {
+            Directory.CreateDirectory(UserDir);
+            var src = Path.Combine(BuiltinDir, "_shared");
+            var dst = Path.Combine(UserDir, "_shared");
+            if (!Directory.Exists(src)) return;
+            Directory.CreateDirectory(dst);
+            foreach (var file in Directory.GetFiles(src))
+                File.Copy(file, Path.Combine(dst, Path.GetFileName(file)), overwrite: true);
+
+            var readme = Path.Combine(UserDir, "README.txt");
+            if (!File.Exists(readme))
+                File.WriteAllText(readme,
+                    "AsciiLive – eigene Wallpaper / custom wallpapers\r\n" +
+                    "================================================\r\n\r\n" +
+                    "DE: Jeder Unterordner mit einer wallpaper.json erscheint in der Galerie. Am einfachsten einen\r\n" +
+                    "    mitgelieferten Ordner (Programmordner\\wallpapers) hierher kopieren, umbenennen und main.js anpassen.\r\n" +
+                    "    Danach in der Galerie unter Einstellungen 'Neu laden'. Den Ordner _shared bitte nicht ändern.\r\n\r\n" +
+                    "EN: Every subfolder with a wallpaper.json shows up in the gallery. Easiest: copy a bundled folder\r\n" +
+                    "    (program folder\\wallpapers) here, rename it and edit main.js. Then press 'Reload' in the\r\n" +
+                    "    gallery settings. Please don't change the _shared folder – it is updated on every start.\r\n");
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine("Benutzerordner: " + ex.Message);
+        }
+    }
+
+    private static IEnumerable<WallpaperInfo> ScanDir(string root, string source, string host)
+    {
+        if (!Directory.Exists(root)) yield break;
+        foreach (var dir in Directory.GetDirectories(root).OrderBy(d => d, StringComparer.OrdinalIgnoreCase))
+        {
+            var name = Path.GetFileName(dir);
+            if (name.StartsWith('_')) continue;
+            var manifestPath = Path.Combine(dir, "wallpaper.json");
+            if (!File.Exists(manifestPath)) continue;
+
+            JsonObject? manifest = null;
+            try
+            {
+                manifest = JsonNode.Parse(File.ReadAllText(manifestPath), documentOptions: new JsonDocumentOptions
+                {
+                    CommentHandling = JsonCommentHandling.Skip,
+                    AllowTrailingCommas = true,
+                }) as JsonObject;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"{manifestPath}: {ex.Message}");
+            }
+            if (manifest == null) continue;
+            // "hidden": true → bleibt im Code, erscheint aber nicht in der App
+            if (manifest["hidden"] is JsonValue hv && hv.TryGetValue<bool>(out var hidden) && hidden) continue;
+
+            var entry = manifest["entry"]?.GetValue<string>() ?? "index.html";
+            yield return new WallpaperInfo
+            {
+                Id = $"{source}/{name}",
+                Source = source,
+                Folder = dir,
+                Url = $"https://{host}/{Uri.EscapeDataString(name)}/{entry}",
+                Manifest = manifest,
+            };
+        }
+    }
+}

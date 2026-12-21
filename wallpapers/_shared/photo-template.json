@@ -1,0 +1,320 @@
+{
+  "_info": "Vorlage für importierte Fotos. Die App ersetzt name, description und author.",
+  "name": "",
+  "description": "Eigenes Foto als animiertes ASCII-Bild.",
+  "category": "Eigene Fotos",
+  "author": "",
+  "version": "1.0.0",
+  "tags": [
+    "foto"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "waterFrom": {
+      "type": "slider",
+      "label": "Wasser ab Bildhöhe (1 = aus)",
+      "min": 0.3,
+      "max": 1,
+      "step": 0.01,
+      "default": 1
+    },
+    "skyTo": {
+      "type": "slider",
+      "label": "Wolken bis Bildhöhe (0 = aus)",
+      "min": 0,
+      "max": 0.8,
+      "step": 0.01,
+      "default": 0.35
+    },
+    "mist": {
+      "type": "slider",
+      "label": "Nebel",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0
+    },
+    "lightplay": {
+      "type": "bool",
+      "label": "Lichtspiel (Wolkenschatten)",
+      "default": true
+    },
+    "fit": {
+      "type": "select",
+      "label": "Einpassen",
+      "default": "cover",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Bildschirm füllen"
+        },
+        {
+          "value": "contain",
+          "label": "Ganzes Bild"
+        }
+      ]
+    },
+    "colorMode": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "foto",
+      "options": [
+        {
+          "value": "foto",
+          "label": "Originalfarben"
+        },
+        {
+          "value": "einfarbig",
+          "label": "Einfarbig"
+        }
+      ]
+    },
+    "tint": {
+      "type": "color",
+      "label": "Farbton (einfarbig)",
+      "default": "#9fe8ff"
+    },
+    "charset": {
+      "type": "select",
+      "label": "Zeichensatz",
+      "default": "fein",
+      "options": [
+        {
+          "value": "fein",
+          "label": "Fein (70 Zeichen)"
+        },
+        {
+          "value": "klassisch",
+          "label": "Klassisch"
+        },
+        {
+          "value": "bloecke",
+          "label": "Blöcke"
+        },
+        {
+          "value": "binaer",
+          "label": "Binär"
+        },
+        {
+          "value": "punkte",
+          "label": "Punkte"
+        }
+      ]
+    },
+    "motion": {
+      "type": "slider",
+      "label": "Animation",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "edges": {
+      "type": "bool",
+      "label": "Konturen",
+      "default": true
+    },
+    "brightness": {
+      "type": "slider",
+      "label": "Helligkeit",
+      "min": 0.6,
+      "max": 2.5,
+      "step": 0.05,
+      "default": 1.35
+    },
+    "contrast": {
+      "type": "slider",
+      "label": "Kontrast",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "default": 1.1
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "default": 10
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.3
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "description": "Your own photo as an animated ASCII image.",
+      "labels": {
+        "waterFrom": "Water from image height (1 = off)",
+        "skyTo": "Clouds up to image height (0 = off)",
+        "mist": "Fog",
+        "lightplay": "Light play (cloud shadows)",
+        "fit": "Fit",
+        "colorMode": "Color",
+        "tint": "Tint (monochrome)",
+        "charset": "Character set",
+        "motion": "Animation",
+        "edges": "Outlines",
+        "brightness": "Brightness",
+        "contrast": "Contrast",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "fit": {
+          "cover": "Fill screen",
+          "contain": "Whole image"
+        },
+        "colorMode": {
+          "foto": "Original colors",
+          "einfarbig": "Monochrome"
+        },
+        "charset": {
+          "fein": "Fine (70 characters)",
+          "klassisch": "Classic",
+          "bloecke": "Blocks",
+          "binaer": "Binary",
+          "punkte": "Dots"
+        }
+      }
+    },
+    "tr": {
+      "description": "Kendi fotoğrafınız animasyonlu ASCII görüntüsü olarak.",
+      "labels": {
+        "waterFrom": "Su başlangıç yüksekliği (1 = kapalı)",
+        "skyTo": "Bulutlar bu yüksekliğe kadar (0 = kapalı)",
+        "mist": "Sis",
+        "lightplay": "Işık oyunu (bulut gölgeleri)",
+        "fit": "Sığdır",
+        "colorMode": "Renk",
+        "tint": "Ton (tek renk)",
+        "charset": "Karakter seti",
+        "motion": "Animasyon",
+        "edges": "Kenar çizgileri",
+        "brightness": "Parlaklık",
+        "contrast": "Kontrast",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "fit": {
+          "cover": "Ekranı doldur",
+          "contain": "Tüm görüntü"
+        },
+        "colorMode": {
+          "foto": "Orijinal renkler",
+          "einfarbig": "Tek renk"
+        },
+        "charset": {
+          "fein": "İnce (70 karakter)",
+          "klassisch": "Klasik",
+          "bloecke": "Bloklar",
+          "binaer": "İkili",
+          "punkte": "Noktalar"
+        }
+      }
+    },
+    "es": {
+      "description": "Tu propia foto como imagen ASCII animada.",
+      "labels": {
+        "waterFrom": "Agua desde la altura (1 = no)",
+        "skyTo": "Nubes hasta la altura (0 = no)",
+        "mist": "Niebla",
+        "lightplay": "Juego de luces (sombras de nubes)",
+        "fit": "Ajuste",
+        "colorMode": "Color",
+        "tint": "Tono (monocromo)",
+        "charset": "Juego de caracteres",
+        "motion": "Animación",
+        "edges": "Contornos",
+        "brightness": "Brillo",
+        "contrast": "Contraste",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "fit": {
+          "cover": "Llenar pantalla",
+          "contain": "Imagen completa"
+        },
+        "colorMode": {
+          "foto": "Colores originales",
+          "einfarbig": "Monocromo"
+        },
+        "charset": {
+          "fein": "Fino (70 caracteres)",
+          "klassisch": "Clásico",
+          "bloecke": "Bloques",
+          "binaer": "Binario",
+          "punkte": "Puntos"
+        }
+      }
+    },
+    "fr": {
+      "description": "Ta propre photo en image ASCII animée.",
+      "labels": {
+        "waterFrom": "Eau à partir de la hauteur (1 = non)",
+        "skyTo": "Nuages jusqu'à la hauteur (0 = non)",
+        "mist": "Brouillard",
+        "lightplay": "Jeux de lumière (ombres de nuages)",
+        "fit": "Ajustement",
+        "colorMode": "Couleur",
+        "tint": "Teinte (monochrome)",
+        "charset": "Jeu de caractères",
+        "motion": "Animation",
+        "edges": "Contours",
+        "brightness": "Luminosité",
+        "contrast": "Contraste",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "fit": {
+          "cover": "Remplir l'écran",
+          "contain": "Image entière"
+        },
+        "colorMode": {
+          "foto": "Couleurs d'origine",
+          "einfarbig": "Monochrome"
+        },
+        "charset": {
+          "fein": "Fin (70 caractères)",
+          "klassisch": "Classique",
+          "bloecke": "Blocs",
+          "binaer": "Binaire",
+          "punkte": "Points"
+        }
+      }
+    }
+  }
+}

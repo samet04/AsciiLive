@@ -1,0 +1,113 @@
+{
+  "name": "Bergsee bei Sonnenaufgang",
+  "description": "Die Sonne steigt langsam über den Bergen auf, der Himmel färbt sich warm und der Nebel über dem Wasser löst sich auf.",
+  "category": "Landschaften",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "berge",
+    "see",
+    "morgen"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "cycle": {
+      "type": "slider",
+      "label": "Dauer eines Tageszyklus (s)",
+      "min": 60,
+      "max": 900,
+      "step": 10,
+      "default": 240
+    },
+    "mist": {
+      "type": "slider",
+      "label": "Nebel",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 12
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Mountain lake at sunrise",
+      "description": "The sun slowly rises over the mountains, the sky warms up and the mist over the water lifts.",
+      "labels": {
+        "cycle": "Length of a day cycle (s)",
+        "mist": "Fog",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Gün doğumunda dağ gölü",
+      "description": "Güneş dağların üzerinde yavaşça yükselir, gökyüzü ısınır ve sudaki sis dağılır.",
+      "labels": {
+        "cycle": "Gün döngüsü süresi (sn)",
+        "mist": "Sis",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Lago de montaña al amanecer",
+      "description": "El sol sale despacio sobre las montañas, el cielo se calienta y la niebla del agua se disipa.",
+      "labels": {
+        "cycle": "Duración del ciclo diario (s)",
+        "mist": "Niebla",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Lac de montagne à l'aube",
+      "description": "Le soleil se lève lentement sur les montagnes, le ciel se réchauffe et la brume se dissipe.",
+      "labels": {
+        "cycle": "Durée d'un cycle (s)",
+        "mist": "Brouillard",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

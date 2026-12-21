@@ -1,0 +1,113 @@
+{
+  "name": "Hütte im Schneesturm",
+  "description": "Ein Fenster leuchtet warm, Rauch steigt aus dem Kamin, der Schnee treibt schräg durchs Bild.",
+  "category": "Gemütlich",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "winter",
+    "schnee",
+    "gemütlich"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "storm": {
+      "type": "slider",
+      "label": "Schneemenge",
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "wind": {
+      "type": "slider",
+      "label": "Wind",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 13
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Cabin in a snowstorm",
+      "description": "A window glows warmly, smoke rises from the chimney and snow drifts sideways across the scene.",
+      "labels": {
+        "storm": "Amount of snow",
+        "wind": "Wind",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Kar fırtınasında kulübe",
+      "description": "Bir pencere sıcak parlar, bacadan duman yükselir, kar yana doğru savrulur.",
+      "labels": {
+        "storm": "Kar miktarı",
+        "wind": "Rüzgâr",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Cabaña en la ventisca",
+      "description": "Una ventana brilla cálida, sale humo de la chimenea y la nieve cae de lado.",
+      "labels": {
+        "storm": "Cantidad de nieve",
+        "wind": "Viento",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Chalet dans la tempête",
+      "description": "Une fenêtre brille, la cheminée fume et la neige tombe en biais.",
+      "labels": {
+        "storm": "Quantité de neige",
+        "wind": "Vent",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

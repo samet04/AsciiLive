@@ -1,0 +1,110 @@
+{
+  "name": "Koi-Teich",
+  "description": "Blick von oben: Koi ziehen ihre Kreise, Seerosen treiben, Wasserringe breiten sich aus.",
+  "category": "Japan",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "japan",
+    "wasser",
+    "fische"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "count": {
+      "type": "slider",
+      "label": "Anzahl Koi",
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "default": 7
+    },
+    "pads": {
+      "type": "bool",
+      "label": "Seerosen",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 11
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.4
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Koi pond",
+      "description": "Seen from above: koi glide in circles, water lilies drift and ripples spread out.",
+      "labels": {
+        "count": "Number of koi",
+        "pads": "Water lilies",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Koi havuzu",
+      "description": "Yukarıdan bakış: koiler daireler çizer, nilüferler süzülür, halkalar yayılır.",
+      "labels": {
+        "count": "Koi sayısı",
+        "pads": "Nilüferler",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Estanque de kois",
+      "description": "Visto desde arriba: los kois dan vueltas, flotan nenúfares y se forman ondas.",
+      "labels": {
+        "count": "Número de kois",
+        "pads": "Nenúfares",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Bassin de koïs",
+      "description": "Vu d'en haut : les koïs tournent, les nénuphars dérivent, des ronds se forment.",
+      "labels": {
+        "count": "Nombre de koïs",
+        "pads": "Nénuphars",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

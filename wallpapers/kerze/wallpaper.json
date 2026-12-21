@@ -1,0 +1,119 @@
+{
+  "name": "Kerze",
+  "description": "Minimalistisch: eine einzelne Kerze im dunklen Raum, nur die Flamme bewegt sich. Zum Konzentrieren.",
+  "category": "Gemütlich",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "minimal",
+    "ruhig",
+    "fokus"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "flameColor": {
+      "type": "color",
+      "label": "Flammenfarbe",
+      "default": "#ffb54a"
+    },
+    "draft": {
+      "type": "slider",
+      "label": "Luftzug",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 0.5
+    },
+    "smoke": {
+      "type": "bool",
+      "label": "Rauchfaden",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 14
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.8
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Candle",
+      "description": "Minimal: a single candle in a dark room, only the flame moves. Made for focus.",
+      "labels": {
+        "flameColor": "Flame color",
+        "draft": "Draft",
+        "smoke": "Smoke wisp",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Mum",
+      "description": "Sade: karanlık odada tek bir mum, yalnızca alev kıpırdar. Odaklanmak için.",
+      "labels": {
+        "flameColor": "Alev rengi",
+        "draft": "Hava akımı",
+        "smoke": "Duman izi",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Vela",
+      "description": "Minimalista: una sola vela en la oscuridad, solo se mueve la llama. Para concentrarse.",
+      "labels": {
+        "flameColor": "Color de la llama",
+        "draft": "Corriente de aire",
+        "smoke": "Hilo de humo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Bougie",
+      "description": "Minimaliste : une bougie dans une pièce sombre, seule la flamme bouge. Pour se concentrer.",
+      "labels": {
+        "flameColor": "Couleur de la flamme",
+        "draft": "Courant d'air",
+        "smoke": "Filet de fumée",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

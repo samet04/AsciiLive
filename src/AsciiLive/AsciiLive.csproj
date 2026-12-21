@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <RootNamespace>AsciiLive</RootNamespace>
+    <AssemblyName>AsciiLive</AssemblyName>
+    <Version>1.0.0</Version>
+    <Product>AsciiLive</Product>
+    <Description>Open-Source Live-Wallpaper-Engine für ASCII-Hintergründe</Description>
+    <Copyright>CC BY-NC-SA 4.0</Copyright>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- erlaubt das Bauen auch unter Linux/macOS (z. B. in CI) -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- harmlose Warnung durch die WPF-Teile des WebView2-Pakets -->
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Galerie-Oberfläche und mitgelieferte Wallpaper liegen im Repo-Root und werden neben die .exe kopiert -->
+    <Content Include="..\..\ui\**\*" LinkBase="ui" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="..\..\wallpapers\**\*" LinkBase="wallpapers" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+</Project>

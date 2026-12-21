@@ -1,0 +1,122 @@
+{
+  "name": "Cyberpunk-Skyline",
+  "description": "Hochhäuser in drei Ebenen, fliegende Autos ziehen Lichtspuren, Werbetafeln flackern im Regen.",
+  "category": "Stadt & Sci-Fi",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "stadt",
+    "neon",
+    "zukunft"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "traffic": {
+      "type": "slider",
+      "label": "Verkehr",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "rain": {
+      "type": "slider",
+      "label": "Regen",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 0.6
+    },
+    "haze": {
+      "type": "color",
+      "label": "Dunstfarbe",
+      "default": "#ff2a8a"
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 11
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.75
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Cyberpunk skyline",
+      "description": "Skyscrapers on three layers, flying cars leave light trails and billboards flicker in the rain.",
+      "labels": {
+        "traffic": "Traffic",
+        "rain": "Rain",
+        "haze": "Haze color",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Siberpunk silueti",
+      "description": "Üç katmanda gökdelenler, uçan arabalar ışık izi bırakır, yağmurda reklam panoları titrer.",
+      "labels": {
+        "traffic": "Trafik",
+        "rain": "Yağmur",
+        "haze": "Pus rengi",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Horizonte cyberpunk",
+      "description": "Rascacielos en tres capas, coches voladores dejan estelas y los anuncios parpadean bajo la lluvia.",
+      "labels": {
+        "traffic": "Tráfico",
+        "rain": "Lluvia",
+        "haze": "Color de la bruma",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Skyline cyberpunk",
+      "description": "Gratte-ciel sur trois plans, voitures volantes et panneaux qui clignotent sous la pluie.",
+      "labels": {
+        "traffic": "Circulation",
+        "rain": "Pluie",
+        "haze": "Couleur de la brume",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

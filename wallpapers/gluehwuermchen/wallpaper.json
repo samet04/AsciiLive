@@ -1,0 +1,122 @@
+{
+  "name": "Glühwürmchen-Wiese",
+  "description": "Eine Sommerwiese bei Mondlicht: Gras wiegt sich im Wind, Glühwürmchen pulsieren darüber.",
+  "category": "Natur",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "sommer",
+    "nacht",
+    "ruhig"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "count": {
+      "type": "slider",
+      "label": "Glühwürmchen",
+      "min": 0.2,
+      "max": 4,
+      "step": 0.1,
+      "default": 1
+    },
+    "wind": {
+      "type": "slider",
+      "label": "Wind",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "flyColor": {
+      "type": "color",
+      "label": "Leuchtfarbe",
+      "default": "#d8ff6a"
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 12
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.7
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Firefly meadow",
+      "description": "A summer meadow in moonlight: grass sways in the wind while fireflies pulse above it.",
+      "labels": {
+        "count": "Fireflies",
+        "wind": "Wind",
+        "flyColor": "Glow color",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Ateş böceği çayırı",
+      "description": "Ay ışığında bir yaz çayırı: otlar rüzgârda sallanır, ateş böcekleri parıldar.",
+      "labels": {
+        "count": "Ateş böcekleri",
+        "wind": "Rüzgâr",
+        "flyColor": "Işık rengi",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Prado de luciérnagas",
+      "description": "Un prado de verano a la luz de la luna: la hierba se mece y brillan luciérnagas.",
+      "labels": {
+        "count": "Luciérnagas",
+        "wind": "Viento",
+        "flyColor": "Color del brillo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Prairie aux lucioles",
+      "description": "Une prairie d'été au clair de lune : l'herbe ondule, les lucioles scintillent.",
+      "labels": {
+        "count": "Lucioles",
+        "wind": "Vent",
+        "flyColor": "Couleur de la lueur",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

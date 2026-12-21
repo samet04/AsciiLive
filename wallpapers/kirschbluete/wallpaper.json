@@ -1,0 +1,144 @@
+{
+  "name": "Kirschblüte & Fuji",
+  "description": "Ein blühender Kirschbaum vor dem Fuji in der Abendsonne. Blütenblätter lösen sich, tanzen im Wind und sammeln sich am Hügel.",
+  "category": "Japan",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "japan",
+    "frühling",
+    "berg",
+    "ruhig"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "blossomColor": {
+      "type": "color",
+      "label": "Blütenfarbe",
+      "default": "#ff9ec7"
+    },
+    "petals": {
+      "type": "slider",
+      "label": "Fallende Blüten",
+      "min": 0,
+      "max": 4,
+      "step": 0.1,
+      "default": 1
+    },
+    "wind": {
+      "type": "slider",
+      "label": "Wind",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "sun": {
+      "type": "bool",
+      "label": "Abendsonne",
+      "default": true
+    },
+    "seed": {
+      "type": "slider",
+      "label": "Baum-Variante",
+      "min": 1,
+      "max": 99,
+      "step": 1,
+      "default": 3
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 7,
+      "max": 28,
+      "step": 1,
+      "default": 13
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.45
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Cherry blossom & Fuji",
+      "description": "A blossoming cherry tree in front of Mount Fuji at sunset. Petals drift on the wind and gather on the hill.",
+      "labels": {
+        "blossomColor": "Blossom color",
+        "petals": "Falling blossoms",
+        "wind": "Wind",
+        "sun": "Evening sun",
+        "seed": "Tree variant",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Kiraz çiçeği ve Fuji",
+      "description": "Gün batımında Fuji Dağı önünde çiçek açmış bir kiraz ağacı. Yapraklar rüzgârda süzülür.",
+      "labels": {
+        "blossomColor": "Çiçek rengi",
+        "petals": "Düşen çiçekler",
+        "wind": "Rüzgâr",
+        "sun": "Akşam güneşi",
+        "seed": "Ağaç çeşidi",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Cerezo y Fuji",
+      "description": "Un cerezo en flor frente al monte Fuji al atardecer. Los pétalos vuelan y se acumulan en la colina.",
+      "labels": {
+        "blossomColor": "Color de las flores",
+        "petals": "Pétalos cayendo",
+        "wind": "Viento",
+        "sun": "Sol de tarde",
+        "seed": "Variante del árbol",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Cerisier et Fuji",
+      "description": "Un cerisier en fleurs devant le mont Fuji au couchant. Les pétales s'envolent et tapissent la colline.",
+      "labels": {
+        "blossomColor": "Couleur des fleurs",
+        "petals": "Pétales qui tombent",
+        "wind": "Vent",
+        "sun": "Soleil du soir",
+        "seed": "Variante de l'arbre",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "name": "Fenster mit Regen",
+  "description": "Tropfen laufen die Scheibe hinab, dahinter verschwimmen die bunten Lichter der Stadt. Ideal zu Lo-Fi-Musik.",
+  "category": "Gemütlich",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "regen",
+    "lofi",
+    "stadt",
+    "gemütlich"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "rain": {
+      "type": "slider",
+      "label": "Regen",
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "frame": {
+      "type": "bool",
+      "label": "Fensterrahmen & Tasse",
+      "default": true
+    },
+    "warmth": {
+      "type": "slider",
+      "label": "Warmes Innenlicht",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 12
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.7
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Rainy window",
+      "description": "Drops run down the glass while the colorful city lights blur behind it. Perfect with lo-fi music.",
+      "labels": {
+        "rain": "Rain",
+        "frame": "Window frame & mug",
+        "warmth": "Warm indoor light",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Yağmurlu pencere",
+      "description": "Damlalar camdan süzülür, arkada renkli şehir ışıkları bulanıklaşır. Lo-fi müzikle harika.",
+      "labels": {
+        "rain": "Yağmur",
+        "frame": "Pencere çerçevesi ve fincan",
+        "warmth": "Sıcak iç ışık",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Ventana con lluvia",
+      "description": "Las gotas resbalan por el cristal y detrás se difuminan las luces de la ciudad. Ideal con lo-fi.",
+      "labels": {
+        "rain": "Lluvia",
+        "frame": "Marco y taza",
+        "warmth": "Luz interior cálida",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Fenêtre sous la pluie",
+      "description": "Des gouttes glissent sur la vitre, derrière les lumières de la ville se brouillent. Parfait avec du lo-fi.",
+      "labels": {
+        "rain": "Pluie",
+        "frame": "Cadre et tasse",
+        "warmth": "Lumière intérieure chaude",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

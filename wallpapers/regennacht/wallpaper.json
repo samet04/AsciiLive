@@ -1,0 +1,141 @@
+{
+  "name": "Regennacht",
+  "description": "Nachts in einer stillen Seitenstraße: Regen fällt durch das warme Licht einer Straßenlaterne, Tropfen hängen an den Stromkabeln, die Straße glänzt nass.",
+  "category": "Stadt & Sci-Fi",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "regen",
+    "stadt",
+    "nacht",
+    "ruhig"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "rain": {
+      "type": "slider",
+      "label": "Regenstärke",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "wind": {
+      "type": "slider",
+      "label": "Wind",
+      "min": -1.5,
+      "max": 1.5,
+      "step": 0.1,
+      "default": 0.3
+    },
+    "lampColor": {
+      "type": "color",
+      "label": "Lichtfarbe",
+      "default": "#ffc46b"
+    },
+    "flicker": {
+      "type": "bool",
+      "label": "Laterne flackert",
+      "default": true
+    },
+    "lightning": {
+      "type": "bool",
+      "label": "Gelegentliche Blitze",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 7,
+      "max": 28,
+      "step": 1,
+      "default": 13
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.55
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Rainy night",
+      "description": "A quiet side street at night: rain falls through the warm light of a street lamp, drops hang on the power lines and the road glistens.",
+      "labels": {
+        "rain": "Rain intensity",
+        "wind": "Wind",
+        "lampColor": "Light color",
+        "flicker": "Lamp flickers",
+        "lightning": "Occasional lightning",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Yağmurlu gece",
+      "description": "Gece sessiz bir ara sokak: yağmur sokak lambasının ışığından geçer, kablolarda damlalar asılı, yol parlar.",
+      "labels": {
+        "rain": "Yağmur şiddeti",
+        "wind": "Rüzgâr",
+        "lampColor": "Işık rengi",
+        "flicker": "Fener titrer",
+        "lightning": "Ara sıra şimşek",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Noche de lluvia",
+      "description": "Una calle tranquila de noche: la lluvia cruza la luz de una farola, gotas en los cables y el asfalto brilla.",
+      "labels": {
+        "rain": "Intensidad de la lluvia",
+        "wind": "Viento",
+        "lampColor": "Color de la luz",
+        "flicker": "La farola parpadea",
+        "lightning": "Rayos ocasionales",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Nuit de pluie",
+      "description": "Une rue calme la nuit : la pluie traverse la lumière d'un lampadaire, des gouttes pendent aux câbles.",
+      "labels": {
+        "rain": "Intensité de la pluie",
+        "wind": "Vent",
+        "lampColor": "Couleur de la lumière",
+        "flicker": "Le lampadaire vacille",
+        "lightning": "Éclairs occasionnels",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

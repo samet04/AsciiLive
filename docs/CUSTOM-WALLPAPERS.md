@@ -1,0 +1,131 @@
+# Creating your own wallpapers
+
+An AsciiLive wallpaper is a folder with three files:
+
+```
+my-wallpaper/
+├─ wallpaper.json   name, description, adjustable properties
+├─ index.html       loads the engine and your script
+└─ main.js          your animation
+```
+
+## Your first wallpaper in 2 minutes
+
+1. Copy `wallpapers/_vorlage` (the template) to `Documents\AsciiLive\wallpapers\my-wallpaper` (folder name **without** a leading `_` – folders starting with `_` are ignored).
+2. Change the name in `wallpaper.json`.
+3. In the gallery, click **Settings → Reload**.
+
+Alternatively, work directly in the repo under `wallpapers/` and test in the browser with `python tools/devserver.py`.
+
+## The engine (`_shared/ascii.js`)
+
+```js
+AsciiLive.run({
+  props: { fontSize: 14, color: "#ffcc00" },   // defaults (wallpaper.json takes precedence)
+  init(s) { /* once + on resize */ },
+  frame(s, t, dt) { /* every frame: draw */ },
+});
+```
+
+| `s.` | Meaning |
+|---|---|
+| `cols`, `rows` | grid size in characters |
+| `cw`, `ch` | cell size in device pixels (use pixels for round shapes) |
+| `props` | current properties (from wallpaper.json + gallery) |
+| `preview` | `true` in the small gallery preview |
+| `clear()` | clear the grid |
+| `put(x, y, char, colorIndex, alpha)` | set one character (`alpha` 0..1) |
+| `text(x, y, "Text", colorIndex, alpha)` | write text |
+| `color("#rrggbb")` | returns a color index (best created up front in `init`) |
+| `chars`, `fg`, `alpha` | raw buffers (`Uint32Array`/`Uint16Array`/`Float32Array`) for fast loops |
+
+Helpers on `AsciiLive.`: `rng(seed)`, `noise(seed)` (with `.fbm(x, y, octaves)`), `gradient([colors], n)`, `shade(color, ±amount)`, `clamp`, `lerp`, and `lang` (the app language: `de`, `en`, `tr`, `es` or `fr`).
+
+The engine handles automatically: FPS limit (`fps`), speed (`speed` scales `t` and `dt`), glow (`glow`), background color (`background`), character size (`fontSize`), pausing, resizing and recovering from graphics crashes.
+
+**Performance tip:** create colors up front as a gradient, e.g. `pal = AsciiLive.gradient(["#000", "#f80", "#fff"], 32).map(s.color)`, then use `pal[i]`. Every character is rendered once into a glyph atlas and only copied afterwards.
+
+## Properties in `wallpaper.json`
+
+```json
+{
+  "name": "My wallpaper",
+  "description": "What it shows.",
+  "author": "You",
+  "version": "1.0.0",
+  "tags": ["nature"],
+  "entry": "index.html",
+  "properties": {
+    "color":  { "type": "color",  "label": "Color", "default": "#ffcc00" },
+    "amount": { "type": "slider", "label": "Amount", "min": 0, "max": 5, "step": 0.1, "default": 1 },
+    "stars":  { "type": "bool",   "label": "Stars", "default": true },
+    "mode":   { "type": "select", "label": "Mode", "default": "a",
+                "options": [ { "value": "a", "label": "Variant A" }, { "value": "b", "label": "Variant B" } ] },
+    "title":  { "type": "text",   "label": "Text", "default": "Hello" }
+  }
+}
+```
+
+The gallery builds the controls from this automatically. The values arrive in the wallpaper as `s.props.color` etc. For testing in the browser you can also set them via URL: `index.html?p={"amount":3}`.
+
+### Translations
+
+Name, description, property labels and select options can be translated per language. The top-level texts are the German defaults; missing languages fall back to them.
+
+```json
+"i18n": {
+  "en": {
+    "name": "My wallpaper",
+    "description": "…",
+    "labels": { "speed": "Speed" },
+    "options": { "mode": { "a": "Variant A" } }
+  }
+}
+```
+
+## Scene building blocks (`_shared/scene.js`)
+
+For landscapes there are ready-made building blocks in `AsciiScene` (include it in `index.html` after `ascii.js`):
+
+| Function | Purpose |
+|---|---|
+| `sky(s, { pal, density, clouds, t })` | sky with gradient and drifting clouds |
+| `makeStars` / `drawStars` | twinkling stars |
+| `disc(s, x, y, r, pal, { craters, phase, halo })` | moon, sun, planets (in pixels) |
+| `peaks(...)`, `ridge(...)` + `fillRidge(...)` | mountain ranges and hills |
+| `pine(...)`, `roundTree(...)` | conifers and deciduous trees |
+| `new Rain(...)`, `new Snow(...)`, `new Fireflies(...)` | particle systems |
+| `reflect(s, { line, t })` | water reflection of the rows above |
+| `mist(...)`, `bolt(...)` | mist bands, lightning |
+
+Good examples to learn from: `polarlicht`, `bergsee`, `torii`.
+
+**Audio:** with `"audio": true` in `wallpaper.json`, the app sends 48 frequency bands (0..1) about 30 times per second. They are available as `AsciiLive.audio`; `AsciiLive.hasAudio()` tells whether data is currently arriving (see `musik/main.js`).
+
+**Hiding:** `"hidden": true` in `wallpaper.json` hides a wallpaper in the app without deleting it.
+
+## Photo wallpapers
+
+The easiest way is **"Import photo"** in the gallery. For more control, create a folder with `photo.jpg` and write in `main.js`:
+
+```js
+AsciiPhoto({
+  image: "photo.jpg",
+  fit: "cover",                                         // or "contain" for portrait images
+  effects: [
+    { type: "water",  rect: [0, 0.75, 1, 1] },          // [left, top, right, bottom] as fractions 0..1
+    { type: "clouds", rect: [0, 0, 1, 0.5], minLum: 0.4 },
+    { type: "mist",   rect: [0.2, 0.1, 1, 0.45], strength: 0.8 },
+  ],
+});
+```
+
+For this, `index.html` also includes `../_shared/photo.js` (just like the photo import does). Available effects:
+`water` (waves + glitter), `clouds` (drifting clouds), `mist` (mist), `fall` (waterfall),
+`foam` (spray), `float` (gentle floating, e.g. balloons), `rustle` (rustling leaves). `minLum`, `maxLum`
+and `maxSat` limit an effect to bright/dark or grey parts of the image. All photo wallpapers share
+the properties from `_shared/photo-template.json` (character set, color, brightness, animation …).
+
+## Without the engine
+
+A wallpaper doesn't have to use the engine – any web page works (Canvas, WebGL, CSS …). So AsciiLive can pause it, the page should provide `window.AsciiLive = { setPaused(p) { … } }`.

@@ -1,0 +1,114 @@
+{
+  "name": "Neon-Gasse im Regen",
+  "description": "Eine enge Gasse bei Nacht: flackernde Leuchtschilder in Fantasieschrift, spiegelnde Pfützen, Dampf aus einer Garküche.",
+  "category": "Japan",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "stadt",
+    "neon",
+    "regen",
+    "nacht"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "rain": {
+      "type": "slider",
+      "label": "Regen",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "flicker": {
+      "type": "slider",
+      "label": "Flackern",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 1
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 13
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.8
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Neon alley in the rain",
+      "description": "A narrow alley at night: flickering neon signs in fantasy script, reflective puddles, steam from a food stall.",
+      "labels": {
+        "rain": "Rain",
+        "flicker": "Flicker",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Yağmurda neon sokak",
+      "description": "Gece dar bir sokak: hayali yazılı titreyen tabelalar, parlayan su birikintileri, bir tezgâhtan buhar.",
+      "labels": {
+        "rain": "Yağmur",
+        "flicker": "Titreme",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Callejón de neón bajo la lluvia",
+      "description": "Un callejón de noche: letreros parpadeantes, charcos que reflejan y vapor de un puesto de comida.",
+      "labels": {
+        "rain": "Lluvia",
+        "flicker": "Parpadeo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Ruelle néon sous la pluie",
+      "description": "Une ruelle la nuit : enseignes clignotantes, flaques réfléchissantes, vapeur d'une échoppe.",
+      "labels": {
+        "rain": "Pluie",
+        "flicker": "Scintillement",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "name": "Ringplanet",
+  "description": "Ein Gasriese dreht sich langsam, seine Ringe werfen Schatten, Monde ziehen ihre Bahnen.",
+  "category": "Stadt & Sci-Fi",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "weltraum",
+    "3d",
+    "ruhig"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "planetColor": {
+      "type": "color",
+      "label": "Planetenfarbe",
+      "default": "#e0a060"
+    },
+    "ringColor": {
+      "type": "color",
+      "label": "Ringfarbe",
+      "default": "#d8c8a0"
+    },
+    "tilt": {
+      "type": "slider",
+      "label": "Neigung",
+      "min": 0.1,
+      "max": 0.7,
+      "step": 0.02,
+      "default": 0.3
+    },
+    "moons": {
+      "type": "bool",
+      "label": "Monde",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 11
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Ringed planet",
+      "description": "A gas giant slowly turns, its rings cast shadows and moons travel along their orbits.",
+      "labels": {
+        "planetColor": "Planet color",
+        "ringColor": "Ring color",
+        "tilt": "Tilt",
+        "moons": "Moons",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Halkalı gezegen",
+      "description": "Bir gaz devi yavaşça döner, halkaları gölge düşürür, uydular yörüngede ilerler.",
+      "labels": {
+        "planetColor": "Gezegen rengi",
+        "ringColor": "Halka rengi",
+        "tilt": "Eğim",
+        "moons": "Uydular",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Planeta con anillos",
+      "description": "Un gigante gaseoso gira despacio, sus anillos proyectan sombras y las lunas orbitan.",
+      "labels": {
+        "planetColor": "Color del planeta",
+        "ringColor": "Color de los anillos",
+        "tilt": "Inclinación",
+        "moons": "Lunas",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Planète à anneaux",
+      "description": "Une géante gazeuse tourne lentement, ses anneaux projettent des ombres, les lunes orbitent.",
+      "labels": {
+        "planetColor": "Couleur de la planète",
+        "ringColor": "Couleur des anneaux",
+        "tilt": "Inclinaison",
+        "moons": "Lunes",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

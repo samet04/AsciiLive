@@ -1,0 +1,114 @@
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+using AsciiLive.Desktop;
+
+namespace AsciiLive.Settings;
+
+/// <summary>Einstellungen, gespeichert unter %APPDATA%\AsciiLive\settings.json.</summary>
+public sealed class AppSettings
+{
+    /// <summary>Wallpaper für alle Monitore ohne eigene Zuordnung (null = aus).</summary>
+    public string? DefaultWallpaper { get; set; } = "builtin/kirschbluete";
+
+    /// <summary>Zuordnung pro Monitor (Gerätename wie \\.\DISPLAY1 → Wallpaper-Id; "" = auf diesem Monitor aus).</summary>
+    public Dictionary<string, string> MonitorWallpapers { get; set; } = new();
+
+    public bool Paused { get; set; }
+    public bool PauseOnFullscreen { get; set; } = true;
+    public bool PauseWhenCovered { get; set; } = true;
+    public bool PauseOnBattery { get; set; } = true;
+
+    /// <summary>"auto" oder de/en/tr/es/fr.</summary>
+    public string Language { get; set; } = "auto";
+
+    /// <summary>"system", "dark" oder "light".</summary>
+    public string Theme { get; set; } = "system";
+
+    /// <summary>Leistungsprofil: "sparsam" (15 FPS), "ausgewogen" (24), "fluessig" (30), "maximal" (60).</summary>
+    public string Performance { get; set; } = "ausgewogen";
+
+    public int FpsMax => Performance switch { "sparsam" => 15, "fluessig" => 30, "maximal" => 60, _ => 24 };
+
+    /// <summary>Nur zum Einlesen alter Einstellungen (Version 1.0).</summary>
+    [JsonPropertyName("currentWallpaper")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? LegacyCurrentWallpaper { get; set; }
+
+    [JsonConverter(typeof(JsonStringEnumConverter<EmbedMode>))]
+    public EmbedMode EmbedMode { get; set; } = EmbedMode.Auto;
+
+    /// <summary>Pro Wallpaper die vom Benutzer geänderten Eigenschaften.</summary>
+    public Dictionary<string, JsonObject> Values { get; set; } = new();
+
+    // ------------------------------------------------------------------
+    public static string AppDataDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AsciiLive");
+    private static string FilePath => Path.Combine(AppDataDir, "settings.json");
+
+    private static readonly JsonSerializerOptions Options = new()
+    {
+        WriteIndented = true,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+    };
+
+    public static AppSettings Load()
+    {
+        try
+        {
+            if (File.Exists(FilePath))
+            {
+                var s = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath), Options) ?? new AppSettings();
+                if (s.LegacyCurrentWallpaper != null)
+                {
+                    s.DefaultWallpaper = s.LegacyCurrentWallpaper;
+                    s.LegacyCurrentWallpaper = null;
+                }
+                return s;
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine("Einstellungen konnten nicht gelesen werden: " + ex.Message);
+        }
+        return new AppSettings();
+    }
+
+    public void Save()
+    {
+        try
+        {
+            Directory.CreateDirectory(AppDataDir);
+            var tmp = FilePath + ".tmp";
+            File.WriteAllText(tmp, JsonSerializer.Serialize(this, Options));
+            File.Move(tmp, FilePath, overwrite: true);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine("Einstellungen konnten nicht gespeichert werden: " + ex.Message);
+        }
+    }
+
+    /// <summary>Welches Wallpaper soll auf diesem Monitor laufen?</summary>
+    public string? WallpaperFor(string monitor) =>
+        MonitorWallpapers.TryGetValue(monitor, out var id) ? (string.IsNullOrEmpty(id) ? null : id) : DefaultWallpaper;
+
+    public JsonObject GetValues(string id) => Values.TryGetValue(id, out var v) ? v : new JsonObject();
+
+    public static string EmbedModeToString(EmbedMode m) => m switch
+    {
+        EmbedMode.Classic => "classic",
+        EmbedMode.Raised => "raised",
+        EmbedMode.RaisedLayered => "raisedLayered",
+        EmbedMode.Window => "window",
+        _ => "auto",
+    };
+
+    public static EmbedMode EmbedModeFromString(string? s) => s switch
+    {
+        "classic" => EmbedMode.Classic,
+        "raised" => EmbedMode.Raised,
+        "raisedLayered" => EmbedMode.RaisedLayered,
+        "window" => EmbedMode.Window,
+        _ => EmbedMode.Auto,
+    };
+}

@@ -1,0 +1,128 @@
+{
+  "name": "Polarlichter",
+  "description": "Grüne und violette Lichtvorhänge wabern über einem verschneiten Nadelwald, leiser Schneefall.",
+  "category": "Landschaften",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "nacht",
+    "winter",
+    "himmel"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "color1": {
+      "type": "color",
+      "label": "Farbe unten",
+      "default": "#3dff9a"
+    },
+    "color2": {
+      "type": "color",
+      "label": "Farbe oben",
+      "default": "#b25cff"
+    },
+    "intensity": {
+      "type": "slider",
+      "label": "Stärke",
+      "min": 0.2,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "snow": {
+      "type": "bool",
+      "label": "Schneefall",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 12
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Northern lights",
+      "description": "Green and violet curtains of light ripple over a snowy pine forest, with gentle snowfall.",
+      "labels": {
+        "color1": "Bottom color",
+        "color2": "Top color",
+        "intensity": "Intensity",
+        "snow": "Snowfall",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Kuzey ışıkları",
+      "description": "Karlı çam ormanının üzerinde yeşil ve mor ışık perdeleri dalgalanır, hafif kar yağar.",
+      "labels": {
+        "color1": "Alt renk",
+        "color2": "Üst renk",
+        "intensity": "Yoğunluk",
+        "snow": "Kar yağışı",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Aurora boreal",
+      "description": "Cortinas de luz verde y violeta ondean sobre un bosque nevado, con nevada suave.",
+      "labels": {
+        "color1": "Color inferior",
+        "color2": "Color superior",
+        "intensity": "Intensidad",
+        "snow": "Nevada",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Aurores boréales",
+      "description": "Des voiles verts et violets ondulent au-dessus d'une forêt enneigée, sous une neige légère.",
+      "labels": {
+        "color1": "Couleur du bas",
+        "color2": "Couleur du haut",
+        "intensity": "Intensité",
+        "snow": "Chute de neige",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}
