@@ -24,7 +24,7 @@ namespace AsciiLiveSetup
             _uninstallMode = uninstallMode;
             Text = uninstallMode ? "AsciiLive – Deinstallation" : "AsciiLive Setup";
             FormBorderStyle = FormBorderStyle.None;
-            StartPosition = FormStartPosition.CenterScreen;
+            StartPosition = FormStartPosition.Manual; // Position und Größe setzt ApplyScale
             BackColor = Ui.Bg;
             DoubleBuffered = true;
             KeyPreview = true;
@@ -67,7 +67,7 @@ namespace AsciiLiveSetup
         protected override void OnHandleCreated(EventArgs e)
         {
             base.OnHandleCreated(e);
-            ApplyScale(DeviceDpiSafe());
+            ApplyScale(StartDpi());
             try
             {
                 int round = 2; // DWMWCP_ROUND (Windows 11)
@@ -80,9 +80,34 @@ namespace AsciiLiveSetup
             catch { /* Windows 10: eckig, mit eigenem Rahmen */ }
         }
 
+        /// <summary>
+        /// Echte Skalierung des Monitors, auf dem das Fenster liegt. Control.DeviceDpi meldet unter
+        /// .NET Framework ohne zusätzliche Konfiguration immer 96 – deshalb direkt bei Windows fragen.
+        /// </summary>
         private int DeviceDpiSafe()
         {
-            try { return DeviceDpi; } catch { using (var g = CreateGraphics()) return (int)g.DpiX; }
+            try { int d = GetDpiForWindow(Handle); if (d > 0) return d; } catch { /* vor Windows 10 1607 */ }
+            try { using (var g = CreateGraphics()) return (int)g.DpiX; } catch { return 96; }
+        }
+
+        /// <summary>Skalierung des Monitors unter dem Mauszeiger – dort erscheint das Fenster.</summary>
+        private int StartDpi()
+        {
+            try
+            {
+                var p = Cursor.Position;
+                var mon = MonitorFromPoint(new POINT { X = p.X, Y = p.Y }, 2 /* MONITOR_DEFAULTTONEAREST */);
+                if (GetDpiForMonitor(mon, 0 /* MDT_EFFECTIVE_DPI */, out uint dx, out _) == 0 && dx > 0) return (int)dx;
+            }
+            catch { /* Windows 8 und älter */ }
+            return DeviceDpiSafe();
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            base.WndProc(ref m);
+            if (m.Msg == 0x02E0) // WM_DPICHANGED: auf einen Monitor mit anderer Skalierung gezogen
+                ApplyScale(m.WParam.ToInt32() & 0xFFFF);
         }
 
         private void ApplyScale(int dpi)
@@ -97,12 +122,6 @@ namespace AsciiLiveSetup
                 var wa = Screen.FromPoint(Cursor.Position).WorkingArea;
                 Location = new Point(wa.X + (wa.Width - Width) / 2, wa.Y + (wa.Height - Height) / 2);
             }
-        }
-
-        protected override void OnDpiChanged(DpiChangedEventArgs e)
-        {
-            base.OnDpiChanged(e);
-            ApplyScale(e.DeviceDpiNew);
         }
 
         protected override void OnShown(EventArgs e)
@@ -272,6 +291,10 @@ namespace AsciiLiveSetup
 
         [DllImport("user32.dll")] private static extern bool ReleaseCapture();
         [DllImport("user32.dll")] private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wp, IntPtr lp);
+        [DllImport("user32.dll")] private static extern int GetDpiForWindow(IntPtr hwnd);
+        [StructLayout(LayoutKind.Sequential)] private struct POINT { public int X, Y; }
+        [DllImport("user32.dll")] private static extern IntPtr MonitorFromPoint(POINT pt, uint flags);
+        [DllImport("shcore.dll")] private static extern int GetDpiForMonitor(IntPtr hmonitor, int type, out uint dpiX, out uint dpiY);
         [DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
     }
 }
