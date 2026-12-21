@@ -11,7 +11,7 @@ and you can extend everything yourself.
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-2ea043?logo=windows&logoColor=white)](#-quick-start)
 [![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/8.0)
 <br>
-[![Wallpapers](https://img.shields.io/badge/Wallpapers-51-1f6feb)](#-wallpapers)
+[![Wallpapers](https://img.shields.io/badge/Wallpapers-52-1f6feb)](#-wallpapers)
 [![Renderer](https://img.shields.io/badge/Renderer-WebGL%20%2B%20WebView2-0e7490?logo=webgl&logoColor=white)](#-performance)
 [![Languages](https://img.shields.io/badge/Languages-DE%20%7C%20EN%20%7C%20TR%20%7C%20ES%20%7C%20FR-1f6feb)](#-translations)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
@@ -32,6 +32,7 @@ and you can extend everything yourself.
 - [Wallpapers](#-wallpapers)
 - [Features](#-features)
 - [Quick start](#-quick-start)
+- [My desktop – the tile editor](#-my-desktop--the-tile-editor)
 - [Mouse interaction](#-mouse-interaction)
 - [Live wallpapers](#-live-wallpapers)
 - [Updates](#-updates)
@@ -49,7 +50,7 @@ and you can extend everything yourself.
 
 ![51 wallpapers](docs/wallpapers.jpg)
 
-51 built-in ASCII live wallpapers in eight categories:
+52 built-in ASCII live wallpapers in eight categories:
 
 | Category | Wallpapers |
 |---|---|
@@ -58,12 +59,13 @@ and you can extend everything yourself.
 | **Japan** | Cherry blossom & Fuji · Torii in the water · Bamboo forest in the wind · Koi pond · Neon alley in the rain |
 | **City & sci-fi** | Rainy night · Cyberpunk skyline · Night train · Ringed planet · Black hole · Synthwave · Space station |
 | **Nature** | Firefly meadow · Underwater · Misty autumn forest · Thunderstorm over the prairie · Constellations |
-| **Live & interactive** | Time-of-day landscape · Live weather · Seasons tree · Music visualizer · Clock |
+| **Live & interactive** | My desktop (build your own with the editor) · Time-of-day landscape · Live weather · Seasons tree · Music visualizer · Clock |
 | **Mouse-interactive** | Pond at night · Firefly swarm · Magnetic field · Cave with a flashlight · Fireworks · Cat · Gravity |
 | **Animations** | Digital rain · Hyperspace · Torus · Game of Life · Plasma · Your text |
 
 ## ✨ Features
 
+- 🧱 **Tile editor** – build your own wallpaper from a clock, date, calendar, weather, countdown, system monitor and more
 - 🖱 **Mouse interaction** – ripples, fireflies following the pointer, a flashlight, fireworks on click. Desktop icons keep working as usual
 - 🖥 **A different wallpaper on every monitor** – pick a monitor at the top of the gallery (or "All") and apply
 - 📷 **Import your own photos** – turns any image into an animated ASCII wallpaper
@@ -88,6 +90,24 @@ and you can extend everything yourself.
 > AsciiLive needs the **Microsoft Edge WebView2 Runtime**. It is already installed on Windows 11 and up-to-date Windows 10; if not, the app tells you.
 
 The app keeps running in the system tray. Left-click the icon to open the gallery, right-click for a menu (pause, change wallpaper per monitor, check for updates, exit).
+
+## 🧱 My desktop – the tile editor
+
+**My desktop** is a wallpaper you design yourself. Select it in the gallery and click **"Design in the editor"**: add tiles, drag them into place, resize them at the corner and pick a style for each one. **Save & apply** puts the result on the desktop.
+
+| Tile | Options |
+|---|---|
+| **Clock** | digital (blocks, 7-segment, modern, bold, monospace, serif) or analog (classic, minimal, all numbers) · 12/24 h · seconds · blinking colon |
+| **Date** | five formats · normal, spaced, uppercase or large |
+| **Calendar** | month view with today marked · week starts Monday or Sunday |
+| **Weather** | any location via [Open-Meteo](https://open-meteo.com) · °C/°F · icon · 3-day forecast |
+| **Countdown** | to any date and time · days or days:h:m:s |
+| **Progress** | day, week, month and year as bars |
+| **System monitor** | CPU, memory, system drive and battery |
+| **Music spectrum** | reacts to system audio · bars, line or dots |
+| **Text** | your own text, several lines, small or large |
+
+Every tile also has a size, colors and an optional frame (panel, line, rounded, double, ASCII). Backgrounds: starry sky, gradient, dot grid, rain, waves, digital rain or empty. The preview in the editor is true to scale for the selected monitor. System data and audio are only collected while a system monitor or spectrum tile is actually on the desktop.
 
 ## 🖱 Mouse interaction
 

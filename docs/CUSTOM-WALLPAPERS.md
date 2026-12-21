@@ -129,6 +129,17 @@ For this, `index.html` also includes `../_shared/photo.js` (just like the photo 
 and `maxSat` limit an effect to bright/dark or grey parts of the image. All photo wallpapers share
 the properties from `_shared/photo-template.json` (character set, color, brightness, animation …).
 
+## Wallpapers with their own editor
+
+A wallpaper can be designed in the gallery's editor (like `kacheln`, "My desktop"):
+
+- `"editor": true` in `wallpaper.json` shows the **Design in the editor** button.
+- A property with `"type": "layout"` holds the layout as a JSON string; it is hidden in the normal settings.
+- Opened with `?edit=1`, the wallpaper posts `{asciilive: "schema", schema}` to the gallery (available tiles, their fields and a default layout), receives `{asciilive: "layout", layout}` on every change and reports `{asciilive: "boxes", boxes: [{id, x0, y0, x1, y1}]}` (fractions 0..1) so the editor can draw selection frames.
+- `"audioTile": "spectrum"` / `"systemTile": "system"`: the app only captures audio or sends system data (`{type: "system", cpu, ram, ramUsed, ramTotal, disk, battery, charging}`) while the layout contains a tile of that type.
+
+`kacheln/tiles.js` shows how a tile is built: it draws relative to (0, 0), the wallpaper measures and centres it.
+
 ## Without the engine
 
 A wallpaper doesn't have to use the engine – any web page works (Canvas, WebGL, CSS …). So AsciiLive can pause it, the page should provide `window.AsciiLive = { setPaused(p) { … } }`.

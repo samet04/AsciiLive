@@ -200,3 +200,39 @@ input[type=text] { height: 32px; border-radius: 8px; border: 1px solid var(--lin
 @media (max-width: 1100px) { .app { grid-template-columns: 200px 1fr 300px; } .search { width: 160px; } }
 @media (max-width: 860px) { .app { grid-template-columns: 1fr; } .sidebar, .detail { display: none; } }
 .row-actions .switch { margin: 0; }
+
+/* ------------------------------------------------------------------ Editor */
+.ed-open { width: 100%; justify-content: center; }
+.ed-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 240px 1fr 280px; }
+.ed-side { border-right: 1px solid var(--line); padding: 14px 16px 20px; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.ed-side.right { border-right: 0; border-left: 1px solid var(--line); background: var(--side); }
+.ed-side h3 { margin: 10px 0 2px; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+.ed-side h3:first-child { margin-top: 2px; }
+.ed-prop-head h3 { text-transform: none; letter-spacing: -0.1px; font-size: 15px; color: var(--text); margin: 2px 0 8px; }
+.ed-muted { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin: 4px 0; }
+.ed-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ed-add-btn { font: inherit; font-size: 12.5px; text-align: left; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; transition: border-color .15s, background-color .15s, transform .15s; }
+.ed-add-btn:hover { border-color: var(--faint); background: var(--hover); }
+.ed-add-btn:active { transform: scale(.98); }
+.ed-layers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.ed-layers li { display: flex; align-items: center; border-radius: 7px; transition: background-color .15s; }
+.ed-layers li:hover { background: var(--hover); }
+.ed-layers li.sel { background: var(--hover); box-shadow: inset 2px 0 0 var(--ring); }
+.ed-layer { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; font: inherit; font-size: 13px; text-align: left; padding: 7px 10px; border: 0; background: none; color: var(--text); cursor: pointer; }
+.ed-layer small { color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ed-del { border: 0; background: none; color: var(--faint); font-size: 16px; line-height: 1; padding: 4px 10px; cursor: pointer; border-radius: 6px; }
+.ed-del:hover { color: var(--danger); }
+.ed-stage-wrap { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 24px 10px; background: var(--bg); }
+.ed-stage { position: relative; overflow: hidden; border-radius: 10px; background: #000; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -18px rgba(0, 0, 0, .6); }
+.ed-stage iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
+.ed-overlay { position: absolute; inset: 0; cursor: default; touch-action: none; }
+.ed-box { position: absolute; border-radius: 4px; cursor: move; outline: 1px dashed transparent; outline-offset: 2px; transition: outline-color .15s, background-color .15s; }
+.ed-box:hover { outline-color: rgba(255, 255, 255, .45); }
+.ed-box.sel { outline: 1.5px solid #fff; background: rgba(255, 255, 255, .04); }
+.ed-handle { position: absolute; right: -6px; bottom: -6px; width: 11px; height: 11px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); cursor: nwse-resize; opacity: 0; transition: opacity .15s; }
+.ed-box.sel .ed-handle { opacity: 1; }
+.ed-guide { position: absolute; pointer-events: none; background: rgba(233, 190, 67, .8); }
+.ed-guide.v { left: 50%; top: 0; bottom: 0; width: 1px; }
+.ed-guide.h { top: 50%; left: 0; right: 0; height: 1px; }
+.ed-hint { color: var(--faint); font-size: 12px; margin: 12px 0 0; text-align: center; }
+#editorView .props { gap: 12px; }

@@ -2,6 +2,7 @@
 LANGS = ["en", "tr", "es", "fr"]
 
 LABELS = {
+ "Layout": ("Layout", "Düzen", "Diseño", "Disposition"),
  "24-Stunden-Format": ("24-hour format", "24 saat biçimi", "Formato 24 horas", "Format 24 heures"),
  "Automatische Raketen": ("Automatic rockets", "Otomatik roketler", "Cohetes automáticos", "Fusées automatiques"),
  "Abstoßung": ("Repulsion", "İtme", "Repulsión", "Répulsion"),
@@ -191,6 +192,12 @@ CATEGORIES = {
 
 # slug: {lang: (name, description)}
 WALLPAPERS = {
+ "kacheln": {
+  "en": ("My desktop", "Design your own background: clock (digital or analog), date, calendar, weather, countdown, progress, system monitor, music spectrum and your own texts – arranged freely in the editor."),
+  "tr": ("Masaüstüm", "Kendi arka planını tasarla: saat (dijital veya analog), tarih, takvim, hava durumu, geri sayım, ilerleme, sistem izleyici, müzik spektrumu ve kendi metinlerin; düzenleyicide serbestçe yerleştir."),
+  "es": ("Mi escritorio", "Diseña tu propio fondo: reloj (digital o analógico), fecha, calendario, tiempo, cuenta atrás, progreso, monitor del sistema, espectro musical y tus propios textos, colocados libremente en el editor."),
+  "fr": ("Mon bureau", "Créez votre propre fond : horloge (numérique ou analogique), date, calendrier, météo, compte à rebours, progression, moniteur système, spectre musical et vos propres textes – disposés librement dans l'éditeur."),
+ },
  "teich": {
   "en": ("Pond at night", "Your mouse draws ripples through the water, a click drops a stone. Water lilies bob and the moon is reflected."),
   "tr": ("Gece göleti", "Fare suda dalgalar çizer, tıklama bir damla düşürür. Nilüferler sallanır, ay suya yansır."),

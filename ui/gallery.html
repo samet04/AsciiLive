@@ -114,6 +114,42 @@
       </div>
     </main>
 
+    <!-- Editor (für Wallpaper mit "editor": true) -->
+    <main class="main" id="editorView" hidden>
+      <header class="toolbar">
+        <h1 id="edTitle"></h1>
+        <div class="toolbar-right">
+          <button class="btn" id="edCancel" data-i18n="edCancel"></button>
+          <button class="btn primary" id="edSave" data-i18n="edSave"></button>
+        </div>
+      </header>
+      <div class="ed-body">
+        <aside class="ed-side">
+          <h3 data-i18n="edAddTile"></h3>
+          <div class="ed-add" id="edAdd"></div>
+          <h3 data-i18n="edTiles"></h3>
+          <ul class="ed-layers" id="edLayers"></ul>
+          <p class="ed-muted" id="edEmpty" data-i18n="edEmpty" hidden></p>
+          <h3 data-i18n="edBackground"></h3>
+          <form class="props" id="edBg" onsubmit="return false"></form>
+          <button class="link" id="edResetLayout" data-i18n="edResetLayout"></button>
+        </aside>
+        <div class="ed-stage-wrap" id="edStageWrap">
+          <div class="ed-stage" id="edStage">
+            <iframe id="edFrame" tabindex="-1" sandbox="allow-scripts allow-same-origin" title=""></iframe>
+            <div class="ed-overlay" id="edOverlay"><div class="ed-guide v" id="edGuideV" hidden></div><div class="ed-guide h" id="edGuideH" hidden></div></div>
+          </div>
+          <p class="ed-hint" data-i18n="edHint"></p>
+        </div>
+        <aside class="ed-side right">
+          <p class="ed-muted" id="edNoSel" data-i18n="edNoSel"></p>
+          <div class="ed-prop-head" id="edPropHead" hidden><h3 id="edPropTitle"></h3></div>
+          <form class="props" id="edProps" onsubmit="return false"></form>
+          <button class="link danger" id="edDeleteTile" data-i18n="edDelete" hidden></button>
+        </aside>
+      </div>
+    </main>
+
     <!-- Details -->
     <aside class="detail" id="detail">
       <div class="preview"><iframe id="bigPreview" tabindex="-1" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
@@ -140,5 +176,6 @@
   <div class="toast" id="toast" hidden></div>
   <script src="i18n.js"></script>
   <script src="gallery.js"></script>
+  <script src="editor.js"></script>
 </body>
 </html>

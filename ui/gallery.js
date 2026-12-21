@@ -142,12 +142,15 @@
   function renderView() {
     if (lastView && lastView !== state.view) {
       // beim Wechsel die neue Seite weich hereingleiten lassen
-      replay(state.view === "settings" ? $("settingsView") : $("libraryView"), "page-enter");
+      replay(state.view === "settings" ? $("settingsView") : state.view === "editor" ? $("editorView") : $("libraryView"), "page-enter");
       if (state.view === "library") replay($("detail"), "fade-enter");
     }
     lastView = state.view;
     $("libraryView").hidden = state.view !== "library";
     $("settingsView").hidden = state.view !== "settings";
+    $("editorView").hidden = state.view !== "editor";
+    if (state.view !== "editor" && $("edFrame") && $("edFrame").getAttribute("src") && $("edFrame").getAttribute("src") !== "about:blank") { $("edFrame").src = "about:blank"; renderDetail(); }
+    if (state.view === "editor" && window.AsciiEditor) requestAnimationFrame(window.AsciiEditor.relayout);
     $("detail").hidden = state.view !== "library";
     document.querySelector(".app").style.gridTemplateColumns = state.view === "library" ? "" : "232px 1fr";
     $("btnSettings").classList.toggle("active", state.view === "settings");
@@ -383,8 +386,16 @@
     const labels = loc(w).labels || {}, opts = loc(w).options || {};
     const vals = state.values[w.id] || (state.values[w.id] = {});
     const d = defaults(w);
+    // Wallpaper mit eigenem Editor: Knopf statt der Layout-Eigenschaft
+    if (w.manifest && w.manifest.editor && window.AsciiEditor) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn ed-open"; b.textContent = t("edOpen");
+      b.addEventListener("click", () => window.AsciiEditor.open(w.id));
+      form.appendChild(b);
+    }
     for (const key of Object.keys(defs)) {
       const def = defs[key];
+      if (def.type === "layout") continue;
       const cur = key in vals ? vals[key] : d[key];
       const row = document.createElement("div");
       row.className = "prop";
@@ -466,6 +477,8 @@
   }
 
   $("btnApply").addEventListener("click", () => apply(state.selected));
+  // Schnittstelle für den Editor (editor.js)
+  window.AsciiGallery = { state, t, send, apply, byId, previewUrl, setFill, fmt, wName, renderView, renderDetail };
   forwardMouse($("bigPreview").parentElement, () => $("bigPreview"));
   playOnHover(document.querySelector(".now"), () => $("nowFrame"));
   $("btnReset").addEventListener("click", () => {

@@ -22,6 +22,17 @@ public sealed class WallpaperInfo
     /// <summary>Reagiert das Wallpaper auf die Maus? Dann reicht die App die Mausposition weiter.</summary>
     public bool UsesMouse => Manifest["mouse"] is JsonValue m && m.TryGetValue<bool>(out var mb) && mb;
 
+    /// <summary>
+    /// Braucht das Wallpaper eine Datenquelle nur, wenn eine bestimmte Kachel im Layout steckt?
+    /// manifestKey: z. B. "audioTile" → Wert "spectrum"; geprüft wird die Eigenschaft "layout".
+    /// </summary>
+    public bool HasTile(string manifestKey, JsonObject? values)
+    {
+        if (Manifest[manifestKey] is not JsonValue v || !v.TryGetValue<string>(out var tile) || string.IsNullOrEmpty(tile)) return false;
+        if (values?["layout"] is not JsonValue lv || !lv.TryGetValue<string>(out var layout) || string.IsNullOrEmpty(layout)) return false;
+        return layout.Contains("\"type\":\"" + tile + "\"", StringComparison.Ordinal);
+    }
+
     public bool UsesAudio => Manifest["audio"] is JsonValue v && v.TryGetValue<bool>(out var b) && b;
 
     /// <summary>URL inklusive der Eigenschaften als ?p={json}.</summary>

@@ -28,6 +28,8 @@ public sealed class TrayApp : ApplicationContext
     private readonly Audio.AudioSpectrum _audio = new();
     private readonly System.Windows.Forms.Timer _audioTimer = new() { Interval = 33 };
     private readonly System.Windows.Forms.Timer _mouseTimer = new() { Interval = 33 };
+    private readonly System.Windows.Forms.Timer _systemTimer = new() { Interval = 2000 };
+    private readonly SystemStats _systemStats = new();
     private readonly System.Windows.Forms.Timer _updateTimer = new() { Interval = 15_000 }; // erste Prüfung 15 s nach dem Start
     private bool _updateBusy;
     private Updates.UpdateForm? _updateForm;
@@ -68,6 +70,7 @@ public sealed class TrayApp : ApplicationContext
         _health.Start();
         _audioTimer.Tick += (_, _) => PumpAudio();
         _mouseTimer.Tick += (_, _) => PumpMouse();
+        _systemTimer.Tick += (_, _) => PumpSystem();
         _updateTimer.Tick += async (_, _) =>
         {
             _updateTimer.Interval = 6 * 60 * 60 * 1000; // danach alle 6 Stunden
@@ -231,10 +234,35 @@ public sealed class TrayApp : ApplicationContext
     /// <summary>Systemton nur mitlesen, wenn ein sichtbares Audio-Wallpaper läuft.</summary>
     private void UpdateAudio()
     {
-        bool needed = !_exiting && _hosts.Values.Any(h => !h.IsDisposed && !h.IsPaused && Library.Find(h.WallpaperId)?.UsesAudio == true);
+        bool needed = !_exiting && _hosts.Values.Any(h => !h.IsDisposed && !h.IsPaused && NeedsAudio(h.WallpaperId));
         if (needed && !_audio.Running) { _audio.Start(); _audioTimer.Start(); }
         else if (!needed && _audio.Running) { _audioTimer.Stop(); _audio.Stop(); }
+        bool sys = !_exiting && _hosts.Values.Any(h => !h.IsDisposed && !h.IsPaused && NeedsSystem(h.WallpaperId));
+        if (sys && !_systemTimer.Enabled) { _systemStats.ReadJson(); _systemTimer.Start(); PumpSystem(); }
+        else if (!sys && _systemTimer.Enabled) _systemTimer.Stop();
         UpdateMouse();
+    }
+
+    /// <summary>Systemton nur abgreifen, wenn das Wallpaper ihn braucht ("audio": true oder eine Spektrum-Kachel).</summary>
+    private bool NeedsAudio(string? id)
+    {
+        var w = Library.Find(id);
+        return w != null && (w.UsesAudio || w.HasTile("audioTile", Settings.GetValues(w.Id)));
+    }
+
+    /// <summary>Systemdaten nur liefern, wenn eine Systemmonitor-Kachel im Layout ist.</summary>
+    private bool NeedsSystem(string? id)
+    {
+        var w = Library.Find(id);
+        return w != null && w.HasTile("systemTile", Settings.GetValues(w.Id));
+    }
+
+    private void PumpSystem()
+    {
+        string json;
+        try { json = _systemStats.ReadJson(); } catch (Exception ex) { WebViewSetup.Log("Systemdaten: " + ex.Message); return; }
+        foreach (var h in _hosts.Values)
+            if (!h.IsDisposed && !h.IsPaused && NeedsSystem(h.WallpaperId)) h.PostJson(json);
     }
 
     /// <summary>Maus nur abfragen, wenn ein sichtbares Wallpaper sie braucht ("mouse": true im Manifest).</summary>
@@ -277,7 +305,7 @@ public sealed class TrayApp : ApplicationContext
         sb.Append("]}");
         var json = sb.ToString();
         foreach (var h in _hosts.Values)
-            if (Library.Find(h.WallpaperId)?.UsesAudio == true) h.PostJson(json);
+            if (NeedsAudio(h.WallpaperId)) h.PostJson(json);
     }
 
     /// <summary>Explorer-Neustart oder kaputte Einbettung erkennen und neu einbetten.</summary>
@@ -675,6 +703,7 @@ public sealed class TrayApp : ApplicationContext
         _gallery?.Close();
         _audioTimer.Stop();
         _mouseTimer.Stop();
+        _systemTimer.Stop();
         _updateTimer.Stop();
         _updateForm?.Close();
         _audio.Stop();
@@ -697,6 +726,7 @@ public sealed class TrayApp : ApplicationContext
             _watcher.Dispose();
             _audioTimer.Dispose();
             _mouseTimer.Dispose();
+            _systemTimer.Dispose();
             _updateTimer.Dispose();
             _audio.Dispose();
             _tray.Dispose();

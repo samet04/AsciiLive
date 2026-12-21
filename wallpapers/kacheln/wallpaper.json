@@ -1,0 +1,90 @@
+{
+  "name": "Mein Desktop",
+  "description": "Gestalte deinen eigenen Hintergrund: Uhr (digital oder analog), Datum, Kalender, Wetter, Countdown, Fortschritt, Systemmonitor, Musik-Spektrum und eigene Texte – frei angeordnet im Editor.",
+  "category": "Live & Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "editor",
+    "uhr",
+    "widgets"
+  ],
+  "entry": "index.html",
+  "editor": true,
+  "network": true,
+  "audioTile": "spectrum",
+  "systemTile": "system",
+  "properties": {
+    "layout": {
+      "type": "layout",
+      "label": "Layout",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "default": 12
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 5,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "My desktop",
+      "description": "Design your own background: clock (digital or analog), date, calendar, weather, countdown, progress, system monitor, music spectrum and your own texts – arranged freely in the editor.",
+      "labels": {
+        "layout": "Layout",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Masaüstüm",
+      "description": "Kendi arka planını tasarla: saat (dijital veya analog), tarih, takvim, hava durumu, geri sayım, ilerleme, sistem izleyici, müzik spektrumu ve kendi metinlerin; düzenleyicide serbestçe yerleştir.",
+      "labels": {
+        "layout": "Düzen",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Mi escritorio",
+      "description": "Diseña tu propio fondo: reloj (digital o analógico), fecha, calendario, tiempo, cuenta atrás, progreso, monitor del sistema, espectro musical y tus propios textos, colocados libremente en el editor.",
+      "labels": {
+        "layout": "Diseño",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Mon bureau",
+      "description": "Créez votre propre fond : horloge (numérique ou analogique), date, calendrier, météo, compte à rebours, progression, moniteur système, spectre musical et vos propres textes – disposés librement dans l'éditeur.",
+      "labels": {
+        "layout": "Disposition",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "fps": "IPS max."
+      }
+    }
+  }
+}
