@@ -42,5 +42,14 @@ for d in sorted(os.listdir(os.path.join(ROOT, "wallpapers"))):
         "network": bool(m.get("network")),
     })
 json.dump(items, open(os.path.join(OUT, "wallpapers.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+
+# Liste direkt in die Seite schreiben (spart eine Anfrage) und Video-Abschnitt nur zeigen, wenn es das Video gibt
+page = os.path.join(OUT, "index.html")
+html = open(page, encoding="utf-8").read()
+data = json.dumps(items, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+html = html.replace("<!--WALLPAPERS-->", "<script>window.WALLPAPERS=" + data + "</script>")
+if os.path.exists(os.path.join(OUT, "promo.mp4")):
+    html = html.replace('id="video" hidden', 'id="video"')
+open(page, "w", encoding="utf-8").write(html)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 print(f"{OUT}: {len(items)} Wallpaper")
