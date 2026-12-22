@@ -143,6 +143,18 @@ public sealed class GalleryForm : Form
             case "perf":
                 _app.WatchPerf(msg["on"]?.GetValue<bool>() ?? false);
                 break;
+            case "dayNight" when msg["dayNight"] is JsonObject dn:
+                _app.SetDayNight(dn);
+                break;
+            case "pomodoro":
+                _app.PomodoroAction(Str(msg, "action") ?? "toggle");
+                break;
+            case "exportLayout" when Str(msg, "json") is { } json:
+                BeginInvoke(new Action(() => _app.ExportLayout(json, Str(msg, "name") ?? "layout"))); // Dialog nicht im WebView-Callback öffnen
+                break;
+            case "community":
+                _app.OpenCommunity();
+                break;
             case "lockscreen":
                 BeginInvoke(new Action(async () => await _app.SetLockScreen(manual: true)));
                 break;

@@ -11,6 +11,11 @@
   ],
   "entry": "index.html",
   "properties": {
+    "autoPlace": {
+      "type": "bool",
+      "label": "Standort automatisch",
+      "default": false
+    },
     "city": {
       "type": "text",
       "label": "Ort",
@@ -65,6 +70,7 @@
       "name": "Live weather",
       "description": "Just like outside: rain, snow, fog, storms or sun – based on the real weather at your location (Open-Meteo) and the real time.",
       "labels": {
+        "autoPlace": "Detect location automatically",
         "city": "Location",
         "showInfo": "Show location, temperature & weather",
         "demo": "Time-lapse (1 day = 2 minutes)",
@@ -78,6 +84,7 @@
       "name": "Canlı hava durumu",
       "description": "Dışarısı nasılsa masaüstü de öyle: yağmur, kar, sis, fırtına ya da güneş – konumunuzdaki gerçek havaya (Open-Meteo) ve saate göre.",
       "labels": {
+        "autoPlace": "Konumu otomatik bul",
         "city": "Konum",
         "showInfo": "Konum, sıcaklık ve havayı göster",
         "demo": "Hızlandırılmış (1 gün = 2 dakika)",
@@ -91,6 +98,7 @@
       "name": "Tiempo en vivo",
       "description": "Como fuera, así en tu escritorio: lluvia, nieve, niebla, tormenta o sol según el tiempo real de tu ciudad (Open-Meteo).",
       "labels": {
+        "autoPlace": "Ubicación automática",
         "city": "Ubicación",
         "showInfo": "Mostrar lugar, temperatura y tiempo",
         "demo": "Cámara rápida (1 día = 2 minutos)",
@@ -104,6 +112,7 @@
       "name": "Météo en direct",
       "description": "Comme dehors, sur ton bureau : pluie, neige, brouillard, orage ou soleil selon la météo réelle de ta ville (Open-Meteo).",
       "labels": {
+        "autoPlace": "Position automatique",
         "city": "Lieu",
         "showInfo": "Afficher lieu, température et météo",
         "demo": "Accéléré (1 jour = 2 minutes)",

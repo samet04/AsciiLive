@@ -1,0 +1,85 @@
+{
+  "format": "asciilive-layout",
+  "version": 1,
+  "name": "World traveller",
+  "author": "AsciiLive",
+  "description": {
+    "en": "Five cities in a row, a large clock and the weather below a starry sky.",
+    "de": "Fünf Städte in einer Reihe, eine große Uhr und das Wetter unter einem Sternenhimmel."
+  },
+  "app": "1.4.0",
+  "settings": {
+    "fontSize": 22,
+    "glow": 0.45
+  },
+  "layout": {
+    "v": 1,
+    "bg": {
+      "style": "sterne",
+      "color1": "#050814",
+      "color2": "#8fa8ff",
+      "dim": 0.7,
+      "charset": "ascii"
+    },
+    "tiles": [
+      {
+        "id": "t1",
+        "type": "clock",
+        "x": 0.5,
+        "y": 0.3,
+        "frame": "none",
+        "mode": "digital",
+        "font": "modern",
+        "face": "classic",
+        "h24": true,
+        "seconds": false,
+        "blink": true,
+        "size": 2.4,
+        "color": "#eef2ff",
+        "accent": "#7ec8ff"
+      },
+      {
+        "id": "t2",
+        "type": "date",
+        "x": 0.5,
+        "y": 0.5,
+        "frame": "none",
+        "format": "long",
+        "style": "spaced",
+        "size": 1,
+        "color": "#9fb0e0",
+        "align": "center"
+      },
+      {
+        "id": "t3",
+        "type": "worldclock",
+        "x": 0.5,
+        "y": 0.66,
+        "frame": "none",
+        "city1": "America/Los_Angeles",
+        "city2": "America/New_York",
+        "city3": "Europe/London",
+        "city4": "Asia/Tokyo",
+        "city5": "Australia/Sydney",
+        "h24": true,
+        "layout": "row",
+        "size": 1.2,
+        "color": "#c8d4ff",
+        "accent": "#e9be43"
+      },
+      {
+        "id": "t4",
+        "type": "weather",
+        "x": 0.5,
+        "y": 0.86,
+        "frame": "none",
+        "unit": "c",
+        "forecast": true,
+        "icon": true,
+        "size": 1,
+        "color": "#eef2ff",
+        "accent": "#7ec8ff"
+      }
+    ]
+  }
+}

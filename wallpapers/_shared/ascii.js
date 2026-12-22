@@ -52,6 +52,7 @@
   window.addEventListener("message", (e) => {
     const d = e.data;
     if (d && d.asciilive === "pause") AW.setPaused(!!d.paused);
+    if (d && d.asciilive === "theme") AW.setTheme(d.theme);
   });
 
   // ---------------------------------------------------------------- Maus
@@ -166,6 +167,41 @@
     return rgbToHex(AW.lerp(r, tgt, a), AW.lerp(g, tgt, a), AW.lerp(b, tgt, a));
   };
 
+  // ---------------------------------------------------------------- Farbthemen
+  // Ein Thema färbt jedes Wallpaper um: Helligkeit → Verlauf aus der Themenfarbe. Kommt als ?theme= von der
+  // App (Name oder #rrggbb, z. B. die Windows-Akzentfarbe) oder per Nachricht von der Galerie.
+  AW.themes = { amber: "#ffb020", green: "#37ff6b", ice: "#6cc8ff", rose: "#ff6fa8", violet: "#a988ff", mono: "#dcdce2" };
+  let themeLut = null; // 256 Farben, Index = Helligkeit; null = Originalfarben
+  AW.theme = "";
+  function buildTheme(v) {
+    v = String(v || "").toLowerCase();
+    const hex = AW.themes[v] || (/^#[0-9a-f]{6}$/.test(v) ? v : "");
+    AW.theme = hex ? v : "";
+    if (!hex) { themeLut = null; return; }
+    // sehr dunkle Farben (Akzentfarbe) anheben, sonst wäre alles schwarz
+    let c = hexToRgb(hex);
+    const m = Math.max(c[0], c[1], c[2]);
+    if (m < 170) c = c.map((x) => (m ? x * 170 / m : 170));
+    themeLut = [];
+    for (let i = 0; i < 256; i++) {
+      const k = i / 255;
+      if (k < 0.62) { const f = Math.pow(k / 0.62, 0.95); themeLut.push([c[0] * f, c[1] * f, c[2] * f]); }
+      else { const f = (k - 0.62) / 0.38 * 0.72; themeLut.push(c.map((x) => x + (255 - x) * f)); }
+      themeLut[i] = themeLut[i].map(Math.round);
+    }
+  }
+  // Mischung aus Leuchtdichte und Maximum: so bleiben auch kräftige Blau- und Rottöne sichtbar
+  const lumOf = (r, g, b) => (0.5 * (0.299 * r + 0.587 * g + 0.114 * b) + 0.5 * Math.max(r, g, b)) | 0;
+  const themed = (rgb) => (themeLut ? themeLut[lumOf(rgb[0], rgb[1], rgb[2])] : rgb);
+  AW.setTheme = (v) => { buildTheme(v); if (AW._retheme) AW._retheme(); };
+  buildTheme(query.get("theme"));
+
+  /** Standort von der App (?loc=Breite,Länge), falls der Nutzer die automatische Erkennung eingeschaltet hat. */
+  AW.location = (function () {
+    const m = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(query.get("loc") || "");
+    return m ? { lat: +m[1], lon: +m[2] } : null;
+  })();
+
   // ---------------------------------------------------------------- Props
   async function loadProps(extraDefaults) {
     const props = Object.assign({ fontSize: 14, fps: 30, speed: 1, glow: 0.35, background: "#000000" }, extraDefaults || {});
@@ -226,8 +262,10 @@
       props.fps = Math.min(props.fps, 12);
     }
 
-    document.documentElement.style.cssText = "margin:0;height:100%;overflow:hidden;background:" + props.background;
-    document.body.style.cssText = "margin:0;height:100%;overflow:hidden;background:" + props.background;
+    const bgHex = props.background || "#000000";
+    let bgRGB = themed(hexToRgb(bgHex)), bgCss = rgbToHex(...bgRGB);
+    const paintPage = () => { for (const el of [document.documentElement, document.body]) el.style.cssText = "margin:0;height:100%;overflow:hidden;background:" + bgCss; };
+    paintPage();
 
     let main = document.createElement("canvas");
     const glowCanvas = document.createElement("canvas");
@@ -244,13 +282,14 @@
     const fontStack = '"Cascadia Mono", "Cascadia Code", Consolas, "DejaVu Sans Mono", "Courier New", monospace';
 
     // Farbregister: Wallpaper holen sich einen Index pro Farbe.
-    const colors = [];
+    const colors = [];    // angezeigte Farbe (nach Farbthema)
     const colorRGB = [];
+    const colorSrc = [];  // Originalfarbe des Wallpapers
     const colorIndex = new Map();
     function color(hex) {
       hex = hex.toLowerCase();
       let i = colorIndex.get(hex);
-      if (i === undefined) { i = colors.length; colors.push(hex); colorRGB.push(hexToRgb(hex)); colorIndex.set(hex, i); }
+      if (i === undefined) { i = colors.length; const src = hexToRgb(hex), c = themed(src); colorSrc.push(src); colorRGB.push(c); colors.push(themeLut ? rgbToHex(c[0], c[1], c[2]) : hex); colorIndex.set(hex, i); }
       return i;
     }
 
@@ -287,7 +326,6 @@
     let dpr = 1, W = 0, H = 0, font = "";
     // Echtfarben-Modus (z. B. für Fotos): jede Zelle hat eine eigene RGB-Farbe in s.rgba.
     const RGB = def.colorMode === "rgb";
-    const bgRGB = hexToRgb(props.background || "#000000");
     let glowImg = null;
 
     // ================================================================ WebGL-Renderer
@@ -488,7 +526,10 @@
           const slot = c === lastCode ? lastSlot : (lastCode = c, lastSlot = glSlot(c));
           cb[o] = slot & 255; cb[o + 1] = slot >> 8; cb[o + 2] = a >= 1 ? 255 : (a * 255) | 0;
           let r, g, b;
-          if (RGB) { r = rgba[o]; g = rgba[o + 1]; b = rgba[o + 2]; }
+          if (RGB) {
+            r = rgba[o]; g = rgba[o + 1]; b = rgba[o + 2];
+            if (themeLut) { const q = themeLut[lumOf(r, g, b)]; r = q[0]; g = q[1]; b = q[2]; }
+          }
           else { const rgb = colorRGB[fg[i]]; r = rgb[0]; g = rgb[1]; b = rgb[2]; }
           kb[o] = r; kb[o + 1] = g; kb[o + 2] = b;
           if (doGlow) { const k = a * 0.6; gd[o] = r * k; gd[o + 1] = g * k; gd[o + 2] = b * k; }
@@ -501,7 +542,7 @@
       } else {
         const ctx = ctx2d, cw = s.cw, ch = s.ch;
         ctx.globalAlpha = 1;
-        ctx.fillStyle = props.background;
+        ctx.fillStyle = bgCss;
         ctx.fillRect(0, 0, W, H);
         const perRow = atlas.perRow, img = atlas.canvas;
         let lastA = -1;
@@ -519,13 +560,18 @@
             ctx.drawImage(img, (slot % perRow) * cw, ((slot / perRow) | 0) * ch, cw, ch, x * cw, py, cw, ch);
             if (doGlow) {
               const k = a * 0.6;
-              if (RGB) { gd[o] = s.rgba[o] * k; gd[o + 1] = s.rgba[o + 1] * k; gd[o + 2] = s.rgba[o + 2] * k; }
+              if (RGB) { const q = themeLut ? themeLut[lumOf(s.rgba[o], s.rgba[o + 1], s.rgba[o + 2])] : null; gd[o] = (q ? q[0] : s.rgba[o]) * k; gd[o + 1] = (q ? q[1] : s.rgba[o + 1]) * k; gd[o + 2] = (q ? q[2] : s.rgba[o + 2]) * k; }
               else { const rgb = colorRGB[fg[i]]; gd[o] = rgb[0] * k; gd[o + 1] = rgb[1] * k; gd[o + 2] = rgb[2] * k; }
             }
           }
         }
         if (RGB) {
-          cctx.putImageData(colorImg, 0, 0);
+          let img2 = colorImg;
+          if (themeLut) { // Kopie einfärben, das Wallpaper arbeitet mit den Originalfarben weiter
+            img2 = cctx.createImageData(cols, rows);
+            for (let o = 0; o < img2.data.length; o += 4) { const q = themeLut[lumOf(colorImg.data[o], colorImg.data[o + 1], colorImg.data[o + 2])]; img2.data[o] = q[0]; img2.data[o + 1] = q[1]; img2.data[o + 2] = q[2]; img2.data[o + 3] = colorImg.data[o + 3]; }
+          }
+          cctx.putImageData(img2, 0, 0);
           ctx.globalAlpha = 1;
           ctx.globalCompositeOperation = "multiply";
           ctx.imageSmoothingEnabled = false;
@@ -542,6 +588,16 @@
         glowCanvas.style.display = "none";
       }
     }
+
+    /** Farbthema im laufenden Betrieb wechseln */
+    AW._retheme = () => {
+      for (let i = 0; i < colorSrc.length; i++) { colorRGB[i] = themed(colorSrc[i]); colors[i] = rgbToHex(...colorRGB[i]); }
+      bgRGB = themed(hexToRgb(bgHex)); bgCss = rgbToHex(...bgRGB);
+      paintPage();
+      if (gl) gl.uniform3f(G.u.uBg, bgRGB[0] / 255, bgRGB[1] / 255, bgRGB[2] / 255);
+      else if (atlas) atlas.reset();
+      if (s.chars) render();
+    };
 
     layout();
     let resizeTimer = 0;

@@ -11,13 +11,14 @@ and you can extend everything yourself.
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-2ea043?logo=windows&logoColor=white)](#quick-start)
 [![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/8.0)
 <br>
-[![Wallpapers](https://img.shields.io/badge/Wallpapers-52-1f6feb)](#wallpapers)
+[![Wallpapers](https://img.shields.io/badge/Wallpapers-59-1f6feb)](#wallpapers)
 [![Renderer](https://img.shields.io/badge/Renderer-WebGL%20%2B%20WebView2-0e7490?logo=webgl&logoColor=white)](#performance)
 [![Languages](https://img.shields.io/badge/Languages-DE%20%7C%20EN%20%7C%20TR%20%7C%20ES%20%7C%20FR-1f6feb)](#translations)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
 
 **[Download](https://github.com/samet04/AsciiLive/releases/latest)** ·
 **[Website & live demo](https://samet04.github.io/AsciiLive/)** ·
+[Community](https://samet04.github.io/AsciiLive/community/) ·
 [Features](#features) ·
 [Quick start](#quick-start) ·
 [Build](#building-from-source) ·
@@ -34,7 +35,9 @@ and you can extend everything yourself.
 - [Features](#features)
 - [Quick start](#quick-start)
 - [My desktop – the tile editor](#my-desktop--the-tile-editor)
+- [Color themes](#color-themes)
 - [Playlist](#playlist)
+- [Day and night](#day-and-night)
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Lock screen](#lock-screen)
 - [Mouse interaction](#mouse-interaction)
@@ -52,24 +55,28 @@ and you can extend everything yourself.
 
 ## Wallpapers
 
-![51 wallpapers](docs/wallpapers.jpg)
+![59 wallpapers](docs/wallpapers.jpg)
 
-52 built-in ASCII live wallpapers in eight categories:
+59 built-in ASCII live wallpapers in nine categories:
 
 | Category | Wallpapers |
 |---|---|
-| **Landscapes** | Northern lights · Mountain lake at sunrise · Desert at night · Lighthouse on the coast · Rice terraces in the rain · Volcano at night · Jungle waterfall · Ocean at night · Caravan at sunset · Pirate ship in a storm |
-| **Cozy** | Rainy window · Cabin in a snowstorm · Campfire under the stars · Candle · Fireplace · Aquarium |
+| **Landscapes** | Northern lights · Mountain lake at sunrise · Desert at night · Lighthouse on the coast · Rice terraces in the rain · Volcano at night · Jungle waterfall · Ocean at night · Caravan at sunset · Pirate ship in a storm · Dragon over the mountains |
+| **Cozy** | Rainy window · Cabin in a snowstorm · Campfire under the stars · Candle · Fireplace · Aquarium · Rainy café · Rainy day in the mountains |
 | **Japan** | Cherry blossom & Fuji · Torii in the water · Bamboo forest in the wind · Koi pond · Neon alley in the rain |
-| **City & sci-fi** | Rainy night · Cyberpunk skyline · Night train · Ringed planet · Black hole · Synthwave · Space station |
+| **City & sci-fi** | Rainy night · Cyberpunk skyline · Night train · Ringed planet · Black hole · Synthwave · Space station · Subway ride · Rocket launch |
 | **Nature** | Firefly meadow · Underwater · Misty autumn forest · Thunderstorm over the prairie · Constellations |
+| **Festive** | Christmas village · New Year's Eve (counts down to midnight, then fireworks) |
 | **Live & interactive** | My desktop (build your own with the editor) · Time-of-day landscape · Live weather · Seasons tree · Music visualizer · Clock |
 | **Mouse-interactive** | Pond at night · Firefly swarm · Magnetic field · Cave with a flashlight · Fireworks · Cat · Gravity |
 | **Animations** | Digital rain · Hyperspace · Torus · Game of Life · Plasma · Your text |
 
 ## Features
 
-- **Tile editor** – build your own wallpaper from a clock, date, calendar, weather, countdown, system monitor and more – in pure ASCII or with Unicode blocks
+- **Tile editor** – build your own wallpaper from a clock, calendar, weather, world clock, notes, pomodoro timer, now playing, system monitor and more – in pure ASCII or with Unicode blocks
+- **Share layouts** – save your desktop as a small `.asciilive` file, import others, browse the [community gallery](https://samet04.github.io/AsciiLive/community/)
+- **Color themes** – recolor every wallpaper with one click: amber, matrix green, your Windows accent color or any color you like
+- **Day and night** – one wallpaper by day, another by night, at fixed times or at sunrise and sunset
 - **Playlist** – changes the wallpaper automatically (every few minutes, hourly, daily or at every start), in order or shuffled, optionally a different one per monitor
 - **Global keyboard shortcuts** – next / previous wallpaper, pause, open the gallery, set the lock screen; freely assignable
 - **Lock screen** – a still image of the current wallpaper as your Windows lock screen, on demand or automatically
@@ -109,16 +116,26 @@ The app keeps running in the system tray. Left-click the icon to open the galler
 | **Clock** | digital (blocks, 7-segment, modern, bold, monospace, serif) or analog (classic, minimal, all numbers) · 12/24 h · seconds · blinking colon |
 | **Date** | five formats · normal, spaced, uppercase or large |
 | **Calendar** | month view with today marked · week starts Monday or Sunday |
-| **Weather** | any location via [Open-Meteo](https://open-meteo.com) · °C/°F · icon · 3-day forecast |
+| **Weather** | your location automatically or any place via [Open-Meteo](https://open-meteo.com) · °C/°F · icon · 3-day forecast |
 | **Countdown** | to any date and time · days or days:h:m:s |
 | **Progress** | day, week, month and year as bars |
 | **System monitor** | CPU, memory, system drive and battery |
 | **Music spectrum** | reacts to system audio · bars, line or dots |
+| **World clock** | up to five cities · list or row · 12/24 h |
+| **Notes & to-do** | title and lines, `[ ]` open and `[x]` done · hide finished ones |
+| **Pomodoro timer** | focus and break lengths, rounds · start and pause with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd> or in the tray menu |
+| **Now playing** | title, artist, progress and the cover as ASCII from Spotify, browsers and other players |
 | **Text** | your own text, several lines, small or large |
 
 Every tile also has a size, colors and an optional frame (panel, line, rounded, double, ASCII). Backgrounds: starry sky, gradient, dot grid, rain, waves, digital rain or empty.
 
-**Character set:** by default everything is drawn with plain ASCII characters (`# + . - = | o`). Switch the background option *Character set* to **Unicode** for solid blocks (`█ ░`), box-drawing frames (`┌─┐ ╭─╮ ╔═╗`), dots, the degree sign and katakana in the digital rain. Dates and weather words use the letters of your language either way. The preview in the editor is true to scale for the selected monitor. System data and audio are only collected while a system monitor or spectrum tile is actually on the desktop.
+**Character set:** by default everything is drawn with plain ASCII characters (`# + . - = | o`). Switch the background option *Character set* to **Unicode** for solid blocks (`█ ░`), box-drawing frames (`┌─┐ ╭─╮ ╔═╗`), dots, the degree sign and katakana in the digital rain. Dates and weather words use the letters of your language either way. The preview in the editor is true to scale for the selected monitor. System data, audio and song titles are only read while a matching tile is actually on the desktop.
+
+**Sharing:** **Export** saves the layout as an `.asciilive` file, **Import** (or dropping a file onto the editor) opens one. Notes and your weather location are not written to the file. Ready-made layouts are in the [community gallery](https://samet04.github.io/AsciiLive/community/) – [submit yours](https://github.com/samet04/AsciiLive/issues/new?template=layout.yml).
+
+## Color themes
+
+The **Colors** button at the top of the gallery recolors all wallpapers at once: Original, Windows accent (follows your accent color), Amber, Matrix green, Ice blue, Rosé, Violet, Black and white or a color of your own. Brightness and contrast of each scene stay the same, and "Original" brings the real colors back at any time.
 
 ## Playlist
 
@@ -133,6 +150,10 @@ Select a wallpaper and click **"Add to playlist"** below the apply button. The *
 
 Choosing a wallpaper by hand keeps it for a full interval before the playlist continues. The playlist doesn't switch while AsciiLive is paused. "Previous" / "Next" in the playlist view and the keyboard shortcuts step through it by hand.
 
+## Day and night
+
+**Settings → Day & night** switches between two wallpapers automatically, either at two fixed times or at **sunrise and sunset**. For the latter, AsciiLive asks Windows for your approximate location; it stays on your PC. Day and night replaces the playlist while it is on.
+
 ## Keyboard shortcuts
 
 Work anywhere in Windows, even when the gallery is closed:
@@ -143,6 +164,7 @@ Work anywhere in Windows, even when the gallery is closed:
 | Previous wallpaper | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>←</kbd> |
 | Pause / resume | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd> |
 | Open gallery | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>G</kbd> |
+| Start / pause pomodoro | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd> |
 | Set lock screen | – (assign one in the settings) |
 
 "Next" / "previous" step through the playlist when it has at least two entries, otherwise through the whole library. In **Settings → Keyboard shortcuts**, click a shortcut and press a new combination (with Ctrl, Alt, Shift or Win). If another program already uses a combination, it is marked as *in use*.
@@ -165,7 +187,7 @@ Clicks still reach the desktop icons normally. Without a mouse, the interactive 
 | Wallpaper | Data source | Notes |
 |---|---|---|
 | Time-of-day landscape | PC clock | Sunrise/sunset from date + latitude/longitude (adjustable), real moon phase. "Time-lapse" shows a whole day in 2 minutes. |
-| Live weather | [Open-Meteo](https://open-meteo.com) (free, no account or key) | Enter your location in the settings. Updates every 15 minutes; only the place name or coordinates are sent. Needs internet. |
+| Live weather | [Open-Meteo](https://open-meteo.com) (free, no account or key) | Enter your location in the settings or switch on *Detect location automatically* (uses the Windows location service, rounded to about 10 km). Updates every 15 minutes; only the place name or coordinates are sent. Needs internet. |
 | Seasons tree | PC date | Smooth transitions through the year; the season can also be fixed. |
 | Music visualizer | System audio via WASAPI loopback ([NAudio](https://github.com/naudio/NAudio)) | **Only what plays through your speakers is read** – no microphone. Capture only runs while the wallpaper is visible, and nothing is stored. |
 | Clock | PC clock | Large time with date in the app language, 12/24-hour format. |
@@ -177,7 +199,9 @@ AsciiLive checks for a new version at startup and every 6 hours, with a single r
 <details>
 <summary>Publishing a new version</summary>
 
-Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.3.0`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies download the installer, portable copies the ZIP.
+Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.4.0`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies download the installer, portable copies the ZIP.
+
+**winget:** after publishing, `python tools/make_winget.py 1.4.0 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
 
 </details>
 
@@ -225,8 +249,8 @@ dotnet publish src/AsciiLive/AsciiLive.csproj -c Release -r win-x64 --self-conta
 
 ```powershell
 dotnet build installer/Setup/AsciiLiveSetup.csproj -c Release -o dist/setup-stub
-pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.3.0 -Out dist/AsciiLive-Setup-win-x64.exe
-# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.3.0 dist/AsciiLive-Setup-win-x64.exe
+pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.4.0 -Out dist/AsciiLive-Setup-win-x64.exe
+# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.4.0 dist/AsciiLive-Setup-win-x64.exe
 ```
 
 It installs into `%LOCALAPPDATA%\Programs\AsciiLive` (no admin rights), adds a Start menu entry, optionally a desktop shortcut and autostart, registers itself under *Settings → Apps* and asks a running AsciiLive to close before updating. `/S` installs or uninstalls silently. `--preview <folder>` renders all pages as PNG files (also works with Mono on Linux).
@@ -253,7 +277,7 @@ AsciiLive/
 │  ├─ Desktop/               embedding behind the icons, pause detection, mouse tracking, Win32 calls
 │  ├─ Host/                  wallpaper window per monitor, shared WebView2 environment, crash recovery
 │  ├─ Gallery/               gallery window (bridge between the HTML UI and the app)
-│  ├─ Features/              keyboard shortcuts, usage measurement, lock screen
+│  ├─ Features/              keyboard shortcuts, usage, lock screen, day/night, location, now playing, pomodoro
 │  ├─ Updates/               update check and update window
 │  ├─ Wallpapers/            library (folders with wallpaper.json) and photo import
 │  └─ Settings/              settings.json, autostart, app texts (Loc.cs)
@@ -267,7 +291,8 @@ AsciiLive/
 │  └─ kirschbluete/, teich/, matrix/, …   built-in scenes and animations
 ├─ installer/Setup/         own installer and uninstaller (.NET Framework 4.8, hand-drawn UI)
 ├─ site/                     project website (GitHub Pages, runs the real wallpapers in the browser)
-├─ tools/                    dev server, translation scripts, installer and website builds
+├─ community/                shared layouts and wallpapers for the website
+├─ tools/                    dev server, translation scripts, installer, website and winget builds
 └─ docs/                     documentation and images
 ```
 
@@ -320,12 +345,14 @@ To add a language: add a column in all three files, run both scripts and add the
 - [x] Own installer
 - [x] Global keyboard shortcuts
 - [x] Lock screen from the current wallpaper
-- [ ] Automatic location detection for live weather
-- [ ] Share wallpapers and tile layouts as a file
+- [x] Automatic location detection for live weather
+- [x] Share tile layouts as a file, community gallery
+- [x] Color themes, day and night switching
+- [ ] `winget install`
 
 ## Contributing
 
-Ideas, bug reports and new wallpapers are welcome – open an [issue](https://github.com/samet04/AsciiLive/issues) or a pull request. A new wallpaper is just a folder with `index.html`, `main.js` and `wallpaper.json`; [docs/CUSTOM-WALLPAPERS.md](docs/CUSTOM-WALLPAPERS.md) explains the engine.
+Ideas, bug reports, layouts and new wallpapers are welcome – open an [issue](https://github.com/samet04/AsciiLive/issues) or a pull request. A new wallpaper is just a folder with `index.html`, `main.js` and `wallpaper.json`; [docs/CUSTOM-WALLPAPERS.md](docs/CUSTOM-WALLPAPERS.md) explains the engine.
 
 If you like AsciiLive, a star on GitHub helps others find it.
 

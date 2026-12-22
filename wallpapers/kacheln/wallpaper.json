@@ -1,9 +1,9 @@
 {
   "name": "Mein Desktop",
-  "description": "Gestalte deinen eigenen Hintergrund: Uhr (digital oder analog), Datum, Kalender, Wetter, Countdown, Fortschritt, Systemmonitor, Musik-Spektrum und eigene Texte – frei angeordnet im Editor.",
+  "description": "Gestalte deinen eigenen Hintergrund: Uhr, Datum, Kalender, Wetter, Notizen, Pomodoro-Timer, Weltuhr, laufende Musik, Countdown, Systemmonitor, Spektrum und eigene Texte – frei angeordnet im Editor.",
   "category": "Live & Interaktiv",
   "author": "AsciiLive",
-  "version": "1.0.0",
+  "version": "1.4.0",
   "tags": [
     "editor",
     "uhr",
@@ -14,6 +14,8 @@
   "network": true,
   "audioTile": "spectrum",
   "systemTile": "system",
+  "mediaTile": "nowplaying",
+  "pomodoroTile": "pomodoro",
   "properties": {
     "layout": {
       "type": "layout",
@@ -48,7 +50,7 @@
   "i18n": {
     "en": {
       "name": "My desktop",
-      "description": "Design your own background: clock (digital or analog), date, calendar, weather, countdown, progress, system monitor, music spectrum and your own texts – arranged freely in the editor.",
+      "description": "Design your own background: clock, date, calendar, weather, world clock, notes, pomodoro timer, now playing, countdown, system monitor, music spectrum and your own texts – arranged freely in the editor.",
       "labels": {
         "layout": "Layout",
         "fontSize": "Character size (px)",
@@ -58,7 +60,7 @@
     },
     "tr": {
       "name": "Masaüstüm",
-      "description": "Kendi arka planını tasarla: saat (dijital veya analog), tarih, takvim, hava durumu, geri sayım, ilerleme, sistem izleyici, müzik spektrumu ve kendi metinlerin; düzenleyicide serbestçe yerleştir.",
+      "description": "Kendi arka planını tasarla: saat, tarih, takvim, hava durumu, dünya saati, notlar, pomodoro, çalan müzik, geri sayım, sistem izleyici, müzik spektrumu ve kendi metinlerin; düzenleyicide serbestçe yerleştir.",
       "labels": {
         "layout": "Düzen",
         "fontSize": "Karakter boyutu (px)",
@@ -68,7 +70,7 @@
     },
     "es": {
       "name": "Mi escritorio",
-      "description": "Diseña tu propio fondo: reloj (digital o analógico), fecha, calendario, tiempo, cuenta atrás, progreso, monitor del sistema, espectro musical y tus propios textos, colocados libremente en el editor.",
+      "description": "Diseña tu propio fondo: reloj, fecha, calendario, tiempo, reloj mundial, notas, pomodoro, música en reproducción, cuenta atrás, monitor del sistema, espectro musical y tus propios textos, colocados libremente en el editor.",
       "labels": {
         "layout": "Diseño",
         "fontSize": "Tamaño de carácter (px)",
@@ -78,7 +80,7 @@
     },
     "fr": {
       "name": "Mon bureau",
-      "description": "Créez votre propre fond : horloge (numérique ou analogique), date, calendrier, météo, compte à rebours, progression, moniteur système, spectre musical et vos propres textes – disposés librement dans l'éditeur.",
+      "description": "Créez votre propre fond : horloge, date, calendrier, météo, horloge mondiale, notes, minuteur pomodoro, lecture en cours, compte à rebours, moniteur système, spectre musical et vos propres textes – disposés librement dans l'éditeur.",
       "labels": {
         "layout": "Disposition",
         "fontSize": "Taille des caractères (px)",

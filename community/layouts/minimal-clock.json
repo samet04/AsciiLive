@@ -1,0 +1,55 @@
+{
+  "format": "asciilive-layout",
+  "version": 1,
+  "name": "Minimal",
+  "author": "AsciiLive",
+  "description": {
+    "en": "Just the time and the date, small, on a calm gradient.",
+    "de": "Nur Uhrzeit und Datum, klein, auf einem ruhigen Verlauf."
+  },
+  "app": "1.4.0",
+  "settings": {
+    "fontSize": 22,
+    "glow": 0.3
+  },
+  "layout": {
+    "v": 1,
+    "bg": {
+      "style": "verlauf",
+      "color1": "#0b0d10",
+      "color2": "#24303a",
+      "dim": 0.5,
+      "charset": "ascii"
+    },
+    "tiles": [
+      {
+        "id": "t1",
+        "type": "clock",
+        "x": 0.5,
+        "y": 0.46,
+        "frame": "none",
+        "mode": "digital",
+        "font": "serif",
+        "face": "classic",
+        "h24": true,
+        "seconds": false,
+        "blink": true,
+        "size": 1.5,
+        "color": "#dfe6ea",
+        "accent": "#dfe6ea"
+      },
+      {
+        "id": "t2",
+        "type": "date",
+        "x": 0.5,
+        "y": 0.6,
+        "frame": "none",
+        "format": "long",
+        "style": "spaced",
+        "size": 1,
+        "color": "#7f8c96",
+        "align": "center"
+      }
+    ]
+  }
+}

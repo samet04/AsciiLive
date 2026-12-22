@@ -1,0 +1,99 @@
+{
+  "name": "U-Bahn-Fahrt",
+  "description": "Blick aus der Fahrerkabine: Tunnelringe, Lampen und Schienen rauschen vorbei, zwischendurch hält der Zug an hellen Stationen.",
+  "category": "Stadt & Sci-Fi",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "u-bahn",
+    "zug",
+    "stadt",
+    "tunnel"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "stops": {
+      "type": "bool",
+      "label": "An Stationen halten",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 11
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Subway ride",
+      "description": "The view from the driver's cab: tunnel rings, lamps and rails rush past, and the train stops at bright stations along the way.",
+      "labels": {
+        "stops": "Stop at stations",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Metro yolculuğu",
+      "description": "Makinist kabininden manzara: tünel halkaları, lambalar ve raylar akıp gider, tren ara sıra aydınlık istasyonlarda durur.",
+      "labels": {
+        "stops": "İstasyonlarda dur",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Viaje en metro",
+      "description": "La vista desde la cabina: anillos del túnel, lámparas y raíles pasan volando, y el tren para en estaciones luminosas.",
+      "labels": {
+        "stops": "Parar en las estaciones",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Trajet en métro",
+      "description": "La vue depuis la cabine : anneaux du tunnel, lampes et rails défilent, et le train s'arrête à des stations lumineuses.",
+      "labels": {
+        "stops": "S'arrêter aux stations",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

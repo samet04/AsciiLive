@@ -4,24 +4,36 @@ Projektseite für GitHub Pages bauen: site/ + alle Wallpaper (laufen direkt im B
 
   python tools/build_site.py [Ausgabeordner]
 
-Erzeugt außerdem _site/wallpapers.json (Name, Kategorie, Beschreibung auf Englisch und Deutsch).
+Ergebnis: /  (Englisch), /de/  (Deutsch), /community/ und /de/community/, sitemap.xml, wallpapers.json.
+Die Texte stehen in tools/site_texts.py und werden fest in die Seiten geschrieben, damit Suchmaschinen sie finden.
+Community-Beiträge kommen aus community/layouts/*.json und community/wallpapers/*/.
 """
-import json, os, shutil, sys
+import datetime, html, json, os, re, shutil, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from site_texts import CATS, ED_TILES, FAQ, FEATURES, STATS, T  # noqa: E402
+
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "_site"))
+BASE = "https://samet04.github.io/AsciiLive/"
+REPO = "https://github.com/samet04/AsciiLive"
+WINGET = ""  # erst eintragen, wenn das Paket angenommen ist: "winget install samet04.AsciiLive"
+LANGS = {"en": 0, "de": 1}
+esc = lambda s: html.escape(str(s), quote=True)
+js = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
+read = lambda *p: open(os.path.join(ROOT, *p), encoding="utf-8").read()
 
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
-shutil.copytree(os.path.join(ROOT, "site"), OUT)
-shutil.copytree(os.path.join(ROOT, "wallpapers"), os.path.join(OUT, "wallpapers"),
-                ignore=shutil.ignore_patterns("_vorlage", "__pycache__"))
+shutil.copytree(os.path.join(ROOT, "site"), OUT, ignore=shutil.ignore_patterns("index.html", "community.html", "sitemap.xml"))
+shutil.copytree(os.path.join(ROOT, "wallpapers"), os.path.join(OUT, "wallpapers"), ignore=shutil.ignore_patterns("_vorlage", "__pycache__"))
 os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
 for f in ("title.jpg", "gallery.jpg", "wallpapers.jpg"):
     src = os.path.join(ROOT, "docs", f)
     if os.path.exists(src):
         shutil.copy(src, os.path.join(OUT, "img", f))
 
+# ---------------------------------------------------------------- Wallpaper
 items = []
 for d in sorted(os.listdir(os.path.join(ROOT, "wallpapers"))):
     p = os.path.join(ROOT, "wallpapers", d, "wallpaper.json")
@@ -32,24 +44,139 @@ for d in sorted(os.listdir(os.path.join(ROOT, "wallpapers"))):
         continue
     en = (m.get("i18n") or {}).get("en") or {}
     items.append({
-        "id": d,
-        "category": m.get("category", "Eigene"),
+        "id": d, "category": m.get("category", "Eigene"),
         "name": {"de": m.get("name", d), "en": en.get("name") or m.get("name", d)},
         "desc": {"de": m.get("description", ""), "en": en.get("description") or m.get("description", "")},
-        "mouse": bool(m.get("mouse")),
-        "audio": bool(m.get("audio")),
-        "editor": bool(m.get("editor")),
-        "network": bool(m.get("network")),
+        "mouse": bool(m.get("mouse")), "audio": bool(m.get("audio")), "editor": bool(m.get("editor")), "network": bool(m.get("network")),
     })
 json.dump(items, open(os.path.join(OUT, "wallpapers.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+N = str(len(items))
 
-# Liste direkt in die Seite schreiben (spart eine Anfrage) und Video-Abschnitt nur zeigen, wenn es das Video gibt
-page = os.path.join(OUT, "index.html")
-html = open(page, encoding="utf-8").read()
-data = json.dumps(items, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-html = html.replace("<!--WALLPAPERS-->", "<script>window.WALLPAPERS=" + data + "</script>")
+# ---------------------------------------------------------------- Community
+SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,50}$")
+layouts = []
+os.makedirs(os.path.join(OUT, "community", "layouts"), exist_ok=True)
+for f in sorted(os.listdir(os.path.join(ROOT, "community", "layouts"))):
+    slug, ext = os.path.splitext(f)
+    if ext != ".json":
+        continue
+    if not SLUG.match(slug):
+        sys.exit(f"community/layouts/{f}: Name nur aus a-z, 0-9 und -")
+    o = json.load(open(os.path.join(ROOT, "community", "layouts", f), encoding="utf-8"))
+    if o.get("format") != "asciilive-layout" or not isinstance(o.get("layout", {}).get("tiles"), list):
+        sys.exit(f"community/layouts/{f}: kein gültiges Layout")
+    desc = o.get("description") or ""
+    desc = desc if isinstance(desc, dict) else {"en": str(desc)}
+    s = o.get("settings") or {}
+    p = {"layout": json.dumps(o["layout"], ensure_ascii=False, separators=(",", ":"))}
+    p.update({k: s[k] for k in ("fontSize", "glow") if isinstance(s.get(k), (int, float))})
+    json.dump(o, open(os.path.join(OUT, "community", "layouts", slug + ".asciilive"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    layouts.append({"slug": slug, "name": str(o.get("name") or slug), "author": str(o.get("author") or "?"), "desc": desc,
+                    "query": "p=" + urllib.parse.quote(json.dumps(p, ensure_ascii=False, separators=(",", ":")))})
+json.dump([{"id": x["slug"], "query": x["query"]} for x in layouts], open(os.path.join(OUT, "community", "layouts.json"), "w"))
+
+cwall = []
+src = os.path.join(ROOT, "community", "wallpapers")
+for d in sorted(os.listdir(src)) if os.path.isdir(src) else []:
+    if not os.path.exists(os.path.join(src, d, "wallpaper.json")):
+        continue
+    if not SLUG.match(d):
+        sys.exit(f"community/wallpapers/{d}: Name nur aus a-z, 0-9 und -")
+    m = json.load(open(os.path.join(src, d, "wallpaper.json"), encoding="utf-8"))
+    dest = os.path.join(OUT, "community", "wallpapers", d)
+    shutil.copytree(os.path.join(src, d), dest)
+    shutil.make_archive(dest, "zip", src, d)
+    cwall.append({"slug": d, "name": m.get("name", d), "author": m.get("author", "?"), "desc": m.get("description", "")})
+if cwall:  # Wallpaper laden ../_shared/ascii.js
+    shutil.copytree(os.path.join(ROOT, "wallpapers", "_shared"), os.path.join(OUT, "community", "wallpapers", "_shared"))
+
+# ---------------------------------------------------------------- Seiten
+REDIRECT = ('<script>try{var l=localStorage.getItem("al-lang");if(l==="de"||(!l&&/^de/i.test(navigator.language||"")))'
+            'location.replace("de/"+location.search+location.hash)}catch(e){}</script>')
+
+
+def head(lang, title, desc, path, og_title, og_desc, data=(), redirect=False):
+    url = BASE + ("de/" if lang == "de" else "") + path
+    img = BASE + f"img/social-{lang}.jpg"
+    out = [f"<title>{esc(title)}</title>", f'<meta name="description" content="{esc(desc)}">', f'<link rel="canonical" href="{url}">',
+           f'<link rel="alternate" hreflang="en" href="{BASE + path}">', f'<link rel="alternate" hreflang="de" href="{BASE}de/{path}">', f'<link rel="alternate" hreflang="x-default" href="{BASE + path}">',
+           '<meta property="og:type" content="website">', '<meta property="og:site_name" content="ascii//live">', f'<meta property="og:url" content="{url}">',
+           f'<meta property="og:locale" content="{"de_DE" if lang == "de" else "en_US"}">', f'<meta property="og:title" content="{esc(og_title)}">', f'<meta property="og:description" content="{esc(og_desc)}">',
+           f'<meta property="og:image" content="{img}">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', f'<meta property="og:image:alt" content="{esc(og_title)}">',
+           '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:image" content="{img}">']
+    out += [f'<script type="application/ld+json">{js(d)}</script>' for d in data]
+    if redirect:
+        out.insert(0, REDIRECT)
+    return "\n".join("  " + x for x in out)
+
+
+def page(template, lang, path, head_html, parts):
+    i, depth = LANGS[lang], (1 if lang == "de" else 0) + (1 if path else 0)
+    root, tx = "../" * depth, {k: v.replace("{N}", N) for k, v in T[lang].items()}
+    other = "de" if lang == "en" else "en"
+    to = root + ("de/" if other == "de" else "") + path or "./"
+    out = template.replace("<!--HEAD-->", head_html.lstrip())
+    out = out.replace("<!--LANG-->", f'<a class="lang" id="lang" data-to="{other}" href="{to or "./"}" hreflang="{other}" title="{esc(tx["langTitle"])}">{tx["langLabel"]}</a>')
+    for k, v in parts.items():
+        out = out.replace(f"<!--{k}-->", v)
+    home = root + ("de/" if lang == "de" else "") or "./"
+    out = out.replace("{{LANG}}", lang).replace("{{ROOT}}", root).replace("{{HOME}}", home).replace("{{COMMUNITY}}", (home if home != "./" else "") + "community/")
+    out = re.sub(r"\{\{T:(\w+)\}\}", lambda m: esc(tx[m[1]]), out)
+    out, n = re.subn(r'(<(\w+)[^>]*?) data-t="(\w+)"([^>]*>)(</\2>)', lambda m: m[1] + m[4] + esc(tx[m[3]]) + m[5], out)
+    left = re.findall(r"\{\{\w[^}]*\}\}|data-t=\"\w+\"", out)
+    if left:
+        sys.exit(f"Platzhalter übrig ({lang}/{path}): {left[:5]}")
+    d = os.path.join(OUT, "de" if lang == "de" else "", path)
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(out)
+
+
+strip = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s))
+index, community = read("site", "index.html"), read("site", "community.html")
 if os.path.exists(os.path.join(OUT, "promo.mp4")):
-    html = html.replace('id="video" hidden', 'id="video"')
-open(page, "w", encoding="utf-8").write(html)
+    index = index.replace('id="video" hidden', 'id="video"')
+order = list(CATS)
+for lang, i in LANGS.items():
+    tx = {k: v.replace("{N}", N) for k, v in T[lang].items()}
+    root = "../" if lang == "de" else ""
+    mine = sorted(({**w, "name": w["name"][lang], "desc": w["desc"][lang]} for w in items), key=lambda w: (order.index(w["category"]) if w["category"] in order else 99, w["name"].lower()))
+    app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AsciiLive", "alternateName": "ascii//live", "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Windows 10, Windows 11",
+           "description": tx["description"], "url": BASE + ("de/" if lang == "de" else ""), "downloadUrl": REPO + "/releases/latest", "image": BASE + f"img/social-{lang}.jpg", "inLanguage": ["de", "en", "tr", "es", "fr"],
+           "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "samet04", "url": "https://github.com/samet04"}}
+    faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q[i], "acceptedAnswer": {"@type": "Answer", "text": strip(q[2 + i])}} for q in FAQ]}
+    grid = "".join(f'<div class="tile"><div class="thumb"><img loading="lazy" width="640" height="360" src="{root}thumbs/{w["id"]}.webp" alt="{esc(w["name"])} – ASCII Live Wallpaper" title="{esc(w["desc"])}"></div>'
+                   f'<div class="name">{esc(w["name"])}</div><div class="cat">{esc(CATS.get(w["category"], (w["category"],) * 2)[i])}</div></div>' for w in mine)
+    site = {"lang": lang, "root": root, "cats": {k: v[i] for k, v in CATS.items()}, "wallpapers": mine,
+            "t": {k: tx[k] for k in ("all", "mouse", "live", "editor", "heroNow", "viewerMouse", "viewerAudio", "viewerNet")}}
+    page(index, lang, "", head(lang, tx["title"], tx["description"], "", tx["ogTitle"], tx["ogDesc"], (app, faq), redirect=lang == "en"), {
+        "GRID": grid,
+        "FEATURES": "".join(f'<div class="feature"><div class="glyph">{esc(f[0])}</div><h3>{esc(f[1 + i])}</h3><p>{esc(f[3 + i])}</p></div>' for f in FEATURES),
+        "EDLIST": "".join(f"<li>{esc(x[i])}</li>" for x in ED_TILES),
+        "STATS": "".join(f'<div class="stat reveal"><div class="v">{s[0].replace("{N}", N)}</div><div class="l">{esc(s[1 + i])}</div></div>' for s in STATS),
+        "FAQ": "".join(f'<details class="reveal"><summary>{esc(q[i])}</summary><div class="a">{q[2 + i]}</div></details>' for q in FAQ),
+        "WINGET": f'<p class="winget">{esc(tx["wingetLabel"])} <code>{esc(WINGET)}</code></p>' if WINGET else "",
+        "DATA": f"<script>window.SITE={js(site)}</script>",
+    })
+    root2 = root + "../"
+    card = lambda name, author, desc, thumb, live, dl, fname: (
+        f'<div class="tile"><div class="thumb" data-live="{esc(live)}"><img loading="lazy" width="640" height="360" src="{esc(thumb)}" alt="{esc(name)}"></div>'
+        f'<div class="name">{esc(name)}</div><p class="desc">{esc(desc)}</p><div class="row"><span class="cat">{esc(tx["cmBy"])} {esc(author)}</span><a class="link" href="{esc(dl)}" download="{esc(fname)}">{esc(tx["cmGet"])}</a></div></div>')
+    lay = "".join(card(x["name"], x["author"], x["desc"].get(lang) or x["desc"].get("en") or "", f'{root2}thumbs/layout-{x["slug"]}.webp', f'{root2}wallpapers/kacheln/index.html?lang={lang}&preview=1&{x["query"]}',
+                       f'{root2}community/layouts/{x["slug"]}.asciilive', x["slug"] + ".asciilive") for x in layouts)
+    wal = "".join(card(x["name"], x["author"], x["desc"], f'{root2}thumbs/community-{x["slug"]}.webp', f'{root2}community/wallpapers/{x["slug"]}/index.html?lang={lang}&preview=1',
+                       f'{root2}community/wallpapers/{x["slug"]}.zip', x["slug"] + ".zip") for x in cwall)
+    page(community, lang, "community/", head(lang, tx["cmTitleTag"], tx["cmDescription"], "community/", tx["cmTitleTag"], tx["cmDescription"]), {
+        "LAYOUTS": lay, "CMWALLPAPERS": f'<div class="grid wide">{wal}</div>' if wal else f'<p class="none">{esc(tx["cmNoWallpapers"])}</p>'})
+
+# ---------------------------------------------------------------- Sitemap
+today = datetime.date.today().isoformat()
+urls = ""
+for path in ("", "community/"):
+    alt = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{BASE}{p}{path}"/>' for h, p in (("en", ""), ("de", "de/"), ("x-default", "")))
+    for p in ("", "de/"):
+        urls += f"  <url><loc>{BASE}{p}{path}</loc><lastmod>{today}</lastmod>{alt}</url>\n"
+open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n")
+# Texte für das Vorschaubild (build_thumbs.py)
+json.dump({l: {"title": T[l]["ogTitle"].split("–")[1].strip(), "sub": f"{N} " + ("Wallpaper · Windows 10 / 11 · kostenlos" if l == "de" else "wallpapers · Windows 10 / 11 · free")} for l in LANGS}, open(os.path.join(OUT, "social.json"), "w", encoding="utf-8"), ensure_ascii=False)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
-print(f"{OUT}: {len(items)} Wallpaper")
+print(f"{OUT}: {N} Wallpaper, {len(layouts)} Community-Layouts, {len(cwall)} Community-Wallpaper")

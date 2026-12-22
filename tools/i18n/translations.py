@@ -2,6 +2,18 @@
 LANGS = ["en", "tr", "es", "fr"]
 
 LABELS = {
+ "Beschlagene Scheibe": ("Fogged glass", "Buğulu cam", "Cristal empañado", "Vitre embuée"),
+ "Zimmer (Vorhang, Fensterbank)": ("Room (curtains, windowsill)", "Oda (perde, pencere pervazı)", "Habitación (cortinas, alféizar)", "Pièce (rideaux, rebord de fenêtre)"),
+ 'Schlitten': ('Sleigh', 'Kızak', 'Trineo', 'Traîneau'),
+ 'Standort automatisch': ('Detect location automatically', 'Konumu otomatik bul', 'Ubicación automática', 'Position automatique'),
+ 'Anzeige (Zeit, Höhe)': ('Readout (time, altitude)', 'Gösterge (süre, irtifa)', 'Indicador (tiempo, altitud)', 'Affichage (temps, altitude)'),
+ 'Feuer speien': ('Breathe fire', 'Ateş püskürtme', 'Escupir fuego', 'Cracher du feu'),
+ 'Passanten': ('Passers-by', 'Yoldan geçenler', 'Transeúntes', 'Passants'),
+ 'Schnee': ('Snow', 'Kar', 'Nieve', 'Neige'),
+ 'Feuerwerk': ('Fireworks', 'Havai fişek', 'Fuegos artificiales', "Feu d'artifice"),
+ 'Probelauf (alle 40 Sekunden Mitternacht)': ('Rehearsal (midnight every 40 seconds)', 'Prova (her 40 saniyede bir gece yarısı)', 'Ensayo (medianoche cada 40 segundos)', 'Répétition (minuit toutes les 40 secondes)'),
+ 'An Stationen halten': ('Stop at stations', 'İstasyonlarda dur', 'Parar en las estaciones', "S'arrêter aux stations"),
+ 'Countdown anzeigen': ('Show countdown', 'Geri sayımı göster', 'Mostrar cuenta atrás', 'Afficher le compte à rebours'),
  "Layout": ("Layout", "Düzen", "Diseño", "Disposition"),
  "24-Stunden-Format": ("24-hour format", "24 saat biçimi", "Formato 24 horas", "Format 24 heures"),
  "Automatische Raketen": ("Automatic rockets", "Otomatik roketler", "Cohetes automáticos", "Fusées automatiques"),
@@ -178,6 +190,7 @@ OPTIONS = {
 }
 
 CATEGORIES = {
+ "Festlich": ("Festive", "Bayram ve yılbaşı", "Fiestas", "Fêtes"),
  "Landschaften": ("Landscapes", "Manzaralar", "Paisajes", "Paysages"),
  "Gemütlich": ("Cozy", "Huzurlu", "Acogedor", "Cosy"),
  "Japan": ("Japan", "Japonya", "Japón", "Japon"),
@@ -193,10 +206,52 @@ CATEGORIES = {
 # slug: {lang: (name, description)}
 WALLPAPERS = {
  "kacheln": {
-  "en": ("My desktop", "Design your own background: clock (digital or analog), date, calendar, weather, countdown, progress, system monitor, music spectrum and your own texts – arranged freely in the editor."),
-  "tr": ("Masaüstüm", "Kendi arka planını tasarla: saat (dijital veya analog), tarih, takvim, hava durumu, geri sayım, ilerleme, sistem izleyici, müzik spektrumu ve kendi metinlerin; düzenleyicide serbestçe yerleştir."),
-  "es": ("Mi escritorio", "Diseña tu propio fondo: reloj (digital o analógico), fecha, calendario, tiempo, cuenta atrás, progreso, monitor del sistema, espectro musical y tus propios textos, colocados libremente en el editor."),
-  "fr": ("Mon bureau", "Créez votre propre fond : horloge (numérique ou analogique), date, calendrier, météo, compte à rebours, progression, moniteur système, spectre musical et vos propres textes – disposés librement dans l'éditeur."),
+  "en": ('My desktop', 'Design your own background: clock, date, calendar, weather, world clock, notes, pomodoro timer, now playing, countdown, system monitor, music spectrum and your own texts – arranged freely in the editor.'),
+  "tr": ('Masaüstüm', 'Kendi arka planını tasarla: saat, tarih, takvim, hava durumu, dünya saati, notlar, pomodoro, çalan müzik, geri sayım, sistem izleyici, müzik spektrumu ve kendi metinlerin; düzenleyicide serbestçe yerleştir.'),
+  "es": ('Mi escritorio', 'Diseña tu propio fondo: reloj, fecha, calendario, tiempo, reloj mundial, notas, pomodoro, música en reproducción, cuenta atrás, monitor del sistema, espectro musical y tus propios textos, colocados libremente en el editor.'),
+  "fr": ('Mon bureau', "Créez votre propre fond : horloge, date, calendrier, météo, horloge mondiale, notes, minuteur pomodoro, lecture en cours, compte à rebours, moniteur système, spectre musical et vos propres textes – disposés librement dans l'éditeur."),
+ },
+ "bergfenster": {
+  "en": ("Rainy day in the mountains", "Indoors by the window on a rainy day: drops run down the glass, and outside, mountains, forest and a lake lie in the mist."),
+  "tr": ("Dağlarda yağmurlu gün", "Yağmurlu bir günde pencere başında: damlalar camdan süzülür, dışarıda dağlar, orman ve göl sis içindedir."),
+  "es": ("Día de lluvia en las montañas", "Junto a la ventana en un día de lluvia: las gotas resbalan por el cristal y fuera hay montañas, bosque y un lago entre la niebla."),
+  "fr": ("Jour de pluie en montagne", "Près de la fenêtre un jour de pluie : les gouttes glissent sur la vitre, et dehors, montagnes, forêt et lac sont dans la brume."),
+ },
+ "weihnachtsdorf": {
+  "en": ('Christmas village', 'A snowy village at night: string lights, a big tree on the square, smoke from the chimneys and now and then a sleigh in front of the moon.'),
+  "tr": ('Noel köyü', 'Gece karlar altında bir köy: ışık zincirleri, meydanda büyük bir ağaç, bacalardan tüten duman ve ara sıra ayın önünden geçen bir kızak.'),
+  "es": ('Pueblo navideño', 'Un pueblo nevado de noche: guirnaldas de luces, un gran árbol en la plaza, humo de las chimeneas y, de vez en cuando, un trineo ante la luna.'),
+  "fr": ('Village de Noël', 'Un village enneigé la nuit : guirlandes lumineuses, un grand sapin sur la place, la fumée des cheminées et parfois un traîneau devant la lune.'),
+ },
+ "silvester": {
+  "en": ("New Year's Eve", "A countdown to the new year above the riverside skyline. At midnight, big fireworks go off around the new year's number."),
+  "tr": ('Yılbaşı gecesi', 'Nehir kıyısındaki silüetin üzerinde yeni yıla geri sayım. Gece yarısı yeni yılın rakamıyla büyük bir havai fişek gösterisi.'),
+  "es": ('Nochevieja', 'Cuenta atrás hasta el año nuevo sobre la ciudad junto al río. A medianoche, grandes fuegos artificiales con el nuevo año.'),
+  "fr": ('Réveillon', "Compte à rebours jusqu'au nouvel an au-dessus de la ville au bord du fleuve. À minuit, un grand feu d'artifice avec la nouvelle année."),
+ },
+ "ubahn": {
+  "en": ('Subway ride', "The view from the driver's cab: tunnel rings, lamps and rails rush past, and the train stops at bright stations along the way."),
+  "tr": ('Metro yolculuğu', 'Makinist kabininden manzara: tünel halkaları, lambalar ve raylar akıp gider, tren ara sıra aydınlık istasyonlarda durur.'),
+  "es": ('Viaje en metro', 'La vista desde la cabina: anillos del túnel, lámparas y raíles pasan volando, y el tren para en estaciones luminosas.'),
+  "fr": ('Trajet en métro', "La vue depuis la cabine : anneaux du tunnel, lampes et rails défilent, et le train s'arrête à des stations lumineuses."),
+ },
+ "drache": {
+  "en": ('Dragon over the mountains', 'A long dragon winds through clouds and peaks in front of the moon and breathes fire now and then.'),
+  "tr": ('Dağların üzerinde ejderha', 'Uzun bir ejderha ayın önünde bulutlar ve zirveler arasında süzülür, ara sıra ateş püskürtür.'),
+  "es": ('Dragón sobre las montañas', 'Un largo dragón serpentea entre nubes y cumbres ante la luna y escupe fuego de vez en cuando.'),
+  "fr": ('Dragon sur les montagnes', 'Un long dragon ondule entre nuages et sommets devant la lune et crache parfois du feu.'),
+ },
+ "raketenstart": {
+  "en": ('Rocket launch', 'Countdown at the pad, ignition, the climb through the clouds into space – with stage separation, then it starts over.'),
+  "tr": ('Roket fırlatma', 'Rampada geri sayım, ateşleme, bulutların arasından uzaya yükseliş; kademe ayrılmasından sonra baştan başlar.'),
+  "es": ('Lanzamiento de cohete', 'Cuenta atrás en la rampa, encendido, ascenso entre las nubes hasta el espacio, con separación de etapas, y vuelta a empezar.'),
+  "fr": ('Lancement de fusée', "Compte à rebours sur le pas de tir, allumage, montée à travers les nuages jusqu'à l'espace – avec séparation des étages, puis tout recommence."),
+ },
+ "cafe": {
+  "en": ('Rainy café', 'The view from a wet street into a warmly lit café: guests at the tables, passers-by with umbrellas and reflections on the asphalt.'),
+  "tr": ('Yağmurlu kafe', 'Islak sokaktan sıcacık aydınlatılmış bir kafeye bakış: masalarda konuklar, şemsiyeli insanlar ve asfaltta yansımalar.'),
+  "es": ('Café bajo la lluvia', 'La vista desde la calle mojada a un café de luz cálida: clientes en las mesas, transeúntes con paraguas y reflejos en el asfalto.'),
+  "fr": ('Café sous la pluie', "La vue depuis la rue mouillée sur un café chaleureusement éclairé : clients attablés, passants avec parapluies et reflets sur l'asphalte."),
  },
  "teich": {
   "en": ("Pond at night", "Your mouse draws ripples through the water, a click drops a stone. Water lilies bob and the moon is reflected."),

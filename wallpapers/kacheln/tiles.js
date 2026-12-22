@@ -145,6 +145,11 @@
     cpu: L("CPU", "CPU", "CPU", "CPU", "CPU"), ram: L("RAM", "RAM", "RAM", "RAM", "RAM"), disk: L("Festplatte", "Disk", "Disk", "Disco", "Disque"), battery: L("Akku", "Battery", "Pil", "Batería", "Batterie"),
     charging: L("lädt", "charging", "şarj", "cargando", "en charge"), preview: L("Vorschau", "Preview", "Önizleme", "Vista previa", "Aperçu"),
     hint: L("Text im Editor eintragen", "Enter text in the editor", "Metni düzenleyicide gir", "Escribe el texto en el editor", "Saisir le texte dans l'éditeur"),
+    todo: L("To-do", "To-do", "Yapılacaklar", "Tareas", "À faire"),
+    noteHint: L("Notizen im Editor eintragen", "Enter notes in the editor", "Notları düzenleyicide gir", "Escribe las notas en el editor", "Saisir les notes dans l'éditeur"),
+    focus: L("Fokus", "Focus", "Odak", "Enfoque", "Concentration"), shortBreak: L("Pause", "Break", "Mola", "Descanso", "Pause"), longBreak: L("Lange Pause", "Long break", "Uzun mola", "Descanso largo", "Longue pause"),
+    ready: L("Bereit", "Ready", "Hazır", "Listo", "Prêt"), pausedW: L("angehalten", "paused", "duraklatıldı", "en pausa", "en pause"),
+    silence: L("Keine Musik", "Nothing playing", "Müzik yok", "Sin música", "Aucune musique"),
     countdownLabel: L("Neujahr", "New Year", "Yılbaşı", "Año Nuevo", "Nouvel An"),
   };
   function wxKind(code) {
@@ -171,8 +176,10 @@
 
   // ------------------------------------------------------------------ Wetter (Open-Meteo, ohne Konto)
   const weather = new Map(); // Ort → { data, err, at }
-  function getWeather(place) {
-    const key = (place || "").trim().toLowerCase();
+  const HERE = L("Mein Standort", "My location", "Konumum", "Mi ubicación", "Ma position");
+  function getWeather(place, auto) {
+    const here = auto ? AW.location : null; // von der App, nur wenn der Nutzer es eingeschaltet hat
+    const key = here ? "@" + here.lat + "," + here.lon : (place || "").trim().toLowerCase();
     if (!key) return { err: true };
     let w = weather.get(key);
     const now = Date.now();
@@ -181,8 +188,11 @@
     w.loading = true;
     (async () => {
       try {
-        const g = await (await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=" + AW.lang + "&name=" + encodeURIComponent(place))).json();
-        const p = g.results && g.results[0];
+        let p = here ? { name: tr(HERE), latitude: here.lat, longitude: here.lon } : null;
+        if (!p) {
+          const g = await (await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=" + AW.lang + "&name=" + encodeURIComponent(place))).json();
+          p = g.results && g.results[0];
+        }
         if (!p) throw new Error("Ort nicht gefunden");
         const f = await (await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + p.latitude + "&longitude=" + p.longitude +
           "&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=4&timezone=auto")).json();
@@ -315,10 +325,10 @@
 
     weather: {
       name: L("Wetter", "Weather", "Hava durumu", "Tiempo", "Météo"),
-      defaults: { place: "Berlin", unit: "c", forecast: true, icon: true, size: 1, color: "#e8e8ec", accent: "#7ec8ff" },
+      defaults: { autoPlace: false, place: "Berlin", unit: "c", forecast: true, icon: true, size: 1, color: "#e8e8ec", accent: "#7ec8ff" },
       render(tile, c, out) {
-        const w = getWeather(tile.place);
-        if (!w.data) { out.text(0, 0, tr(w.err ? WX.failed : WX.loading), c.dim, 1); if (tile.place) out.text(0, 1, tile.place, c.dim, 0.7); return; }
+        const w = getWeather(tile.place == null ? "Berlin" : tile.place, tile.autoPlace);
+        if (!w.data) { out.text(0, 0, tr(w.err ? WX.failed : WX.loading), c.dim, 1); if (tile.place && !(tile.autoPlace && AW.location)) out.text(0, 1, tile.place, c.dim, 0.7); return; }
         const d = w.data, kind = wxKind(d.code);
         const conv = (v) => (tile.unit === "f" ? v * 9 / 5 + 32 : v);
         const unit = deg() + (tile.unit === "f" ? "F" : "C");
@@ -443,6 +453,193 @@
     },
   };
 
+  // ------------------------------------------------------------------ Weltuhr: Städte und Zeitzonen
+  const same = (n) => L(n, n, n, n, n);
+  const CITIES = [
+    ["Pacific/Honolulu", same("Honolulu")], ["America/Anchorage", same("Anchorage")], ["America/Los_Angeles", L("Los Angeles", "Los Angeles", "Los Angeles", "Los Ángeles", "Los Angeles")],
+    ["America/Denver", same("Denver")], ["America/Chicago", same("Chicago")], ["America/New_York", L("New York", "New York", "New York", "Nueva York", "New York")],
+    ["America/Toronto", same("Toronto")], ["America/Mexico_City", L("Mexiko-Stadt", "Mexico City", "Meksiko", "Ciudad de México", "Mexico")], ["America/Bogota", L("Bogotá", "Bogotá", "Bogota", "Bogotá", "Bogota")],
+    ["America/Santiago", L("Santiago", "Santiago", "Santiago", "Santiago", "Santiago")], ["America/Sao_Paulo", L("São Paulo", "São Paulo", "São Paulo", "São Paulo", "São Paulo")], ["America/Argentina/Buenos_Aires", same("Buenos Aires")],
+    ["UTC", same("UTC")], ["Europe/London", L("London", "London", "Londra", "Londres", "Londres")], ["Europe/Lisbon", L("Lissabon", "Lisbon", "Lizbon", "Lisboa", "Lisbonne")],
+    ["Europe/Berlin", same("Berlin")], ["Europe/Paris", same("Paris")], ["Europe/Madrid", same("Madrid")], ["Europe/Rome", L("Rom", "Rome", "Roma", "Roma", "Rome")],
+    ["Europe/Vienna", L("Wien", "Vienna", "Viyana", "Viena", "Vienne")], ["Europe/Zurich", L("Zürich", "Zurich", "Zürih", "Zúrich", "Zurich")], ["Europe/Stockholm", L("Stockholm", "Stockholm", "Stokholm", "Estocolmo", "Stockholm")],
+    ["Europe/Athens", L("Athen", "Athens", "Atina", "Atenas", "Athènes")], ["Europe/Istanbul", L("Istanbul", "Istanbul", "İstanbul", "Estambul", "Istanbul")], ["Africa/Cairo", L("Kairo", "Cairo", "Kahire", "El Cairo", "Le Caire")],
+    ["Africa/Johannesburg", L("Johannesburg", "Johannesburg", "Johannesburg", "Johannesburgo", "Johannesbourg")], ["Africa/Nairobi", same("Nairobi")], ["Asia/Dubai", L("Dubai", "Dubai", "Dubai", "Dubái", "Dubaï")],
+    ["Asia/Kolkata", L("Delhi", "Delhi", "Delhi", "Delhi", "Delhi")], ["Asia/Bangkok", same("Bangkok")], ["Asia/Singapore", L("Singapur", "Singapore", "Singapur", "Singapur", "Singapour")],
+    ["Asia/Hong_Kong", L("Hongkong", "Hong Kong", "Hong Kong", "Hong Kong", "Hong Kong")], ["Asia/Shanghai", L("Shanghai", "Shanghai", "Şanghay", "Shanghái", "Shanghai")], ["Asia/Seoul", L("Seoul", "Seoul", "Seul", "Seúl", "Séoul")],
+    ["Asia/Tokyo", L("Tokio", "Tokyo", "Tokyo", "Tokio", "Tokyo")], ["Australia/Sydney", L("Sydney", "Sydney", "Sidney", "Sídney", "Sydney")], ["Pacific/Auckland", same("Auckland")],
+  ];
+  const cityName = (tz) => { const c = CITIES.find((x) => x[0] === tz); return c ? tr(c[1]) : tz; };
+  const dtfCache = new Map();
+  /** Uhrzeit in einer Zeitzone: { h, m, day (Tagesversatz zu hier) } */
+  function zoned(now, tz) {
+    let f = dtfCache.get(tz);
+    if (!f) { f = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }); dtfCache.set(tz, f); }
+    const p = {};
+    for (const x of f.formatToParts(now)) p[x.type] = +x.value;
+    const there = Date.UTC(p.year, p.month - 1, p.day), here = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    return { h: p.hour % 24, m: p.minute, day: Math.round((there - here) / 86400000) };
+  }
+
+  Object.assign(TYPES, {
+    notes: {
+      name: L("Notizen & To-do", "Notes & to-do", "Notlar ve yapılacaklar", "Notas y tareas", "Notes et tâches"),
+      defaults: { title: "", items: "", width: 32, hideDone: false, size: 1, color: "#e8e8ec", accent: "#7ee08a" },
+      render(tile, c, out) {
+        const max = Math.max(12, Math.round(tile.width || 32)), gap = tile.size >= 1.5 ? 2 : 1;
+        const src = String(tile.items || "").split(/\r?\n/).map((l) => l.replace(/\s+$/, ""));
+        while (src.length && !src[src.length - 1]) src.pop();
+        const rows = src.map((l) => { const m = /^\s*[-*]?\s*\[( |x|X)?\]\s*(.*)$/.exec(l); return m ? { box: true, done: /x/i.test(m[1] || ""), text: m[2] } : { text: l }; });
+        const boxes = rows.filter((r) => r.box), done = boxes.filter((r) => r.done).length;
+        const title = tile.title || tr(WORDS.todo);
+        out.text(0, 0, title, c.pal(1), 1);
+        if (boxes.length) { const n = done + "/" + boxes.length; out.text(Math.max(title.length + 2, max - n.length), 0, n, c.acc, 1); }
+        for (let i = 0; i < max; i++) out.put(i, 1, UNI ? "\u2500" : "-", c.dim, 0.8);
+        let y = 2;
+        if (!rows.length) { out.text(0, y, tr(WORDS.noteHint), c.dim, 1); return; }
+        for (const r of rows) {
+          if (r.box && r.done && tile.hideDone) continue;
+          const ind = r.box ? 4 : 0;
+          if (r.box) { out.text(0, y, "[ ]", r.done ? c.dim : c.pal(0.6), 1); if (r.done) out.put(1, y, "x", c.acc, 1); }
+          // an Wortgrenzen umbrechen
+          let line = "";
+          const flush = () => { out.text(ind, y, line, r.done ? c.dim : c.pal(0.85), r.done ? 0.8 : 1); y += gap; line = ""; };
+          for (let w of r.text.split(/\s+/)) {
+            while (w.length > max - ind) { if (line) flush(); line = w.slice(0, max - ind); w = w.slice(max - ind); flush(); }
+            if (line && line.length + 1 + w.length > max - ind) flush();
+            line += (line ? " " : "") + w;
+          }
+          flush();
+        }
+      },
+    },
+
+    pomodoro: {
+      name: L("Pomodoro-Timer", "Pomodoro timer", "Pomodoro zamanlayıcı", "Temporizador Pomodoro", "Minuteur Pomodoro"),
+      defaults: { work: 25, short: 5, long: 15, rounds: 4, font: "block", size: 1, color: "#e8e8ec", accent: "#ff7a59" },
+      render(tile, c, out) {
+        // Die App schickt nur, wie lange der Timer schon läuft; die Phasen ergeben sich aus den Zeiten der Kachel.
+        const st = c.pomo;
+        const work = Math.max(1, +tile.work || 25) * 60, sh = Math.max(1, +tile.short || 5) * 60, lo = Math.max(1, +tile.long || 15) * 60, n = Math.max(1, Math.round(+tile.rounds || 4));
+        const total = n * work + (n - 1) * sh + lo;
+        const el = st ? st.elapsed / 1000 + (st.running ? (Date.now() - st.at) / 1000 : 0) : 0;
+        let r = el % total, round = 0, phase = "focus", len = work;
+        for (let k = 0; k < n; k++) {
+          round = k; phase = "focus"; len = work;
+          if (r < work) break;
+          r -= work; phase = k === n - 1 ? "longBreak" : "shortBreak"; len = k === n - 1 ? lo : sh;
+          if (r < len) break;
+          r -= len;
+        }
+        const left = Math.max(0, Math.ceil(len - r)), idle = !st || (!st.running && el === 0);
+        const label = tr(idle ? WORDS.ready : WORDS[phase]) + (st && !st.running && el > 0 ? " (" + tr(WORDS.pausedW) + ")" : "");
+        const str = pad2(Math.floor(left / 60)) + ":" + pad2(left % 60);
+        drawDigits(out, c.s, str, tile.size, tile.font || "block", phase === "focus" ? c.pal : c.accPal, true);
+        const b = out.box(), w = b.x1 - b.x0 + 1;
+        const bw = Math.max(16, w);
+        bar(out, b.x0, b.y1 + 2, bw, r / len, "blocks", c.accPal, c.dim);
+        out.text(b.x0, b.y1 + 4, label, c.pal(0.7), 1);
+        let dots = "";
+        for (let k = 0; k < n; k++) dots += k < round || (k === round && phase !== "focus") ? "#" : k === round && !idle ? "o" : ".";
+        out.text(b.x0 + bw - n, b.y1 + 4, dots, c.acc, 1);
+      },
+    },
+
+    worldclock: {
+      name: L("Weltuhr", "World clock", "Dünya saati", "Reloj mundial", "Horloge mondiale"),
+      defaults: { city1: "America/New_York", city2: "Europe/London", city3: "Asia/Tokyo", city4: "", city5: "", h24: true, layout: "list", size: 1, color: "#e8e8ec", accent: "#e9be43" },
+      render(tile, c, out) {
+        const list = [tile.city1, tile.city2, tile.city3, tile.city4, tile.city5].filter(Boolean);
+        const rows = [];
+        for (const tz of list) {
+          let z;
+          try { z = zoned(c.now, tz); } catch (e) { continue; }
+          const time = (tile.h24 ? pad2(z.h) : String(z.h % 12 || 12)) + ":" + pad2(z.m);
+          rows.push({ name: cityName(tz), time, ap: tile.h24 ? "" : z.h < 12 ? "AM" : "PM", day: z.day, light: z.h >= 6 && z.h < 19 });
+        }
+        if (!rows.length) { out.text(0, 0, "--:--", c.dim, 1); return; }
+        const dayTxt = (d) => (d > 0 ? "+" + d : d < 0 ? String(d) : "");
+        if (tile.layout === "row") {
+          let x = 0;
+          for (const r of rows) {
+            const b = tile.size >= 1.4 ? drawBig(out, c.s, r.time, Math.max(5, Math.round(4 * tile.size)), "modern", c.pal, x, 0) : (out.text(x, 0, r.time, c.pal(1), 1), { w: 5, h: 1 });
+            const sub = r.name + (r.ap ? " " + r.ap : "") + (r.day ? " " + dayTxt(r.day) : "");
+            out.text(x, b.h + (b.h > 1 ? 1 : 0), sub, c.pal(0.6), 1);
+            x += Math.max(b.w, sub.length) + 4;
+          }
+          return;
+        }
+        const lw = Math.max(...rows.map((r) => r.name.length)) + 3, gap = tile.size >= 1.5 ? 2 : 1;
+        rows.forEach((r, k) => {
+          out.put(0, k * gap, r.light ? "*" : ")", r.light ? c.sun : c.dim, 1); // Tag oder Nacht
+          out.text(2, k * gap, r.name, c.pal(0.7), 1);
+          out.text(lw + 1, k * gap, r.time + (r.ap ? " " + r.ap : ""), c.pal(1), 1);
+          if (r.day) out.text(lw + 7 + (r.ap ? 3 : 0), k * gap, dayTxt(r.day), c.acc, 1);
+        });
+      },
+    },
+
+    nowplaying: {
+      name: L("Läuft gerade (Musik)", "Now playing (music)", "Şu an çalan (müzik)", "Sonando ahora (música)", "En écoute (musique)"),
+      defaults: { cover: true, progress: true, hideIdle: false, width: 34, size: 1, color: "#e8e8ec", accent: "#1ed760" },
+      render(tile, c, out) {
+        let m = c.media;
+        const demo = !m && c.preview;
+        if (demo) m = { title: "Midnight Characters", artist: "The Monospace", album: "", playing: true, pos: (c.t * 1.0) % 214, dur: 214, at: Date.now() };
+        if (!m || !m.title) {
+          if (tile.hideIdle && !c.preview) return;
+          out.text(0, 0, tr(WORDS.silence), c.dim, 1);
+          return;
+        }
+        const width = Math.max(14, Math.round(tile.width || 34));
+        let x = 0, ch = 0;
+        if (tile.cover !== false) {
+          // Albumbild (von der App auf 24x24 verkleinert) als farbiges ASCII; ohne Bild eine Schallplatte
+          ch = Math.max(5, Math.round(7 * tile.size));
+          const cw = Math.round(ch * c.s.ch / c.s.cw), ramp = " .:-=+*#%@";
+          for (let yy = 0; yy < ch; yy++) for (let xx = 0; xx < cw; xx++) {
+            const u = (xx + 0.5) / cw, v = (yy + 0.5) / ch;
+            if (m.art) {
+              const i = (Math.floor(v * 24) * 24 + Math.floor(u * 24)) * 3, a = m.art;
+              const l = (0.3 * a[i] + 0.59 * a[i + 1] + 0.11 * a[i + 2]) / 255;
+              out.put(xx, yy, ramp[1 + Math.min(8, (l * 9) | 0)], c.rgb(a[i], a[i + 1], a[i + 2]), 0.55 + 0.45 * l);
+            } else {
+              const dx = u * 2 - 1, dy = v * 2 - 1, d = Math.hypot(dx, dy);
+              if (d > 1) continue;
+              const ang = Math.atan2(dy, dx) + (m.playing ? c.t * 1.2 : 0);
+              if (d < 0.12) out.put(xx, yy, "o", c.pal(1), 1);
+              else if (d < 0.36) out.put(xx, yy, "%", c.accPal(0.5 + 0.4 * Math.sin(ang)), 1);
+              else out.put(xx, yy, ((d * 14) | 0) & 1 ? ":" : ".", c.pal(0.25 + 0.6 * Math.max(0, Math.cos(ang * 2))), 0.35 + 0.6 * Math.max(0, Math.cos(ang * 2)));
+            }
+          }
+          out.bounds(0, 0, cw - 1, ch - 1);
+          x = cw + 2;
+        }
+        // lange Titel laufen durch
+        const fit = (str) => {
+          str = String(str || "");
+          if (str.length <= width) return str;
+          const loop = str + "   *   ", off = Math.floor(Math.max(0, (c.t % (loop.length / 4 + 3)) - 3) * 4) % loop.length;
+          return (loop + loop).substr(off, width);
+        };
+        let y = ch ? Math.max(0, Math.floor((ch - (tile.progress !== false ? 5 : 2)) / 2)) : 0;
+        out.text(x, y, fit(m.title), c.pal(1), 1);
+        out.text(x, y + 1, fit(m.artist), c.pal(0.6), 1);
+        if (tile.progress !== false) {
+          y += 3;
+          const pos = Math.min(m.dur || 0, (m.pos || 0) + (m.playing && !demo ? (Date.now() - m.at) / 1000 : 0));
+          const mmss = (v) => Math.floor(v / 60) + ":" + pad2(Math.floor(v % 60));
+          if (m.dur > 0) {
+            bar(out, x, y, width, pos / m.dur, "blocks", c.accPal, c.dim);
+            out.text(x, y + 1, (m.playing ? "> " : "= ") + mmss(pos), c.acc, 1);
+            const e = mmss(m.dur); out.text(x + width - e.length, y + 1, e, c.dim, 1);
+          } else out.text(x, y, m.playing ? ">" : "=", c.acc, 1);
+        }
+        out.bounds(x, 0, x + width - 1, 0); // feste Breite, damit die Kachel beim Titelwechsel nicht springt
+      },
+    },
+  });
+
   /** gemeinsame Textdarstellung (Datum, Text): normal, gesperrt, Großbuchstaben oder groß gerendert */
   function textBlock(tile, c, out, str) {
     const lines = String(str).split("|").map((x) => x.trim());
@@ -518,7 +715,8 @@
       opt("month", L("Monat und Jahr", "Month and year", "Ay ve yıl", "Mes y año", "Mois et année"))] }, F.textStyle, F.align, F.size, F.color, F.frame],
     text: [{ key: "text", type: "text", label: L("Text (Zeilen mit | trennen)", "Text (separate lines with |)", "Metin (satırları | ile ayır)", "Texto (separa líneas con |)", "Texte (séparer les lignes par |)") }, F.textStyle, F.align, F.size, F.color, F.frame],
     calendar: [{ key: "weekStart", type: "select", label: L("Woche beginnt am", "Week starts on", "Hafta başlangıcı", "La semana empieza el", "La semaine commence le"), options: [opt("mo", L("Montag", "Monday", "Pazartesi", "Lunes", "Lundi")), opt("su", L("Sonntag", "Sunday", "Pazar", "Domingo", "Dimanche"))] }, F.size, F.color, F.accent, F.frame],
-    weather: [{ key: "place", type: "text", label: L("Ort", "Location", "Konum", "Lugar", "Lieu") },
+    weather: [{ key: "autoPlace", type: "bool", label: L("Standort automatisch", "Detect location", "Konumu otomatik bul", "Ubicación automática", "Position automatique") },
+      { key: "place", type: "text", when: { autoPlace: false }, label: L("Ort", "Location", "Konum", "Lugar", "Lieu") },
       { key: "unit", type: "select", label: L("Einheit", "Unit", "Birim", "Unidad", "Unité"), options: [opt("c", L("°C", "°C", "°C", "°C", "°C")), opt("f", L("°F", "°F", "°F", "°F", "°F"))] },
       { key: "icon", type: "bool", label: L("Symbol", "Icon", "Simge", "Icono", "Icône") },
       { key: "forecast", type: "bool", label: L("Vorhersage (3 Tage)", "Forecast (3 days)", "Tahmin (3 gün)", "Previsión (3 días)", "Prévisions (3 jours)") }, F.size, F.color, F.accent, F.frame],
@@ -527,6 +725,24 @@
       { key: "style", type: "select", label: L("Anzeige", "Display", "Görünüm", "Tipo", "Affichage"), options: [opt("days", L("Tage", "Days", "Gün", "Días", "Jours")), opt("detail", L("Tage:Std:Min:Sek", "Days:h:m:s", "Gün:sa:dk:sn", "Días:h:m:s", "Jours:h:m:s"))] }, F.size, F.color, F.accent, F.frame],
     progress: [{ key: "day", type: "bool", label: WORDS.today }, { key: "week", type: "bool", label: WORDS.week }, { key: "month", type: "bool", label: WORDS.month }, { key: "year", type: "bool", label: WORDS.year }, F.bar, F.size, F.color, F.accent, F.frame],
     system: [{ key: "cpu", type: "bool", label: WORDS.cpu }, { key: "ram", type: "bool", label: L("Arbeitsspeicher", "Memory", "Bellek", "Memoria", "Mémoire") }, { key: "disk", type: "bool", label: WORDS.disk }, { key: "battery", type: "bool", label: WORDS.battery }, F.bar, F.size, F.color, F.accent, F.frame],
+    notes: [{ key: "title", type: "text", label: L("Überschrift", "Title", "Başlık", "Título", "Titre") },
+      { key: "items", type: "lines", label: L("Zeilen ([ ] offen, [x] erledigt)", "Lines ([ ] open, [x] done)", "Satırlar ([ ] açık, [x] bitti)", "Líneas ([ ] pendiente, [x] hecha)", "Lignes ([ ] à faire, [x] fait)") },
+      { key: "hideDone", type: "bool", label: L("Erledigtes ausblenden", "Hide completed", "Bitenleri gizle", "Ocultar hechas", "Masquer les tâches faites") },
+      { key: "width", type: "slider", min: 16, max: 80, step: 1, label: L("Breite (Zeichen)", "Width (characters)", "Genişlik (karakter)", "Ancho (caracteres)", "Largeur (caractères)") }, F.size, F.color, F.accent, F.frame],
+    pomodoro: [{ key: "work", type: "slider", min: 5, max: 90, step: 1, label: L("Fokus (Minuten)", "Focus (minutes)", "Odak (dakika)", "Enfoque (minutos)", "Concentration (minutes)") },
+      { key: "short", type: "slider", min: 1, max: 30, step: 1, label: L("Pause (Minuten)", "Break (minutes)", "Mola (dakika)", "Descanso (minutos)", "Pause (minutes)") },
+      { key: "long", type: "slider", min: 5, max: 60, step: 1, label: L("Lange Pause (Minuten)", "Long break (minutes)", "Uzun mola (dakika)", "Descanso largo (minutos)", "Longue pause (minutes)") },
+      { key: "rounds", type: "slider", min: 1, max: 8, step: 1, label: L("Runden bis zur langen Pause", "Rounds until the long break", "Uzun molaya kadar tur", "Rondas hasta el descanso largo", "Tours avant la longue pause") },
+      { key: "font", type: "select", label: L("Schrift", "Font", "Yazı tipi", "Fuente", "Police"), options: [opt("block", L("Blöcke", "Blocks", "Bloklar", "Bloques", "Blocs")), opt("segment", L("7-Segment", "7-segment", "7 segment", "7 segmentos", "7 segments")), opt("modern", L("Modern", "Modern", "Modern", "Moderna", "Moderne"))] },
+      F.size, F.color, F.accent, F.frame],
+    worldclock: [1, 2, 3, 4, 5].map((k) => ({ key: "city" + k, type: "select", label: L("Stadt " + k, "City " + k, "Şehir " + k, "Ciudad " + k, "Ville " + k),
+      options: [opt("", L("Keine", "None", "Yok", "Ninguna", "Aucune"))].concat(CITIES.map((x) => opt(x[0], x[1]))) })).concat([
+      { key: "layout", type: "select", label: L("Anordnung", "Layout", "Yerleşim", "Disposición", "Disposition"), options: [opt("list", L("Liste", "List", "Liste", "Lista", "Liste")), opt("row", L("Nebeneinander", "Side by side", "Yan yana", "En fila", "Côte à côte"))] },
+      { key: "h24", type: "bool", label: L("24-Stunden-Format", "24-hour format", "24 saat biçimi", "Formato 24 horas", "Format 24 heures") }, F.size, F.color, F.accent, F.frame]),
+    nowplaying: [{ key: "cover", type: "bool", label: L("Albumbild", "Album cover", "Albüm kapağı", "Carátula", "Pochette") },
+      { key: "progress", type: "bool", label: L("Fortschritt", "Progress", "İlerleme", "Progreso", "Progression") },
+      { key: "hideIdle", type: "bool", label: L("Ohne Musik ausblenden", "Hide when nothing plays", "Müzik yokken gizle", "Ocultar sin música", "Masquer sans musique") },
+      { key: "width", type: "slider", min: 16, max: 70, step: 1, label: L("Breite (Zeichen)", "Width (characters)", "Genişlik (karakter)", "Ancho (caracteres)", "Largeur (caractères)") }, F.size, F.color, F.accent, F.frame],
     spectrum: [{ key: "style", type: "select", label: L("Stil", "Style", "Stil", "Estilo", "Style"), options: [opt("bars", L("Balken", "Bars", "Çubuklar", "Barras", "Barres")), opt("line", L("Linie", "Line", "Çizgi", "Línea", "Ligne")), opt("dots", L("Punkte", "Dots", "Noktalar", "Puntos", "Points"))] },
       { key: "bars", type: "slider", min: 8, max: 64, step: 1, label: L("Anzahl Balken", "Number of bars", "Çubuk sayısı", "Número de barras", "Nombre de barres") },
       { key: "height", type: "slider", min: 3, max: 20, step: 1, label: L("Höhe", "Height", "Yükseklik", "Altura", "Hauteur") }, F.size, F.color, F.accent, F.frame],

@@ -46,6 +46,11 @@
         }
       ]
     },
+    "autoPlace": {
+      "type": "bool",
+      "label": "Standort automatisch",
+      "default": false
+    },
     "latitude": {
       "type": "slider",
       "label": "Breitengrad (für Sonnenzeiten)",
@@ -111,6 +116,7 @@
       "description": "The landscape follows your real clock: sunrise, noon, sunset and night with stars and the current moon phase.",
       "labels": {
         "weather": "Weather",
+        "autoPlace": "Detect location automatically",
         "latitude": "Latitude (for sun times)",
         "longitude": "Longitude",
         "showInfo": "Show time",
@@ -137,6 +143,7 @@
       "description": "Manzara gerçek saatinize uyar: gün doğumu, öğle, gün batımı ve yıldızlı gece ile güncel ay evresi.",
       "labels": {
         "weather": "Hava durumu",
+        "autoPlace": "Konumu otomatik bul",
         "latitude": "Enlem (güneş saatleri için)",
         "longitude": "Boylam",
         "showInfo": "Saati göster",
@@ -163,6 +170,7 @@
       "description": "El paisaje sigue tu reloj: amanecer, mediodía, atardecer y noche con estrellas y la fase lunar actual.",
       "labels": {
         "weather": "Tiempo",
+        "autoPlace": "Ubicación automática",
         "latitude": "Latitud (para horas de sol)",
         "longitude": "Longitud",
         "showInfo": "Mostrar la hora",
@@ -189,6 +197,7 @@
       "description": "Le paysage suit ton horloge : lever, midi, coucher et nuit étoilée avec la phase de lune actuelle.",
       "labels": {
         "weather": "Météo",
+        "autoPlace": "Position automatique",
         "latitude": "Latitude (pour les heures du soleil)",
         "longitude": "Longitude",
         "showInfo": "Afficher l'heure",

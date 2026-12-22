@@ -1,0 +1,108 @@
+{
+  "name": "Drache über Bergen",
+  "description": "Ein langer Drache schlängelt sich vor dem Mond durch Wolken und Gipfel und speit ab und zu Feuer.",
+  "category": "Landschaften",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "drache",
+    "berge",
+    "fantasy",
+    "mond"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "color": {
+      "type": "color",
+      "label": "Farbe",
+      "default": "#d8402a"
+    },
+    "fire": {
+      "type": "bool",
+      "label": "Feuer speien",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 11
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Dragon over the mountains",
+      "description": "A long dragon winds through clouds and peaks in front of the moon and breathes fire now and then.",
+      "labels": {
+        "color": "Color",
+        "fire": "Breathe fire",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Dağların üzerinde ejderha",
+      "description": "Uzun bir ejderha ayın önünde bulutlar ve zirveler arasında süzülür, ara sıra ateş püskürtür.",
+      "labels": {
+        "color": "Renk",
+        "fire": "Ateş püskürtme",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Dragón sobre las montañas",
+      "description": "Un largo dragón serpentea entre nubes y cumbres ante la luna y escupe fuego de vez en cuando.",
+      "labels": {
+        "color": "Color",
+        "fire": "Escupir fuego",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Dragon sur les montagnes",
+      "description": "Un long dragon ondule entre nuages et sommets devant la lune et crache parfois du feu.",
+      "labels": {
+        "color": "Couleur",
+        "fire": "Cracher du feu",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

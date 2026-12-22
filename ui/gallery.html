@@ -48,6 +48,10 @@
         <h1 id="pageTitle"></h1>
         <div class="toolbar-right">
           <div class="segmented" id="monitors" hidden></div>
+          <div class="ct" id="ct">
+            <button class="ct-btn" id="ctBtn" aria-haspopup="true" aria-expanded="false"><span class="ct-dot" id="ctDot"></span><span data-i18n="colors"></span></button>
+            <div class="ct-pop" id="ctPop" hidden></div>
+          </div>
           <label class="search">
             <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             <input type="search" id="search" autocomplete="off">
@@ -114,6 +118,17 @@
             </div>
           </section>
           <section>
+            <h2 data-i18n="dayNight"></h2>
+            <div class="group" id="dnGroup">
+            <label class="row"><div><div class="row-title" data-i18n="dnOn"></div><div class="row-sub" data-i18n="dnOnSub"></div></div><input type="checkbox" class="switch" id="dnOn"></label>
+            <div class="row dn-row"><div><div class="row-title" data-i18n="dnDay"></div></div>
+              <div class="row-actions"><select id="dnDay"></select><span class="dn-time"><span data-i18n="dnFrom"></span><input type="time" id="dnDayStart"></span></div></div>
+            <div class="row dn-row"><div><div class="row-title" data-i18n="dnNight"></div></div>
+              <div class="row-actions"><select id="dnNight"></select><span class="dn-time"><span data-i18n="dnFrom"></span><input type="time" id="dnNightStart"></span></div></div>
+            <label class="row dn-row"><div><div class="row-title" data-i18n="dnBySun"></div><div class="row-sub" data-i18n="dnBySunSub"></div></div><input type="checkbox" class="switch" id="dnBySun"></label>
+            </div>
+          </section>
+          <section>
             <h2 data-i18n="hotkeys"></h2>
             <div class="group" id="hkGroup">
             <label class="row"><div><div class="row-title" data-i18n="hotkeysOn"></div><div class="row-sub" data-i18n="hotkeysOnSub"></div></div><input type="checkbox" class="switch" data-setting="hotkeysEnabled"></label>
@@ -165,6 +180,13 @@
           <h3 data-i18n="edBackground"></h3>
           <form class="props" id="edBg" onsubmit="return false"></form>
           <button class="link" id="edResetLayout" data-i18n="edResetLayout"></button>
+          <h3 data-i18n="edShare"></h3>
+          <div class="ed-share">
+            <button class="ed-add-btn" id="edExport" type="button" data-i18n="edExport"></button>
+            <button class="ed-add-btn" id="edImport" type="button" data-i18n="edImport"></button>
+          </div>
+          <button class="link" id="edCommunity" data-i18n="edCommunity"></button>
+          <input type="file" id="edFile" accept=".asciilive,.json,application/json" hidden>
         </aside>
         <div class="ed-stage-wrap" id="edStageWrap">
           <div class="ed-stage" id="edStage">
@@ -177,6 +199,7 @@
           <p class="ed-muted" id="edNoSel" data-i18n="edNoSel"></p>
           <div class="ed-prop-head" id="edPropHead" hidden><h3 id="edPropTitle"></h3></div>
           <form class="props" id="edProps" onsubmit="return false"></form>
+          <p class="ed-muted" id="edTileHint" hidden></p>
           <button class="link danger" id="edDeleteTile" data-i18n="edDelete" hidden></button>
         </aside>
       </div>
