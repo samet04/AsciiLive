@@ -1,4 +1,18 @@
 /* ascii//live – Projektseite. Dunkel, ruhig, ein Akzent in Bernstein. */
+
+/* Vorschaubilder und Video */
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb iframe { opacity: 0; transition: opacity .3s; }
+.thumb iframe.on { opacity: 1; }
+img.hero-bg { object-fit: cover; transition-duration: .35s; }
+.section.video-sec { padding-bottom: 20px; }
+.player { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0b0b0c; outline: 1px solid var(--line); }
+.player video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.play { position: absolute; inset: 0; width: 100%; border: 0; background: rgba(15, 15, 16, .35); color: var(--bg); display: grid; place-items: center; cursor: pointer; transition: background .2s; }
+.play svg { width: 84px; height: 84px; padding: 22px; border-radius: 50%; background: #f4f4f5; transition: transform .2s, box-shadow .2s; }
+.play:hover { background: rgba(15, 15, 16, .2); }
+.play:hover svg { transform: scale(1.06); box-shadow: 0 0 0 8px rgba(233, 190, 67, .18); }
+.player.playing .play { display: none; }
 :root {
   --bg: #0f0f10; --side: #141415; --surface: #1a1a1c; --hover: #222225; --line: #2a2a2e;
   --text: #ececee; --soft: #d4d4d8; --muted: #8c8c94; --faint: #5c5c63; --brand: #e9be43;
