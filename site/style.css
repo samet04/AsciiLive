@@ -54,6 +54,7 @@ iframe { border: 0; display: block; }
               linear-gradient(180deg, rgba(15,15,16,.5) 0%, rgba(15,15,16,0) 18%, rgba(15,15,16,0) 78%, var(--bg) 100%); }
 .hero-inner { position: relative; max-width: 1160px; width: 100%; margin: 0 auto; padding: 120px 28px 90px; }
 .hero h1 { font-size: clamp(42px, 6.4vw, 82px); line-height: 1.02; max-width: 11ch; }
+html[lang="de"] .hero h1 { max-width: 16ch; hyphens: manual; }
 .hero .lead { font-size: clamp(16px, 1.5vw, 19px); color: var(--soft); max-width: 34rem; margin: 22px 0 34px; }
 .kicker { font: 700 12px var(--mono); letter-spacing: .14em; color: var(--brand); margin: 0 0 16px; text-transform: uppercase; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; }
