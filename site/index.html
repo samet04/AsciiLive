@@ -32,6 +32,7 @@
 
   <!-- Hero: ein echtes Wallpaper läuft im Hintergrund -->
   <section class="hero" id="top">
+    <img class="hero-bg" id="heroPoster" alt="" aria-hidden="true">
     <iframe class="hero-bg" id="heroBg" tabindex="-1" title="" aria-hidden="true"></iframe>
     <div class="hero-shade"></div>
     <div class="hero-inner">
@@ -48,6 +49,20 @@
       <p class="fine"><span class="ver" data-ver></span> <span data-t="heroFine"></span></p>
     </div>
     <div class="hero-caption" id="heroCaption"></div>
+  </section>
+
+  <!-- Video (build_site.py blendet den Abschnitt ein, sobald promo.mp4 existiert) -->
+  <section class="section video-sec" id="video" hidden>
+    <div class="wrap">
+      <div class="head center">
+        <p class="kicker" data-t="vdKicker"></p>
+        <h2 data-t="vdTitle"></h2>
+      </div>
+      <div class="player" id="player">
+        <video id="promo" preload="none" playsinline poster="img/title.jpg" src="promo.mp4"></video>
+        <button class="play" id="promoPlay"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
   </section>
 
   <!-- Wallpaper -->
@@ -152,6 +167,7 @@
     </div>
   </div>
 
+  <!--WALLPAPERS-->
   <script src="site.js"></script>
 </body>
 </html>
