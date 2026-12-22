@@ -17,6 +17,7 @@ and you can extend everything yourself.
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
 
 **[⬇ Download](https://github.com/samet04/AsciiLive/releases/latest)** ·
+**[🌐 Website & live demo](https://samet04.github.io/AsciiLive/)** ·
 [Features](#-features) ·
 [Quick start](#-quick-start) ·
 [Build](#-building-from-source) ·
@@ -265,7 +266,8 @@ AsciiLive/
 │  ├─ _vorlage/              template for your own wallpapers
 │  └─ kirschbluete/, teich/, matrix/, …   built-in scenes and animations
 ├─ installer/Setup/         own installer and uninstaller (.NET Framework 4.8, hand-drawn UI)
-├─ tools/                    dev server and translation scripts
+├─ site/                     project website (GitHub Pages, runs the real wallpapers in the browser)
+├─ tools/                    dev server, translation scripts, installer and website builds
 └─ docs/                     documentation and images
 ```
 
