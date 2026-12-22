@@ -18,6 +18,7 @@
       heroLead: "52 animated scenes for your Windows desktop – landscapes, cozy rooms, space, rain – drawn entirely with characters. Light on your PC, behind your icons.",
       dlSetup: "Download for Windows", seeWallpapers: "See all wallpapers", heroFine: "· free · no account · no admin rights",
       heroNow: "running now:",
+      vdKicker: "Video", vdTitle: "AsciiLive in 55 seconds.", vdPlay: "Play video",
       wpKicker: "Wallpapers", wpTitle: "Every scene is just text.", wpSub: "Hover to play, click for fullscreen. What you see here is the real thing – the same wallpapers run on your desktop.",
       all: "All", mouse: "mouse", live: "live", editor: "editor",
       ftKicker: "Features", ftTitle: "Small app, lots of detail.",
@@ -34,6 +35,7 @@
       heroLead: "52 animierte Szenen für deinen Windows-Desktop – Landschaften, gemütliche Räume, Weltall, Regen – komplett aus Zeichen. Sparsam und hinter deinen Symbolen.",
       dlSetup: "Für Windows herunterladen", seeWallpapers: "Alle Wallpaper ansehen", heroFine: "· kostenlos · ohne Konto · ohne Adminrechte",
       heroNow: "läuft gerade:",
+      vdKicker: "Video", vdTitle: "AsciiLive in 55 Sekunden.", vdPlay: "Video abspielen",
       wpKicker: "Wallpaper", wpTitle: "Jede Szene ist nur Text.", wpSub: "Darüberfahren zum Abspielen, klicken für Vollbild. Was du hier siehst, ist echt – dieselben Wallpaper laufen auf deinem Desktop.",
       all: "Alle", mouse: "Maus", live: "live", editor: "Editor",
       ftKicker: "Funktionen", ftTitle: "Kleine App, viele Details.",
@@ -114,6 +116,7 @@
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll("[data-ver]").forEach((el) => { el.textContent = version ? "v" + version : ""; });
+    $("promoPlay").setAttribute("aria-label", t("vdPlay"));
     $("lang").textContent = lang === "de" ? "EN" : "DE";
     $("heroKicker").textContent = "Windows 10 / 11 · " + L("free", "kostenlos");
 
@@ -168,33 +171,44 @@
       tile.style.animationDelay = Math.min(i, 16) * 25 + "ms";
       const thumb = document.createElement("div");
       thumb.className = "thumb";
-      const f = document.createElement("iframe");
-      f.loading = "lazy"; f.tabIndex = -1; f.title = w.name[lang];
-      f.dataset.src = wpUrl(w.id, true);
-      thumb.appendChild(f);
+      // Standbild als fertiges Bild; das echte Wallpaper lädt erst unter der Maus
+      const img = document.createElement("img");
+      img.loading = "lazy"; img.decoding = "async"; img.width = 640; img.height = 360; img.alt = w.name[lang];
+      img.addEventListener("error", () => { if (!f) start(true); }, { once: true });
+      img.src = "thumbs/" + w.id + ".webp";
+      thumb.appendChild(img);
       const badge = w.mouse ? t("mouse") : w.editor ? t("editor") : w.network || w.audio ? t("live") : "";
       if (badge) { const b = document.createElement("span"); b.className = "badge"; b.textContent = badge; thumb.appendChild(b); }
       const name = document.createElement("div"); name.className = "name"; name.textContent = w.name[lang];
       const cat = document.createElement("div"); cat.className = "cat"; cat.textContent = catName(w.category);
       tile.append(thumb, name, cat);
-      // Standbild, abgespielt wird nur unter der Maus (wie in der App)
-      const play = (on) => { if (f.contentWindow) f.contentWindow.postMessage({ asciilive: "pause", paused: !on }, "*"); };
-      tile.addEventListener("pointerenter", () => play(true));
-      tile.addEventListener("pointerleave", () => play(false));
+      let f = null, stopTimer = 0;
+      function start(still) {
+        clearTimeout(stopTimer);
+        if (f) { f.classList.add("on"); return; }
+        f = document.createElement("iframe");
+        f.tabIndex = -1; f.title = w.name[lang];
+        const me = f;
+        f.addEventListener("load", () => setTimeout(() => me.classList.add("on"), 120), { once: true });
+        f.src = wpUrl(w.id, still, still ? null : { preview: "1" });
+        img.after(f);
+      }
+      function stop() {
+        if (!f) return;
+        f.classList.remove("on");
+        stopTimer = setTimeout(() => { if (f) { f.remove(); f = null; } }, 350);
+      }
+      let hoverTimer = 0;
+      tile.addEventListener("pointerenter", (e) => { if (e.pointerType === "touch") return; clearTimeout(hoverTimer); hoverTimer = setTimeout(() => start(false), 90); });
+      tile.addEventListener("pointerleave", (e) => { if (e.pointerType === "touch") return; clearTimeout(hoverTimer); stop(); });
       thumb.addEventListener("pointermove", (e) => {
         const r = thumb.getBoundingClientRect();
-        if (f.contentWindow) f.contentWindow.postMessage({ asciilive: "mouse", inside: true, down: false, fx: (e.clientX - r.left) / r.width, fy: (e.clientY - r.top) / r.height }, "*");
+        if (f && f.contentWindow) f.contentWindow.postMessage({ asciilive: "mouse", inside: true, down: false, fx: (e.clientX - r.left) / r.width, fy: (e.clientY - r.top) / r.height }, "*");
       });
       tile.addEventListener("click", () => openViewer(shown.indexOf(w)));
       grid.appendChild(tile);
-      lazyFrames.observe(f);
     });
   }
-
-  // Vorschauen erst laden, wenn sie in die Nähe des sichtbaren Bereichs kommen
-  const lazyFrames = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { const f = e.target; if (!f.src) f.src = f.dataset.src; lazyFrames.unobserve(f); }
-  }, { rootMargin: "300px" });
 
   // ------------------------------------------------------------------ Vollbild
   let vIndex = 0, idleTimer = 0;
@@ -232,7 +246,9 @@
   // ------------------------------------------------------------------ Hero
   let heroId = HERO[Math.floor(Math.random() * HERO.length)];
   function loadHeroFrame(reload) {
-    const f = $("heroBg");
+    const f = $("heroBg"), poster = $("heroPoster");
+    poster.onload = () => poster.classList.add("on");
+    poster.src = "thumbs/hero-" + heroId + ".webp";
     if (!reload) f.addEventListener("load", () => setTimeout(() => f.classList.add("on"), 150), { once: true });
     f.src = wpUrl(heroId, false, { fpsMax: 30 });
   }
@@ -276,13 +292,18 @@
     } catch (e) { /* offline oder Limit erreicht */ }
   }
 
+  // Promo-Video: lädt erst beim Klick
+  const promo = $("promo");
+  $("promoPlay").addEventListener("click", () => { promo.controls = true; $("player").classList.add("playing"); promo.play(); });
+  promo.addEventListener("ended", () => { promo.controls = false; $("player").classList.remove("playing"); promo.load(); });
+
   async function init() {
+    if (window.WALLPAPERS) wallpapers = window.WALLPAPERS;
+    else try { wallpapers = await (await fetch("wallpapers.json")).json(); } catch (e) { wallpapers = []; }
     applyTexts();
     loadHeroFrame(false);
     $("edDemo").src = demoUrl();
     fitDemo();
-    try { wallpapers = await (await fetch("wallpapers.json")).json(); } catch (e) { wallpapers = []; }
-    renderChips(); renderGrid(); renderHeroCaption();
     loadVersion();
   }
   init();
