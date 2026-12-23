@@ -35,13 +35,23 @@ public sealed class WallpaperInfo
 
     public bool UsesAudio => Manifest["audio"] is JsonValue v && v.TryGetValue<bool>(out var b) && b;
 
-    /// <summary>URL inklusive der Eigenschaften als ?p={json}.</summary>
-    public string BuildUrl(JsonObject? values, int fpsMax = 0, string? lang = null)
+    /// <summary>Möchte der Nutzer für dieses Wallpaper (oder eine Wetter-Kachel darin) den automatischen Standort?</summary>
+    public static bool WantsLocation(JsonObject? values)
+    {
+        if (values == null) return false;
+        if (values["autoPlace"] is JsonValue a && a.TryGetValue<bool>(out var on) && on) return true;
+        return values["layout"] is JsonValue l && l.TryGetValue<string>(out var s) && s.Contains("\"autoPlace\":true", StringComparison.Ordinal);
+    }
+
+    /// <summary>URL inklusive der Eigenschaften als ?p={json}. theme: Farbthema, loc: "Breite,Länge".</summary>
+    public string BuildUrl(JsonObject? values, int fpsMax = 0, string? lang = null, string? theme = null, string? loc = null)
     {
         var q = new List<string>();
         if (values != null && values.Count > 0) q.Add("p=" + Uri.EscapeDataString(values.ToJsonString()));
         if (fpsMax > 0) q.Add("fpsMax=" + fpsMax);
         if (!string.IsNullOrEmpty(lang)) q.Add("lang=" + lang);
+        if (!string.IsNullOrEmpty(theme)) q.Add("theme=" + Uri.EscapeDataString(theme));
+        if (!string.IsNullOrEmpty(loc) && WantsLocation(values)) q.Add("loc=" + Uri.EscapeDataString(loc));
         return q.Count == 0 ? Url : Url + "?" + string.Join("&", q);
     }
 }

@@ -21,7 +21,7 @@
   function open(id) {
     const w = G.byId(id);
     if (!w) return;
-    ed.id = id; ed.sel = null; ed.boxes = []; ed.schema = null;
+    ed.id = id; ed.settings = {}; ed.sel = null; ed.boxes = []; ed.schema = null;
     const raw = (G.state.values[id] || {}).layout;
     ed.layout = null;
     try { const o = typeof raw === "string" && raw ? JSON.parse(raw) : null; if (o && Array.isArray(o.tiles)) ed.layout = o; } catch (e) { /* Standard nehmen */ }
@@ -47,6 +47,7 @@
     if (save && ed.layout) {
       const vals = G.state.values[ed.id] || (G.state.values[ed.id] = {});
       vals.layout = JSON.stringify(ed.layout);
+      Object.assign(vals, ed.settings || {});
       G.apply(ed.id);
     }
     frame().src = "about:blank";
@@ -230,7 +231,7 @@
   function buildFields(form, fields, obj, onChange) {
     form.textContent = "";
     for (const f of fields) {
-      if (f.when && Object.keys(f.when).some((k) => obj[k] !== f.when[k])) continue;
+      if (f.when && Object.keys(f.when).some((k) => (typeof f.when[k] === "boolean" ? !!obj[k] : obj[k]) !== f.when[k])) continue;
       const row = document.createElement("div");
       row.className = "prop";
       const label = document.createElement("label");
@@ -267,6 +268,11 @@
         input.value = cur == null ? f.options[0].value : cur;
         input.addEventListener("change", () => set(input.value, true));
         row.append(label, input);
+      } else if (f.type === "lines") {
+        input = document.createElement("textarea");
+        input.rows = 8; input.spellcheck = false; input.placeholder = "[ ] …\n[x] …"; input.value = cur == null ? "" : cur;
+        input.addEventListener("input", () => set(input.value));
+        row.append(label, input);
       } else {
         input = document.createElement("input");
         input.type = "text"; input.value = cur == null ? "" : cur;
@@ -282,10 +288,15 @@
     $("edNoSel").hidden = !!tile;
     $("edPropHead").hidden = !tile;
     $("edDeleteTile").hidden = !tile;
+    $("edTileHint").hidden = true;
     const form = $("edProps");
     if (!tile || !ed.schema) { form.textContent = ""; return; }
     $("edPropTitle").textContent = tileLabel(tile).name;
     buildFields(form, ed.schema.types[tile.type].fields, tile, () => { push(); renderLayers(); });
+    // der Pomodoro-Timer läuft über Tastenkürzel oder Tray, das steht sonst nirgends
+    const hint = $("edTileHint");
+    hint.hidden = tile.type !== "pomodoro";
+    if (!hint.hidden) hint.textContent = G.t("edPomoHint", G.comboParts(G.state.hotkeys.pomodoro || "Ctrl+Alt+T").join("+"));
   }
 
   function renderBg() {
@@ -300,6 +311,73 @@
   $("edCancel").addEventListener("click", () => close(false));
   $("edDeleteTile").addEventListener("click", () => { if (ed.sel) remove(ed.sel); });
   $("edResetLayout").addEventListener("click", () => { if (ed.schema) { ed.layout = clone(ed.schema.defaultLayout); ed.sel = null; push(); renderAll(); } });
+
+  // ------------------------------------------------------------------ Teilen: Layout als .asciilive-Datei
+  const FORMAT = "asciilive-layout";
+
+  /** Datei-Inhalt zum Teilen; Notizen und Wetter-Orte bleiben privat */
+  function exportData(name) {
+    const layout = clone(ed.layout);
+    for (const tile of layout.tiles) {
+      if (tile.type === "notes") delete tile.items;
+      if (tile.type === "weather") { delete tile.place; delete tile.autoPlace; }
+    }
+    const vals = G.state.values[ed.id] || {}, w = G.byId(ed.id), defs = (w.manifest && w.manifest.properties) || {};
+    const pick = (k) => (k in vals ? vals[k] : defs[k] && defs[k].default);
+    return { format: FORMAT, version: 1, name, app: G.state.version || "", settings: { fontSize: pick("fontSize"), glow: pick("glow") }, layout };
+  }
+
+  /** Nur Bekanntes übernehmen: Kacheltypen, Felder und Wertebereiche aus dem Schema */
+  function cleanFields(fields, src, out) {
+    for (const f of fields) {
+      const v = src[f.key];
+      if (v === undefined) continue;
+      if (f.type === "slider") { const n = Number(v); if (isFinite(n)) out[f.key] = AsciiClamp(n, f.min, f.max); }
+      else if (f.type === "bool") out[f.key] = !!v;
+      else if (f.type === "color") { if (/^#[0-9a-f]{6}$/i.test(v)) out[f.key] = v; }
+      else if (f.type === "select") { if (f.options.some((o) => o.value === v)) out[f.key] = v; }
+      else out[f.key] = String(v).slice(0, 4000);
+    }
+    return out;
+  }
+  function importData(text, fallbackName) {
+    let o;
+    try { o = JSON.parse(text); } catch (e) { return null; }
+    const src = o && o.layout && Array.isArray(o.layout.tiles) ? o.layout : o && Array.isArray(o.tiles) ? o : null;
+    if (!src || !ed.schema) return null;
+    const tiles = [];
+    for (const x of src.tiles.slice(0, 60)) {
+      const def = x && Object.prototype.hasOwnProperty.call(ed.schema.types, x.type) ? ed.schema.types[x.type] : null;
+      if (!def) continue;
+      const n = (v, d) => (isFinite(Number(v)) ? AsciiClamp(Number(v), 0, 1) : d);
+      tiles.push(cleanFields(def.fields, x, Object.assign({ id: "t" + Date.now().toString(36) + tiles.length, type: x.type, x: n(x.x, 0.5), y: n(x.y, 0.5), frame: "none" }, clone(def.defaults))));
+    }
+    const layout = { v: 1, bg: cleanFields(ed.schema.bg, src.bg || {}, clone(ed.schema.defaultLayout.bg)), tiles };
+    return { name: String((o && o.name) || fallbackName || "").slice(0, 60), layout, settings: (o && o.settings) || {} };
+  }
+  async function importFile(file) {
+    if (!file || file.size > 500000) { if (file) G.toast(G.t("edImportBad")); return; }
+    const r = importData(await file.text(), file.name.replace(/\.[^.]+$/, ""));
+    if (!r || !r.layout.tiles.length) { G.toast(G.t("edImportBad")); return; }
+    ed.layout = r.layout; ed.sel = null;
+    // Zeichengröße und Leuchten gehören zum Aussehen; übernommen wird erst mit "Speichern & anwenden"
+    ed.settings = {};
+    const defs = G.byId(ed.id).manifest.properties;
+    for (const k of ["fontSize", "glow"]) { const v = Number(r.settings[k]); if (defs[k] && r.settings[k] != null && isFinite(v)) ed.settings[k] = AsciiClamp(v, defs[k].min, defs[k].max); }
+    push(); renderAll();
+    G.toast(G.t("edImported", r.name));
+  }
+  $("edExport").addEventListener("click", () => {
+    if (!ed.layout) return;
+    const name = $("edTitle").textContent || "Layout";
+    G.send("exportLayout", { name, json: JSON.stringify(exportData(name), null, 2) });
+  });
+  $("edImport").addEventListener("click", () => $("edFile").click());
+  $("edFile").addEventListener("change", () => { importFile($("edFile").files[0]); $("edFile").value = ""; });
+  $("edCommunity").addEventListener("click", () => G.send("community"));
+  // Datei einfach in den Editor ziehen
+  $("editorView").addEventListener("dragover", (e) => { if ([...e.dataTransfer.types].includes("Files")) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } });
+  $("editorView").addEventListener("drop", (e) => { if (e.dataTransfer.files.length) { e.preventDefault(); importFile(e.dataTransfer.files[0]); } });
 
   window.AsciiEditor = { open, relayout: layoutStage };
 })();

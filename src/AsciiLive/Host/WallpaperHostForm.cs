@@ -17,6 +17,10 @@ public sealed class WallpaperHostForm : Form
     private bool _paused;
 
     public Screen Screen { get; }
+
+    /// <summary>Seite fertig geladen: jetzt kommen Nachrichten an (z. B. Stand des Pomodoro-Timers).</summary>
+    public event Action<WallpaperHostForm>? Loaded;
+
     public bool Ready { get; private set; }
 
     /// <summary>Welches Wallpaper dieses Fenster gerade zeigt.</summary>
@@ -94,6 +98,7 @@ public sealed class WallpaperHostForm : Form
         });
         _web.CoreWebView2.NavigationCompleted += async (_, _) =>
         {
+            Loaded?.Invoke(this);
             // Pausenzustand nach jedem Laden erneut setzen
             if (_paused) await ApplyPauseAsync();
         };

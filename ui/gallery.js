@@ -9,7 +9,7 @@
   const $ = (id) => document.getElementById(id);
   const t = (...a) => I18N.t(...a);
 
-  const CATEGORY_ORDER = ["Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Fotos", "Eigene"];
+  const CATEGORY_ORDER = ["Aufwendig (3D)", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Fotos", "Eigene"];
 
   const state = {
     wallpapers: [],
@@ -26,6 +26,9 @@
     playlist: { enabled: false, items: [], interval: 30, shuffle: false, perMonitor: false },
     hotkeys: {},
     hotkeyStatus: {},
+    dayNight: { enabled: false, day: "builtin/bergsee", night: "builtin/polarlicht", bySun: false, dayStart: "07:00", nightStart: "19:00" },
+    accent: "#0078d4",   // Akzentfarbe von Windows
+    loc: null,           // "Breite,Länge", wenn der automatische Standort an ist
   };
   const PLAYLIST = "__playlist"; // Pseudo-Kategorie in der Seitenleiste
 
@@ -46,6 +49,9 @@
       if (msg.playlist) state.playlist = Object.assign(state.playlist, msg.playlist);
       if (msg.hotkeys) state.hotkeys = msg.hotkeys;
       state.hotkeyStatus = msg.hotkeyStatus || {};
+      if (msg.dayNight) state.dayNight = msg.dayNight;
+      if (msg.accent) state.accent = msg.accent;
+      state.loc = msg.loc || null;
       const langChanged = msg.lang && msg.lang !== state.lang;
       state.lang = msg.lang || state.lang;
       I18N.set(state.lang);
@@ -70,6 +76,9 @@
       renderSettings();
     } else if (msg.type === "perf") {
       renderPerf(msg);
+    } else if (msg.type === "location") {
+      state.loc = msg.loc || null;
+      refreshPreview();
     }
   }
   if (host) host.addEventListener("message", (e) => onMessage(e.data));
@@ -111,6 +120,8 @@
   function previewUrl(w, still) {
     const q = new URLSearchParams({ preview: "1", lang: state.lang });
     if (still) q.set("still", "1");
+    if (themeValue()) q.set("theme", themeValue());
+    if (state.loc) q.set("loc", state.loc);
     const vals = diffValues(w);
     if (Object.keys(vals).length) q.set("p", JSON.stringify(vals));
     return w.url + "?" + q.toString();
@@ -138,6 +149,88 @@
     if (host) send("titlebar", { dark });
   }
   media.addEventListener("change", applyTheme);
+
+  // ------------------------------------------------------------------ Farbthemen (färben alle Wallpaper um)
+  const COLOR_THEMES = [["", "ctOriginal", null], ["accent", "ctAccent", null], ["amber", "ctAmber", "#ffb020"], ["green", "ctGreen", "#37ff6b"], ["ice", "ctIce", "#6cc8ff"],
+    ["rose", "ctRose", "#ff6fa8"], ["violet", "ctViolet", "#a988ff"], ["mono", "ctMono", "#dcdce2"]];
+  const themeValue = () => (state.settings.colorTheme === "accent" ? state.accent : state.settings.colorTheme || "");
+  const RAINBOW = "conic-gradient(#ff5a5a, #ffd24a, #5ae08a, #5ab8ff, #b07aff, #ff5a5a)";
+  function dotStyle(key) {
+    const c = COLOR_THEMES.find((x) => x[0] === key);
+    return key === "accent" ? state.accent : c ? c[2] || RAINBOW : key;
+  }
+  const pushTheme = debounce(() => send("setting", { key: "colorTheme", value: state.settings.colorTheme }), 250);
+  function setColorTheme(v) {
+    state.settings.colorTheme = v;
+    renderColorThemes();
+    pushTheme();
+    // laufende Vorschauen sofort umfärben, ohne neu zu laden
+    document.querySelectorAll("iframe").forEach((f) => {
+      try { f.contentWindow.postMessage({ asciilive: "theme", theme: themeValue() }, "*"); } catch (e) { /* noch leer */ }
+      if (f.dataset.src) f.dataset.src = "";
+    });
+  }
+  function renderColorThemes() {
+    const cur = state.settings.colorTheme || "";
+    $("ctDot").style.background = dotStyle(cur);
+    const pop = $("ctPop");
+    pop.textContent = "";
+    const head = document.createElement("p"); head.className = "ct-head"; head.textContent = t("colorsSub"); pop.appendChild(head);
+    const item = (key, label) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "ct-item" + (cur === key ? " active" : "");
+      const d = document.createElement("span"); d.className = "ct-dot"; d.style.background = dotStyle(key);
+      const n = document.createElement("span"); n.textContent = label;
+      b.append(d, n);
+      b.addEventListener("click", (e) => { e.stopPropagation(); setColorTheme(key); });
+      pop.appendChild(b);
+    };
+    for (const [key, label] of COLOR_THEMES) item(key, t(label));
+    const custom = document.createElement("label");
+    const isCustom = cur.startsWith("#");
+    custom.className = "ct-item" + (isCustom ? " active" : "");
+    const inp = document.createElement("input"); inp.type = "color"; inp.value = isCustom ? cur : "#e9be43";
+    inp.addEventListener("input", () => {
+      // beim Ziehen im Farbwähler nicht neu aufbauen, sonst schließt er sich
+      state.settings.colorTheme = inp.value;
+      $("ctDot").style.background = inp.value;
+      pushTheme();
+      document.querySelectorAll("iframe").forEach((f) => { try { f.contentWindow.postMessage({ asciilive: "theme", theme: inp.value }, "*"); } catch (e) { /* leer */ } });
+    });
+    inp.addEventListener("change", () => setColorTheme(inp.value));
+    const cn = document.createElement("span"); cn.textContent = t("ctCustom");
+    custom.append(inp, cn);
+    pop.appendChild(custom);
+  }
+  function toggleColors(open) {
+    $("ctPop").hidden = !open;
+    $("ctBtn").setAttribute("aria-expanded", String(open));
+  }
+
+  // ------------------------------------------------------------------ Tag & Nacht
+  function renderDayNight() {
+    const dn = state.dayNight;
+    for (const [id, key] of [["dnDay", "day"], ["dnNight", "night"]]) {
+      const sel = $(id);
+      sel.textContent = "";
+      let group = null, last = null;
+      for (const w of sorted()) {
+        if (cat(w) !== last) { last = cat(w); group = document.createElement("optgroup"); group.label = I18N.category(last); sel.appendChild(group); }
+        const o = document.createElement("option"); o.value = w.id; o.textContent = wName(w); group.appendChild(o);
+      }
+      sel.value = dn[key];
+    }
+    $("dnOn").checked = !!dn.enabled;
+    $("dnBySun").checked = !!dn.bySun;
+    $("dnDayStart").value = dn.dayStart; $("dnNightStart").value = dn.nightStart;
+    $("dnGroup").classList.toggle("off", !dn.enabled);
+    document.querySelectorAll(".dn-time").forEach((el) => { el.hidden = !!dn.bySun; });
+  }
+  function sendDayNight() {
+    state.dayNight = { enabled: $("dnOn").checked, day: $("dnDay").value, night: $("dnNight").value, bySun: $("dnBySun").checked, dayStart: $("dnDayStart").value || "07:00", nightStart: $("dnNightStart").value || "19:00" };
+    renderDayNight();
+    send("dayNight", { dayNight: state.dayNight });
+  }
 
   // ------------------------------------------------------------------ Rendering
   function renderAll(full) {
@@ -385,7 +478,7 @@
     if (!w) { $("dName").textContent = ""; $("props").textContent = ""; return; }
     const m = w.manifest;
     $("dName").textContent = wName(w);
-    $("dMeta").textContent = [m.author && t("by", m.author), I18N.category(cat(w)), m.mouse && t("mouseHint")].filter(Boolean).join(" · ");
+    $("dMeta").textContent = [m.author && t("by", m.author), I18N.category(cat(w)), m.mouse && t("mouseHint"), m.heavy && t("heavyHint")].filter(Boolean).join(" · ");
     $("dDesc").textContent = wDesc(w);
     $("btnDelete").hidden = w.source !== "user";
     $("btnPlaylist").textContent = inPlaylist(w.id) ? t("plRemove") : t("plAdd");
@@ -490,6 +583,8 @@
     });
     $("about").textContent = t("about", state.version || "");
     renderHotkeys();
+    renderDayNight();
+    renderColorThemes();
   }
 
   // ------------------------------------------------------------------ Playlist
@@ -558,7 +653,7 @@
   }
 
   // ------------------------------------------------------------------ Tastenkürzel
-  const HK_ACTIONS = [["next", "hkNext"], ["prev", "hkPrev"], ["pause", "hkPause"], ["gallery", "hkGallery"], ["lockscreen", "hkLock"]];
+  const HK_ACTIONS = [["next", "hkNext"], ["prev", "hkPrev"], ["pause", "hkPause"], ["gallery", "hkGallery"], ["lockscreen", "hkLock"], ["pomodoro", "hkPomodoro"]];
   const KEY_NAMES = { Right: "\u2192", Left: "\u2190", Up: "\u2191", Down: "\u2193", Oemplus: "+", OemMinus: "-", Oemcomma: ",", OemPeriod: "." };
   let recording = null; // Aktion, für die gerade eine Kombination aufgenommen wird
 
@@ -689,7 +784,7 @@
 
   $("btnApply").addEventListener("click", () => apply(state.selected));
   // Schnittstelle für den Editor (editor.js)
-  window.AsciiGallery = { state, t, send, apply, byId, previewUrl, setFill, fmt, wName, renderView, renderDetail };
+  window.AsciiGallery = { state, t, send, apply, byId, previewUrl, setFill, fmt, wName, renderView, renderDetail, toast, comboParts, inApp: !!host };
   forwardMouse($("bigPreview").parentElement, () => $("bigPreview"));
   playOnHover(document.querySelector(".now"), () => $("nowFrame"));
   $("btnReset").addEventListener("click", () => {
@@ -714,6 +809,11 @@
   $("plInterval").addEventListener("change", () => { state.playlist.interval = parseInt($("plInterval").value, 10) || 0; sendPlaylist(); renderPlaylistBar(); });
   $("plPrev").addEventListener("click", () => send("playlistStep", { dir: -1 }));
   $("plNext").addEventListener("click", () => send("playlistStep", { dir: 1 }));
+  $("ctBtn").addEventListener("click", (e) => { e.stopPropagation(); toggleColors($("ctPop").hidden); });
+  $("ctPop").addEventListener("click", (e) => e.stopPropagation());
+  document.addEventListener("click", () => toggleColors(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleColors(false); });
+  for (const id of ["dnOn", "dnDay", "dnNight", "dnBySun", "dnDayStart", "dnNightStart"]) $(id).addEventListener("change", sendDayNight);
   $("hkReset").addEventListener("click", () => send("hotkeysReset"));
   $("btnLockNow").addEventListener("click", () => send("lockscreen"));
   $("search").addEventListener("input", renderGrid);
@@ -732,9 +832,10 @@
   const dev = {
     lang: (new URLSearchParams(location.search).get("lang")) || "de",
     playlist: { enabled: false, items: ["builtin/kirschbluete", "builtin/kacheln"], interval: 30, shuffle: false, perMonitor: false },
-    hotkeys: { next: "Ctrl+Alt+Right", prev: "Ctrl+Alt+Left", pause: "Ctrl+Alt+P", gallery: "Ctrl+Alt+G", lockscreen: "" },
+    hotkeys: { next: "Ctrl+Alt+Right", prev: "Ctrl+Alt+Left", pause: "Ctrl+Alt+P", gallery: "Ctrl+Alt+G", lockscreen: "", pomodoro: "Ctrl+Alt+T" },
+    dayNight: { enabled: false, day: "builtin/bergsee", night: "builtin/polarlicht", bySun: false, dayStart: "07:00", nightStart: "19:00" },
     perfTimer: 0, perfCpu: 3,
-    settings: { hotkeysEnabled: true, lockScreenAuto: false, checkUpdates: true, language: "auto", theme: (new URLSearchParams(location.search).get("theme")) || "system", pauseOnFullscreen: true, pauseWhenCovered: true, pauseOnBattery: true, performance: "ausgewogen", embedMode: "auto" },
+    settings: { hotkeysEnabled: true, lockScreenAuto: false, checkUpdates: true, language: "auto", theme: (new URLSearchParams(location.search).get("theme")) || "system", pauseOnFullscreen: true, pauseWhenCovered: true, pauseOnBattery: true, performance: "ausgewogen", embedMode: "auto", colorTheme: (new URLSearchParams(location.search).get("colors")) || "" },
     monitors: [
       { id: "\\\\.\\DISPLAY1", label: "Monitor 1", primary: true, x: 0, y: 0, w: 2560, h: 1440, wallpaper: null },
       { id: "\\\\.\\DISPLAY2", label: "Monitor 2", primary: false, x: 2560, y: 200, w: 1920, h: 1080, wallpaper: null },
@@ -746,7 +847,7 @@
       case "init": case "rescan":
         try {
           const list = await (await fetch("/api/wallpapers", { cache: "no-store" })).json();
-          onMessage({ type: "state", wallpapers: list, monitors: dev.monitors, paused: false, version: "dev", lang: dev.lang, settings: dev.settings, playlist: dev.playlist, hotkeys: dev.hotkeys, hotkeyStatus: { next: true, prev: true, pause: true, gallery: false } });
+          onMessage({ type: "state", wallpapers: list, monitors: dev.monitors, paused: false, version: "dev", lang: dev.lang, settings: dev.settings, playlist: dev.playlist, dayNight: dev.dayNight, accent: "#0078d4", hotkeys: dev.hotkeys, hotkeyStatus: { next: true, prev: true, pause: true, gallery: false } });
         } catch (e) { toast(t("devServer")); }
         break;
       case "apply":
@@ -758,8 +859,15 @@
         devStatus(); break;
       case "pause": state.paused = msg.value; devStatus(); break;
       case "setting":
+        dev.settings[msg.key] = msg.value;
         if (msg.key === "language") { dev.lang = msg.value === "auto" ? (navigator.language || "de").slice(0, 2) : msg.value; dev.settings.language = msg.value; devHandle({ cmd: "init" }); }
         break;
+      case "dayNight": dev.dayNight = msg.dayNight; break;
+      case "community": window.open("https://samet04.github.io/AsciiLive/community/"); break;
+      case "exportLayout": {
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([msg.json], { type: "application/json" }));
+        a.download = (msg.name || "layout") + ".asciilive"; a.click(); toast(t("edExported")); break;
+      }
       case "values": case "titlebar": case "hotkeyRecord": break;
       case "playlist": dev.playlist = Object.assign({}, msg.playlist, { items: msg.playlist.items.slice() }); break;
       case "playlistStep": {
@@ -770,7 +878,7 @@
         devStatus(); break;
       }
       case "hotkey": dev.hotkeys[msg.action] = msg.combo; onMessage({ type: "hotkeys", hotkeys: dev.hotkeys, hotkeyStatus: {} }); break;
-      case "hotkeysReset": dev.hotkeys = { next: "Ctrl+Alt+Right", prev: "Ctrl+Alt+Left", pause: "Ctrl+Alt+P", gallery: "Ctrl+Alt+G", lockscreen: "" }; onMessage({ type: "hotkeys", hotkeys: Object.assign({}, dev.hotkeys), hotkeyStatus: {} }); break;
+      case "hotkeysReset": dev.hotkeys = { next: "Ctrl+Alt+Right", prev: "Ctrl+Alt+Left", pause: "Ctrl+Alt+P", gallery: "Ctrl+Alt+G", lockscreen: "", pomodoro: "Ctrl+Alt+T" }; onMessage({ type: "hotkeys", hotkeys: Object.assign({}, dev.hotkeys), hotkeyStatus: {} }); break;
       case "perf":
         clearInterval(dev.perfTimer);
         if (msg.on) dev.perfTimer = setInterval(() => {

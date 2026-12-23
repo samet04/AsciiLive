@@ -5,7 +5,7 @@
   "use strict";
   const AW = window.AsciiLive, AS = window.AsciiScene, T = window.AsciiTiles;
   const EDIT = new URLSearchParams(location.search).get("edit") === "1";
-  let layout = null, S = null, sys = null, lastBoxes = "";
+  let layout = null, S = null, sys = null, media = null, pomo = null, lastBoxes = "";
 
   function parseLayout(v) {
     if (v && typeof v === "object") return v;
@@ -15,7 +15,16 @@
 
   // Systemdaten (CPU, RAM, Festplatte, Akku) kommen von der App, sobald eine Systemmonitor-Kachel existiert
   if (window.chrome && window.chrome.webview) {
-    window.chrome.webview.addEventListener("message", (e) => { if (e.data && e.data.type === "system") sys = Object.assign({ at: Date.now() }, e.data); });
+    window.chrome.webview.addEventListener("message", (e) => {
+      const d = e.data;
+      if (!d) return;
+      if (d.type === "system") sys = Object.assign({ at: Date.now() }, d);
+      // laufende Musik (Windows-Mediensteuerung); das Albumbild kommt nur bei einem neuen Titel mit
+      else if (d.type === "media") {
+        const art = "art" in d ? (d.art ? Uint8Array.from(atob(d.art), (c) => c.charCodeAt(0)) : null) : media && media.art;
+        media = d.title ? Object.assign({ at: Date.now() }, d, { art: art && art.length === 1728 ? art : null }) : null;
+      } else if (d.type === "pomodoro") pomo = { running: !!d.running, elapsed: +d.elapsed || 0, at: Date.now() };
+    });
   }
   // Editor: Layout live übernehmen
   window.addEventListener("message", (e) => {
@@ -71,7 +80,10 @@
         const mainPal = pal([AW.shade(main, -0.35), main, AW.shade(main, 0.3)], 12);
         const accPal = pal([AW.shade(acc, -0.3), acc, AW.shade(acc, 0.35)], 12);
         const ctx = {
-          s, t, now, unit, sys: sys && Date.now() - sys.at < 10000 ? sys : null,
+          s, t, now, unit, media, pomo, preview: EDIT || s.preview,
+          // Farben des Albumbilds grob gerastert, damit das Farbregister klein bleibt
+          rgb: (r, g, b) => col("#" + [r, g, b].map((v) => (Math.min(255, (v >> 4) * 17)).toString(16).padStart(2, "0")).join("")),
+          sys: sys && Date.now() - sys.at < 10000 ? sys : null,
           pal: (v) => AS.pick(mainPal, AW.clamp(v, 0, 1)), accPal: (v) => AS.pick(accPal, AW.clamp(v, 0, 1)),
           acc: col(acc), dim: col(AW.shade(main, -0.6)), sun: col("#ffd24a"), warn: col("#ff6a5a"),
           grad: (v) => AS.pick(pal([main, acc], 16), AW.clamp(v, 0, 1)),

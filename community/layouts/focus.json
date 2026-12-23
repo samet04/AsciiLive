@@ -1,0 +1,96 @@
+{
+  "format": "asciilive-layout",
+  "version": 1,
+  "name": "Focus",
+  "author": "AsciiLive",
+  "description": {
+    "en": "A quiet work desktop: pomodoro timer in the middle, notes and calendar at the sides.",
+    "de": "Ein ruhiger Arbeits-Desktop: Pomodoro-Timer in der Mitte, Notizen und Kalender an den Seiten."
+  },
+  "app": "1.4.0",
+  "settings": {
+    "fontSize": 22,
+    "glow": 0.35
+  },
+  "layout": {
+    "v": 1,
+    "bg": {
+      "style": "leer",
+      "color1": "#0d0f12",
+      "color2": "#1c222b",
+      "dim": 0.5,
+      "charset": "ascii"
+    },
+    "tiles": [
+      {
+        "id": "t1",
+        "type": "pomodoro",
+        "x": 0.5,
+        "y": 0.42,
+        "frame": "none",
+        "work": 25,
+        "short": 5,
+        "long": 15,
+        "rounds": 4,
+        "font": "block",
+        "size": 1.6,
+        "color": "#e8e8ec",
+        "accent": "#ff7a59"
+      },
+      {
+        "id": "t2",
+        "type": "notes",
+        "x": 0.17,
+        "y": 0.42,
+        "frame": "line",
+        "title": "",
+        "width": 32,
+        "hideDone": false,
+        "size": 1,
+        "color": "#e8e8ec",
+        "accent": "#7ee08a"
+      },
+      {
+        "id": "t3",
+        "type": "calendar",
+        "x": 0.83,
+        "y": 0.4,
+        "frame": "line",
+        "weekStart": "mo",
+        "size": 1,
+        "color": "#c8c8d0",
+        "accent": "#ff7a59"
+      },
+      {
+        "id": "t4",
+        "type": "clock",
+        "x": 0.5,
+        "y": 0.76,
+        "frame": "none",
+        "mode": "digital",
+        "font": "mono",
+        "face": "classic",
+        "h24": true,
+        "seconds": false,
+        "blink": true,
+        "size": 1,
+        "color": "#8c93a0",
+        "accent": "#e9be43"
+      },
+      {
+        "id": "t5",
+        "type": "nowplaying",
+        "x": 0.5,
+        "y": 0.9,
+        "frame": "none",
+        "cover": true,
+        "progress": true,
+        "hideIdle": true,
+        "width": 34,
+        "size": 1,
+        "color": "#e8e8ec",
+        "accent": "#ff7a59"
+      }
+    ]
+  }
+}

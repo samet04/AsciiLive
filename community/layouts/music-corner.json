@@ -1,0 +1,81 @@
+{
+  "format": "asciilive-layout",
+  "version": 1,
+  "name": "Music corner",
+  "author": "AsciiLive",
+  "description": {
+    "en": "Cover, song title and a wide spectrum – made for music in the background.",
+    "de": "Cover, Songtitel und ein breites Spektrum – gemacht für Musik im Hintergrund."
+  },
+  "app": "1.4.0",
+  "settings": {
+    "fontSize": 22,
+    "glow": 0.6
+  },
+  "layout": {
+    "v": 1,
+    "bg": {
+      "style": "wellen",
+      "color1": "#12061c",
+      "color2": "#5a1e78",
+      "dim": 0.5,
+      "charset": "ascii"
+    },
+    "tiles": [
+      {
+        "id": "t1",
+        "type": "nowplaying",
+        "x": 0.28,
+        "y": 0.36,
+        "frame": "none",
+        "cover": true,
+        "progress": true,
+        "hideIdle": false,
+        "width": 36,
+        "size": 1.6,
+        "color": "#f6e8ff",
+        "accent": "#ff5ab4"
+      },
+      {
+        "id": "t2",
+        "type": "spectrum",
+        "x": 0.5,
+        "y": 0.78,
+        "frame": "none",
+        "style": "bars",
+        "bars": 64,
+        "height": 12,
+        "size": 1,
+        "color": "#ff5ab4",
+        "accent": "#5ad0ff"
+      },
+      {
+        "id": "t3",
+        "type": "clock",
+        "x": 0.8,
+        "y": 0.3,
+        "frame": "none",
+        "mode": "digital",
+        "font": "segment",
+        "face": "classic",
+        "h24": true,
+        "seconds": false,
+        "blink": true,
+        "size": 1.4,
+        "color": "#f6e8ff",
+        "accent": "#5ad0ff"
+      },
+      {
+        "id": "t4",
+        "type": "date",
+        "x": 0.8,
+        "y": 0.44,
+        "frame": "none",
+        "format": "short",
+        "style": "spaced",
+        "size": 1,
+        "color": "#b890d0"
+      }
+    ]
+  }
+}

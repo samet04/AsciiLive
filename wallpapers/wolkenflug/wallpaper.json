@@ -1,0 +1,150 @@
+{
+  "name": "Flug über den Wolken",
+  "description": "Ein ruhiger Flug in 3D über Wolkenmeer und Berggipfel, von der Morgensonne bis in die Nacht.",
+  "category": "Aufwendig (3D)",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "fliegen",
+    "wolken",
+    "berge",
+    "3d"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "properties": {
+    "cycle": {
+      "type": "select",
+      "label": "Tageszeit",
+      "default": "cycle",
+      "options": [
+        {
+          "value": "cycle",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "dawn",
+          "label": "Sonnenaufgang"
+        },
+        {
+          "value": "day",
+          "label": "Tag"
+        },
+        {
+          "value": "night",
+          "label": "Nacht"
+        }
+      ]
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.45
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Above the clouds",
+      "description": "A calm 3D flight over a sea of clouds and mountain peaks, from the morning sun into the night.",
+      "labels": {
+        "cycle": "Time of day",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "cycle": {
+          "cycle": "Changing",
+          "dawn": "Sunrise",
+          "day": "Day",
+          "night": "Night"
+        }
+      }
+    },
+    "tr": {
+      "name": "Bulutların üstünde",
+      "description": "Bulut denizi ve dağ zirveleri üzerinde sabah güneşinden geceye uzanan sakin bir 3D uçuş.",
+      "labels": {
+        "cycle": "Günün saati",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "cycle": {
+          "cycle": "Değişken",
+          "dawn": "Gün doğumu",
+          "day": "Gündüz",
+          "night": "Gece"
+        }
+      }
+    },
+    "es": {
+      "name": "Sobre las nubes",
+      "description": "Un vuelo tranquilo en 3D sobre un mar de nubes y cumbres, del sol de la mañana hasta la noche.",
+      "labels": {
+        "cycle": "Hora del día",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "cycle": {
+          "cycle": "Cambiante",
+          "dawn": "Amanecer",
+          "day": "Día",
+          "night": "Noche"
+        }
+      }
+    },
+    "fr": {
+      "name": "Au-dessus des nuages",
+      "description": "Un vol paisible en 3D au-dessus d'une mer de nuages et de sommets, du soleil levant jusqu'à la nuit.",
+      "labels": {
+        "cycle": "Moment de la journée",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "cycle": {
+          "cycle": "Changeant",
+          "dawn": "Lever du soleil",
+          "day": "Jour",
+          "night": "Nuit"
+        }
+      }
+    }
+  }
+}

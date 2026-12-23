@@ -1,0 +1,93 @@
+{
+  "format": "asciilive-layout",
+  "version": 1,
+  "name": "Amber terminal",
+  "author": "AsciiLive",
+  "description": {
+    "en": "Everything in amber, like an old monitor: clock, date, system load and spectrum.",
+    "de": "Alles in Bernstein wie an einem alten Monitor: Uhr, Datum, Systemlast und Spektrum."
+  },
+  "app": "1.4.0",
+  "settings": {
+    "fontSize": 22,
+    "glow": 0.6
+  },
+  "layout": {
+    "v": 1,
+    "bg": {
+      "style": "matrix",
+      "color1": "#1a0f00",
+      "color2": "#5a3a08",
+      "dim": 0.35,
+      "charset": "ascii"
+    },
+    "tiles": [
+      {
+        "id": "t1",
+        "type": "clock",
+        "x": 0.3,
+        "y": 0.3,
+        "frame": "none",
+        "mode": "digital",
+        "font": "block",
+        "face": "classic",
+        "h24": true,
+        "seconds": false,
+        "blink": true,
+        "size": 2,
+        "color": "#ffb020",
+        "accent": "#ffd890"
+      },
+      {
+        "id": "t2",
+        "type": "date",
+        "x": 0.3,
+        "y": 0.52,
+        "frame": "none",
+        "format": "long",
+        "style": "upper",
+        "size": 1,
+        "color": "#c88a28"
+      },
+      {
+        "id": "t3",
+        "type": "system",
+        "x": 0.3,
+        "y": 0.76,
+        "frame": "ascii",
+        "cpu": true,
+        "ram": true,
+        "disk": true,
+        "battery": true,
+        "bar": "ascii",
+        "size": 1,
+        "color": "#ffb020",
+        "accent": "#ffb020"
+      },
+      {
+        "id": "t4",
+        "type": "spectrum",
+        "x": 0.74,
+        "y": 0.7,
+        "frame": "none",
+        "style": "bars",
+        "bars": 28,
+        "height": 10,
+        "size": 1,
+        "color": "#ffb020",
+        "accent": "#ffe0a0"
+      },
+      {
+        "id": "t5",
+        "type": "calendar",
+        "x": 0.74,
+        "y": 0.3,
+        "frame": "ascii",
+        "weekStart": "mo",
+        "size": 1.4,
+        "color": "#c88a28",
+        "accent": "#ffe0a0"
+      }
+    ]
+  }
+}

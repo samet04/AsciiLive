@@ -1,0 +1,103 @@
+{
+  "name": "Quallen in der Tiefsee",
+  "description": "Leuchtende Quallen pulsieren durchs dunkle Wasser und ziehen lange Tentakel hinter sich her. Echtes 3D.",
+  "category": "Aufwendig (3D)",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "quallen",
+    "meer",
+    "3d",
+    "leuchten"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "properties": {
+    "count": {
+      "type": "slider",
+      "label": "Quallen",
+      "min": 2,
+      "max": 14,
+      "step": 1,
+      "default": 8
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Deep-sea jellyfish",
+      "description": "Glowing jellyfish pulse through dark water, trailing long tentacles behind them. Real 3D.",
+      "labels": {
+        "count": "Jellyfish",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Derin denizde denizanaları",
+      "description": "Işıldayan denizanaları karanlık suda süzülür, uzun dokunaçları arkalarından gelir. Gerçek 3D.",
+      "labels": {
+        "count": "Denizanaları",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Medusas abisales",
+      "description": "Medusas luminosas laten en el agua oscura arrastrando largos tentáculos. 3D real.",
+      "labels": {
+        "count": "Medusas",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Méduses des profondeurs",
+      "description": "Des méduses lumineuses palpitent dans l'eau sombre, leurs longs tentacules à la traîne. Vraie 3D.",
+      "labels": {
+        "count": "Méduses",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

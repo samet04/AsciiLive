@@ -1,0 +1,114 @@
+{
+  "name": "Regen im Café",
+  "description": "Blick von der nassen Straße auf ein warm erleuchtetes Café: Gäste an den Tischen, Passanten mit Schirmen und Spiegelungen im Asphalt.",
+  "category": "Gemütlich",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "regen",
+    "stadt",
+    "nacht",
+    "café"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "rain": {
+      "type": "slider",
+      "label": "Regen",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "people": {
+      "type": "slider",
+      "label": "Passanten",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 11
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Rainy café",
+      "description": "The view from a wet street into a warmly lit café: guests at the tables, passers-by with umbrellas and reflections on the asphalt.",
+      "labels": {
+        "rain": "Rain",
+        "people": "Passers-by",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Yağmurlu kafe",
+      "description": "Islak sokaktan sıcacık aydınlatılmış bir kafeye bakış: masalarda konuklar, şemsiyeli insanlar ve asfaltta yansımalar.",
+      "labels": {
+        "rain": "Yağmur",
+        "people": "Yoldan geçenler",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Café bajo la lluvia",
+      "description": "La vista desde la calle mojada a un café de luz cálida: clientes en las mesas, transeúntes con paraguas y reflejos en el asfalto.",
+      "labels": {
+        "rain": "Lluvia",
+        "people": "Transeúntes",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Café sous la pluie",
+      "description": "La vue depuis la rue mouillée sur un café chaleureusement éclairé : clients attablés, passants avec parapluies et reflets sur l'asphalte.",
+      "labels": {
+        "rain": "Pluie",
+        "people": "Passants",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

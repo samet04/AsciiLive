@@ -50,10 +50,21 @@ public sealed class AppSettings
         ["pause"] = "Ctrl+Alt+P",
         ["gallery"] = "Ctrl+Alt+G",
         ["lockscreen"] = "",
+        ["pomodoro"] = "Ctrl+Alt+T",
     };
 
     /// <summary>Nach jedem Wallpaper-Wechsel ein Standbild als Sperrbildschirm setzen.</summary>
     public bool LockScreenAuto { get; set; }
+
+    /// <summary>Farbthema für alle Wallpaper: "" (Originalfarben), "accent" (Windows-Akzentfarbe), ein Name wie "amber" oder "#rrggbb".</summary>
+    public string ColorTheme { get; set; } = "";
+
+    /// <summary>Tag/Nacht-Wechsel.</summary>
+    public DayNightSettings DayNight { get; set; } = new();
+
+    /// <summary>Zuletzt ermittelter Standort (auf 0,1 Grad gerundet), nur wenn der Nutzer die Erkennung eingeschaltet hat.</summary>
+    public double? LocationLat { get; set; }
+    public double? LocationLon { get; set; }
 
     public int FpsMax => Performance switch { "sparsam" => 15, "fluessig" => 30, "maximal" => 60, _ => 24 };
 
@@ -90,6 +101,7 @@ public sealed class AppSettings
                     s.DefaultWallpaper = s.LegacyCurrentWallpaper;
                     s.LegacyCurrentWallpaper = null;
                 }
+                foreach (var (k, v) in DefaultHotkeys()) s.Hotkeys.TryAdd(k, v); // neue Kürzel nach einem Update
                 return s;
             }
         }
@@ -138,6 +150,21 @@ public sealed class AppSettings
         "window" => EmbedMode.Window,
         _ => EmbedMode.Auto,
     };
+}
+
+/// <summary>Tag/Nacht-Wechsel: zwei Wallpaper, umgeschaltet nach Uhrzeit oder Sonnenstand.</summary>
+public sealed class DayNightSettings
+{
+    public bool Enabled { get; set; }
+    public string Day { get; set; } = "builtin/bergsee";
+    public string Night { get; set; } = "builtin/polarlicht";
+
+    /// <summary>Nach Sonnenauf- und -untergang am Standort statt nach Uhrzeit.</summary>
+    public bool BySun { get; set; }
+
+    /// <summary>Uhrzeiten als "HH:mm".</summary>
+    public string DayStart { get; set; } = "07:00";
+    public string NightStart { get; set; } = "19:00";
 }
 
 /// <summary>Einstellungen der Playlist.</summary>

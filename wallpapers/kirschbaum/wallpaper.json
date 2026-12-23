@@ -1,0 +1,158 @@
+{
+  "name": "Kirschbaum im Jahreslauf",
+  "description": "Ein Baum in 3D blüht, trägt Laub, färbt sich bunt, wirft die Blätter ab und steht dann im Schnee.",
+  "category": "Aufwendig (3D)",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "baum",
+    "jahreszeiten",
+    "kirschblüte",
+    "3d"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "properties": {
+    "season": {
+      "type": "select",
+      "label": "Jahreszeit",
+      "default": "cycle",
+      "options": [
+        {
+          "value": "cycle",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "spring",
+          "label": "Frühling"
+        },
+        {
+          "value": "summer",
+          "label": "Sommer"
+        },
+        {
+          "value": "autumn",
+          "label": "Herbst"
+        },
+        {
+          "value": "winter",
+          "label": "Winter"
+        }
+      ]
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.4
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Cherry tree through the year",
+      "description": "A 3D tree blossoms, grows leaves, turns colorful, sheds its foliage and then stands in the snow.",
+      "labels": {
+        "season": "Season",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "season": {
+          "cycle": "Changing",
+          "spring": "Spring",
+          "summer": "Summer",
+          "autumn": "Autumn",
+          "winter": "Winter"
+        }
+      }
+    },
+    "tr": {
+      "name": "Yıl boyunca kiraz ağacı",
+      "description": "3D bir ağaç çiçek açar, yapraklanır, renklenir, yapraklarını döker ve sonra karlar içinde kalır.",
+      "labels": {
+        "season": "Mevsim",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "season": {
+          "cycle": "Değişken",
+          "spring": "İlkbahar",
+          "summer": "Yaz",
+          "autumn": "Sonbahar",
+          "winter": "Kış"
+        }
+      }
+    },
+    "es": {
+      "name": "Un cerezo durante el año",
+      "description": "Un árbol en 3D florece, se llena de hojas, cambia de color, las pierde y queda bajo la nieve.",
+      "labels": {
+        "season": "Estación",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "season": {
+          "cycle": "Cambiante",
+          "spring": "Primavera",
+          "summer": "Verano",
+          "autumn": "Otoño",
+          "winter": "Invierno"
+        }
+      }
+    },
+    "fr": {
+      "name": "Un cerisier au fil de l'année",
+      "description": "Un arbre en 3D fleurit, se couvre de feuilles, change de couleur, les perd puis se dresse sous la neige.",
+      "labels": {
+        "season": "Saison",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "season": {
+          "cycle": "Changeant",
+          "spring": "Printemps",
+          "summer": "Été",
+          "autumn": "Automne",
+          "winter": "Hiver"
+        }
+      }
+    }
+  }
+}

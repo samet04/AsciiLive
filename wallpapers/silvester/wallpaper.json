@@ -1,0 +1,121 @@
+{
+  "name": "Silvester",
+  "description": "Countdown bis Neujahr über der Skyline am Fluss. Um Mitternacht gibt es ein großes Feuerwerk mit der neuen Jahreszahl.",
+  "category": "Festlich",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "silvester",
+    "neujahr",
+    "countdown",
+    "feuerwerk",
+    "stadt"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "fireworks": {
+      "type": "slider",
+      "label": "Feuerwerk",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "countdown": {
+      "type": "bool",
+      "label": "Countdown anzeigen",
+      "default": true
+    },
+    "rehearsal": {
+      "type": "bool",
+      "label": "Probelauf (alle 40 Sekunden Mitternacht)",
+      "default": false
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 11
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.7
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "New Year's Eve",
+      "description": "A countdown to the new year above the riverside skyline. At midnight, big fireworks go off around the new year's number.",
+      "labels": {
+        "fireworks": "Fireworks",
+        "countdown": "Show countdown",
+        "rehearsal": "Rehearsal (midnight every 40 seconds)",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Yılbaşı gecesi",
+      "description": "Nehir kıyısındaki silüetin üzerinde yeni yıla geri sayım. Gece yarısı yeni yılın rakamıyla büyük bir havai fişek gösterisi.",
+      "labels": {
+        "fireworks": "Havai fişek",
+        "countdown": "Geri sayımı göster",
+        "rehearsal": "Prova (her 40 saniyede bir gece yarısı)",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Nochevieja",
+      "description": "Cuenta atrás hasta el año nuevo sobre la ciudad junto al río. A medianoche, grandes fuegos artificiales con el nuevo año.",
+      "labels": {
+        "fireworks": "Fuegos artificiales",
+        "countdown": "Mostrar cuenta atrás",
+        "rehearsal": "Ensayo (medianoche cada 40 segundos)",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Réveillon",
+      "description": "Compte à rebours jusqu'au nouvel an au-dessus de la ville au bord du fleuve. À minuit, un grand feu d'artifice avec la nouvelle année.",
+      "labels": {
+        "fireworks": "Feu d'artifice",
+        "countdown": "Afficher le compte à rebours",
+        "rehearsal": "Répétition (minuit toutes les 40 secondes)",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

@@ -105,6 +105,10 @@ Good examples to learn from: `polarlicht`, `bergsee`, `torii`.
 
 **Mouse:** with `"mouse": true` in `wallpaper.json`, the app passes the cursor position on (see the README). `AsciiScene.pointer(s, t, dt)` returns a pointer that follows the real mouse and wanders on its own when there is none – use it so the wallpaper never stands still (see `teich/main.js` or `schwarm/main.js`).
 
+**Color themes:** they need no work on your side. The engine maps every color from `s.color()` (and the background) to the chosen theme by its brightness. To test one, add `?theme=amber` (`green`, `ice`, `rose`, `violet`, `mono`) or `?theme=%23ff8844`.
+
+**Location:** a bool property named `autoPlace` tells the app that the wallpaper wants the position. If the user switches it on and Windows allows it, `AsciiLive.location` is `{ lat, lon }` (rounded to 0.1°), otherwise `null` (see `live-wetter/main.js`).
+
 **Hiding:** `"hidden": true` in `wallpaper.json` hides a wallpaper in the app without deleting it.
 
 ## Photo wallpapers
@@ -137,6 +141,11 @@ A wallpaper can be designed in the gallery's editor (like `kacheln`, "My desktop
 - A property with `"type": "layout"` holds the layout as a JSON string; it is hidden in the normal settings.
 - Opened with `?edit=1`, the wallpaper posts `{asciilive: "schema", schema}` to the gallery (available tiles, their fields and a default layout), receives `{asciilive: "layout", layout}` on every change and reports `{asciilive: "boxes", boxes: [{id, x0, y0, x1, y1}]}` (fractions 0..1) so the editor can draw selection frames.
 - `"audioTile": "spectrum"` / `"systemTile": "system"`: the app only captures audio or sends system data (`{type: "system", cpu, ram, ramUsed, ramTotal, disk, battery, charging}`) while the layout contains a tile of that type.
+- `"mediaTile": "nowplaying"`: the app sends `{type: "media", title, artist, album, playing, pos, dur, art}` for the current song (`art` is a 24 × 24 RGB image, base64, only sent when the song changes). `"pomodoroTile": "pomodoro"`: the app sends `{type: "pomodoro", running, elapsed}` (milliseconds).
+
+## Sharing your wallpaper
+
+Send it with the [wallpaper form](https://github.com/samet04/AsciiLive/issues/new?template=wallpaper.yml) or as a pull request that adds a folder to `community/wallpapers/`. It then appears in the [community gallery](https://samet04.github.io/AsciiLive/community/). Everything it needs must be inside the folder; nothing may be loaded from the internet.
 
 `kacheln/tiles.js` shows how a tile is built: it draws relative to (0, 0), the wallpaper measures and centres it.
 

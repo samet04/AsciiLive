@@ -41,6 +41,16 @@ public sealed class TrayApp : ApplicationContext
     private readonly System.Windows.Forms.Timer _lockTimer = new() { Interval = 6000 };
     private readonly Features.PerfMonitor _perf = new();
     private readonly Random _rng = new();
+    private readonly Features.MediaWatcher _media = new();
+    private readonly System.Windows.Forms.Timer _mediaTimer = new() { Interval = 1000 };
+    private string? _lastMedia;
+    private readonly Features.Pomodoro _pomodoro = new();
+    private readonly System.Windows.Forms.Timer _pomodoroTimer = new() { Interval = 1000 };
+    private long _pomodoroPhase;
+    private readonly System.Windows.Forms.Timer _dayNightTimer = new() { Interval = 20_000 };
+    private bool? _isDay; // zuletzt angewendete Tageszeit
+    private bool _locating;
+    private DateTime _locatedAt = DateTime.MinValue;
     private bool _lockBusy;
     private readonly EventWaitHandle _showEvent;
     private readonly EventWaitHandle _exitEvent;
@@ -90,6 +100,10 @@ public sealed class TrayApp : ApplicationContext
         _playlistTimer.Tick += (_, _) => { if (!Settings.Paused) PlaylistStep(1); };
         _perfTimer.Tick += (_, _) => PumpPerf();
         _lockTimer.Tick += async (_, _) => { _lockTimer.Stop(); await SetLockScreen(manual: false); };
+        _mediaTimer.Tick += async (_, _) => await PumpMedia();
+        _pomodoroTimer.Tick += (_, _) => CheckPomodoro();
+        _dayNightTimer.Tick += (_, _) => CheckDayNight();
+        SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
         _hotkeys.Pressed += OnHotkey;
         ApplyHotkeys();
         SystemEvents.DisplaySettingsChanged += OnDisplayChanged;
@@ -115,8 +129,10 @@ public sealed class TrayApp : ApplicationContext
         // Playlist "bei jedem Start": gleich zum nächsten Wallpaper wechseln
         if (Settings.Playlist.Enabled && Settings.Playlist.Interval <= 0 && PlaylistItems().Count > 1) PlaylistStep(1, sync: false);
         RestartPlaylistTimer();
+        if (Settings.DayNight.Enabled) { CheckDayNight(sync: false); _dayNightTimer.Start(); }
 
         Sync();
+        UpdateLocation();
         if (showGallery || firstRun) ShowGallery();
         if (firstRun) Settings.Save();
     }
@@ -189,7 +205,7 @@ public sealed class TrayApp : ApplicationContext
         foreach (var (screen, w) in wanted)
         {
             if (w == null) continue;
-            var url = w.BuildUrl(Settings.GetValues(w.Id), Settings.FpsMax, Loc.Lang);
+            var url = UrlFor(w, Settings.GetValues(w.Id));
             if (_hosts.TryGetValue(screen.DeviceName, out var existing))
             {
                 existing.WallpaperId = w.Id;
@@ -201,6 +217,7 @@ public sealed class TrayApp : ApplicationContext
             {
                 if (_hosts.TryGetValue(screen.DeviceName, out var h) && ReferenceEquals(h, host)) _hosts.Remove(screen.DeviceName);
             };
+            host.Loaded += h => { if (NeedsTile(h.WallpaperId, "pomodoroTile")) h.PostJson(_pomodoro.ToJson()); _lastMedia = null; };
             _hosts[screen.DeviceName] = host;
             host.Show();
             if (!testWindow && _target != null && !host.Embed(_target))
@@ -264,6 +281,10 @@ public sealed class TrayApp : ApplicationContext
         bool sys = !_exiting && _hosts.Values.Any(h => !h.IsDisposed && !h.IsPaused && NeedsSystem(h.WallpaperId));
         if (sys && !_systemTimer.Enabled) { _systemStats.ReadJson(); _systemTimer.Start(); PumpSystem(); }
         else if (!sys && _systemTimer.Enabled) _systemTimer.Stop();
+        bool media = !_exiting && _hosts.Values.Any(h => !h.IsDisposed && !h.IsPaused && NeedsTile(h.WallpaperId, "mediaTile"));
+        if (media && !_mediaTimer.Enabled) { _lastMedia = null; _mediaTimer.Start(); _ = PumpMedia(); }
+        else if (!media && _mediaTimer.Enabled) _mediaTimer.Stop();
+        PushPomodoro(); // nach einer Pause den aktuellen Stand nachreichen
         UpdateMouse();
     }
 
@@ -280,6 +301,201 @@ public sealed class TrayApp : ApplicationContext
         var w = Library.Find(id);
         return w != null && w.HasTile("systemTile", Settings.GetValues(w.Id));
     }
+
+    /// <summary>Steckt die Kachel aus dem Manifest-Eintrag (z. B. "mediaTile") im Layout?</summary>
+    private bool NeedsTile(string? id, string manifestKey)
+    {
+        var w = Library.Find(id);
+        return w != null && w.HasTile(manifestKey, Settings.GetValues(w.Id));
+    }
+
+    private async Task PumpMedia()
+    {
+        var o = await _media.ReadAsync();
+        if (o == null || _exiting) return;
+        var art = o["art"]?.GetValue<string>();
+        var key = o["title"] + "|" + o["artist"] + "|" + art?.Length + "|" + art?.GetHashCode();
+        if (key == _lastMedia) o.Remove("art"); // Bild nur bei einem neuen Titel mitschicken
+        _lastMedia = key;
+        var json = o.ToJsonString();
+        foreach (var h in _hosts.Values)
+            if (!h.IsDisposed && !h.IsPaused && NeedsTile(h.WallpaperId, "mediaTile")) h.PostJson(json);
+    }
+
+    // ================================================================== Pomodoro
+
+    /// <summary>action: "toggle" (starten / anhalten) oder "reset".</summary>
+    public void PomodoroAction(string action)
+    {
+        if (action == "reset") _pomodoro.Reset();
+        else
+        {
+            var id = PomodoroWallpaper();
+            if (id == null && !_pomodoro.Running) { Notify(Loc.Get("pomodoroNoTile")); return; }
+            _pomodoro.Toggle();
+        }
+        _pomodoroPhase = _pomodoro.Current(PomodoroPlan()).Index;
+        if (_pomodoro.Running) _pomodoroTimer.Start(); else _pomodoroTimer.Stop();
+        PushPomodoro();
+    }
+
+    private string? PomodoroWallpaper() =>
+        Monitors().Select(m => Settings.WallpaperFor(m.Screen.DeviceName)).FirstOrDefault(id => NeedsTile(id, "pomodoroTile"));
+
+    private Features.Pomodoro.Plan PomodoroPlan()
+    {
+        var id = PomodoroWallpaper();
+        return Features.Pomodoro.ReadPlan(id == null ? null : Settings.GetValues(id));
+    }
+
+    private void PushPomodoro()
+    {
+        foreach (var h in _hosts.Values)
+            if (!h.IsDisposed && !h.IsPaused && NeedsTile(h.WallpaperId, "pomodoroTile")) h.PostJson(_pomodoro.ToJson());
+    }
+
+    /// <summary>Beim Wechsel der Phase Bescheid geben (auch wenn der Desktop verdeckt ist).</summary>
+    private void CheckPomodoro()
+    {
+        var (idx, phase) = _pomodoro.Current(PomodoroPlan());
+        if (idx == _pomodoroPhase) return;
+        _pomodoroPhase = idx;
+        _tray.ShowBalloonTip(6000, "AsciiLive", Loc.Get(phase switch { "focus" => "pomodoroFocus", "longBreak" => "pomodoroLong", _ => "pomodoroShort" }), ToolTipIcon.Info);
+    }
+
+    // ================================================================== Farbthema, Standort, Tag/Nacht
+
+    /// <summary>Farbthema für die Wallpaper; "accent" wird zur aktuellen Akzentfarbe von Windows.</summary>
+    private string ResolveTheme()
+    {
+        if (Settings.ColorTheme != "accent") return Settings.ColorTheme;
+        return AccentColor();
+    }
+
+    private static string AccentColor()
+    {
+        try
+        {
+            // AccentColor liegt als 0xAABBGGRR in der Registrierung
+            if (Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\DWM", "AccentColor", null) is int v)
+                return $"#{v & 0xFF:x2}{(v >> 8) & 0xFF:x2}{(v >> 16) & 0xFF:x2}";
+        }
+        catch { /* kein Zugriff */ }
+        return "#0078d4";
+    }
+
+    private void OnUserPreferenceChanged(object? sender, UserPreferenceChangedEventArgs e)
+    {
+        if (e.Category is not (UserPreferenceCategory.General or UserPreferenceCategory.Color or UserPreferenceCategory.VisualStyle)) return;
+        _ui.Post(_ =>
+        {
+            if (_exiting || Settings.ColorTheme != "accent") return;
+            Sync(); // lädt nur neu, wenn sich die Adresse (Farbe) geändert hat
+        }, null);
+    }
+
+    private string? LocationParam() => Settings.LocationLat is { } la && Settings.LocationLon is { } lo
+        ? FormattableString.Invariant($"{la:0.0},{lo:0.0}") : null;
+
+    /// <summary>Standort holen, wenn ihn ein Wallpaper oder der Tag/Nacht-Wechsel braucht (höchstens alle 6 Stunden).</summary>
+    private async void UpdateLocation(bool force = false)
+    {
+        bool wanted = (Settings.DayNight.Enabled && Settings.DayNight.BySun) || Settings.Values.Values.Any(WallpaperInfo.WantsLocation);
+        if (!wanted)
+        {
+            // nicht mehr gebraucht: Standort auch nicht länger aufbewahren
+            if (Settings.LocationLat != null) { Settings.LocationLat = Settings.LocationLon = null; Settings.Save(); }
+            _locatedAt = DateTime.MinValue;
+            return;
+        }
+        if (_locating || _exiting || (!force && DateTime.Now - _locatedAt < TimeSpan.FromHours(6))) return;
+        _locating = true;
+        bool first = Settings.LocationLat == null;
+        try
+        {
+            var (res, lat, lon) = await Features.LocationService.GetAsync();
+            if (_exiting) return;
+            _locatedAt = DateTime.Now;
+            if (res != Features.LocationService.Result.Ok)
+            {
+                if (first) Notify(Loc.Get(res == Features.LocationService.Result.Denied ? "locationDenied" : "locationFailed"));
+                return;
+            }
+            if (Settings.LocationLat == lat && Settings.LocationLon == lon) return;
+            Settings.LocationLat = lat; Settings.LocationLon = lon;
+            Settings.Save();
+            Sync();
+            CheckDayNight();
+            _gallery?.Post(new JsonObject { ["type"] = "location", ["loc"] = LocationParam() });
+        }
+        catch (Exception ex) { WebViewSetup.Log("Standort: " + ex.Message); }
+        finally { _locating = false; }
+    }
+
+    /// <summary>Beim Wechsel zwischen Tag und Nacht das passende Wallpaper setzen. Eine eigene Wahl bleibt bis zum nächsten Wechsel.</summary>
+    private void CheckDayNight(bool sync = true, bool force = false)
+    {
+        var dn = Settings.DayNight;
+        if (!dn.Enabled || _exiting) return;
+        if (dn.BySun && DateTime.Now - _locatedAt > TimeSpan.FromHours(24) && _locatedAt != DateTime.MinValue) UpdateLocation();
+        bool day = Features.DayNight.IsDay(dn, DateTime.Now, Settings.LocationLat, Settings.LocationLon);
+        if (!force && _isDay == day) return;
+        _isDay = day;
+        var id = day ? dn.Day : dn.Night;
+        if (Library.Find(id) == null) return;
+        Settings.DefaultWallpaper = id;
+        Settings.MonitorWallpapers.Clear();
+        Settings.Save();
+        if (!sync) return;
+        _restartAttempts = 0;
+        Sync();
+        ScheduleLockScreen();
+    }
+
+    /// <summary>Tag/Nacht-Einstellungen aus der Galerie übernehmen.</summary>
+    public void SetDayNight(JsonObject o)
+    {
+        var dn = Settings.DayNight;
+        string? S(string k) => o[k] is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
+        bool? B(string k) => o[k] is JsonValue v && v.TryGetValue<bool>(out var b) ? b : null;
+        dn.Enabled = B("enabled") ?? dn.Enabled;
+        dn.BySun = B("bySun") ?? dn.BySun;
+        if (Library.Find(S("day")) != null) dn.Day = S("day")!;
+        if (Library.Find(S("night")) != null) dn.Night = S("night")!;
+        dn.DayStart = S("dayStart") ?? dn.DayStart;
+        dn.NightStart = S("nightStart") ?? dn.NightStart;
+        // Playlist und Tag/Nacht würden sich gegenseitig überschreiben
+        if (dn.Enabled && Settings.Playlist.Enabled) { Settings.Playlist.Enabled = false; RestartPlaylistTimer(); }
+        Settings.Save();
+        _isDay = null;
+        if (dn.Enabled) { _dayNightTimer.Start(); CheckDayNight(force: true); } else _dayNightTimer.Stop();
+        UpdateLocation();
+        _gallery?.PostState();
+    }
+
+    // ================================================================== Layouts teilen
+
+    public void ExportLayout(string json, string name)
+    {
+        foreach (var c in Path.GetInvalidFileNameChars()) name = name.Replace(c, '-');
+        using var dlg = new SaveFileDialog
+        {
+            Title = Loc.Get("exportTitle"),
+            Filter = Loc.Get("layoutFiles") + " (*.asciilive)|*.asciilive",
+            FileName = name + ".asciilive",
+            DefaultExt = "asciilive",
+        };
+        if (dlg.ShowDialog(_gallery) != DialogResult.OK) return;
+        try
+        {
+            File.WriteAllText(dlg.FileName, json);
+            _gallery?.PostToast(Loc.Get("exported"));
+        }
+        catch (Exception ex) { _gallery?.PostToast(Loc.Get("exportFailed") + ex.Message); }
+    }
+
+    public void OpenCommunity() =>
+        Process.Start(new ProcessStartInfo("https://samet04.github.io/AsciiLive/" + (Loc.Lang == "de" ? "de/" : "") + "community/") { UseShellExecute = true });
 
     private void PumpSystem()
     {
@@ -382,10 +598,14 @@ public sealed class TrayApp : ApplicationContext
         Settings.Save();
         var w = Library.Find(id);
         if (w == null) return;
-        var url = w.BuildUrl(values, Settings.FpsMax, Loc.Lang);
+        var url = UrlFor(w, values);
         foreach (var h in _hosts.Values)
             if (h.WallpaperId == id && h.Url != url) h.Navigate(url);
+        UpdateLocation();
+        UpdateAudio(); // neue Kacheln brauchen evtl. andere Datenquellen
     }
+
+    private string UrlFor(WallpaperInfo w, JsonObject? values) => w.BuildUrl(values, Settings.FpsMax, Loc.Lang, ResolveTheme(), LocationParam());
 
     public void StopWallpaper(string? monitor)
     {
@@ -439,6 +659,11 @@ public sealed class TrayApp : ApplicationContext
                 _gallery?.PostState();
                 Sync(rebuild: false);
                 foreach (var h in _hosts.Values) h.UpdateTitle();
+                return;
+            case "colorTheme":
+                Settings.ColorTheme = value?.GetValue<string>() ?? "";
+                Settings.Save();
+                Sync(); // Adresse ändert sich → Wallpaper laden mit den neuen Farben
                 return;
             case "theme":
                 Settings.Theme = value?.GetValue<string>() ?? "system";
@@ -530,7 +755,7 @@ public sealed class TrayApp : ApplicationContext
 
     // ================================================================== Playlist
 
-    private static readonly string[] CategoryOrder = { "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Fotos", "Eigene" };
+    private static readonly string[] CategoryOrder = { "Aufwendig (3D)", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Fotos", "Eigene" };
 
     /// <summary>Gültige Einträge der Playlist (gelöschte Wallpaper fallen heraus).</summary>
     private List<string> PlaylistItems() =>
@@ -587,6 +812,13 @@ public sealed class TrayApp : ApplicationContext
         if (o["perMonitor"] is JsonValue pm) pl.PerMonitor = pm.GetValue<bool>();
         Settings.Save();
         // Beim Einschalten sofort mit der Playlist beginnen
+        if (pl.Enabled && !wasOn && Settings.DayNight.Enabled)
+        {
+            Settings.DayNight.Enabled = false; // nur eines von beiden kann das Wallpaper bestimmen
+            _dayNightTimer.Stop();
+            Settings.Save();
+            _gallery?.PostState();
+        }
         if (pl.Enabled && !wasOn && PlaylistItems().Count > 0) PlaylistStep(0);
         else RestartPlaylistTimer();
     }
@@ -670,6 +902,7 @@ public sealed class TrayApp : ApplicationContext
             case "pause": SetPaused(!Settings.Paused); break;
             case "gallery": ShowGallery(); break;
             case "lockscreen": _ = SetLockScreen(manual: true); break;
+            case "pomodoro": PomodoroAction("toggle"); break;
         }
     }
 
@@ -801,6 +1034,18 @@ public sealed class TrayApp : ApplicationContext
                 ["embedMode"] = AppSettings.EmbedModeToString(Settings.EmbedMode),
                 ["hotkeysEnabled"] = Settings.HotkeysEnabled,
                 ["lockScreenAuto"] = Settings.LockScreenAuto,
+                ["colorTheme"] = Settings.ColorTheme,
+            },
+            ["accent"] = AccentColor(),
+            ["loc"] = LocationParam(),
+            ["dayNight"] = new JsonObject
+            {
+                ["enabled"] = Settings.DayNight.Enabled,
+                ["day"] = Settings.DayNight.Day,
+                ["night"] = Settings.DayNight.Night,
+                ["bySun"] = Settings.DayNight.BySun,
+                ["dayStart"] = Settings.DayNight.DayStart,
+                ["nightStart"] = Settings.DayNight.NightStart,
             },
             ["hotkeys"] = HotkeysJson(),
             ["hotkeyStatus"] = HotkeyStatusJson(),
@@ -927,6 +1172,12 @@ public sealed class TrayApp : ApplicationContext
                 _gallery?.PostState();
             }) { Checked = Settings.Playlist.Enabled });
 
+        if (PomodoroWallpaper() != null || _pomodoro.Started)
+        {
+            _menu.Items.Add(new ToolStripMenuItem(Loc.Get(_pomodoro.Running ? "pomodoroPause" : "pomodoroStart"), null, (_, _) => PomodoroAction("toggle")) { ShortcutKeyDisplayString = HotkeyText("pomodoro") });
+            if (_pomodoro.Started) _menu.Items.Add(new ToolStripMenuItem(Loc.Get("pomodoroReset"), null, (_, _) => PomodoroAction("reset")));
+        }
+
         var monitors = Monitors();
         if (monitors.Count <= 1)
         {
@@ -985,6 +1236,9 @@ public sealed class TrayApp : ApplicationContext
         _playlistTimer.Stop();
         _perfTimer.Stop();
         _lockTimer.Stop();
+        _mediaTimer.Stop();
+        _pomodoroTimer.Stop();
+        _dayNightTimer.Stop();
         _hotkeys.Dispose();
         _updateForm?.Close();
         _audio.Stop();
@@ -1000,6 +1254,7 @@ public sealed class TrayApp : ApplicationContext
         {
             _exiting = true;
             SystemEvents.DisplaySettingsChanged -= OnDisplayChanged;
+            SystemEvents.UserPreferenceChanged -= OnUserPreferenceChanged;
             try { _showEvent.Set(); } catch { /* Listener-Thread beenden */ }
             _showEvent.Dispose();
             try { _exitEvent.Set(); } catch { /* Listener-Thread beenden */ }
@@ -1014,6 +1269,9 @@ public sealed class TrayApp : ApplicationContext
             _playlistTimer.Dispose();
             _perfTimer.Dispose();
             _lockTimer.Dispose();
+            _mediaTimer.Dispose();
+            _pomodoroTimer.Dispose();
+            _dayNightTimer.Dispose();
             _hotkeys.Dispose();
             _audio.Dispose();
             _tray.Dispose();

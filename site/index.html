@@ -1,16 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{LANG}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ascii//live – live wallpapers made of ASCII</title>
-  <meta name="description" content="Free animated desktop wallpapers for Windows, drawn entirely with ASCII characters. 52 scenes, mouse interaction, a tile editor, playlist and more.">
-  <meta property="og:title" content="ascii//live – live wallpapers made of ASCII">
-  <meta property="og:description" content="Animated desktop wallpapers for Windows, drawn entirely with ASCII characters.">
-  <meta property="og:image" content="img/title.jpg">
+  <!--HEAD-->
   <meta name="theme-color" content="#0f0f10">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f10'/%3E%3Ctext x='8' y='44' font-family='monospace' font-weight='700' font-size='30' fill='%23ececee'%3Ea%3Ctspan fill='%23e9be43'%3E//%3C/tspan%3E%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="{{ROOT}}style.css">
 </head>
 <body>
   <header class="nav" id="nav">
@@ -19,10 +15,11 @@
       <a href="#wallpapers" data-t="navWallpapers"></a>
       <a href="#features" data-t="navFeatures"></a>
       <a href="#editor" data-t="navEditor"></a>
+      <a href="{{COMMUNITY}}" data-t="navCommunity"></a>
       <a href="#faq" data-t="navFaq"></a>
     </nav>
     <div class="nav-right">
-      <button class="lang" id="lang" aria-label="Language">DE</button>
+      <!--LANG-->
       <a class="gh" href="https://github.com/samet04/AsciiLive" aria-label="GitHub">
         <svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
@@ -36,7 +33,7 @@
     <iframe class="hero-bg" id="heroBg" tabindex="-1" title="" aria-hidden="true"></iframe>
     <div class="hero-shade"></div>
     <div class="hero-inner">
-      <p class="kicker" id="heroKicker">WINDOWS 10 / 11 · FREE</p>
+      <p class="kicker" data-t="heroKicker"></p>
       <h1 data-t="heroTitle"></h1>
       <p class="lead" data-t="heroLead"></p>
       <div class="cta">
@@ -59,8 +56,8 @@
         <h2 data-t="vdTitle"></h2>
       </div>
       <div class="player" id="player">
-        <video id="promo" preload="none" playsinline poster="img/title.jpg" src="promo.mp4"></video>
-        <button class="play" id="promoPlay"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+        <video id="promo" preload="none" playsinline poster="{{ROOT}}img/title.jpg" src="{{ROOT}}promo.mp4"></video>
+        <button class="play" id="promoPlay" aria-label="{{T:vdPlay}}"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
       </div>
     </div>
   </section>
@@ -74,7 +71,7 @@
         <p class="sub" data-t="wpSub"></p>
       </div>
       <div class="chips" id="chips"></div>
-      <div class="grid" id="grid"></div>
+      <div class="grid" id="grid"><!--GRID--></div>
     </div>
   </section>
 
@@ -85,7 +82,7 @@
         <p class="kicker" data-t="ftKicker"></p>
         <h2 data-t="ftTitle"></h2>
       </div>
-      <div class="features reveal" id="features-list"></div>
+      <div class="features reveal" id="features-list"><!--FEATURES--></div>
     </div>
   </section>
 
@@ -96,7 +93,8 @@
         <p class="kicker" data-t="edKicker"></p>
         <h2 data-t="edTitle"></h2>
         <p class="sub" data-t="edSub"></p>
-        <ul class="ticks" id="edList"></ul>
+        <ul class="ticks" id="edList"><!--EDLIST--></ul>
+        <p class="more"><a class="link" href="{{COMMUNITY}}" data-t="edMore"></a></p>
       </div>
       <div class="frame">
         <div class="frame-bar"><span></span><span></span><span></span><em data-t="edFrame"></em></div>
@@ -107,7 +105,7 @@
 
   <!-- Zahlen -->
   <section class="section stats-wrap">
-    <div class="wrap stats" id="stats"></div>
+    <div class="wrap stats" id="stats"><!--STATS--></div>
   </section>
 
   <!-- Download -->
@@ -123,6 +121,7 @@
         </a>
         <a class="btn ghost big" href="https://github.com/samet04/AsciiLive/releases/latest/download/AsciiLive-win-x64.zip" data-t="dlZip"></a>
       </div>
+      <!--WINGET-->
       <p class="fine"><span class="ver" data-ver></span> <span data-t="dlFine"></span></p>
       <a class="link" href="https://github.com/samet04/AsciiLive/releases" data-t="dlAll"></a>
     </div>
@@ -135,7 +134,7 @@
         <p class="kicker">FAQ</p>
         <h2 data-t="faqTitle"></h2>
       </div>
-      <div class="faq" id="faqList"></div>
+      <div class="faq" id="faqList"><!--FAQ--></div>
     </div>
   </section>
 
@@ -167,7 +166,7 @@
     </div>
   </div>
 
-  <!--WALLPAPERS-->
-  <script src="site.js"></script>
+  <!--DATA-->
+  <script src="{{ROOT}}site.js"></script>
 </body>
 </html>

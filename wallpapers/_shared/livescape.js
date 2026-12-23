@@ -65,10 +65,16 @@
     regen: fromCode(63), schnee: fromCode(73), gewitter: fromCode(95),
   };
 
-  async function fetchWeather(city) {
+  async function findPlace(city) {
     const g = await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=" + AW.lang + "&name=" + encodeURIComponent(city)).then((r) => r.json());
     const loc = g && g.results && g.results[0];
     if (!loc) throw new Error("Ort nicht gefunden: " + city);
+    return loc;
+  }
+  const HERE = { de: "Mein Standort", en: "My location", tr: "Konumum", es: "Mi ubicación", fr: "Ma position" };
+  /** where: Ortsname oder { lat, lon } (automatischer Standort der App) */
+  async function fetchWeather(where) {
+    const loc = typeof where === "object" ? { name: HERE[AW.lang] || HERE.en, latitude: where.lat, longitude: where.lon } : await findPlace(where);
     const url = "https://api.open-meteo.com/v1/forecast?latitude=" + loc.latitude + "&longitude=" + loc.longitude +
       "&current=weather_code,temperature_2m,wind_speed_10m,is_day&daily=sunrise,sunset&timezone=auto&forecast_days=1";
     const w = await fetch(url).then((r) => r.json());
@@ -125,11 +131,12 @@
         if (p.weather === "auto") {
           if (!P.fetching && Date.now() - P.lastFetch > 15 * 60 * 1000) {
             P.fetching = true; P.lastFetch = Date.now();
-            fetchWeather(p.city || "Berlin").then((w) => { P.wx = w; P.wxErr = null; }).catch((e) => { P.wxErr = String(e.message || e); P.lastFetch = Date.now() - 13 * 60 * 1000; }).finally(() => { P.fetching = false; });
+            fetchWeather(p.autoPlace && AW.location ? AW.location : p.city || "Berlin").then((w) => { P.wx = w; P.wxErr = null; }).catch((e) => { P.wxErr = String(e.message || e); P.lastFetch = Date.now() - 13 * 60 * 1000; }).finally(() => { P.fetching = false; });
           }
           if (P.wx) wx = fromCode(P.wx.code);
         }
-        const lat = P.wx ? P.wx.lat : +p.latitude, lon = P.wx ? P.wx.lon : +p.longitude;
+        const here = p.autoPlace ? AW.location : null;
+        const lat = P.wx ? P.wx.lat : here ? here.lat : +p.latitude, lon = P.wx ? P.wx.lon : here ? here.lon : +p.longitude;
         const st = sunTimes(now, lat, lon);
         const rise = P.wx && P.wx.rise != null && !p.demo ? P.wx.rise : st.rise;
         const set = P.wx && P.wx.set != null && !p.demo ? P.wx.set : st.set;

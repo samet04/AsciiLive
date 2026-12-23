@@ -1,0 +1,103 @@
+{
+  "name": "Schmetterlinge",
+  "description": "Bunte Falter flattern im Abendlicht über eine Blumenwiese. Echtes 3D.",
+  "category": "Aufwendig (3D)",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "schmetterlinge",
+    "blumen",
+    "wiese",
+    "3d"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "properties": {
+    "count": {
+      "type": "slider",
+      "label": "Schmetterlinge",
+      "min": 3,
+      "max": 40,
+      "step": 1,
+      "default": 16
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.4
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Butterflies",
+      "description": "Colorful butterflies flutter over a flower meadow in the evening light. Real 3D.",
+      "labels": {
+        "count": "Butterflies",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Kelebekler",
+      "description": "Renkli kelebekler akşam ışığında çiçekli bir çayırın üzerinde uçuşur. Gerçek 3D.",
+      "labels": {
+        "count": "Kelebekler",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Mariposas",
+      "description": "Mariposas de colores revolotean sobre un prado florido a la luz del atardecer. 3D real.",
+      "labels": {
+        "count": "Mariposas",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Papillons",
+      "description": "Des papillons colorés voltigent au-dessus d'une prairie fleurie dans la lumière du soir. Vraie 3D.",
+      "labels": {
+        "count": "Papillons",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}
