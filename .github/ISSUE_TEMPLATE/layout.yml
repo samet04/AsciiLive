@@ -1,0 +1,38 @@
+name: Share a layout / Layout teilen
+description: Show your "My desktop" layout in the community gallery
+title: "[Layout] "
+labels: ["community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In the app: **My desktop → Edit → Export**. Open the `.asciilive` file with Notepad, copy everything and paste it below.
+        In der App: **Mein Desktop → Bearbeiten → Exportieren**. Die `.asciilive`-Datei mit dem Editor (Notepad) öffnen, alles kopieren und unten einfügen.
+  - type: input
+    id: name
+    attributes:
+      label: Name of the layout / Name des Layouts
+    validations: { required: true }
+  - type: input
+    id: author
+    attributes:
+      label: Name to show as author / Angezeigter Name
+      description: Leave empty to use your GitHub name. / Leer lassen für deinen GitHub-Namen.
+  - type: input
+    id: description
+    attributes:
+      label: One sentence about it / Ein Satz dazu
+  - type: textarea
+    id: layout
+    attributes:
+      label: Content of the .asciilive file / Inhalt der .asciilive-Datei
+      description: Please check that your own texts and countdowns contain nothing private. / Bitte prüfe, dass deine Texte und Countdowns nichts Privates enthalten.
+      render: json
+    validations: { required: true }
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License / Lizenz
+      options:
+        - label: I made this and agree to publish it under CC BY-NC-SA 4.0. / Das ist von mir und darf unter CC BY-NC-SA 4.0 veröffentlicht werden.
+          required: true
