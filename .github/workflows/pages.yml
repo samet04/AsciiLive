@@ -5,7 +5,7 @@ name: Website
 on:
   push:
     branches: [ main ]
-    paths: [ 'site/**', 'wallpapers/**', 'docs/*.jpg', 'tools/build_site.py', 'tools/build_thumbs.py', '.github/workflows/pages.yml' ]
+    paths: [ 'site/**', 'wallpapers/**', 'community/**', 'tools/site_texts.py', 'docs/*.jpg', 'tools/build_site.py', 'tools/build_thumbs.py', '.github/workflows/pages.yml' ]
   workflow_dispatch:
 
 permissions:
