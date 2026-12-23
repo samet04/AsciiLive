@@ -1,0 +1,32 @@
+name: Share a wallpaper / Wallpaper teilen
+description: Show your own ASCII wallpaper in the community gallery
+title: "[Wallpaper] "
+labels: ["community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        How to build one: [CUSTOM-WALLPAPERS.md](https://github.com/samet04/AsciiLive/blob/main/docs/CUSTOM-WALLPAPERS.md). A pull request that adds a folder to `community/wallpapers/` works too.
+        Every script is read before it goes online. It must not load anything from the internet.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations: { required: true }
+  - type: input
+    id: author
+    attributes:
+      label: Name to show as author / Angezeigter Name
+  - type: textarea
+    id: files
+    attributes:
+      label: ZIP of the wallpaper folder / ZIP des Wallpaper-Ordners
+      description: Drag the ZIP into this field, or paste a link to your repository. / ZIP in dieses Feld ziehen oder Link zu deinem Repository einfügen.
+    validations: { required: true }
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License / Lizenz
+      options:
+        - label: I made this and agree to publish it under CC BY-NC-SA 4.0. / Das ist von mir und darf unter CC BY-NC-SA 4.0 veröffentlicht werden.
+          required: true
