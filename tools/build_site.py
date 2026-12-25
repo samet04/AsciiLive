@@ -9,7 +9,7 @@ Kopf, Fuß und Vollbild-Ansicht stehen einmal in site/_parts/.
 Die Texte stehen in tools/site_texts.py und werden fest in die Seiten geschrieben, damit Suchmaschinen sie finden.
 Community-Beiträge kommen aus community/layouts/*.json und community/wallpapers/*/.
 """
-import datetime, html, json, os, re, shutil, sys, urllib.parse
+import datetime, hashlib, html, json, os, re, shutil, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -136,6 +136,8 @@ def page(template, lang, path, head_html, parts):
         out = out.replace("{{" + k + "}}", (home if home != "./" else "") + p)
     out = re.sub(r"\{\{T:(\w+)\}\}", lambda m: esc(tx[m[1]]), out)
     out, n = re.subn(r'(<(\w+)[^>]*?) data-t="(\w+)"([^>]*>)(</\2>)', lambda m: m[1] + m[4] + esc(tx[m[3]]) + m[5], out)
+    # Prüfsumme an CSS und JS: Nach einer Änderung lädt der Browser sie neu, statt die alte Fassung aus dem Cache zu nehmen
+    out = re.sub(r'(style\.css|site\.js|community\.js)"', lambda m: f'{m[1]}?v={hashlib.sha256(open(os.path.join(ROOT, "site", m[1]), "rb").read()).hexdigest()[:10]}"', out)
     left = re.findall(r"\{\{\w[^}]*\}\}|data-t=\"\w+\"", out)
     if left:
         sys.exit(f"Platzhalter übrig ({lang}/{path}): {left[:5]}")
