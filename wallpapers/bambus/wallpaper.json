@@ -108,6 +108,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Bosco di bambù al vento",
+      "description": "Alti fusti di bambù ondeggiano mentre macchie di luce scorrono sul suolo.",
+      "labels": {
+        "wind": "Vento",
+        "light": "Chiaro",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Bambuzal ao vento",
+      "description": "Altos bambus balançam enquanto manchas de luz passam pelo chão da floresta.",
+      "labels": {
+        "wind": "Vento",
+        "light": "Claro",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Bamboebos in de wind",
+      "description": "Hoge bamboe wiegt terwijl lichtvlekken over de bosgrond trekken.",
+      "labels": {
+        "wind": "Wind",
+        "light": "Licht",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Bambusowy las na wietrze",
+      "description": "Wysokie bambusy się kołyszą, a plamy światła wędrują po ściółce.",
+      "labels": {
+        "wind": "Wiatr",
+        "light": "Jasny",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Бамбуковый лес на ветру",
+      "description": "Высокий бамбук качается, а пятна света скользят по земле.",
+      "labels": {
+        "wind": "Ветер",
+        "light": "Светлое",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "風の竹林",
+      "description": "高い竹が揺れ、木漏れ日が林の地面を流れます。",
+      "labels": {
+        "wind": "風",
+        "light": "ライト",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "바람 부는 대나무 숲",
+      "description": "높은 대나무가 흔들리고 빛 조각이 숲 바닥을 지나갑니다.",
+      "labels": {
+        "wind": "바람",
+        "light": "밝게",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "风中竹林",
+      "description": "高高的竹子随风摇曳,光斑在林地上移动。",
+      "labels": {
+        "wind": "风",
+        "light": "浅色",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

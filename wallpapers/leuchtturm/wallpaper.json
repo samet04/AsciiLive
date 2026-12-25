@@ -117,6 +117,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Faro sulla costa",
+      "description": "Il fascio gira tra pioggia e nebbia mentre le onde si infrangono sugli scogli.",
+      "labels": {
+        "beamColor": "Colore della luce",
+        "rotation": "Velocità di rotazione",
+        "rain": "Pioggia",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Farol na costa",
+      "description": "O feixe gira pela chuva e névoa enquanto as ondas quebram nas rochas.",
+      "labels": {
+        "beamColor": "Cor da luz",
+        "rotation": "Velocidade de rotação",
+        "rain": "Chuva",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Vuurtoren aan de kust",
+      "description": "De lichtbundel draait door regen en mist terwijl golven op de rotsen breken.",
+      "labels": {
+        "beamColor": "Lichtkleur",
+        "rotation": "Draaisnelheid",
+        "rain": "Regen",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Latarnia morska na wybrzeżu",
+      "description": "Snop światła krąży w deszczu i mgle, a fale rozbijają się o skały.",
+      "labels": {
+        "beamColor": "Kolor światła",
+        "rotation": "Prędkość obrotu",
+        "rain": "Deszcz",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Маяк на берегу",
+      "description": "Луч кружит сквозь дождь и туман, волны разбиваются о скалы.",
+      "labels": {
+        "beamColor": "Цвет света",
+        "rotation": "Скорость вращения",
+        "rain": "Дождь",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "海辺の灯台",
+      "description": "雨と霧の中を光が回り、波が岩に砕けます。",
+      "labels": {
+        "beamColor": "光の色",
+        "rotation": "回転速度",
+        "rain": "雨",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "해안의 등대",
+      "description": "빛줄기가 비와 안개 속을 돌고 파도가 바위에 부서집니다.",
+      "labels": {
+        "beamColor": "빛 색",
+        "rotation": "회전 속도",
+        "rain": "비",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "海岸灯塔",
+      "description": "光束在雨雾中旋转,海浪拍打礁石。",
+      "labels": {
+        "beamColor": "光的颜色",
+        "rotation": "旋转速度",
+        "rain": "雨",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

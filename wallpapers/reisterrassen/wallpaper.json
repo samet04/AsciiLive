@@ -108,6 +108,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Risaie sotto la pioggia",
+      "description": "Terrazze allagate riflettono il cielo grigio, le gocce fanno cerchi e la nebbia copre le colline.",
+      "labels": {
+        "rain": "Pioggia",
+        "mist": "Nebbia",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Terraços de arroz na chuva",
+      "description": "Terraços alagados refletem o céu cinza, gotas fazem anéis e a névoa cobre as colinas.",
+      "labels": {
+        "rain": "Chuva",
+        "mist": "Neblina",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Rijstterrassen in de regen",
+      "description": "Overstroomde terrassen spiegelen de grijze lucht, druppels maken kringen en mist ligt op de heuvels.",
+      "labels": {
+        "rain": "Regen",
+        "mist": "Mist",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Tarasy ryżowe w deszczu",
+      "description": "Zalane tarasy odbijają szare niebo, krople tworzą kręgi, a mgła leży na wzgórzach.",
+      "labels": {
+        "rain": "Deszcz",
+        "mist": "Mgła",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Рисовые террасы в дождь",
+      "description": "Залитые террасы отражают серое небо, капли рисуют круги, на холмах лежит туман.",
+      "labels": {
+        "rain": "Дождь",
+        "mist": "Туман",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "雨の棚田",
+      "description": "水を張った棚田が灰色の空を映し、雨粒が輪を描き、丘に霧がかかります。",
+      "labels": {
+        "rain": "雨",
+        "mist": "霧",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "비 오는 다랑논",
+      "description": "물이 찬 논이 회색 하늘을 비추고 빗방울이 원을 그리며 언덕에 안개가 깔립니다.",
+      "labels": {
+        "rain": "비",
+        "mist": "안개",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "雨中梯田",
+      "description": "灌满水的梯田映着灰色天空,雨滴泛起圈圈涟漪,雾笼山丘。",
+      "labels": {
+        "rain": "雨",
+        "mist": "雾",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

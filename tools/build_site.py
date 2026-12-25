@@ -159,7 +159,7 @@ for lang, i in LANGS.items():
     root = "../" if lang == "de" else ""
     mine = sorted(({**w, "name": w["name"][lang], "desc": w["desc"][lang]} for w in items), key=lambda w: (order.index(w["category"]) if w["category"] in order else 99, w["name"].lower()))
     app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AsciiLive", "alternateName": "ascii//live", "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Windows 10, Windows 11",
-           "description": tx["description"], "url": BASE + ("de/" if lang == "de" else ""), "downloadUrl": REPO + "/releases/latest", "image": BASE + f"img/social-{lang}.jpg", "inLanguage": ["de", "en", "tr", "es", "fr"],
+           "description": tx["description"], "url": BASE + ("de/" if lang == "de" else ""), "downloadUrl": REPO + "/releases/latest", "image": BASE + f"img/social-{lang}.jpg", "inLanguage": ["de", "en", "tr", "es", "fr", "it", "pt", "nl", "pl", "ru", "ja", "ko", "zh"],
            "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "samet04", "url": "https://github.com/samet04"}}
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q[i], "acceptedAnswer": {"@type": "Answer", "text": strip(q[2 + i])}} for q in FAQ]}
     root2 = root + "../"

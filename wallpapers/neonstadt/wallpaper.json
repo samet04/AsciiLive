@@ -86,6 +86,86 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Volo nella città al neon",
+      "description": "Un volo infinito in una città di notte: finestre accese, insegne, auto volanti e riflessi sulla strada bagnata.",
+      "labels": {
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Voo pela cidade neon",
+      "description": "Um voo sem fim por uma cidade à noite: janelas acesas, painéis, carros voadores e reflexos na rua molhada.",
+      "labels": {
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Vlucht door de neonstad",
+      "description": "Een eindeloze vlucht door een stad bij nacht: verlichte ramen, reclames, vliegende auto's en reflecties op natte straten.",
+      "labels": {
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Lot przez neonowe miasto",
+      "description": "Niekończący się lot przez nocne miasto: świecące okna, reklamy, latające auta i odbicia na mokrej ulicy.",
+      "labels": {
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Полёт над неоновым городом",
+      "description": "Бесконечный полёт через ночной город: светящиеся окна, реклама, летающие машины и отражения на мокрой улице.",
+      "labels": {
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "ネオンシティ飛行",
+      "description": "夜の街を果てしなく飛行。光る窓、看板、空飛ぶ車、濡れた道の反射。",
+      "labels": {
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "네온 시티 비행",
+      "description": "밤의 도시를 끝없이 비행합니다: 빛나는 창, 광고판, 나는 자동차, 젖은 거리의 반사.",
+      "labels": {
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "霓虹城飞行",
+      "description": "在夜晚的城市中无尽飞行:亮着的窗、广告牌、飞车和湿漉街道的倒影。",
+      "labels": {
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

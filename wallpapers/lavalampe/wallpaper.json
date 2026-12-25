@@ -115,6 +115,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Lampada lava",
+      "description": "Bolle dense e luminose salgono, si fondono e ricadono mentre la stanza si illumina.",
+      "labels": {
+        "lava": "Colore della lava",
+        "liquid": "Colore del liquido",
+        "blobs": "Bolle",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Luminária de lava",
+      "description": "Bolhas densas e brilhantes sobem, se fundem e descem enquanto o quarto se ilumina.",
+      "labels": {
+        "lava": "Cor da lava",
+        "liquid": "Cor do líquido",
+        "blobs": "Bolhas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Lavalamp",
+      "description": "Dikke gloeiende bellen stijgen, smelten samen en zakken weer, terwijl de kamer meegloeit.",
+      "labels": {
+        "lava": "Kleur van de lava",
+        "liquid": "Kleur van de vloeistof",
+        "blobs": "Bellen",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Lampa lawa",
+      "description": "Gęste świecące krople unoszą się, łączą i opadają, a pokój świeci razem z nimi.",
+      "labels": {
+        "lava": "Kolor lawy",
+        "liquid": "Kolor cieczy",
+        "blobs": "Krople lawy",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Лавовая лампа",
+      "description": "Густые светящиеся пузыри поднимаются, сливаются и опускаются, а комната светится вместе с ними.",
+      "labels": {
+        "lava": "Цвет лавы",
+        "liquid": "Цвет жидкости",
+        "blobs": "Пузыри",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "ラバランプ",
+      "description": "光る塊がゆっくり昇り、くっついては沈み、部屋もほのかに照らされます。",
+      "labels": {
+        "lava": "溶岩の色",
+        "liquid": "液体の色",
+        "blobs": "泡のかたまり",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "라바 램프",
+      "description": "빛나는 덩어리가 떠올라 합쳐졌다 가라앉고 방도 함께 은은하게 빛납니다.",
+      "labels": {
+        "lava": "용암 색",
+        "liquid": "액체 색",
+        "blobs": "방울",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "熔岩灯",
+      "description": "发光的团块缓缓升起、融合又下沉,房间也随之微微发亮。",
+      "labels": {
+        "lava": "熔岩颜色",
+        "liquid": "液体颜色",
+        "blobs": "气泡团",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

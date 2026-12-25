@@ -87,6 +87,86 @@
         "glow": "Lueur",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Il mio desktop",
+      "description": "Crea il tuo sfondo: orologio, data, calendario, meteo, fusi orari, note, pomodoro, musica in ascolto, conto alla rovescia, monitor di sistema, spettro musicale e testi, disposti liberamente nell'editor.",
+      "labels": {
+        "layout": "Layout",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Minha área de trabalho",
+      "description": "Crie seu próprio fundo: relógio, data, calendário, clima, relógio mundial, notas, pomodoro, música tocando, contagem regressiva, monitor do sistema, espectro musical e textos, livremente no editor.",
+      "labels": {
+        "layout": "Layout",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Mijn bureaublad",
+      "description": "Ontwerp je eigen achtergrond: klok, datum, kalender, weer, wereldklok, notities, pomodoro, muziek, aftellen, systeemmonitor, muziekspectrum en eigen teksten, vrij geplaatst in de editor.",
+      "labels": {
+        "layout": "Indeling",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Mój pulpit",
+      "description": "Zaprojektuj własne tło: zegar, data, kalendarz, pogoda, czas na świecie, notatki, pomodoro, muzyka, odliczanie, monitor systemu, widmo muzyki i własne teksty, dowolnie ułożone w edytorze.",
+      "labels": {
+        "layout": "Układ",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Мой рабочий стол",
+      "description": "Создайте свой фон: часы, дата, календарь, погода, мировое время, заметки, Pomodoro, музыка, отсчёт, монитор системы, спектр музыки и свои тексты, свободно расставленные в редакторе.",
+      "labels": {
+        "layout": "Макет",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "マイデスクトップ",
+      "description": "自分だけの背景を作成。時計、日付、カレンダー、天気、世界時計、メモ、ポモドーロ、再生中の曲、カウントダウン、システム情報、スペクトラム、テキストを自由に配置できます。",
+      "labels": {
+        "layout": "レイアウト",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "내 데스크톱",
+      "description": "나만의 배경을 디자인하세요: 시계, 날짜, 달력, 날씨, 세계 시계, 메모, 뽀모도로, 재생 중인 음악, 카운트다운, 시스템 모니터, 음악 스펙트럼, 텍스트를 자유롭게 배치합니다.",
+      "labels": {
+        "layout": "레이아웃",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "我的桌面",
+      "description": "设计你自己的背景:时钟、日期、日历、天气、世界时钟、笔记、番茄钟、正在播放、倒计时、系统监视、音乐频谱和自定义文字,在编辑器中自由摆放。",
+      "labels": {
+        "layout": "布局",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

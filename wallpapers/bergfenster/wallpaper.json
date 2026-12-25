@@ -118,6 +118,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Giorno di pioggia in montagna",
+      "description": "Al chiuso, alla finestra: gocce scorrono sul vetro e fuori montagne, bosco e lago sono nella nebbia.",
+      "labels": {
+        "rain": "Pioggia",
+        "fog": "Vetro appannato",
+        "room": "Stanza (tende, davanzale)",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Dia de chuva nas montanhas",
+      "description": "Dentro de casa, à janela: gotas escorrem pelo vidro e lá fora montanhas, floresta e lago estão na névoa.",
+      "labels": {
+        "rain": "Chuva",
+        "fog": "Vidro embaçado",
+        "room": "Quarto (cortinas, parapeito)",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Regendag in de bergen",
+      "description": "Binnen bij het raam: druppels lopen over het glas en buiten liggen bergen, bos en meer in de mist.",
+      "labels": {
+        "rain": "Regen",
+        "fog": "Beslagen glas",
+        "room": "Kamer (gordijnen, vensterbank)",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Deszczowy dzień w górach",
+      "description": "W domu przy oknie: krople spływają po szybie, a na zewnątrz góry, las i jezioro toną we mgle.",
+      "labels": {
+        "rain": "Deszcz",
+        "fog": "Zaparowana szyba",
+        "room": "Pokój (zasłony, parapet)",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Дождливый день в горах",
+      "description": "Дома у окна: капли стекают по стеклу, а снаружи горы, лес и озеро в тумане.",
+      "labels": {
+        "rain": "Дождь",
+        "fog": "Запотевшее стекло",
+        "room": "Комната (шторы, подоконник)",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "山の雨の日",
+      "description": "雨の日の窓辺。しずくがガラスを伝い、外の山と森と湖は霧の中です。",
+      "labels": {
+        "rain": "雨",
+        "fog": "曇ったガラス",
+        "room": "部屋(カーテン、窓台)",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "산속의 비 오는 날",
+      "description": "비 오는 날 창가: 물방울이 유리를 타고 흐르고 밖에는 산과 숲, 호수가 안개에 잠깁니다.",
+      "labels": {
+        "rain": "비",
+        "fog": "김 서린 유리",
+        "room": "방 (커튼, 창턱)",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "山中雨日",
+      "description": "雨天的窗边:水滴顺着玻璃流下,窗外的山、林和湖笼在雾中。",
+      "labels": {
+        "rain": "雨",
+        "fog": "起雾的玻璃",
+        "room": "房间(窗帘、窗台)",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

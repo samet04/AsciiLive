@@ -166,6 +166,174 @@
           "regenbogen": "Arc-en-ciel"
         }
       }
+    },
+    "it": {
+      "name": "Plasma",
+      "description": "Onde di colore dalla demoscene degli anni '90, con quattro tavolozze.",
+      "labels": {
+        "palette": "Tavolozza",
+        "scale": "Dimensione del motivo",
+        "contrast": "Contrasto",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "palette": {
+          "synthwave": "Synthwave",
+          "ozean": "Oceano",
+          "lava": "Lava",
+          "regenbogen": "Arcobaleno"
+        }
+      }
+    },
+    "pt": {
+      "name": "Plasma",
+      "description": "Ondas de cor direto da demoscene dos anos 90, com quatro paletas.",
+      "labels": {
+        "palette": "Paleta",
+        "scale": "Tamanho do padrão",
+        "contrast": "Contraste",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "palette": {
+          "synthwave": "Synthwave",
+          "ozean": "Oceano",
+          "lava": "Lava",
+          "regenbogen": "Arco-íris"
+        }
+      }
+    },
+    "nl": {
+      "name": "Plasma",
+      "description": "Vloeiende kleurgolven uit de demoscene van de jaren 90, met vier paletten.",
+      "labels": {
+        "palette": "Palet",
+        "scale": "Patroongrootte",
+        "contrast": "Contrast",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "palette": {
+          "synthwave": "Synthwave",
+          "ozean": "Oceaan",
+          "lava": "Lava",
+          "regenbogen": "Regenboog"
+        }
+      }
+    },
+    "pl": {
+      "name": "Plazma",
+      "description": "Płynne fale kolorów prosto z demosceny lat 90., cztery palety do wyboru.",
+      "labels": {
+        "palette": "Paleta",
+        "scale": "Rozmiar wzoru",
+        "contrast": "Kontrast",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "palette": {
+          "synthwave": "Synthwave",
+          "ozean": "Ocean",
+          "lava": "Lawa",
+          "regenbogen": "Tęcza"
+        }
+      }
+    },
+    "ru": {
+      "name": "Плазма",
+      "description": "Текучие волны цвета из демосцены 90-х, четыре палитры на выбор.",
+      "labels": {
+        "palette": "Палитра",
+        "scale": "Размер узора",
+        "contrast": "Контраст",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "palette": {
+          "synthwave": "Синтвейв",
+          "ozean": "Океан",
+          "lava": "Лава",
+          "regenbogen": "Радуга"
+        }
+      }
+    },
+    "ja": {
+      "name": "プラズマ",
+      "description": "90年代デモシーンの流れる色の波。パレットは4種類。",
+      "labels": {
+        "palette": "パレット",
+        "scale": "模様のサイズ",
+        "contrast": "コントラスト",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "palette": {
+          "synthwave": "シンセウェーブ",
+          "ozean": "海",
+          "lava": "溶岩",
+          "regenbogen": "虹"
+        }
+      }
+    },
+    "ko": {
+      "name": "플라스마",
+      "description": "90년대 데모신의 흐르는 색 물결. 네 가지 팔레트.",
+      "labels": {
+        "palette": "팔레트",
+        "scale": "무늬 크기",
+        "contrast": "대비",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "palette": {
+          "synthwave": "신스웨이브",
+          "ozean": "바다",
+          "lava": "용암",
+          "regenbogen": "무지개"
+        }
+      }
+    },
+    "zh": {
+      "name": "等离子",
+      "description": "来自 90 年代演示圈的流动色彩波纹,四种配色可选。",
+      "labels": {
+        "palette": "配色",
+        "scale": "图案大小",
+        "contrast": "对比度",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "palette": {
+          "synthwave": "合成波",
+          "ozean": "海洋",
+          "lava": "熔岩",
+          "regenbogen": "彩虹"
+        }
+      }
     }
   }
 }

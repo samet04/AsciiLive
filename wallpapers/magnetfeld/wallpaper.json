@@ -106,6 +106,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Campo magnetico",
+      "description": "La limatura di ferro si allinea attorno al mouse come a un magnete. Un clic inverte i poli.",
+      "labels": {
+        "color": "Colore",
+        "hole": "Repulsione",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Campo magnético",
+      "description": "Limalhas de ferro se alinham ao redor do mouse como em um ímã. Um clique inverte os polos.",
+      "labels": {
+        "color": "Cor",
+        "hole": "Repulsão",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Magneetveld",
+      "description": "IJzervijlsel richt zich rond je muis als rond een magneet. Een klik draait de polen om.",
+      "labels": {
+        "color": "Kleur",
+        "hole": "Afstoting",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Pole magnetyczne",
+      "description": "Opiłki żelaza układają się wokół myszy jak wokół magnesu. Kliknięcie odwraca bieguny.",
+      "labels": {
+        "color": "Kolor",
+        "hole": "Odpychanie",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Магнитное поле",
+      "description": "Железные опилки выстраиваются вокруг мыши, как у магнита. Щелчок меняет полюса.",
+      "labels": {
+        "color": "Цвет",
+        "hole": "Отталкивание",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "磁場",
+      "description": "マウスのまわりに砂鉄が磁石のように並びます。クリックで極が反転します。",
+      "labels": {
+        "color": "色",
+        "hole": "反発",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "자기장",
+      "description": "쇳가루가 자석처럼 마우스 주위로 늘어섭니다. 클릭하면 극이 바뀝니다.",
+      "labels": {
+        "color": "색",
+        "hole": "밀어내기",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "磁场",
+      "description": "铁屑像围绕磁铁一样排列在鼠标周围。点击可翻转磁极。",
+      "labels": {
+        "color": "颜色",
+        "hole": "排斥",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

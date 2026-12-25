@@ -114,6 +114,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Nave pirata nella tempesta",
+      "description": "Un veliero lotta tra onde alte, lampi e pioggia che sferza gli spruzzi.",
+      "labels": {
+        "storm": "Forza della tempesta",
+        "rain": "Pioggia",
+        "lightning": "Fulmini",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Navio pirata na tempestade",
+      "description": "Um veleiro enfrenta ondas altas, relâmpagos e chuva que chicoteia a espuma.",
+      "labels": {
+        "storm": "Força da tempestade",
+        "rain": "Chuva",
+        "lightning": "Raios",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Piratenschip in de storm",
+      "description": "Een zeilschip vecht zich door hoge golven, bliksem flitst en regen slaat in het schuim.",
+      "labels": {
+        "storm": "Stormkracht",
+        "rain": "Regen",
+        "lightning": "Bliksem",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Statek piracki w burzy",
+      "description": "Żaglowiec walczy z wysokimi falami, błyska się, a deszcz smaga pianę.",
+      "labels": {
+        "storm": "Siła burzy",
+        "rain": "Deszcz",
+        "lightning": "Błyskawice",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Пиратский корабль в шторм",
+      "description": "Парусник пробивается сквозь высокие волны, сверкают молнии, дождь хлещет по брызгам.",
+      "labels": {
+        "storm": "Сила бури",
+        "rain": "Дождь",
+        "lightning": "Молнии",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "嵐の海賊船",
+      "description": "高波と稲妻、激しい雨の中を帆船が進みます。",
+      "labels": {
+        "storm": "嵐の強さ",
+        "rain": "雨",
+        "lightning": "稲妻",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "폭풍 속 해적선",
+      "description": "범선이 높은 파도와 번개, 몰아치는 비를 뚫고 나아갑니다.",
+      "labels": {
+        "storm": "폭풍 세기",
+        "rain": "비",
+        "lightning": "번개",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "暴风雨中的海盗船",
+      "description": "帆船在巨浪中奋力前行,电闪雷鸣,暴雨拍打浪花。",
+      "labels": {
+        "storm": "风暴强度",
+        "rain": "雨",
+        "lightning": "闪电",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

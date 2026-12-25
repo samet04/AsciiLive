@@ -64,7 +64,7 @@
       const dx = x0 + Math.round(cw * 0.5) - 5;
       for (let y = glassT; y < g; y++) for (let k = 0; k < 11; k++) { const e = k === 0 || k === 10 || y === glassT || k === 5; s.put(dx + k, y, e ? (y === glassT ? "=" : "|") : "/", e ? AS.pick(P.frame, 0.8) : AS.pick(P.warm, 0.62 - (y - glassT) / h * 0.3), e ? 1 : 0.8); }
       s.put(dx + 4, g - 5, "o", P.lamp, 1); s.put(dx + 6, g - 5, "o", P.lamp, 1);
-      const op = { de: "OFFEN", en: "OPEN", tr: "AÇIK", es: "ABIERTO", fr: "OUVERT" }[AW.lang] || "OPEN"; s.text(dx + 5 - (op.length >> 1), glassT + 3, op, AS.pick(P.neon, 0.85), 1);
+      const op = { de: "OFFEN", en: "OPEN", tr: "AÇIK", es: "ABIERTO", fr: "OUVERT" }[AW.lang] || AW.text("open") || "OPEN"; s.text(dx + 5 - (op.length >> 1), glassT + 3, op, AS.pick(P.neon, 0.85), 1);
       // Fensterrahmen und Sockel
       for (let x = 3; x < cw - 3; x++) { s.put(x0 + x, glassT - 1, "=", AS.pick(P.frame, 0.7), 1); if (Math.abs(x0 + x - dx - 5) > 5) { s.put(x0 + x, glassB, "=", AS.pick(P.frame, 0.7), 1); s.put(x0 + x, glassB + 1, "#", AS.pick(P.frame, 0.35), 1); s.put(x0 + x, glassB + 2, "#", AS.pick(P.frame, 0.25), 1); } }
       for (let y = glassT; y < glassB; y++) for (const f of [0, 0.25, 0.75, 1]) s.put(x0 + 3 + Math.round((cw - 7) * f), y, "|", AS.pick(P.frame, 0.75), 1);

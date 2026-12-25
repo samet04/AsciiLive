@@ -108,6 +108,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Temporale sulla prateria",
+      "description": "Fulmini ramificati cadono dalle nuvole mentre cortine di pioggia attraversano la pianura.",
+      "labels": {
+        "lightning": "Frequenza dei fulmini",
+        "rain": "Pioggia",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Tempestade na pradaria",
+      "description": "Raios ramificados caem das nuvens enquanto cortinas de chuva varrem a planície.",
+      "labels": {
+        "lightning": "Frequência dos raios",
+        "rain": "Chuva",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Onweer boven de prairie",
+      "description": "Vertakte bliksems slaan uit de wolken terwijl regengordijnen over de vlakte trekken.",
+      "labels": {
+        "lightning": "Bliksemfrequentie",
+        "rain": "Regen",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Burza nad prerią",
+      "description": "Rozgałęzione pioruny uderzają z chmur, a kurtyny deszczu suną po równinie.",
+      "labels": {
+        "lightning": "Częstość błyskawic",
+        "rain": "Deszcz",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Гроза над прерией",
+      "description": "Ветвистые молнии бьют из облаков, а завесы дождя идут по равнине.",
+      "labels": {
+        "lightning": "Частота молний",
+        "rain": "Дождь",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "草原の雷雨",
+      "description": "枝分かれした稲妻が走り、雨のカーテンが平原を渡ります。",
+      "labels": {
+        "lightning": "稲妻の頻度",
+        "rain": "雨",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "초원의 뇌우",
+      "description": "갈라진 번개가 구름에서 내리치고 비의 장막이 평원을 휩씁니다.",
+      "labels": {
+        "lightning": "번개 빈도",
+        "rain": "비",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "草原雷暴",
+      "description": "分叉的闪电从云层劈下,雨幕扫过平原。",
+      "labels": {
+        "lightning": "闪电频率",
+        "rain": "雨",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

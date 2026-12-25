@@ -120,6 +120,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Bosco autunnale nella nebbia",
+      "description": "Alberi colorati nella foschia, raggi di sole obliqui e foglie che cadono.",
+      "labels": {
+        "leaves": "Foglie che cadono",
+        "rays": "Raggi di sole",
+        "mist": "Nebbia",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Floresta de outono na névoa",
+      "description": "Árvores coloridas na bruma, raios de sol inclinados e folhas caindo.",
+      "labels": {
+        "leaves": "Folhas caindo",
+        "rays": "Raios de sol",
+        "mist": "Neblina",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Herfstbos in de mist",
+      "description": "Kleurrijke bomen in de nevel, schuine zonnestralen en dwarrelende bladeren.",
+      "labels": {
+        "leaves": "Vallende bladeren",
+        "rays": "Zonnestralen",
+        "mist": "Mist",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Jesienny las we mgle",
+      "description": "Kolorowe drzewa w zamgleniu, ukośne promienie słońca i opadające liście.",
+      "labels": {
+        "leaves": "Spadające liście",
+        "rays": "Promienie słońca",
+        "mist": "Mgła",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Осенний лес в тумане",
+      "description": "Яркие деревья в дымке, косые лучи солнца и падающие листья.",
+      "labels": {
+        "leaves": "Падающие листья",
+        "rays": "Лучи солнца",
+        "mist": "Туман",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "霧の秋の森",
+      "description": "霞の中の紅葉、斜めに差す日差し、舞い落ちる葉。",
+      "labels": {
+        "leaves": "落ち葉",
+        "rays": "太陽の光線",
+        "mist": "霧",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "안개 낀 가을 숲",
+      "description": "안개 속 단풍나무, 비스듬한 햇살, 흩날리는 낙엽.",
+      "labels": {
+        "leaves": "떨어지는 잎",
+        "rays": "태양 광선",
+        "mist": "안개",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "雾中秋林",
+      "description": "雾霭中的彩色树木、斜射的阳光和飘落的叶子。",
+      "labels": {
+        "leaves": "落叶",
+        "rays": "阳光",
+        "mist": "雾",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

@@ -143,7 +143,7 @@
 
       frame(s) {
         const p = s.props, C = s.cols, R = s.rows;
-        if (failed) { s.clear(); const m = ERR[AW.lang] || ERR.en; s.alpha.fill(0); [...m].forEach((c, k) => { const i = (R >> 1) * C + ((C - m.length) >> 1) + k; if (s.chars[i] !== undefined) { s.chars[i] = c.codePointAt(0); s.alpha[i] = 1; s.rgba.set([200, 200, 205, 255], i * 4); } }); return; }
+        if (failed) { s.clear(); const m = AW.text("novideo", ERR[AW.lang]) || ERR.en; s.alpha.fill(0); [...m].forEach((c, k) => { const i = (R >> 1) * C + ((C - m.length) >> 1) + k; if (s.chars[i] !== undefined) { s.chars[i] = c.codePointAt(0); s.alpha[i] = 1; s.rgba.set([200, 200, 205, 255], i * 4); } }); return; }
         if (!src || !src.w) { s.clear(); s.alpha.fill(0); return; }
         mix = src.step();
         if (!dirty && src.stamp === lastStamp && !(num(p.shimmer, 0) > 0 && !AW.paused)) return; // kein neues Videobild: nichts zu tun

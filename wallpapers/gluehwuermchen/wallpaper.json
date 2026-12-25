@@ -117,6 +117,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Prato di lucciole",
+      "description": "Un prato estivo al chiaro di luna: l'erba ondeggia e le lucciole pulsano.",
+      "labels": {
+        "count": "Lucciole",
+        "wind": "Vento",
+        "flyColor": "Colore del bagliore",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Campo de vaga-lumes",
+      "description": "Um campo de verão ao luar: a grama balança e os vaga-lumes pulsam.",
+      "labels": {
+        "count": "Vaga-lumes",
+        "wind": "Vento",
+        "flyColor": "Cor da luminosidade",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Weide met vuurvliegjes",
+      "description": "Een zomerweide in maanlicht: gras wiegt in de wind en vuurvliegjes pulseren erboven.",
+      "labels": {
+        "count": "Vuurvliegjes",
+        "wind": "Wind",
+        "flyColor": "Gloedkleur",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Łąka świetlików",
+      "description": "Letnia łąka w świetle księżyca: trawa faluje, a nad nią pulsują świetliki.",
+      "labels": {
+        "count": "Świetliki",
+        "wind": "Wiatr",
+        "flyColor": "Kolor poświaty",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Луг светлячков",
+      "description": "Летний луг в лунном свете: трава колышется, над ней мерцают светлячки.",
+      "labels": {
+        "count": "Светлячки",
+        "wind": "Ветер",
+        "flyColor": "Цвет свечения",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "ホタルの草原",
+      "description": "月明かりの夏の草原。草が風に揺れ、ホタルがまたたきます。",
+      "labels": {
+        "count": "ホタル",
+        "wind": "風",
+        "flyColor": "発光の色",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "반딧불이 초원",
+      "description": "달빛 아래 여름 초원: 풀이 바람에 흔들리고 반딧불이가 반짝입니다.",
+      "labels": {
+        "count": "반딧불이",
+        "wind": "바람",
+        "flyColor": "빛 번짐 색",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "萤火虫草地",
+      "description": "月光下的夏夜草地:草随风摆动,萤火虫一明一暗。",
+      "labels": {
+        "count": "萤火虫",
+        "wind": "风",
+        "flyColor": "发光颜色",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

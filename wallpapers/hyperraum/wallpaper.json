@@ -125,6 +125,118 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Iperspazio",
+      "description": "Un volo infinito in un campo di stelle. Quelle vicine lasciano scie di luce.",
+      "labels": {
+        "warp": "Velocità warp",
+        "count": "Numero di stelle",
+        "tint": "Colore delle stelle",
+        "trails": "Scie luminose",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Hiperespaço",
+      "description": "Um voo sem fim por um campo de estrelas. As próximas deixam rastros de luz.",
+      "labels": {
+        "warp": "Velocidade de dobra",
+        "count": "Número de estrelas",
+        "tint": "Cor das estrelas",
+        "trails": "Rastros de luz",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Hyperruimte",
+      "description": "Een eindeloze vlucht door een sterrenveld. Nabije sterren laten lichtsporen achter.",
+      "labels": {
+        "warp": "Warpsnelheid",
+        "count": "Aantal sterren",
+        "tint": "Sterkleur",
+        "trails": "Lichtsporen",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Hiperprzestrzeń",
+      "description": "Niekończący się lot przez pole gwiazd. Bliskie gwiazdy zostawiają smugi światła.",
+      "labels": {
+        "warp": "Prędkość warp",
+        "count": "Liczba gwiazd",
+        "tint": "Kolor gwiazd",
+        "trails": "Smugi światła",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Гиперпространство",
+      "description": "Бесконечный полёт сквозь звёзды. Ближние оставляют световые следы.",
+      "labels": {
+        "warp": "Скорость варпа",
+        "count": "Количество звёзд",
+        "tint": "Цвет звёзд",
+        "trails": "Световые следы",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "ハイパースペース",
+      "description": "星の海を果てしなく飛びます。近くの星は光の尾を引きます。",
+      "labels": {
+        "warp": "ワープ速度",
+        "count": "星の数",
+        "tint": "星の色",
+        "trails": "光の軌跡",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "하이퍼스페이스",
+      "description": "별밭을 가르는 끝없는 비행. 가까운 별은 빛의 꼬리를 남깁니다.",
+      "labels": {
+        "warp": "워프 속도",
+        "count": "별 수",
+        "tint": "별 색",
+        "trails": "빛의 자취",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "超空间",
+      "description": "在星海中无尽飞行,近处的星星拖出光尾。",
+      "labels": {
+        "warp": "曲速",
+        "count": "星星数量",
+        "tint": "星星颜色",
+        "trails": "光轨",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

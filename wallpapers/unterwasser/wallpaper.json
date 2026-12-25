@@ -117,6 +117,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Sott'acqua",
+      "description": "Raggi di luce attraversano la superficie, le alghe ondeggiano, salgono bolle e passa un banco di pesci.",
+      "labels": {
+        "fish": "Dimensione del banco",
+        "rays": "Raggi di luce",
+        "waterColor": "Colore dell'acqua",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Debaixo d'água",
+      "description": "Raios de luz atravessam a superfície, algas balançam, bolhas sobem e um cardume passa.",
+      "labels": {
+        "fish": "Tamanho do cardume",
+        "rays": "Raios de luz",
+        "waterColor": "Cor da água",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Onder water",
+      "description": "Lichtstralen vallen door het oppervlak, zeewier wiegt, bellen stijgen en een school vissen trekt voorbij.",
+      "labels": {
+        "fish": "Schoolgrootte",
+        "rays": "Lichtstralen",
+        "waterColor": "Waterkleur",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Pod wodą",
+      "description": "Promienie wpadają przez powierzchnię, wodorosty się kołyszą, bąbelki unoszą i mija nas ławica ryb.",
+      "labels": {
+        "fish": "Wielkość ławicy",
+        "rays": "Promienie światła",
+        "waterColor": "Kolor wody",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Под водой",
+      "description": "Лучи света проходят сквозь воду, качаются водоросли, поднимаются пузырьки и проплывает косяк рыб.",
+      "labels": {
+        "fish": "Размер косяка",
+        "rays": "Лучи света",
+        "waterColor": "Цвет воды",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "水中",
+      "description": "水面から光が差し、海藻が揺れ、泡が昇り、魚の群れが通ります。",
+      "labels": {
+        "fish": "群れの大きさ",
+        "rays": "光の筋",
+        "waterColor": "水の色",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "수중",
+      "description": "수면으로 햇살이 비치고 해초가 흔들리며 거품이 오르고 물고기 떼가 지나갑니다.",
+      "labels": {
+        "fish": "무리 크기",
+        "rays": "햇살",
+        "waterColor": "물 색",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "水下",
+      "description": "光线透过水面,海草摇曳,气泡升起,鱼群游过。",
+      "labels": {
+        "fish": "鱼群大小",
+        "rays": "光线",
+        "waterColor": "水的颜色",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

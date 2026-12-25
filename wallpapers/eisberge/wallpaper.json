@@ -106,6 +106,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Iceberg",
+      "description": "Iceberg di un blu luminoso scivolano al tramonto in un calmo mare polare e si riflettono nell'acqua.",
+      "labels": {
+        "waves": "Onde",
+        "night": "Notte con aurora boreale",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Icebergs",
+      "description": "Icebergs de azul luminoso deslizam ao entardecer por um mar polar calmo e se refletem na água.",
+      "labels": {
+        "waves": "Ondas",
+        "night": "Noite com aurora boreal",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "IJsbergen",
+      "description": "Lichtblauwe ijsbergen drijven in de schemering door een stille poolzee en spiegelen in het water.",
+      "labels": {
+        "waves": "Golven",
+        "night": "Nacht met noorderlicht",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Góry lodowe",
+      "description": "Świecące na niebiesko góry lodowe suną o zmierzchu po spokojnym polarnym morzu i odbijają się w wodzie.",
+      "labels": {
+        "waves": "Fale",
+        "night": "Noc z zorzą polarną",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Айсберги",
+      "description": "Светящиеся синие айсберги плывут в сумерках по спокойному полярному морю и отражаются в воде.",
+      "labels": {
+        "waves": "Волны",
+        "night": "Ночь с северным сиянием",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "氷山",
+      "description": "青く輝く氷山が夕暮れの静かな極地の海を漂い、水面に映ります。",
+      "labels": {
+        "waves": "波",
+        "night": "オーロラの夜",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "빙산",
+      "description": "푸르게 빛나는 빙산이 해 질 녘 고요한 극지 바다를 떠다니며 물에 비칩니다.",
+      "labels": {
+        "waves": "파도",
+        "night": "오로라가 있는 밤",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "冰山",
+      "description": "泛着蓝光的冰山在黄昏中漂过平静的极地海面,倒映在水中。",
+      "labels": {
+        "waves": "波浪",
+        "night": "极光之夜",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

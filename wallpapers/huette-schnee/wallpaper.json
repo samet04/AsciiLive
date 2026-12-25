@@ -108,6 +108,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Baita nella bufera",
+      "description": "Una finestra brilla calda, il camino fuma e la neve cade di traverso.",
+      "labels": {
+        "storm": "Quantità di neve",
+        "wind": "Vento",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Cabana na nevasca",
+      "description": "Uma janela brilha quente, a chaminé solta fumaça e a neve cai de lado.",
+      "labels": {
+        "storm": "Quantidade de neve",
+        "wind": "Vento",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Hut in de sneeuwstorm",
+      "description": "Een raam gloeit warm, rook stijgt uit de schoorsteen en de sneeuw jaagt voorbij.",
+      "labels": {
+        "storm": "Hoeveelheid sneeuw",
+        "wind": "Wind",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Chata w zamieci",
+      "description": "Okno świeci ciepło, z komina unosi się dym, a śnieg zacina z boku.",
+      "labels": {
+        "storm": "Ilość śniegu",
+        "wind": "Wiatr",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Хижина в метель",
+      "description": "Тёплый свет в окне, дым из трубы, а снег метёт сбоку.",
+      "labels": {
+        "storm": "Количество снега",
+        "wind": "Ветер",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "吹雪の小屋",
+      "description": "窓が暖かく灯り、煙突から煙が上がり、雪が横なぐりに吹きます。",
+      "labels": {
+        "storm": "雪の量",
+        "wind": "風",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "눈보라 속 오두막",
+      "description": "창문이 따뜻하게 빛나고 굴뚝에서 연기가 오르며 눈이 옆으로 몰아칩니다.",
+      "labels": {
+        "storm": "눈의 양",
+        "wind": "바람",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "暴雪小屋",
+      "description": "窗户透出暖光,烟囱冒着烟,雪花横扫而过。",
+      "labels": {
+        "storm": "雪量",
+        "wind": "风",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

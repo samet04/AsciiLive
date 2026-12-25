@@ -11,7 +11,13 @@ namespace AsciiLiveSetup
         public static void Init()
         {
             var c = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-            Lang = c == "de" || c == "tr" || c == "es" || c == "fr" ? c : "en";
+            Lang = c == "de" || c == "tr" || c == "es" || c == "fr" || StringsMore.T.ContainsKey(c) ? c : "en";
+        }
+
+        /// <summary>Sprache der App übernehmen (kann von der Windows-Sprache abweichen).</summary>
+        public static void Use(string c)
+        {
+            if (c == "de" || c == "en" || c == "tr" || c == "es" || c == "fr" || c != null && StringsMore.T.ContainsKey(c)) Lang = c;
         }
 
         // key → de, en, tr, es, fr
@@ -33,6 +39,13 @@ namespace AsciiLiveSetup
             ["progress"] = new[] { "Wird installiert …", "Installing …", "Kuruluyor …", "Instalando …", "Installation …" },
             ["stopping"] = new[] { "AsciiLive wird beendet …", "Closing AsciiLive …", "AsciiLive kapatılıyor …", "Cerrando AsciiLive …", "Fermeture d'AsciiLive …" },
             ["finishing"] = new[] { "Verknüpfungen werden angelegt …", "Creating shortcuts …", "Kısayollar oluşturuluyor …", "Creando accesos directos …", "Création des raccourcis …" },
+            ["kickerUpdate"] = new[] { "UPDATE", "UPDATE", "GÜNCELLEME", "ACTUALIZACIÓN", "MISE À JOUR" },
+            ["downloading"] = new[] { "Wird geladen …", "Downloading …", "İndiriliyor …", "Descargando …", "Téléchargement …" },
+            ["updating"] = new[] { "Wird aktualisiert …", "Updating …", "Güncelleniyor …", "Actualizando …", "Mise à jour …" },
+            ["updated"] = new[] { "Aktualisiert.", "Updated.", "Güncellendi.", "Actualizado.", "Mis à jour." },
+            ["updatedSub"] = new[] { "AsciiLive läuft wieder. Dieses Fenster schließt sich von selbst.", "AsciiLive is running again. This window closes by itself.", "AsciiLive yeniden çalışıyor. Bu pencere kendiliğinden kapanır.", "AsciiLive vuelve a funcionar. Esta ventana se cierra sola.", "AsciiLive fonctionne à nouveau. Cette fenêtre se ferme toute seule." },
+            ["errDownload"] = new[] { "Der Download ist abgebrochen. Bitte Internetverbindung prüfen und erneut versuchen.", "The download was interrupted. Please check your internet connection and try again.", "İndirme yarıda kesildi. İnternet bağlantını kontrol edip tekrar dene.", "La descarga se interrumpió. Comprueba tu conexión a internet y vuelve a intentarlo.", "Le téléchargement a été interrompu. Vérifiez votre connexion Internet et réessayez." },
+            ["errCheck"] = new[] { "Die geladene Datei ist beschädigt und wurde nicht installiert.", "The downloaded file is damaged and was not installed.", "İndirilen dosya bozuk, bu yüzden kurulmadı.", "El archivo descargado está dañado y no se ha instalado.", "Le fichier téléchargé est endommagé et n'a pas été installé." },
             ["kickerDone"] = new[] { "FERTIG", "DONE", "TAMAM", "LISTO", "TERMINÉ" },
             ["done"] = new[] { "Alles bereit.", "All set.", "Her şey hazır.", "Todo listo.", "Tout est prêt." },
             ["doneSub"] = new[] { "AsciiLive läuft im Infobereich unten rechts\nund ist im Startmenü zu finden.", "AsciiLive lives in the system tray\nand in the Start menu.", "AsciiLive sağ alttaki bildirim alanında\nve Başlat menüsünde.", "AsciiLive está en el área de notificación\ny en el menú Inicio.", "AsciiLive se trouve dans la zone de notification\net dans le menu Démarrer." },
@@ -58,7 +71,7 @@ namespace AsciiLiveSetup
         {
             if (!T.TryGetValue(key, out var arr)) return key;
             int i = System.Array.IndexOf(new[] { "de", "en", "tr", "es", "fr" }, Lang);
-            var s = arr[i < 0 ? 1 : i];
+            var s = StringsMore.T.TryGetValue(Lang, out var more) && more.TryGetValue(key, out var m) ? m : arr[i < 0 ? 1 : i];
             return args.Length > 0 ? string.Format(s, args) : s;
         }
     }

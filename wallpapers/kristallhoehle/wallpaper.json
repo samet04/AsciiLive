@@ -86,6 +86,86 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Grotta di cristallo",
+      "description": "Un volo lento in una grotta di cristalli luminosi riflessi nell'acqua. Vero 3D.",
+      "labels": {
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Caverna de cristal",
+      "description": "Um voo lento por uma caverna de cristais brilhantes refletidos na água. 3D real.",
+      "labels": {
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Kristalgrot",
+      "description": "Een langzame vlucht door een grot vol gloeiende kristallen, weerspiegeld in het water. Echt 3D.",
+      "labels": {
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Kryształowa jaskinia",
+      "description": "Powolny lot przez jaskinię pełną świecących kryształów odbitych w wodzie. Prawdziwe 3D.",
+      "labels": {
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Хрустальная пещера",
+      "description": "Медленный полёт через пещеру со светящимися кристаллами, отражёнными в воде. Настоящее 3D.",
+      "labels": {
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "水晶の洞窟",
+      "description": "輝く水晶が水面に映る洞窟をゆっくり飛びます。本物の3D。",
+      "labels": {
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "수정 동굴",
+      "description": "물에 비친 빛나는 수정으로 가득한 동굴을 천천히 날아갑니다. 진짜 3D.",
+      "labels": {
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "水晶洞",
+      "description": "缓缓飞过布满发光水晶的洞穴,水面映着光芒。真 3D。",
+      "labels": {
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

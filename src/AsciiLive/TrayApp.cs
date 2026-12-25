@@ -69,6 +69,7 @@ public sealed class TrayApp : ApplicationContext
         _ui = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
         bool firstRun = !File.Exists(Path.Combine(AppSettings.AppDataDir, "settings.json"));
         Settings = AppSettings.Load();
+        _ = Task.Run(Updates.UpdateChecker.CleanUp);
         Loc.Set(Settings.Language);
         WebViewSetup.BrowserProcessExited += () => _ui.Post(_ => RecoverFromBrowserCrash(), null);
         Library.Scan();
@@ -770,7 +771,7 @@ public sealed class TrayApp : ApplicationContext
     private void PostImport(string name, int percent, bool done) =>
         _gallery?.Post(new JsonObject { ["type"] = "import", ["name"] = name, ["percent"] = percent, ["done"] = done });
 
-    public void DeleteWallpaper(string id)
+    public async void DeleteWallpaper(string id)
     {
         var w = Library.Find(id);
         if (w == null || w.Source != "user") return;
@@ -790,8 +791,11 @@ public sealed class TrayApp : ApplicationContext
         foreach (var (mid, h) in _hosts.ToList())
             if (h.WallpaperId == id) { CloseHost(h); _hosts.Remove(mid); }
 
+        // Die Vorschau in der Galerie kann das Video noch offen halten: erst freigeben, dann warten, bis Windows den Ordner loslässt
+        _gallery?.Post(new JsonObject { ["type"] = "release", ["id"] = id });
         try
         {
+            await WaitUntilFree(full);
             Microsoft.VisualBasic.FileIO.FileSystem.DeleteDirectory(full,
                 Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs,
                 Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin);
@@ -804,9 +808,26 @@ public sealed class TrayApp : ApplicationContext
         DesktopEmbedder.RefreshSystemWallpaper();
     }
 
+    /// <summary>Wartet höchstens etwa fünf Sekunden, bis keine Datei des Ordners mehr geöffnet ist (Probe: kurz umbenennen).</summary>
+    private static async Task WaitUntilFree(string dir)
+    {
+        var probe = dir + ".delete";
+        for (int i = 0; ; i++)
+        {
+            await Task.Delay(i == 0 ? 150 : 250);
+            try { Directory.Move(dir, probe); break; }
+            catch (Exception ex) when (i < 20 && (ex is IOException or UnauthorizedAccessException)) { /* noch offen */ }
+        }
+        for (int i = 0; ; i++)
+        {
+            try { Directory.Move(probe, dir); return; }
+            catch (Exception ex) when (i < 20 && (ex is IOException or UnauthorizedAccessException)) { await Task.Delay(100); }
+        }
+    }
+
     // ================================================================== Playlist
 
-    private static readonly string[] CategoryOrder = { "Aufwendig (3D)", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Videos", "Eigene Fotos", "Eigene" };
+    private static readonly string[] CategoryOrder = { "Aufwendig (3D)", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Videos", "Eigene Fotos", "Eigene" };
 
     /// <summary>Gültige Einträge der Playlist (gelöschte Wallpaper fallen heraus).</summary>
     private List<string> PlaylistItems() =>
@@ -1161,6 +1182,11 @@ public sealed class TrayApp : ApplicationContext
             switch (choice)
             {
                 case Updates.UpdateChoice.Download:
+                    if (Updates.UpdateChecker.CanSelfUpdate(rel))
+                    {
+                        try { Updates.UpdateChecker.StartSelfUpdate(rel); break; }
+                        catch (Exception ex) { WebViewSetup.Log("Update starten: " + ex.Message); } // dann eben über den Browser
+                    }
                     try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(rel.DownloadUrl ?? rel.PageUrl) { UseShellExecute = true }); }
                     catch (Exception ex) { WebViewSetup.Log("Download öffnen: " + ex.Message); }
                     break;

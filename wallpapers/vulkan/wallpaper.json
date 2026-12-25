@@ -108,6 +108,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Vulcano di notte",
+      "description": "La lava scende lungo i pendii, scintille volano dal cratere e una nube rossastra si allontana.",
+      "labels": {
+        "eruption": "Eruzione",
+        "ash": "Nube di cenere",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Vulcão à noite",
+      "description": "A lava desce pelas encostas, faíscas voam da cratera e uma nuvem avermelhada se afasta.",
+      "labels": {
+        "eruption": "Erupção",
+        "ash": "Nuvem de cinzas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Vulkaan bij nacht",
+      "description": "Gloeiende lava stroomt langs de hellingen, vonken vliegen uit de krater en een rode aswolk drijft weg.",
+      "labels": {
+        "eruption": "Uitbarsting",
+        "ash": "Aswolk",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Wulkan nocą",
+      "description": "Żarząca się lawa spływa po zboczach, iskry tryskają z krateru, a czerwona chmura popiołu odpływa.",
+      "labels": {
+        "eruption": "Erupcja",
+        "ash": "Chmura popiołu",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Ночной вулкан",
+      "description": "Раскалённая лава течёт по склонам, искры летят из кратера, красное облако пепла уплывает.",
+      "labels": {
+        "eruption": "Извержение",
+        "ash": "Облако пепла",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "夜の火山",
+      "description": "赤い溶岩が斜面を流れ、火口から火花が飛び、赤く照らされた噴煙が流れます。",
+      "labels": {
+        "eruption": "噴火",
+        "ash": "火山灰の雲",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "밤의 화산",
+      "description": "빛나는 용암이 비탈을 흐르고 분화구에서 불티가 튀며 붉은 화산재가 흘러갑니다.",
+      "labels": {
+        "eruption": "분화",
+        "ash": "화산재 구름",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "夜晚的火山",
+      "description": "炽热的熔岩沿山坡流下,火星从火山口飞出,红色的灰云渐渐飘远。",
+      "labels": {
+        "eruption": "喷发",
+        "ash": "火山灰云",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

@@ -38,6 +38,24 @@
     },
   });
 
+  // Chinesische, japanische und koreanische Zeichen sind doppelt so breit wie eine Zelle: Texte im Raster dort auf Englisch.
+  // Die Galerie selbst ist trotzdem übersetzt.
+  if (/^(ja|ko|zh)/.test(AW.lang)) AW.lang = "en";
+  // <texte> erzeugt von tools/i18n/build_more.py
+  AW.texts = {"it":{"weather":{"klar":"Sereno","heiter":"Quasi sereno","wolkig":"Parzialmente nuvoloso","bedeckt":"Coperto","nebel":"Nebbia","niesel":"Pioviggine","regen":"Pioggia","starkregen":"Pioggia forte","schauer":"Rovesci","schnee":"Neve","schneeschauer":"Rovesci di neve","gewitter":"Temporale","loading":"Caricamento meteo …","failed":"Meteo non disponibile"},
+    "here":"La mia posizione","newyear":["giorni al","giorno al","fino al","Felice anno nuovo!"],"open":"APERTO","hint":"Aggiungi il tuo testo nella galleria.","novideo":"Impossibile riprodurre questo video."},
+    "pt":{"weather":{"klar":"Limpo","heiter":"Quase limpo","wolkig":"Parcialmente nublado","bedeckt":"Encoberto","nebel":"Neblina","niesel":"Garoa","regen":"Chuva","starkregen":"Chuva forte","schauer":"Pancadas de chuva","schnee":"Neve","schneeschauer":"Pancadas de neve","gewitter":"Tempestade","loading":"Carregando clima …","failed":"Clima indisponível"},
+    "here":"Meu local","newyear":["dias até","dia até","até","Feliz Ano Novo!"],"open":"ABERTO","hint":"Adicione seu próprio texto na galeria.","novideo":"Não é possível reproduzir este vídeo."},
+    "nl":{"weather":{"klar":"Helder","heiter":"Vrijwel helder","wolkig":"Half bewolkt","bedeckt":"Bewolkt","nebel":"Mist","niesel":"Motregen","regen":"Regen","starkregen":"Zware regen","schauer":"Buien","schnee":"Sneeuw","schneeschauer":"Sneeuwbuien","gewitter":"Onweer","loading":"Weer laden …","failed":"Weer niet beschikbaar"},
+    "here":"Mijn locatie","newyear":["dagen tot","dag tot","tot","Gelukkig nieuwjaar!"],"open":"OPEN","hint":"Voeg je eigen tekst toe in de galerij.","novideo":"Deze video kan niet worden afgespeeld."},
+    "pl":{"weather":{"klar":"Bezchmurnie","heiter":"Przeważnie bezchmurnie","wolkig":"Częściowe zachmurzenie","bedeckt":"Pochmurno","nebel":"Mgła","niesel":"Mżawka","regen":"Deszcz","starkregen":"Ulewa","schauer":"Przelotny deszcz","schnee":"Śnieg","schneeschauer":"Przelotny śnieg","gewitter":"Burza","loading":"Ładowanie pogody …","failed":"Pogoda niedostępna"},
+    "here":"Moja lokalizacja","newyear":["dni do","dzień do","do","Szczęśliwego Nowego Roku!"],"open":"OTWARTE","hint":"Dodaj własny tekst w galerii.","novideo":"Nie można odtworzyć tego wideo."},
+    "ru":{"weather":{"klar":"Ясно","heiter":"Преимущественно ясно","wolkig":"Переменная облачность","bedeckt":"Пасмурно","nebel":"Туман","niesel":"Морось","regen":"Дождь","starkregen":"Сильный дождь","schauer":"Ливни","schnee":"Снег","schneeschauer":"Снежные заряды","gewitter":"Гроза","loading":"Загрузка погоды …","failed":"Погода недоступна"},
+    "here":"Моё местоположение","newyear":["дн. до","день до","до","С Новым годом!"],"open":"ОТКРЫТО","hint":"Добавьте свой текст в галерее.","novideo":"Это видео нельзя воспроизвести."}};
+  // </texte>
+  const more = AW.texts[AW.lang];
+  AW.text = (key, own) => own || (more && more[key]); // eigener Text des Wallpapers, sonst einer der weiteren Sprachen
+
   // ---------------------------------------------------------------- Audio (vom Host)
   // Die Windows-App schickt bei Audio-Wallpapern ca. 30x pro Sekunde Frequenzbänder (0..1).
   AW.audio = null;

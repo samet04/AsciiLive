@@ -126,6 +126,118 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Toro",
+      "description": "Un anello 3D sospeso che gira lento, ombreggiato solo con caratteri.",
+      "labels": {
+        "color": "Colore",
+        "size": "Dimensione",
+        "spin": "Rotazione",
+        "backdrop": "Punti sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Toro",
+      "description": "Um anel 3D flutuante girando devagar, sombreado só com caracteres.",
+      "labels": {
+        "color": "Cor",
+        "size": "Tamanho",
+        "spin": "Rotação",
+        "backdrop": "Pontos ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Torus",
+      "description": "Een zwevende 3D-ring die langzaam draait, geschaduwd met alleen tekens.",
+      "labels": {
+        "color": "Kleur",
+        "size": "Grootte",
+        "spin": "Draaiing",
+        "backdrop": "Achtergrondstippen",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Torus",
+      "description": "Unoszący się pierścień 3D obraca się powoli, cieniowany samymi znakami.",
+      "labels": {
+        "color": "Kolor",
+        "size": "Rozmiar",
+        "spin": "Obrót",
+        "backdrop": "Kropki w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Тор",
+      "description": "Парящее 3D-кольцо медленно вращается, тени нарисованы одними символами.",
+      "labels": {
+        "color": "Цвет",
+        "size": "Размер",
+        "spin": "Вращение",
+        "backdrop": "Точки на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "トーラス",
+      "description": "ゆっくり回る3Dの輪。陰影はすべて文字だけです。",
+      "labels": {
+        "color": "色",
+        "size": "サイズ",
+        "spin": "回転",
+        "backdrop": "背景の点",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "토러스",
+      "description": "천천히 도는 3D 고리. 음영은 모두 문자입니다.",
+      "labels": {
+        "color": "색",
+        "size": "크기",
+        "spin": "회전",
+        "backdrop": "배경 점",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "圆环",
+      "description": "缓缓旋转的 3D 圆环,明暗全由字符构成。",
+      "labels": {
+        "color": "颜色",
+        "size": "大小",
+        "spin": "旋转",
+        "backdrop": "背景点",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

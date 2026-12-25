@@ -145,6 +145,158 @@
           "night": "Nuit"
         }
       }
+    },
+    "it": {
+      "name": "Sopra le nuvole",
+      "description": "Un calmo volo 3D su un mare di nuvole e cime, dal sole del mattino fino alla notte.",
+      "labels": {
+        "cycle": "Ora del giorno",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "cycle": {
+          "cycle": "Variabile",
+          "dawn": "Alba",
+          "day": "Giorno",
+          "night": "Notte"
+        }
+      }
+    },
+    "pt": {
+      "name": "Acima das nuvens",
+      "description": "Um voo 3D calmo sobre um mar de nuvens e picos, do sol da manhã até a noite.",
+      "labels": {
+        "cycle": "Hora do dia",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "cycle": {
+          "cycle": "Variável",
+          "dawn": "Nascer do sol",
+          "day": "Dia",
+          "night": "Noite"
+        }
+      }
+    },
+    "nl": {
+      "name": "Boven de wolken",
+      "description": "Een rustige 3D-vlucht over een wolkenzee en bergtoppen, van ochtendzon tot nacht.",
+      "labels": {
+        "cycle": "Tijd van de dag",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "cycle": {
+          "cycle": "Wisselend",
+          "dawn": "Zonsopgang",
+          "day": "Dag",
+          "night": "Nacht"
+        }
+      }
+    },
+    "pl": {
+      "name": "Ponad chmurami",
+      "description": "Spokojny lot 3D nad morzem chmur i szczytów, od porannego słońca aż po noc.",
+      "labels": {
+        "cycle": "Pora dnia",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "cycle": {
+          "cycle": "Zmienny",
+          "dawn": "Wschód słońca",
+          "day": "Dzień",
+          "night": "Noc"
+        }
+      }
+    },
+    "ru": {
+      "name": "Над облаками",
+      "description": "Спокойный 3D-полёт над морем облаков и вершин, от утреннего солнца до ночи.",
+      "labels": {
+        "cycle": "Время суток",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "cycle": {
+          "cycle": "Меняется",
+          "dawn": "Восход",
+          "day": "День",
+          "night": "Ночь"
+        }
+      }
+    },
+    "ja": {
+      "name": "雲の上",
+      "description": "雲海と山々の上を、朝日から夜まで静かに飛ぶ3Dフライト。",
+      "labels": {
+        "cycle": "時間帯",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "cycle": {
+          "cycle": "変化",
+          "dawn": "日の出",
+          "day": "昼",
+          "night": "夜"
+        }
+      }
+    },
+    "ko": {
+      "name": "구름 위로",
+      "description": "아침 해부터 밤까지 구름바다와 봉우리 위를 나는 고요한 3D 비행.",
+      "labels": {
+        "cycle": "시간대",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "cycle": {
+          "cycle": "변화",
+          "dawn": "일출",
+          "day": "낮",
+          "night": "밤"
+        }
+      }
+    },
+    "zh": {
+      "name": "云端之上",
+      "description": "在云海与山峰之上的宁静 3D 飞行,从晨光直到夜晚。",
+      "labels": {
+        "cycle": "时段",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "cycle": {
+          "cycle": "变化",
+          "dawn": "日出",
+          "day": "白天",
+          "night": "夜晚"
+        }
+      }
     }
   }
 }

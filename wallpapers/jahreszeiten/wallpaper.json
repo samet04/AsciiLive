@@ -163,6 +163,174 @@
           "winter": "Hiver"
         }
       }
+    },
+    "it": {
+      "name": "Albero delle stagioni",
+      "description": "Un grande albero segue la data reale: fiori in primavera, verde d'estate, foglie colorate in autunno, neve d'inverno.",
+      "labels": {
+        "season": "Stagione",
+        "particles": "Fiori / foglie / neve",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "season": {
+          "auto": "Automatico (data di oggi)",
+          "fruehling": "Primavera",
+          "sommer": "Estate",
+          "herbst": "Autunno",
+          "winter": "Inverno"
+        }
+      }
+    },
+    "pt": {
+      "name": "Árvore das estações",
+      "description": "Uma grande árvore segue a data real: flores na primavera, verde no verão, folhas coloridas no outono, neve no inverno.",
+      "labels": {
+        "season": "Estação do ano",
+        "particles": "Flores / folhas / neve",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "season": {
+          "auto": "Automático (data de hoje)",
+          "fruehling": "Primavera",
+          "sommer": "Verão",
+          "herbst": "Outono",
+          "winter": "Inverno"
+        }
+      }
+    },
+    "nl": {
+      "name": "Seizoensboom",
+      "description": "Een grote boom volgt de echte datum: bloesem in de lente, groen in de zomer, kleur in de herfst, sneeuw in de winter.",
+      "labels": {
+        "season": "Seizoen",
+        "particles": "Bloesem / bladeren / sneeuw",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "season": {
+          "auto": "Automatisch (datum van vandaag)",
+          "fruehling": "Lente",
+          "sommer": "Zomer",
+          "herbst": "Herfst",
+          "winter": "Winter"
+        }
+      }
+    },
+    "pl": {
+      "name": "Drzewo pór roku",
+      "description": "Wielkie drzewo podąża za prawdziwą datą: kwiaty wiosną, zieleń latem, barwne liście jesienią, śnieg zimą.",
+      "labels": {
+        "season": "Pora roku",
+        "particles": "Kwiaty / liście / śnieg",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "season": {
+          "auto": "Automatycznie (dzisiejsza data)",
+          "fruehling": "Wiosna",
+          "sommer": "Lato",
+          "herbst": "Jesień",
+          "winter": "Zima"
+        }
+      }
+    },
+    "ru": {
+      "name": "Дерево времён года",
+      "description": "Большое дерево следует настоящей дате: цветы весной, зелень летом, яркие листья осенью, снег зимой.",
+      "labels": {
+        "season": "Время года",
+        "particles": "Цветы / листья / снег",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "season": {
+          "auto": "Автоматически (сегодняшняя дата)",
+          "fruehling": "Весна",
+          "sommer": "Лето",
+          "herbst": "Осень",
+          "winter": "Зима"
+        }
+      }
+    },
+    "ja": {
+      "name": "季節の木",
+      "description": "丘の大きな木が実際の日付に合わせて変化。春は花、夏は緑、秋は紅葉、冬は雪。",
+      "labels": {
+        "season": "季節",
+        "particles": "花 / 葉 / 雪",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "season": {
+          "auto": "自動(今日の日付)",
+          "fruehling": "春",
+          "sommer": "夏",
+          "herbst": "秋",
+          "winter": "冬"
+        }
+      }
+    },
+    "ko": {
+      "name": "계절의 나무",
+      "description": "언덕의 큰 나무가 실제 날짜를 따릅니다: 봄에는 꽃, 여름에는 초록, 가을에는 단풍, 겨울에는 눈.",
+      "labels": {
+        "season": "계절",
+        "particles": "꽃 / 잎 / 눈",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "season": {
+          "auto": "자동 (오늘 날짜)",
+          "fruehling": "봄",
+          "sommer": "여름",
+          "herbst": "가을",
+          "winter": "겨울"
+        }
+      }
+    },
+    "zh": {
+      "name": "四季之树",
+      "description": "山坡上的大树随真实日期变化:春花、夏绿、秋叶、冬雪。",
+      "labels": {
+        "season": "季节",
+        "particles": "花 / 叶 / 雪",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "season": {
+          "auto": "自动(今天的日期)",
+          "fruehling": "春",
+          "sommer": "夏",
+          "herbst": "秋",
+          "winter": "冬"
+        }
+      }
     }
   }
 }

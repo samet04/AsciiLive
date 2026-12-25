@@ -201,6 +201,214 @@
           "nie": "Jamais"
         }
       }
+    },
+    "it": {
+      "name": "Visualizzatore musicale",
+      "description": "Montagne synthwave (o barre) si muovono con la musica del PC. Senza audio parte una demo.",
+      "labels": {
+        "style": "Stile",
+        "color1": "Colore 1",
+        "color2": "Colore 2",
+        "sensitivity": "Sensibilità",
+        "demo": "Animazione dimostrativa",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "style": {
+          "berge": "Montagne synthwave",
+          "balken": "Barre dello spettro"
+        },
+        "demo": {
+          "auto": "Quando non c'è audio",
+          "immer": "Sempre",
+          "nie": "Mai"
+        }
+      }
+    },
+    "pt": {
+      "name": "Visualizador de música",
+      "description": "Montanhas synthwave (ou barras) se movem com a música do PC. Sem som, roda uma demonstração.",
+      "labels": {
+        "style": "Estilo",
+        "color1": "Cor 1",
+        "color2": "Cor 2",
+        "sensitivity": "Sensibilidade",
+        "demo": "Animação de demonstração",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "style": {
+          "berge": "Montanhas synthwave",
+          "balken": "Barras de espectro"
+        },
+        "demo": {
+          "auto": "Quando não há som",
+          "immer": "Sempre",
+          "nie": "Nunca"
+        }
+      }
+    },
+    "nl": {
+      "name": "Muziekvisualisatie",
+      "description": "Synthwave-bergen (of balken) bewegen op de muziek van je pc. Zonder geluid loopt een demo.",
+      "labels": {
+        "style": "Stijl",
+        "color1": "Kleur 1",
+        "color2": "Kleur 2",
+        "sensitivity": "Gevoeligheid",
+        "demo": "Demo-animatie",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "style": {
+          "berge": "Synthwave-bergen",
+          "balken": "Spectrumbalken"
+        },
+        "demo": {
+          "auto": "Als er geen geluid speelt",
+          "immer": "Altijd",
+          "nie": "Nooit"
+        }
+      }
+    },
+    "pl": {
+      "name": "Wizualizacja muzyki",
+      "description": "Góry synthwave (lub słupki) poruszają się do muzyki z komputera. Bez dźwięku działa pokaz.",
+      "labels": {
+        "style": "Styl",
+        "color1": "Kolor 1",
+        "color2": "Kolor 2",
+        "sensitivity": "Czułość",
+        "demo": "Animacja pokazowa",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "style": {
+          "berge": "Góry synthwave",
+          "balken": "Słupki widma"
+        },
+        "demo": {
+          "auto": "Gdy nic nie gra",
+          "immer": "Zawsze",
+          "nie": "Nigdy"
+        }
+      }
+    },
+    "ru": {
+      "name": "Визуализатор музыки",
+      "description": "Горы синтвейв (или полосы) движутся под музыку с вашего ПК. Без звука идёт демо.",
+      "labels": {
+        "style": "Стиль",
+        "color1": "Цвет 1",
+        "color2": "Цвет 2",
+        "sensitivity": "Чувствительность",
+        "demo": "Демо-анимация",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "style": {
+          "berge": "Горы синтвейв",
+          "balken": "Полосы спектра"
+        },
+        "demo": {
+          "auto": "Когда нет звука",
+          "immer": "Всегда",
+          "nie": "Никогда"
+        }
+      }
+    },
+    "ja": {
+      "name": "音楽ビジュアライザー",
+      "description": "PCで再生中の音楽に合わせて山やバーが動きます。無音のときはデモを表示します。",
+      "labels": {
+        "style": "スタイル",
+        "color1": "色1",
+        "color2": "色2",
+        "sensitivity": "感度",
+        "demo": "デモアニメーション",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "style": {
+          "berge": "シンセウェーブの山",
+          "balken": "スペクトラムバー"
+        },
+        "demo": {
+          "auto": "音が鳴っていないとき",
+          "immer": "常に",
+          "nie": "しない"
+        }
+      }
+    },
+    "ko": {
+      "name": "음악 비주얼라이저",
+      "description": "PC에서 재생 중인 음악에 맞춰 산이나 막대가 움직입니다. 소리가 없으면 데모가 나옵니다.",
+      "labels": {
+        "style": "스타일",
+        "color1": "색 1",
+        "color2": "색 2",
+        "sensitivity": "감도",
+        "demo": "데모 애니메이션",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "style": {
+          "berge": "신스웨이브 산",
+          "balken": "스펙트럼 막대"
+        },
+        "demo": {
+          "auto": "소리가 없을 때",
+          "immer": "항상",
+          "nie": "안 함"
+        }
+      }
+    },
+    "zh": {
+      "name": "音乐可视化",
+      "description": "合成波山脉(或频谱条)随电脑播放的音乐起伏。没有声音时播放演示。",
+      "labels": {
+        "style": "样式",
+        "color1": "颜色 1",
+        "color2": "颜色 2",
+        "sensitivity": "灵敏度",
+        "demo": "演示动画",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "style": {
+          "berge": "合成波山脉",
+          "balken": "频谱条"
+        },
+        "demo": {
+          "auto": "没有声音时",
+          "immer": "始终",
+          "nie": "从不"
+        }
+      }
     }
   }
 }

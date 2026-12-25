@@ -107,6 +107,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Sogno di fiori",
+      "description": "I fiori spuntano, si aprono petalo dopo petalo, ondeggiano al vento e si richiudono. Vero 3D.",
+      "labels": {
+        "flowers": "Fiori",
+        "always": "I fiori restano aperti",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Sonho de flores",
+      "description": "Flores brotam, abrem pétala por pétala, balançam ao vento e se fecham de novo. 3D real.",
+      "labels": {
+        "flowers": "Flores",
+        "always": "Flores ficam abertas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Bloesemdroom",
+      "description": "Bloemen groeien uit de grond, openen blad voor blad, wiegen in de wind en sluiten weer. Echt 3D.",
+      "labels": {
+        "flowers": "Bloemen",
+        "always": "Bloemen blijven open",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Kwiatowy sen",
+      "description": "Kwiaty wyrastają z ziemi, otwierają płatek po płatku, kołyszą się na wietrze i zamykają. Prawdziwe 3D.",
+      "labels": {
+        "flowers": "Kwiaty",
+        "always": "Kwiaty pozostają otwarte",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Цветочный сон",
+      "description": "Цветы вырастают из земли, раскрываются лепесток за лепестком, качаются на ветру и закрываются. Настоящее 3D.",
+      "labels": {
+        "flowers": "Цветы",
+        "always": "Цветы остаются открытыми",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "花の夢",
+      "description": "花が地面から伸び、花びらを一枚ずつ開き、風に揺れてまた閉じます。本物の3D。",
+      "labels": {
+        "flowers": "花",
+        "always": "花を開いたままにする",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "꽃의 꿈",
+      "description": "꽃이 땅에서 자라 꽃잎을 하나씩 열고 바람에 흔들리다 다시 닫힙니다. 진짜 3D.",
+      "labels": {
+        "flowers": "꽃",
+        "always": "꽃을 핀 상태로 유지",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "花之梦",
+      "description": "花朵破土而出,一瓣瓣绽放,随风摇曳后又合拢。真 3D。",
+      "labels": {
+        "flowers": "花",
+        "always": "花保持开放",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

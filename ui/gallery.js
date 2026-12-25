@@ -9,7 +9,7 @@
   const $ = (id) => document.getElementById(id);
   const t = (...a) => I18N.t(...a);
 
-  const CATEGORY_ORDER = ["Aufwendig (3D)", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Videos", "Eigene Fotos", "Eigene"];
+  const CATEGORY_ORDER = ["Aufwendig (3D)", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Videos", "Eigene Fotos", "Eigene"];
 
   const state = {
     wallpapers: [],
@@ -68,7 +68,7 @@
       if (state.target !== "all" && !state.monitors.some((m) => m.id === state.target)) state.target = "all";
       if (state.category !== "all" && state.category !== PLAYLIST && !state.wallpapers.some((w) => cat(w) === state.category)) state.category = "all";
       if (msg.select && byId(msg.select)) state.selected = msg.select;
-      if (!state.selected || !byId(state.selected)) state.selected = firstActive() || (sorted()[0] && sorted()[0].id);
+      if (!state.selected || !byId(state.selected)) state.selected = (byId(firstActive()) || {}).id || (sorted()[0] && sorted()[0].id);
       applyTheme();
       renderAll(langChanged);
       if (msg.select) scrollToTile(msg.select);
@@ -76,6 +76,12 @@
       state.monitors = msg.monitors || state.monitors;
       state.paused = !!msg.paused;
       renderMonitors(); renderNow(); renderTileStates(); renderDetailState();
+    } else if (msg.type === "release") { // wird gleich gelöscht: alle Vorschauen davon schließen, damit die Datei frei ist
+      if (state.selected === msg.id) $("bigPreview").src = "about:blank";
+      for (let i = queue.length - 1; i >= 0; i--) if (queue[i].id === msg.id) queue.splice(i, 1);
+      document.querySelectorAll("iframe.shot").forEach((f) => { if (f.dataset.id === msg.id) f.src = "about:blank"; });
+      $("nowFrame").src = "about:blank"; delete $("nowFrame").dataset.src;
+      const el = tileOf(msg.id); if (el) { el.classList.add("leaving"); el.querySelectorAll("iframe").forEach((f) => f.remove()); }
     } else if (msg.type === "openEditor") {
       openEditor(msg.id);
     } else if (msg.type === "import") {
@@ -100,7 +106,7 @@
   // ------------------------------------------------------------------ Hilfen
   const byId = (id) => state.wallpapers.find((w) => w.id === id);
   const cat = (w) => (w.manifest && w.manifest.category) || "Eigene";
-  const loc = (w) => (w.manifest.i18n && w.manifest.i18n[state.lang]) || {};
+  const loc = (w) => (state.lang !== "de" && w.manifest.i18n && (w.manifest.i18n[state.lang] || w.manifest.i18n.en)) || {}; // ältere eigene Dateien kennen nur fünf Sprachen
   const wName = (w) => loc(w).name || w.manifest.name;
   const wDesc = (w) => loc(w).description || w.manifest.description || "";
   const multi = () => state.monitors.length > 1;
@@ -398,7 +404,7 @@
   }
   function shoot(job) {
     const f = document.createElement("iframe"); let timer = 0, tries = 0, got = false;
-    f.className = "shot"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.setAttribute("sandbox", "allow-scripts allow-same-origin");
+    f.className = "shot"; f.dataset.id = job.id; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.setAttribute("sandbox", "allow-scripts allow-same-origin");
     const ask = () => { tries++; try { f.contentWindow.postMessage({ asciilive: "shot" }, "*"); } catch (e) { /* noch leer */ } timer = setTimeout(() => (tries < (job.late ? 6 : 8) ? ask() : done()), job.late ? 700 : 400); };
     const answer = (e) => {
       if (e.source !== f.contentWindow || !e.data || e.data.asciilive !== "shot" || !e.data.image) return;
@@ -529,6 +535,14 @@
     const nm = document.createElement("span"); nm.textContent = wName(w);
     name.append(dot, nm);
     tile.append(thumb, name);
+    if (w.source === "user") { // eigene Videos, Fotos und Ordner: Papierkorb direkt auf der Kachel
+      const del = document.createElement("span");
+      del.className = "tile-del"; del.title = t("delete"); del.setAttribute("role", "button"); del.setAttribute("aria-label", t("delete") + ": " + wName(w));
+      del.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 4.3h10.4M6.2 4.3V2.8h3.6v1.5M4.2 4.3l.6 8.9h6.4l.6-8.9M6.7 6.8v4M9.3 6.8v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      for (const n of ["pointerdown", "dblclick"]) del.addEventListener(n, (e) => e.stopPropagation());
+      del.addEventListener("click", (e) => { e.stopPropagation(); send("delete", { id: w.id }); });
+      thumb.appendChild(del);
+    }
     if (state.category === PLAYLIST || w.source === "user") {
       const sub = document.createElement("div");
       sub.className = "sub";
@@ -955,6 +969,10 @@
   for (const id of ["dnOn", "dnDay", "dnNight", "dnBySun", "dnDayStart", "dnNightStart"]) $(id).addEventListener("change", sendDayNight);
   $("hkReset").addEventListener("click", () => send("hotkeysReset"));
   $("btnLockNow").addEventListener("click", () => send("lockscreen"));
+  document.addEventListener("keydown", (e) => { // Entf löscht das ausgewählte eigene Wallpaper (die App fragt nach)
+    if (e.key !== "Delete" || e.repeat || recording || state.view !== "library" || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    const w = byId(state.selected); if (w && w.source === "user") send("delete", { id: w.id });
+  });
   $("search").addEventListener("input", renderGrid);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.view === "settings") { state.view = "library"; renderNav(); renderView(); } });
   document.querySelectorAll("[data-setting]").forEach((el) => {
@@ -1017,6 +1035,10 @@
         a.download = (msg.name || "layout") + ".asciilive"; a.click(); toast(t("edExported")); break;
       }
       case "importVideo": $("devVideo").click(); break;
+      case "delete": {
+        const i = devVideos.findIndex((v) => v.id === msg.id); if (i < 0) { toast(t("browserOnly")); break; }
+        onMessage({ type: "release", id: msg.id }); devVideos.splice(i, 1); for (const m of dev.monitors) if (m.wallpaper === msg.id) m.wallpaper = null; setTimeout(() => devHandle({ cmd: "init" }), 200); break;
+      }
       case "values": case "titlebar": case "hotkeyRecord": break;
       case "playlist": dev.playlist = Object.assign({}, msg.playlist, { items: msg.playlist.items.slice() }); break;
       case "playlistStep": {

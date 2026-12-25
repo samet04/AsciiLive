@@ -1,0 +1,392 @@
+{
+  "name": "Arbeitsplatz",
+  "description": "Terminal, Netzwerk, Prozesse und Code nebeneinander, der ganze Bildschirm voller Fenster aus Text.",
+  "category": "Terminal",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "terminal",
+    "hacker",
+    "fenster",
+    "entwickler"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "charset": {
+      "type": "select",
+      "label": "Zeichensatz",
+      "default": "ascii",
+      "options": [
+        {
+          "value": "ascii",
+          "label": "Reines ASCII"
+        },
+        {
+          "value": "unicode",
+          "label": "Unicode (Blöcke, Linien)"
+        }
+      ]
+    },
+    "scheme": {
+      "type": "select",
+      "label": "Farbschema",
+      "default": "bunt",
+      "options": [
+        {
+          "value": "bunt",
+          "label": "Bunt"
+        },
+        {
+          "value": "gruen",
+          "label": "Grün"
+        },
+        {
+          "value": "bernstein",
+          "label": "Bernstein"
+        },
+        {
+          "value": "eis",
+          "label": "Eisblau"
+        },
+        {
+          "value": "grau",
+          "label": "Graustufen"
+        }
+      ]
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 10,
+      "max": 34,
+      "step": 1,
+      "default": 17
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.3
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 20
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Workspace",
+      "description": "Terminal, network, processes and code side by side: a whole screen full of windows made of text.",
+      "labels": {
+        "charset": "Character set",
+        "scheme": "Color scheme",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "charset": {
+          "ascii": "Pure ASCII",
+          "unicode": "Unicode (blocks, lines)"
+        },
+        "scheme": {
+          "bunt": "Colorful",
+          "gruen": "Green",
+          "bernstein": "Amber",
+          "eis": "Ice blue",
+          "grau": "Grayscale"
+        }
+      }
+    },
+    "tr": {
+      "name": "Çalışma alanı",
+      "description": "Terminal, ağ, işlemler ve kod yan yana: metinden pencerelerle dolu bir ekran.",
+      "labels": {
+        "charset": "Karakter seti",
+        "scheme": "Renk şeması",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "charset": {
+          "ascii": "Yalnızca ASCII",
+          "unicode": "Unicode (bloklar, çizgiler)"
+        },
+        "scheme": {
+          "bunt": "Renkli",
+          "gruen": "Yeşil",
+          "bernstein": "Kehribar",
+          "eis": "Buz mavisi",
+          "grau": "Gri tonlar"
+        }
+      }
+    },
+    "es": {
+      "name": "Espacio de trabajo",
+      "description": "Terminal, red, procesos y código juntos: una pantalla llena de ventanas de texto.",
+      "labels": {
+        "charset": "Juego de caracteres",
+        "scheme": "Esquema de color",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "charset": {
+          "ascii": "ASCII puro",
+          "unicode": "Unicode (bloques, líneas)"
+        },
+        "scheme": {
+          "bunt": "De colores",
+          "gruen": "Verde",
+          "bernstein": "Ámbar",
+          "eis": "Azul hielo",
+          "grau": "Escala de grises"
+        }
+      }
+    },
+    "fr": {
+      "name": "Espace de travail",
+      "description": "Terminal, réseau, processus et code côte à côte : un écran rempli de fenêtres en texte.",
+      "labels": {
+        "charset": "Jeu de caractères",
+        "scheme": "Palette",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "charset": {
+          "ascii": "ASCII pur",
+          "unicode": "Unicode (blocs, lignes)"
+        },
+        "scheme": {
+          "bunt": "Coloré",
+          "gruen": "Vert",
+          "bernstein": "Ambre",
+          "eis": "Bleu glace",
+          "grau": "Niveaux de gris"
+        }
+      }
+    },
+    "it": {
+      "name": "Postazione di lavoro",
+      "description": "Terminale, rete, processi e codice affiancati: uno schermo pieno di finestre di testo.",
+      "labels": {
+        "charset": "Set di caratteri",
+        "scheme": "Schema di colori",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "charset": {
+          "ascii": "Solo ASCII",
+          "unicode": "Unicode (blocchi, linee)"
+        },
+        "scheme": {
+          "bunt": "Colorato",
+          "gruen": "Verde",
+          "bernstein": "Ambra",
+          "eis": "Blu ghiaccio",
+          "grau": "Scala di grigi"
+        }
+      }
+    },
+    "pt": {
+      "name": "Espaço de trabalho",
+      "description": "Terminal, rede, processos e código lado a lado: uma tela cheia de janelas de texto.",
+      "labels": {
+        "charset": "Conjunto de caracteres",
+        "scheme": "Esquema de cores",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "charset": {
+          "ascii": "ASCII puro",
+          "unicode": "Unicode (blocos, linhas)"
+        },
+        "scheme": {
+          "bunt": "Colorido",
+          "gruen": "Verde",
+          "bernstein": "Âmbar",
+          "eis": "Azul gelo",
+          "grau": "Tons de cinza"
+        }
+      }
+    },
+    "nl": {
+      "name": "Werkplek",
+      "description": "Terminal, netwerk, processen en code naast elkaar: een scherm vol vensters van tekst.",
+      "labels": {
+        "charset": "Tekenset",
+        "scheme": "Kleurenschema",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "charset": {
+          "ascii": "Puur ASCII",
+          "unicode": "Unicode (blokken, lijnen)"
+        },
+        "scheme": {
+          "bunt": "Kleurrijk",
+          "gruen": "Groen",
+          "bernstein": "Barnsteen",
+          "eis": "IJsblauw",
+          "grau": "Grijstinten"
+        }
+      }
+    },
+    "pl": {
+      "name": "Stanowisko pracy",
+      "description": "Terminal, sieć, procesy i kod obok siebie: cały ekran okien z tekstu.",
+      "labels": {
+        "charset": "Zestaw znaków",
+        "scheme": "Schemat kolorów",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "charset": {
+          "ascii": "Czyste ASCII",
+          "unicode": "Unicode (bloki, linie)"
+        },
+        "scheme": {
+          "bunt": "Kolorowy",
+          "gruen": "Zielony",
+          "bernstein": "Bursztyn",
+          "eis": "Lodowy błękit",
+          "grau": "Odcienie szarości"
+        }
+      }
+    },
+    "ru": {
+      "name": "Рабочее место",
+      "description": "Терминал, сеть, процессы и код рядом: целый экран окон из текста.",
+      "labels": {
+        "charset": "Набор символов",
+        "scheme": "Цветовая схема",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "charset": {
+          "ascii": "Только ASCII",
+          "unicode": "Юникод (блоки, линии)"
+        },
+        "scheme": {
+          "bunt": "Цветная",
+          "gruen": "Зелёный",
+          "bernstein": "Янтарь",
+          "eis": "Ледяной синий",
+          "grau": "Оттенки серого"
+        }
+      }
+    },
+    "ja": {
+      "name": "ワークスペース",
+      "description": "ターミナル、ネットワーク、プロセス、コードを並べて表示。画面いっぱいの文字のウィンドウです。",
+      "labels": {
+        "charset": "文字セット",
+        "scheme": "配色",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "charset": {
+          "ascii": "ASCIIのみ",
+          "unicode": "Unicode(ブロック、線)"
+        },
+        "scheme": {
+          "bunt": "カラフル",
+          "gruen": "緑",
+          "bernstein": "アンバー",
+          "eis": "アイスブルー",
+          "grau": "グレースケール"
+        }
+      }
+    },
+    "ko": {
+      "name": "작업 공간",
+      "description": "터미널, 네트워크, 프로세스, 코드를 나란히: 글자로 된 창이 화면을 가득 채웁니다.",
+      "labels": {
+        "charset": "문자 집합",
+        "scheme": "색 구성",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "charset": {
+          "ascii": "순수 ASCII",
+          "unicode": "유니코드 (블록, 선)"
+        },
+        "scheme": {
+          "bunt": "다채롭게",
+          "gruen": "녹색",
+          "bernstein": "호박색",
+          "eis": "얼음 파랑",
+          "grau": "회색조"
+        }
+      }
+    },
+    "zh": {
+      "name": "工作台",
+      "description": "终端、网络、进程和代码并排显示,满屏都是文字窗口。",
+      "labels": {
+        "charset": "字符集",
+        "scheme": "配色方案",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "charset": {
+          "ascii": "纯 ASCII",
+          "unicode": "Unicode(方块、线条)"
+        },
+        "scheme": {
+          "bunt": "彩色",
+          "gruen": "绿色",
+          "bernstein": "琥珀",
+          "eis": "冰蓝",
+          "grau": "灰度"
+        }
+      }
+    }
+  }
+}

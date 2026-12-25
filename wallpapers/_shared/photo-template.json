@@ -315,6 +315,310 @@
           "punkte": "Points"
         }
       }
+    },
+    "it": {
+      "description": "La tua foto come immagine ASCII animata.",
+      "labels": {
+        "waterFrom": "Acqua dall'altezza (1 = no)",
+        "skyTo": "Nuvole fino all'altezza (0 = no)",
+        "mist": "Nebbia",
+        "lightplay": "Giochi di luce (ombre delle nuvole)",
+        "fit": "Adattamento",
+        "colorMode": "Colore",
+        "tint": "Tinta (monocromo)",
+        "charset": "Set di caratteri",
+        "motion": "Animazione",
+        "edges": "Contorni",
+        "brightness": "Luminosità",
+        "contrast": "Contrasto",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "fit": {
+          "cover": "Riempi schermo",
+          "contain": "Immagine intera"
+        },
+        "colorMode": {
+          "foto": "Colori originali",
+          "einfarbig": "Monocromo"
+        },
+        "charset": {
+          "fein": "Fine (70 caratteri)",
+          "klassisch": "Classico",
+          "bloecke": "Blocchi",
+          "binaer": "Binario",
+          "punkte": "Punti"
+        }
+      }
+    },
+    "pt": {
+      "description": "Sua própria foto como imagem ASCII animada.",
+      "labels": {
+        "waterFrom": "Água a partir da altura (1 = não)",
+        "skyTo": "Nuvens até a altura (0 = não)",
+        "mist": "Neblina",
+        "lightplay": "Jogo de luz (sombras das nuvens)",
+        "fit": "Ajuste",
+        "colorMode": "Cor",
+        "tint": "Tom (monocromático)",
+        "charset": "Conjunto de caracteres",
+        "motion": "Animação",
+        "edges": "Contornos",
+        "brightness": "Brilho",
+        "contrast": "Contraste",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "fit": {
+          "cover": "Preencher tela",
+          "contain": "Imagem inteira"
+        },
+        "colorMode": {
+          "foto": "Cores originais",
+          "einfarbig": "Monocromático"
+        },
+        "charset": {
+          "fein": "Fino (70 caracteres)",
+          "klassisch": "Clássico",
+          "bloecke": "Blocos",
+          "binaer": "Binário",
+          "punkte": "Pontos"
+        }
+      }
+    },
+    "nl": {
+      "description": "Je eigen foto als bewegend ASCII-beeld.",
+      "labels": {
+        "waterFrom": "Water vanaf beeldhoogte (1 = uit)",
+        "skyTo": "Wolken tot beeldhoogte (0 = uit)",
+        "mist": "Mist",
+        "lightplay": "Lichtspel (wolkenschaduw)",
+        "fit": "Passend maken",
+        "colorMode": "Kleur",
+        "tint": "Tint (monochroom)",
+        "charset": "Tekenset",
+        "motion": "Animatie",
+        "edges": "Contouren",
+        "brightness": "Helderheid",
+        "contrast": "Contrast",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "fit": {
+          "cover": "Scherm vullen",
+          "contain": "Hele beeld"
+        },
+        "colorMode": {
+          "foto": "Originele kleuren",
+          "einfarbig": "Eenkleurig"
+        },
+        "charset": {
+          "fein": "Fijn (70 tekens)",
+          "klassisch": "Klassiek",
+          "bloecke": "Blokken",
+          "binaer": "Binair",
+          "punkte": "Stippen"
+        }
+      }
+    },
+    "pl": {
+      "description": "Twoje zdjęcie jako animowany obraz ASCII.",
+      "labels": {
+        "waterFrom": "Woda od wysokości obrazu (1 = wył.)",
+        "skyTo": "Chmury do wysokości obrazu (0 = wył.)",
+        "mist": "Mgła",
+        "lightplay": "Gra świateł (cienie chmur)",
+        "fit": "Dopasowanie",
+        "colorMode": "Kolor",
+        "tint": "Odcień (monochromatyczny)",
+        "charset": "Zestaw znaków",
+        "motion": "Animacja",
+        "edges": "Kontury",
+        "brightness": "Jasność",
+        "contrast": "Kontrast",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "fit": {
+          "cover": "Wypełnij ekran",
+          "contain": "Cały obraz"
+        },
+        "colorMode": {
+          "foto": "Oryginalne kolory",
+          "einfarbig": "Monochromatyczny"
+        },
+        "charset": {
+          "fein": "Drobny (70 znaków)",
+          "klassisch": "Klasyczny",
+          "bloecke": "Bloki",
+          "binaer": "Binarne",
+          "punkte": "Kropki"
+        }
+      }
+    },
+    "ru": {
+      "description": "Ваше фото как анимированная ASCII-картинка.",
+      "labels": {
+        "waterFrom": "Вода с высоты кадра (1 = выкл.)",
+        "skyTo": "Облака до высоты кадра (0 = выкл.)",
+        "mist": "Туман",
+        "lightplay": "Игра света (тени облаков)",
+        "fit": "Вписывание",
+        "colorMode": "Цвет",
+        "tint": "Оттенок (одноцветный)",
+        "charset": "Набор символов",
+        "motion": "Анимация",
+        "edges": "Контуры",
+        "brightness": "Яркость",
+        "contrast": "Контраст",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "fit": {
+          "cover": "Заполнить экран",
+          "contain": "Весь кадр"
+        },
+        "colorMode": {
+          "foto": "Исходные цвета",
+          "einfarbig": "Одноцветный"
+        },
+        "charset": {
+          "fein": "Мелкий (70 символов)",
+          "klassisch": "Классический",
+          "bloecke": "Блоки",
+          "binaer": "Двоичный",
+          "punkte": "Точки"
+        }
+      }
+    },
+    "ja": {
+      "description": "自分の写真を動くASCIIアートに。",
+      "labels": {
+        "waterFrom": "水面の高さ(1 = オフ)",
+        "skyTo": "雲の高さ(0 = オフ)",
+        "mist": "霧",
+        "lightplay": "光の変化(雲の影)",
+        "fit": "合わせ方",
+        "colorMode": "色",
+        "tint": "色合い(単色)",
+        "charset": "文字セット",
+        "motion": "アニメーション",
+        "edges": "輪郭",
+        "brightness": "明るさ",
+        "contrast": "コントラスト",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "fit": {
+          "cover": "画面に合わせる",
+          "contain": "画像全体"
+        },
+        "colorMode": {
+          "foto": "元の色",
+          "einfarbig": "単色"
+        },
+        "charset": {
+          "fein": "細かい(70文字)",
+          "klassisch": "クラシック",
+          "bloecke": "ブロック",
+          "binaer": "2進数",
+          "punkte": "ドット"
+        }
+      }
+    },
+    "ko": {
+      "description": "내 사진을 움직이는 ASCII 이미지로.",
+      "labels": {
+        "waterFrom": "물 시작 높이 (1 = 끔)",
+        "skyTo": "구름 높이 (0 = 끔)",
+        "mist": "안개",
+        "lightplay": "빛의 변화 (구름 그림자)",
+        "fit": "맞춤",
+        "colorMode": "색",
+        "tint": "색조 (단색)",
+        "charset": "문자 집합",
+        "motion": "애니메이션",
+        "edges": "윤곽선",
+        "brightness": "밝기",
+        "contrast": "대비",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "fit": {
+          "cover": "화면 채우기",
+          "contain": "전체 이미지"
+        },
+        "colorMode": {
+          "foto": "원래 색",
+          "einfarbig": "단색"
+        },
+        "charset": {
+          "fein": "미세 (70자)",
+          "klassisch": "클래식",
+          "bloecke": "블록",
+          "binaer": "이진수",
+          "punkte": "점"
+        }
+      }
+    },
+    "zh": {
+      "description": "将你的照片变成动态 ASCII 图像。",
+      "labels": {
+        "waterFrom": "水面起始高度(1 = 关)",
+        "skyTo": "云层高度(0 = 关)",
+        "mist": "雾",
+        "lightplay": "光影变化(云影)",
+        "fit": "适应方式",
+        "colorMode": "颜色",
+        "tint": "色调(单色)",
+        "charset": "字符集",
+        "motion": "动画",
+        "edges": "轮廓",
+        "brightness": "亮度",
+        "contrast": "对比度",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "fit": {
+          "cover": "填满屏幕",
+          "contain": "完整图像"
+        },
+        "colorMode": {
+          "foto": "原始颜色",
+          "einfarbig": "单色"
+        },
+        "charset": {
+          "fein": "精细(70 个字符)",
+          "klassisch": "经典",
+          "bloecke": "方块",
+          "binaer": "二进制",
+          "punkte": "圆点"
+        }
+      }
     }
   }
 }

@@ -118,6 +118,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Finestra con pioggia",
+      "description": "Le gocce scorrono sul vetro e dietro sfumano le luci della città. Perfetto con musica lo-fi.",
+      "labels": {
+        "rain": "Pioggia",
+        "frame": "Telaio e tazza",
+        "warmth": "Luce interna calda",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Janela com chuva",
+      "description": "Gotas escorrem pelo vidro e atrás as luzes da cidade se desfocam. Perfeito com música lo-fi.",
+      "labels": {
+        "rain": "Chuva",
+        "frame": "Moldura e caneca",
+        "warmth": "Luz interna quente",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Regenachtig raam",
+      "description": "Druppels lopen over het glas terwijl de stadslichten erachter vervagen. Perfect bij lo-fi-muziek.",
+      "labels": {
+        "rain": "Regen",
+        "frame": "Raamkozijn en mok",
+        "warmth": "Warm binnenlicht",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Okno w deszczu",
+      "description": "Krople spływają po szybie, a za nią rozmywają się światła miasta. Idealne do muzyki lo-fi.",
+      "labels": {
+        "rain": "Deszcz",
+        "frame": "Rama okna i kubek",
+        "warmth": "Ciepłe światło w środku",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Окно в дождь",
+      "description": "Капли стекают по стеклу, а за ним размываются огни города. Идеально под музыку lo-fi.",
+      "labels": {
+        "rain": "Дождь",
+        "frame": "Рама и кружка",
+        "warmth": "Тёплый свет внутри",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "雨の窓",
+      "description": "しずくがガラスを伝い、向こうで街の灯りがにじみます。ローファイ音楽にぴったり。",
+      "labels": {
+        "rain": "雨",
+        "frame": "窓枠とマグカップ",
+        "warmth": "暖かい室内灯",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "비 내리는 창",
+      "description": "물방울이 유리를 타고 흐르고 뒤로 도시 불빛이 번집니다. 로파이 음악과 잘 어울립니다.",
+      "labels": {
+        "rain": "비",
+        "frame": "창틀과 머그잔",
+        "warmth": "따뜻한 실내등",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "雨窗",
+      "description": "水滴顺着玻璃滑落,窗外的城市灯火一片朦胧。很适合配 lo-fi 音乐。",
+      "labels": {
+        "rain": "雨",
+        "frame": "窗框和杯子",
+        "warmth": "温暖的室内灯光",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

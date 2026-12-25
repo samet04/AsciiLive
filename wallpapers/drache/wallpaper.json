@@ -103,6 +103,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Drago sulle montagne",
+      "description": "Un lungo drago si snoda tra nuvole e cime davanti alla luna e ogni tanto sputa fuoco.",
+      "labels": {
+        "color": "Colore",
+        "fire": "Sputa fuoco",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Dragão sobre as montanhas",
+      "description": "Um longo dragão serpenteia entre nuvens e picos diante da lua e às vezes cospe fogo.",
+      "labels": {
+        "color": "Cor",
+        "fire": "Cuspir fogo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Draak boven de bergen",
+      "description": "Een lange draak kronkelt voor de maan door wolken en toppen en spuwt af en toe vuur.",
+      "labels": {
+        "color": "Kleur",
+        "fire": "Vuur spuwen",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Smok nad górami",
+      "description": "Długi smok wije się między chmurami i szczytami na tle księżyca i czasem zieje ogniem.",
+      "labels": {
+        "color": "Kolor",
+        "fire": "Zianie ogniem",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Дракон над горами",
+      "description": "Длинный дракон вьётся среди облаков и вершин на фоне луны и иногда дышит огнём.",
+      "labels": {
+        "color": "Цвет",
+        "fire": "Дышать огнём",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "山の上の龍",
+      "description": "長い龍が月の前で雲と峰の間をうねり、ときどき火を吐きます。",
+      "labels": {
+        "color": "色",
+        "fire": "火を吐く",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "산 위의 용",
+      "description": "긴 용이 달 앞에서 구름과 봉우리 사이를 휘감고 가끔 불을 뿜습니다.",
+      "labels": {
+        "color": "색",
+        "fire": "불 뿜기",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "山巅之龙",
+      "description": "长龙在月亮前穿行于云层与山峰之间,不时喷出火焰。",
+      "labels": {
+        "color": "颜色",
+        "fire": "喷火",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

@@ -109,6 +109,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Gravità",
+      "description": "Migliaia di stelle sono attratte dal mouse e gli orbitano attorno. Un clic le fa esplodere.",
+      "labels": {
+        "count": "Numero di stelle",
+        "strength": "Attrazione",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Gravidade",
+      "description": "Milhares de estrelas são atraídas pelo mouse e orbitam em volta. Um clique as faz explodir.",
+      "labels": {
+        "count": "Número de estrelas",
+        "strength": "Atração",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Zwaartekracht",
+      "description": "Duizenden sterren worden naar je muis getrokken en draaien eromheen. Een klik laat ze exploderen.",
+      "labels": {
+        "count": "Aantal sterren",
+        "strength": "Aantrekking",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Grawitacja",
+      "description": "Tysiące gwiazd przyciąga twoja mysz, a one krążą wokół niej. Kliknięcie je rozsadza.",
+      "labels": {
+        "count": "Liczba gwiazd",
+        "strength": "Przyciąganie",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Гравитация",
+      "description": "Тысячи звёзд притягиваются к мыши и вращаются вокруг неё. Щелчок взрывает их.",
+      "labels": {
+        "count": "Количество звёзд",
+        "strength": "Притяжение",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "重力",
+      "description": "何千もの星がマウスに引かれて回ります。クリックで爆発します。",
+      "labels": {
+        "count": "星の数",
+        "strength": "引力",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "중력",
+      "description": "수천 개의 별이 마우스에 끌려 주위를 돕니다. 클릭하면 폭발합니다.",
+      "labels": {
+        "count": "별 수",
+        "strength": "끌어당김",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "引力",
+      "description": "成千上万颗星星被鼠标吸引并环绕它。点击会让它们爆炸。",
+      "labels": {
+        "count": "星星数量",
+        "strength": "吸引",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

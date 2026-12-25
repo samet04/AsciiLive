@@ -106,6 +106,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Villaggio di Natale",
+      "description": "Un villaggio innevato di notte: luci, un grande albero in piazza, fumo dai camini e a volte una slitta davanti alla luna.",
+      "labels": {
+        "snow": "Neve",
+        "sleigh": "Slitta",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Vila de Natal",
+      "description": "Uma vila nevada à noite: luzes, uma grande árvore na praça, fumaça das chaminés e às vezes um trenó diante da lua.",
+      "labels": {
+        "snow": "Neve",
+        "sleigh": "Trenó",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Kerstdorp",
+      "description": "Een besneeuwd dorp bij nacht: lichtjes, een grote boom op het plein, rook uit schoorstenen en soms een slee voor de maan.",
+      "labels": {
+        "snow": "Sneeuw",
+        "sleigh": "Slee",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Świąteczna wioska",
+      "description": "Zaśnieżona wioska nocą: światełka, wielka choinka na placu, dym z kominów i czasem sanie na tle księżyca.",
+      "labels": {
+        "snow": "Śnieg",
+        "sleigh": "Sanie",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Рождественская деревня",
+      "description": "Заснеженная деревня ночью: гирлянды, большая ёлка на площади, дым из труб и иногда сани на фоне луны.",
+      "labels": {
+        "snow": "Снег",
+        "sleigh": "Сани",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "クリスマスの村",
+      "description": "雪に包まれた夜の村。イルミネーション、広場の大きなツリー、煙突の煙、ときどき月の前をそりが通ります。",
+      "labels": {
+        "snow": "雪",
+        "sleigh": "そり",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "크리스마스 마을",
+      "description": "눈 덮인 밤의 마을: 전구, 광장의 큰 트리, 굴뚝 연기, 가끔 달 앞을 지나는 썰매.",
+      "labels": {
+        "snow": "눈",
+        "sleigh": "썰매",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "圣诞村庄",
+      "description": "夜晚的雪村:彩灯、广场上的大树、烟囱的炊烟,偶尔有雪橇掠过月亮。",
+      "labels": {
+        "snow": "雪",
+        "sleigh": "雪橇",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

@@ -114,6 +114,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Candela",
+      "description": "Minimale: una sola candela in una stanza buia, si muove solo la fiamma. Ideale per concentrarsi.",
+      "labels": {
+        "flameColor": "Colore della fiamma",
+        "draft": "Corrente d'aria",
+        "smoke": "Filo di fumo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Vela",
+      "description": "Minimalista: uma única vela em um quarto escuro, só a chama se move. Feito para o foco.",
+      "labels": {
+        "flameColor": "Cor da chama",
+        "draft": "Corrente de ar",
+        "smoke": "Fio de fumaça",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Kaars",
+      "description": "Minimaal: één kaars in een donkere kamer, alleen de vlam beweegt. Gemaakt voor focus.",
+      "labels": {
+        "flameColor": "Vlamkleur",
+        "draft": "Tocht",
+        "smoke": "Rooksliert",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Świeca",
+      "description": "Minimalizm: jedna świeca w ciemnym pokoju, porusza się tylko płomień. Do skupienia.",
+      "labels": {
+        "flameColor": "Kolor płomienia",
+        "draft": "Przeciąg",
+        "smoke": "Smużka dymu",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Свеча",
+      "description": "Минимализм: одна свеча в тёмной комнате, движется только пламя. Для сосредоточенности.",
+      "labels": {
+        "flameColor": "Цвет пламени",
+        "draft": "Сквозняк",
+        "smoke": "Струйка дыма",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "ろうそく",
+      "description": "暗い部屋にろうそくが1本。動くのは炎だけ。集中したいときに。",
+      "labels": {
+        "flameColor": "炎の色",
+        "draft": "すきま風",
+        "smoke": "煙の筋",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "촛불",
+      "description": "어두운 방의 촛불 하나, 불꽃만 움직입니다. 집중할 때 좋습니다.",
+      "labels": {
+        "flameColor": "불꽃 색",
+        "draft": "외풍",
+        "smoke": "연기 줄기",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "蜡烛",
+      "description": "极简:漆黑房间里的一支蜡烛,只有火焰在动。适合专注。",
+      "labels": {
+        "flameColor": "火焰颜色",
+        "draft": "穿堂风",
+        "smoke": "烟缕",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

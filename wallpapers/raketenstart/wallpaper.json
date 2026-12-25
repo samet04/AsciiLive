@@ -93,6 +93,94 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Lancio del razzo",
+      "description": "Conto alla rovescia, accensione, salita tra le nuvole fino allo spazio con separazione degli stadi, poi si ricomincia.",
+      "labels": {
+        "info": "Dati (tempo, quota)",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Lançamento do foguete",
+      "description": "Contagem regressiva, ignição, subida pelas nuvens até o espaço com separação de estágios, e tudo recomeça.",
+      "labels": {
+        "info": "Dados (tempo, altitude)",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Raketlancering",
+      "description": "Aftellen, ontsteking, de klim door de wolken naar de ruimte met trapscheiding, en dan opnieuw.",
+      "labels": {
+        "info": "Gegevens (tijd, hoogte)",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Start rakiety",
+      "description": "Odliczanie, zapłon, lot przez chmury w kosmos z oddzieleniem stopni, a potem od nowa.",
+      "labels": {
+        "info": "Dane (czas, wysokość)",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Запуск ракеты",
+      "description": "Отсчёт, зажигание, подъём сквозь облака в космос с разделением ступеней, и всё сначала.",
+      "labels": {
+        "info": "Данные (время, высота)",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "ロケット打ち上げ",
+      "description": "カウントダウン、点火、雲を抜けて宇宙へ。切り離しのあと、最初に戻ります。",
+      "labels": {
+        "info": "表示(時間、高度)",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "로켓 발사",
+      "description": "카운트다운, 점화, 구름을 뚫고 우주로. 단 분리 후 처음부터 다시 시작합니다.",
+      "labels": {
+        "info": "표시 (시간, 고도)",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "火箭发射",
+      "description": "倒计时、点火、穿云入太空并分离箭体,然后重新开始。",
+      "labels": {
+        "info": "数据(时间、高度)",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

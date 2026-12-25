@@ -116,6 +116,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Buco nero",
+      "description": "Un disco di accrescimento ruota, la luce si piega attorno all'orizzonte degli eventi e la materia cade a spirale.",
+      "labels": {
+        "diskColor": "Colore del disco",
+        "spin": "Rotazione",
+        "tilt": "Inclinazione",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Buraco negro",
+      "description": "Um disco de acreção brilha e gira, a luz se curva no horizonte de eventos e a matéria cai em espiral.",
+      "labels": {
+        "diskColor": "Cor do disco",
+        "spin": "Rotação",
+        "tilt": "Inclinação",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Zwart gat",
+      "description": "Een gloeiende schijf draait, licht buigt rond de waarnemingshorizon en materie spiraalt naar binnen.",
+      "labels": {
+        "diskColor": "Schijfkleur",
+        "spin": "Draaiing",
+        "tilt": "Helling",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Czarna dziura",
+      "description": "Świecący dysk akrecyjny wiruje, światło zakrzywia się wokół horyzontu zdarzeń, a materia opada spiralą.",
+      "labels": {
+        "diskColor": "Kolor dysku",
+        "spin": "Obrót",
+        "tilt": "Nachylenie",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Чёрная дыра",
+      "description": "Светящийся диск вращается, свет изгибается у горизонта событий, материя падает по спирали.",
+      "labels": {
+        "diskColor": "Цвет диска",
+        "spin": "Вращение",
+        "tilt": "Наклон",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "ブラックホール",
+      "description": "輝く降着円盤が回り、事象の地平面で光が曲がり、物質が渦を巻いて落ちます。",
+      "labels": {
+        "diskColor": "円盤の色",
+        "spin": "回転",
+        "tilt": "傾き",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "블랙홀",
+      "description": "빛나는 강착 원반이 돌고 빛이 사건의 지평선에서 휘며 물질이 소용돌이쳐 빨려듭니다.",
+      "labels": {
+        "diskColor": "원반 색",
+        "spin": "회전",
+        "tilt": "기울기",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "黑洞",
+      "description": "发光的吸积盘旋转,光线在事件视界处弯曲,物质螺旋坠入。",
+      "labels": {
+        "diskColor": "吸积盘颜色",
+        "spin": "旋转",
+        "tilt": "倾斜",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

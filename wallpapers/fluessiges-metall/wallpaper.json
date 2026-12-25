@@ -116,6 +116,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Metallo liquido",
+      "description": "Gocce cromate si fondono, si separano e riflettono uno studio pieno di luci colorate. Vero 3D.",
+      "labels": {
+        "drops": "Gocce",
+        "lightA": "Luce 1",
+        "lightB": "Luce 2",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Metal líquido",
+      "description": "Gotas de cromo se fundem, se separam e refletem um estúdio cheio de luz colorida. 3D real.",
+      "labels": {
+        "drops": "Gotas",
+        "lightA": "Luz 1",
+        "lightB": "Luz 2",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Vloeibaar metaal",
+      "description": "Chroomdruppels smelten samen, scheuren los en weerspiegelen een studio vol gekleurd licht. Echt 3D.",
+      "labels": {
+        "drops": "Druppels",
+        "lightA": "Licht 1",
+        "lightB": "Licht 2",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Płynny metal",
+      "description": "Chromowe krople łączą się, rozrywają i odbijają studio pełne kolorowego światła. Prawdziwe 3D.",
+      "labels": {
+        "drops": "Krople",
+        "lightA": "Światło 1",
+        "lightB": "Światło 2",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Жидкий металл",
+      "description": "Хромовые капли сливаются, разрываются и отражают студию, полную цветного света. Настоящее 3D.",
+      "labels": {
+        "drops": "Капли",
+        "lightA": "Свет 1",
+        "lightB": "Свет 2",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "液体金属",
+      "description": "クロムのしずくが溶け合っては離れ、色とりどりの光を映します。本物の3D。",
+      "labels": {
+        "drops": "しずく",
+        "lightA": "ライト1",
+        "lightB": "ライト2",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "액체 금속",
+      "description": "크롬 방울이 합쳐졌다 갈라지며 색색의 조명을 비춥니다. 진짜 3D.",
+      "labels": {
+        "drops": "물방울",
+        "lightA": "조명 1",
+        "lightB": "조명 2",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "液态金属",
+      "description": "铬色液滴融合又分离,映出满室彩光。真 3D。",
+      "labels": {
+        "drops": "液滴",
+        "lightA": "灯光 1",
+        "lightB": "灯光 2",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

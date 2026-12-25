@@ -114,6 +114,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Torii nell'acqua",
+      "description": "Il portale rosso sta nella marea mentre la luna brilla tra le onde.",
+      "labels": {
+        "gateColor": "Colore del portale",
+        "moon": "Luna",
+        "waves": "Onde",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Torii na água",
+      "description": "O portal vermelho fica na maré enquanto a lua cintila nas ondas.",
+      "labels": {
+        "gateColor": "Cor do portal",
+        "moon": "Lua",
+        "waves": "Ondas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Torii in het water",
+      "description": "De rode poort staat in het tij terwijl de maan in de golven glinstert.",
+      "labels": {
+        "gateColor": "Poortkleur",
+        "moon": "Maan",
+        "waves": "Golven",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Torii w wodzie",
+      "description": "Czerwona brama stoi w przypływie, a księżyc skrzy się na falach.",
+      "labels": {
+        "gateColor": "Kolor bramy",
+        "moon": "Księżyc",
+        "waves": "Fale",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Тории в воде",
+      "description": "Красные ворота стоят в приливе, а луна блестит на волнах.",
+      "labels": {
+        "gateColor": "Цвет ворот",
+        "moon": "Луна",
+        "waves": "Волны",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "水上の鳥居",
+      "description": "潮の中に赤い鳥居が立ち、月が波にきらめきます。",
+      "labels": {
+        "gateColor": "鳥居の色",
+        "moon": "月",
+        "waves": "波",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "물속의 도리이",
+      "description": "붉은 문이 밀물 속에 서 있고 달빛이 물결에 반짝입니다.",
+      "labels": {
+        "gateColor": "문 색",
+        "moon": "달",
+        "waves": "파도",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "水中鸟居",
+      "description": "红色鸟居立于潮水中,月光在波浪间闪烁。",
+      "labels": {
+        "gateColor": "鸟居颜色",
+        "moon": "月亮",
+        "waves": "波浪",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

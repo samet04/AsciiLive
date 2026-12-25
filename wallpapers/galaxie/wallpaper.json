@@ -98,6 +98,94 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Galassia",
+      "description": "Decine di migliaia di stelle ruotano in una galassia a spirale mentre la camera entra ed esce lentamente. Vero 3D.",
+      "labels": {
+        "stars": "Stelle",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Galáxia",
+      "description": "Dezenas de milhares de estrelas giram em uma galáxia espiral enquanto a câmera entra e sai devagar. 3D real.",
+      "labels": {
+        "stars": "Estrelas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Sterrenstelsel",
+      "description": "Tienduizenden sterren draaien in een spiraalstelsel terwijl de camera langzaam in en uit duikt. Echt 3D.",
+      "labels": {
+        "stars": "Sterren",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Galaktyka",
+      "description": "Dziesiątki tysięcy gwiazd krążą w galaktyce spiralnej, a kamera powoli w nią wpływa i wypływa. Prawdziwe 3D.",
+      "labels": {
+        "stars": "Gwiazdy",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Галактика",
+      "description": "Десятки тысяч звёзд кружат в спиральной галактике, а камера медленно погружается и выплывает. Настоящее 3D.",
+      "labels": {
+        "stars": "Звёзды",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "銀河",
+      "description": "何万もの星が渦巻銀河をめぐり、カメラがゆっくり出入りします。本物の3D。",
+      "labels": {
+        "stars": "星",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "은하",
+      "description": "수만 개의 별이 나선 은하를 돌고 카메라가 천천히 드나듭니다. 진짜 3D.",
+      "labels": {
+        "stars": "별",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "星系",
+      "description": "数万颗星星在旋涡星系中旋转,镜头缓缓进出。真 3D。",
+      "labels": {
+        "stars": "星星",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

@@ -108,6 +108,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Deserto di notte",
+      "description": "Dune morbide sotto la Via Lattea, qualche stella cadente e sabbia che soffia sulle creste.",
+      "labels": {
+        "meteors": "Stelle cadenti",
+        "wind": "Vento",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Deserto à noite",
+      "description": "Dunas suaves sob a Via Láctea, uma estrela cadente ou outra e areia soprando nas cristas.",
+      "labels": {
+        "meteors": "Estrelas cadentes",
+        "wind": "Vento",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Woestijn bij nacht",
+      "description": "Zachte duinen onder de Melkweg, af en toe een vallende ster en zand dat over de toppen waait.",
+      "labels": {
+        "meteors": "Vallende sterren",
+        "wind": "Wind",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Pustynia nocą",
+      "description": "Łagodne wydmy pod Drogą Mleczną, czasem spadająca gwiazda i piasek wiejący z grzbietów.",
+      "labels": {
+        "meteors": "Spadające gwiazdy",
+        "wind": "Wiatr",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Ночная пустыня",
+      "description": "Мягкие дюны под Млечным Путём, редкие падающие звёзды, ветер сдувает песок с гребней.",
+      "labels": {
+        "meteors": "Падающие звёзды",
+        "wind": "Ветер",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "夜の砂漠",
+      "description": "天の川の下のなだらかな砂丘。ときどき流れ星、稜線を舞う砂。",
+      "labels": {
+        "meteors": "流れ星",
+        "wind": "風",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "밤의 사막",
+      "description": "은하수 아래 부드러운 모래언덕, 가끔 별똥별, 능선 위로 날리는 모래.",
+      "labels": {
+        "meteors": "별똥별",
+        "wind": "바람",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "夜晚的沙漠",
+      "description": "银河下柔和的沙丘,偶有流星,沙尘掠过沙脊。",
+      "labels": {
+        "meteors": "流星",
+        "wind": "风",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

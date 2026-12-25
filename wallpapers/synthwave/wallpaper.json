@@ -111,6 +111,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Synthwave",
+      "description": "Una griglia retrò che ti viene incontro, un sole a strisce, montagne viola: puri anni Ottanta.",
+      "labels": {
+        "color1": "Colore della griglia",
+        "color2": "Colore del sole",
+        "mountains": "Montagne",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Synthwave",
+      "description": "Uma grade retrô vindo na sua direção, um sol listrado, montanhas roxas: puro anos 80.",
+      "labels": {
+        "color1": "Cor da grade",
+        "color2": "Cor do sol",
+        "mountains": "Montanhas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Synthwave",
+      "description": "Een retroraster dat op je af raast, een gestreepte zon, paarse bergen: puur jaren tachtig.",
+      "labels": {
+        "color1": "Rasterkleur",
+        "color2": "Zonkleur",
+        "mountains": "Bergen",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Synthwave",
+      "description": "Pędząca ku tobie siatka retro, pasiaste słońce, fioletowe góry: czyste lata osiemdziesiąte.",
+      "labels": {
+        "color1": "Kolor siatki",
+        "color2": "Kolor słońca",
+        "mountains": "Góry",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Синтвейв",
+      "description": "Ретросетка летит навстречу, полосатое солнце, фиолетовые горы: чистые восьмидесятые.",
+      "labels": {
+        "color1": "Цвет сетки",
+        "color2": "Цвет солнца",
+        "mountains": "Горы",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "シンセウェーブ",
+      "description": "迫ってくるレトロなグリッド、しま模様の太陽、紫の山々。まさに80年代。",
+      "labels": {
+        "color1": "グリッドの色",
+        "color2": "太陽の色",
+        "mountains": "山",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "신스웨이브",
+      "description": "다가오는 레트로 격자, 줄무늬 태양, 보랏빛 산. 그야말로 80년대.",
+      "labels": {
+        "color1": "격자 색",
+        "color2": "태양 색",
+        "mountains": "산",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "合成波",
+      "description": "迎面而来的复古网格、条纹太阳、紫色群山,纯正八十年代风。",
+      "labels": {
+        "color1": "网格颜色",
+        "color2": "太阳颜色",
+        "mountains": "山",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

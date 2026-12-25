@@ -29,9 +29,9 @@
     props: { fontSize: 22, glow: 0.4, text: "", hold: 10, color: "#f0e6d2" },
     init(s) {
       const col = s.props.color || "#f0e6d2";
-      const li = Math.max(0, LANGS.indexOf(AW.lang));
+      const li = LANGS.indexOf(AW.lang);
       const own = String(s.props.text || "").split("|").map((x) => x.trim()).filter(Boolean);
-      const list = own.length ? own.map((q) => ({ q, a: "" })) : [{ q: HINT[li] || HINT[1], a: "" }];
+      const list = own.length ? own.map((q) => ({ q, a: "" })) : [{ q: AW.text("hint", HINT[li]) || HINT[1], a: "" }];
       S = {
         rnd: AW.rng(Date.now() % 1000), list, idx: (Date.now() / 60000 | 0) % list.length, phase: "build", pt: 0, glyphs: [],
         pal: AS.pal(s, [AW.shade(col, -0.7), AW.shade(col, -0.3), col, "#ffffff"]),

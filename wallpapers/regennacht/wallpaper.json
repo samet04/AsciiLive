@@ -136,6 +136,126 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Notte di pioggia",
+      "description": "Una via tranquilla di notte: la pioggia cade nella luce calda di un lampione e la strada luccica.",
+      "labels": {
+        "rain": "Intensità della pioggia",
+        "wind": "Vento",
+        "lampColor": "Colore della luce",
+        "flicker": "Il lampione tremola",
+        "lightning": "Fulmini occasionali",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Noite de chuva",
+      "description": "Uma rua tranquila à noite: a chuva cai na luz quente de um poste e a rua brilha.",
+      "labels": {
+        "rain": "Intensidade da chuva",
+        "wind": "Vento",
+        "lampColor": "Cor da luz",
+        "flicker": "Poste pisca",
+        "lightning": "Raios ocasionais",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Regennacht",
+      "description": "Een stille zijstraat bij nacht: regen valt door het warme licht van een lantaarn en de weg glanst.",
+      "labels": {
+        "rain": "Regenintensiteit",
+        "wind": "Wind",
+        "lampColor": "Lichtkleur",
+        "flicker": "Lantaarn flikkert",
+        "lightning": "Af en toe bliksem",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Deszczowa noc",
+      "description": "Cicha uliczka nocą: deszcz pada w ciepłym świetle latarni, a droga lśni.",
+      "labels": {
+        "rain": "Natężenie deszczu",
+        "wind": "Wiatr",
+        "lampColor": "Kolor światła",
+        "flicker": "Latarnia migocze",
+        "lightning": "Sporadyczne błyskawice",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Дождливая ночь",
+      "description": "Тихая улочка ночью: дождь падает в тёплом свете фонаря, дорога блестит.",
+      "labels": {
+        "rain": "Сила дождя",
+        "wind": "Ветер",
+        "lampColor": "Цвет света",
+        "flicker": "Фонарь мерцает",
+        "lightning": "Редкие молнии",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "雨の夜",
+      "description": "静かな夜の裏通り。街灯の暖かい光に雨が落ち、道が光ります。",
+      "labels": {
+        "rain": "雨の強さ",
+        "wind": "風",
+        "lampColor": "光の色",
+        "flicker": "街灯のちらつき",
+        "lightning": "ときどき稲妻",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "비 오는 밤",
+      "description": "조용한 밤의 골목길: 가로등의 따뜻한 빛 속으로 비가 내리고 길이 반짝입니다.",
+      "labels": {
+        "rain": "비의 세기",
+        "wind": "바람",
+        "lampColor": "빛 색",
+        "flicker": "가로등 깜박임",
+        "lightning": "가끔 번개",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "雨夜",
+      "description": "安静的夜晚小街:雨水穿过路灯的暖光落下,路面闪着光。",
+      "labels": {
+        "rain": "雨势",
+        "wind": "风",
+        "lampColor": "光的颜色",
+        "flicker": "路灯闪烁",
+        "lightning": "偶尔闪电",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

@@ -123,6 +123,118 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Aurora boreale",
+      "description": "Cortine di luce verdi e viola ondeggiano su un bosco innevato, con una leggera nevicata.",
+      "labels": {
+        "color1": "Colore in basso",
+        "color2": "Colore in alto",
+        "intensity": "Intensità",
+        "snow": "Nevicata",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Aurora boreal",
+      "description": "Cortinas de luz verdes e violeta ondulam sobre uma floresta nevada, com neve leve.",
+      "labels": {
+        "color1": "Cor inferior",
+        "color2": "Cor superior",
+        "intensity": "Intensidade",
+        "snow": "Nevasca",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Noorderlicht",
+      "description": "Groene en violette lichtgordijnen golven over een besneeuwd dennenbos, met lichte sneeuwval.",
+      "labels": {
+        "color1": "Kleur onder",
+        "color2": "Kleur boven",
+        "intensity": "Intensiteit",
+        "snow": "Sneeuwval",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Zorza polarna",
+      "description": "Zielone i fioletowe kurtyny światła falują nad ośnieżonym lasem, lekko prószy śnieg.",
+      "labels": {
+        "color1": "Kolor u dołu",
+        "color2": "Kolor u góry",
+        "intensity": "Intensywność",
+        "snow": "Opady śniegu",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Северное сияние",
+      "description": "Зелёные и фиолетовые завесы света колышутся над заснеженным лесом, идёт лёгкий снег.",
+      "labels": {
+        "color1": "Цвет снизу",
+        "color2": "Цвет сверху",
+        "intensity": "Интенсивность",
+        "snow": "Снегопад",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "オーロラ",
+      "description": "雪の針葉樹林の上で緑と紫の光の幕が揺れ、静かに雪が降ります。",
+      "labels": {
+        "color1": "下の色",
+        "color2": "上の色",
+        "intensity": "強さ",
+        "snow": "降雪",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "오로라",
+      "description": "눈 덮인 소나무 숲 위로 녹색과 보라색 빛의 커튼이 일렁이고 눈이 가볍게 내립니다.",
+      "labels": {
+        "color1": "아래쪽 색",
+        "color2": "위쪽 색",
+        "intensity": "세기",
+        "snow": "강설",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "极光",
+      "description": "绿色与紫色的光幕在积雪的松林上空舞动,雪花轻轻飘落。",
+      "labels": {
+        "color1": "底部颜色",
+        "color2": "顶部颜色",
+        "intensity": "强度",
+        "snow": "降雪",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

@@ -108,6 +108,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Cascata nella giungla",
+      "description": "Una cascata si tuffa in una pozza tra il verde fitto, con spruzzi, liane e lucciole.",
+      "labels": {
+        "flow": "Flusso d'acqua",
+        "fireflies": "Lucciole",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Cachoeira na selva",
+      "description": "Uma cachoeira mergulha em um poço entre a mata densa, com névoa, cipós e vaga-lumes.",
+      "labels": {
+        "flow": "Fluxo da água",
+        "fireflies": "Vaga-lumes",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Junglewaterval",
+      "description": "Een waterval stort in een poel tussen dicht groen, met nevel, lianen en vuurvliegjes.",
+      "labels": {
+        "flow": "Waterstroom",
+        "fireflies": "Vuurvliegjes",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Wodospad w dżungli",
+      "description": "Wodospad wpada do sadzawki wśród gęstej zieleni, z mgiełką, lianami i świetlikami.",
+      "labels": {
+        "flow": "Przepływ wody",
+        "fireflies": "Świetliki",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Водопад в джунглях",
+      "description": "Водопад падает в озерцо среди густой зелени, с брызгами, лианами и светлячками.",
+      "labels": {
+        "flow": "Поток воды",
+        "fireflies": "Светлячки",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "ジャングルの滝",
+      "description": "深い緑の中、滝が池に落ちます。しぶきが上がり、つるが揺れ、ホタルが舞います。",
+      "labels": {
+        "flow": "水の流れ",
+        "fireflies": "ホタル",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "정글 폭포",
+      "description": "짙은 숲 사이로 폭포가 떨어지고 물보라가 일며 덩굴이 흔들리고 반딧불이가 떠다닙니다.",
+      "labels": {
+        "flow": "물의 흐름",
+        "fireflies": "반딧불이",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "丛林瀑布",
+      "description": "瀑布落入浓绿间的水潭,水雾升腾,藤蔓摇曳,萤火虫飞舞。",
+      "labels": {
+        "flow": "水流",
+        "fireflies": "萤火虫",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

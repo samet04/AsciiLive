@@ -106,6 +106,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Fuochi d'artificio",
+      "description": "Un clic sul desktop lancia un razzo proprio lì. Senza mouse, i fuochi sulla città partono da soli.",
+      "labels": {
+        "auto": "Razzi automatici",
+        "skyline": "Città",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Fogos de artifício",
+      "description": "Um clique na área de trabalho lança um foguete ali mesmo. Sem o mouse, os fogos sobre a cidade seguem sozinhos.",
+      "labels": {
+        "auto": "Foguetes automáticos",
+        "skyline": "Cidade",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Vuurwerk",
+      "description": "Een klik op het bureaublad lanceert daar een vuurpijl. Zonder muis gaat het vuurwerk boven de stad vanzelf af.",
+      "labels": {
+        "auto": "Automatische vuurpijlen",
+        "skyline": "Stad",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Fajerwerki",
+      "description": "Kliknięcie na pulpicie odpala tam rakietę. Bez myszy fajerwerki nad miastem strzelają same.",
+      "labels": {
+        "auto": "Automatyczne rakiety",
+        "skyline": "Miasto",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Фейерверк",
+      "description": "Щелчок по рабочему столу запускает ракету прямо там. Без мыши салют над городом идёт сам.",
+      "labels": {
+        "auto": "Автоматические ракеты",
+        "skyline": "Город",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "花火",
+      "description": "デスクトップをクリックするとそこから花火が上がります。マウスがなくても街の上で続きます。",
+      "labels": {
+        "auto": "自動の打ち上げ花火",
+        "skyline": "都市",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "불꽃놀이",
+      "description": "바탕 화면을 클릭하면 그 자리에서 폭죽이 올라갑니다. 마우스가 없어도 계속됩니다.",
+      "labels": {
+        "auto": "자동 폭죽",
+        "skyline": "도시",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "烟花",
+      "description": "点击桌面就会从那里升起烟花。不用鼠标,城市上空的烟花也会自动燃放。",
+      "labels": {
+        "auto": "自动烟花",
+        "skyline": "城市",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

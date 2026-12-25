@@ -11,7 +11,7 @@ namespace AsciiLiveSetup
     {
         /// <summary>
         /// Mit angehängten App-Dateien: Installer. Ohne Anhang (als Uninstall.exe im Programmordner): Deinstaller.
-        /// /S = ohne Fenster, /uninstall = Deinstallation erzwingen, --preview &lt;Ordner&gt; = Seiten als PNG ausgeben.
+        /// /update … = Update aus der App (siehe UpdateJob), /S = ohne Fenster, /uninstall = Deinstallation erzwingen, --preview &lt;Ordner&gt; = Seiten als PNG ausgeben.
         /// </summary>
         [STAThread]
         private static int Main(string[] args)
@@ -32,6 +32,17 @@ namespace AsciiLiveSetup
             {
                 if (!first) return 2;
                 var inst = new Installer(exe);
+                // Update aus der App heraus: laden, prüfen, einspielen, neu starten
+                if (args.Any(a => a.Equals("/update", StringComparison.OrdinalIgnoreCase)))
+                {
+                    var job = UpdateJob.Parse(args);
+                    if (job == null) return 3;
+                    S.Use(job.Lang);
+                    Application.EnableVisualStyles();
+                    Application.SetCompatibleTextRenderingDefault(false);
+                    Gui.Update(inst, job);
+                    return 0;
+                }
                 bool uninstall = !inst.HasPayload || args.Any(a => a.Equals("/uninstall", StringComparison.OrdinalIgnoreCase));
 
                 if (silent)
@@ -67,6 +78,7 @@ namespace AsciiLiveSetup
     internal static class Gui
     {
         public static void Run(Installer inst, bool uninstall) => Application.Run(new SetupForm(inst, uninstall));
+        public static void Update(Installer inst, UpdateJob job) => Application.Run(new SetupForm(inst, false, job));
     }
 
     /// <summary>Entwicklungshilfe: alle Seiten als Bilder rendern (z. B. unter Linux mit Mono).</summary>
@@ -95,7 +107,11 @@ namespace AsciiLiveSetup
             Shot("1b-welcome-hover", Page.Welcome, u => u.Hovered = "primary");
             Shot("1c-update", Page.Welcome, u => u.IsUpdate = true);
             Shot("2-progress", Page.Progress, u => { u.IsUpdate = false; u.ProgressTarget = 0.62; u.ProgressText = "wallpapers/kirschbluete/main.js"; u.Hovered = null; });
-            Shot("3-done", Page.Done, u => u.WebViewMissing = true);
+            Shot("2b-download", Page.Download, u => { u.IsUpdate = true; u.UpdateMode = true; u.Version = "1.6.1"; u.ProgressTarget = 0.62; u.ProgressText = "46 / 74 MB"; u.Hovered = null; });
+            Shot("2c-updated", Page.Done, u => u.WebViewMissing = false);
+            Shot("2d-update-error", Page.Error, u => u.ErrorText = S.Get("errDownload"));
+            Shot("2e-update-error2", Page.Error, u => { u.ErrorText = S.Get("errCheck"); });
+            Shot("3-done", Page.Done, u => { u.UpdateMode = false; u.WebViewMissing = true; });
             Shot("4-error", Page.Error, u => u.ErrorText = "Zugriff auf den Pfad \"C:\\Users\\Samet\\AppData\\Local\\Programs\\AsciiLive\\AsciiLive.exe\" wurde verweigert.");
             Shot("5-uninstall", Page.UConfirm);
             Shot("6-removed", Page.UDone);

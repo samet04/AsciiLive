@@ -105,6 +105,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Treno notturno",
+      "description": "Dal finestrino: montagne, colline con luci di paesi, boschi e pali scorrono su più livelli.",
+      "labels": {
+        "trainSpeed": "Velocità del treno",
+        "window": "Telaio della finestra",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Trem noturno",
+      "description": "Da janela: montanhas, colinas com luzes de vilas, floresta e postes passam em camadas.",
+      "labels": {
+        "trainSpeed": "Velocidade do trem",
+        "window": "Moldura da janela",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Nachttrein",
+      "description": "Uitzicht uit de coupé: bergen, heuvels met dorpslichten, bos en masten trekken in lagen voorbij.",
+      "labels": {
+        "trainSpeed": "Treinsnelheid",
+        "window": "Raamkozijn",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Nocny pociąg",
+      "description": "Widok z okna przedziału: góry, wzgórza ze światłami wiosek, las i słupy mijają warstwami.",
+      "labels": {
+        "trainSpeed": "Prędkość pociągu",
+        "window": "Rama okna",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Ночной поезд",
+      "description": "Вид из окна купе: горы, холмы с огнями деревень, лес и столбы проплывают слоями.",
+      "labels": {
+        "trainSpeed": "Скорость поезда",
+        "window": "Оконная рама",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "夜行列車",
+      "description": "車窓の眺め。山、村の灯りがともる丘、森、電柱が重なって流れます。",
+      "labels": {
+        "trainSpeed": "列車の速度",
+        "window": "窓枠",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "야간열차",
+      "description": "객실 창밖 풍경: 산, 마을 불빛이 있는 언덕, 숲, 전봇대가 겹겹이 지나갑니다.",
+      "labels": {
+        "trainSpeed": "열차 속도",
+        "window": "창틀",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "夜行列车",
+      "description": "车窗外的景色:群山、亮着灯火的村庄、森林和电线杆层层掠过。",
+      "labels": {
+        "trainSpeed": "列车速度",
+        "window": "窗框",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

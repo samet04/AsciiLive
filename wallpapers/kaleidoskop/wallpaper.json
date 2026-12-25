@@ -121,6 +121,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Caleidoscopio",
+      "description": "Motivi specchiati di vetro colorato si ripiegano all'infinito e cambiano forma e colore.",
+      "labels": {
+        "mirrors": "Specchi",
+        "zoom": "Zoom",
+        "hue": "Variazione di tonalità",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Caleidoscópio",
+      "description": "Padrões espelhados de vidro colorido se dobram sem fim, mudando de forma e cor.",
+      "labels": {
+        "mirrors": "Espelhos",
+        "zoom": "Zoom",
+        "hue": "Mudança de matiz",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Caleidoscoop",
+      "description": "Gespiegelde patronen van gekleurd glas vouwen eindeloos in elkaar en veranderen steeds.",
+      "labels": {
+        "mirrors": "Spiegels",
+        "zoom": "Zoom",
+        "hue": "Kleurverschuiving",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Kalejdoskop",
+      "description": "Lustrzane wzory z kolorowego szkła składają się bez końca, zmieniając kształt i barwę.",
+      "labels": {
+        "mirrors": "Lustra",
+        "zoom": "Powiększenie",
+        "hue": "Przesunięcie barwy",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Калейдоскоп",
+      "description": "Зеркальные узоры из цветного стекла бесконечно складываются, меняя форму и цвет.",
+      "labels": {
+        "mirrors": "Зеркала",
+        "zoom": "Масштаб",
+        "hue": "Сдвиг оттенка",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "万華鏡",
+      "description": "色ガラスの鏡模様が果てしなく折り重なり、形と色を変え続けます。",
+      "labels": {
+        "mirrors": "鏡",
+        "zoom": "ズーム",
+        "hue": "色相のずれ",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "만화경",
+      "description": "색유리의 거울 무늬가 끝없이 접히며 모양과 색을 바꿉니다.",
+      "labels": {
+        "mirrors": "거울",
+        "zoom": "확대",
+        "hue": "색조 이동",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "万花筒",
+      "description": "彩色玻璃的镜像图案无尽折叠,形状与颜色不断变化。",
+      "labels": {
+        "mirrors": "镜面",
+        "zoom": "缩放",
+        "hue": "色相偏移",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

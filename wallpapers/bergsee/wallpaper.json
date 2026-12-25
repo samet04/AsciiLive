@@ -108,6 +108,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Lago di montagna all'alba",
+      "description": "Il sole sorge lento dietro i monti, il cielo si scalda e la nebbia sull'acqua si alza.",
+      "labels": {
+        "cycle": "Durata di un ciclo giornaliero (s)",
+        "mist": "Nebbia",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Lago de montanha ao amanhecer",
+      "description": "O sol nasce devagar sobre as montanhas, o céu se aquece e a névoa sobre a água se dissipa.",
+      "labels": {
+        "cycle": "Duração do ciclo do dia (s)",
+        "mist": "Neblina",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Bergmeer bij zonsopgang",
+      "description": "De zon komt langzaam op achter de bergen, de lucht wordt warm en de mist boven het water trekt op.",
+      "labels": {
+        "cycle": "Duur van een dagcyclus (s)",
+        "mist": "Mist",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Górskie jezioro o świcie",
+      "description": "Słońce powoli wschodzi nad górami, niebo się ociepla, a mgła nad wodą się podnosi.",
+      "labels": {
+        "cycle": "Długość cyklu dnia (s)",
+        "mist": "Mgła",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Горное озеро на рассвете",
+      "description": "Солнце медленно встаёт над горами, небо теплеет, туман над водой поднимается.",
+      "labels": {
+        "cycle": "Длина суточного цикла (с)",
+        "mist": "Туман",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "日の出の山の湖",
+      "description": "山の向こうから太陽がゆっくり昇り、空が染まり、水面の霧が晴れていきます。",
+      "labels": {
+        "cycle": "1日の周期の長さ(秒)",
+        "mist": "霧",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "해 뜨는 산속 호수",
+      "description": "산 너머로 해가 천천히 떠오르고 하늘이 물들며 물안개가 걷힙니다.",
+      "labels": {
+        "cycle": "하루 주기 길이 (초)",
+        "mist": "안개",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "日出山湖",
+      "description": "太阳从山后缓缓升起,天空染上暖色,湖面的雾渐渐散去。",
+      "labels": {
+        "cycle": "昼夜周期长度(秒)",
+        "mist": "雾",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

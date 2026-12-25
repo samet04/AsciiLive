@@ -124,6 +124,118 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Inchiostro nell'acqua",
+      "description": "Nuvole di colore si diffondono lente nell'acqua limpida, vorticano e si mescolano.",
+      "labels": {
+        "inkA": "Colore 1",
+        "inkB": "Colore 2",
+        "inkC": "Colore 3",
+        "density": "Densità",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Tinta na água",
+      "description": "Nuvens de cor se espalham devagar na água limpa, giram e se misturam.",
+      "labels": {
+        "inkA": "Cor 1",
+        "inkB": "Cor 2",
+        "inkC": "Cor 3",
+        "density": "Densidade",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Inkt in water",
+      "description": "Kleurwolken trekken langzaam door helder water, wervelen en mengen.",
+      "labels": {
+        "inkA": "Kleur 1",
+        "inkB": "Kleur 2",
+        "inkC": "Kleur 3",
+        "density": "Dichtheid",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Atrament w wodzie",
+      "description": "Barwne obłoki powoli rozchodzą się w czystej wodzie, wirują i mieszają się.",
+      "labels": {
+        "inkA": "Kolor 1",
+        "inkB": "Kolor 2",
+        "inkC": "Kolor 3",
+        "density": "Gęstość",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Чернила в воде",
+      "description": "Облака цвета медленно расходятся в чистой воде, кружатся и смешиваются.",
+      "labels": {
+        "inkA": "Цвет 1",
+        "inkB": "Цвет 2",
+        "inkC": "Цвет 3",
+        "density": "Плотность",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "水中のインク",
+      "description": "色の雲が澄んだ水の中をゆっくり広がり、渦を巻いて混ざり合います。",
+      "labels": {
+        "inkA": "色1",
+        "inkB": "色2",
+        "inkC": "色3",
+        "density": "密度",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "물속의 잉크",
+      "description": "색의 구름이 맑은 물속에서 천천히 퍼지고 소용돌이치며 섞입니다.",
+      "labels": {
+        "inkA": "색 1",
+        "inkB": "색 2",
+        "inkC": "색 3",
+        "density": "밀도",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "水中墨",
+      "description": "色彩之云在清水中缓缓散开,旋转交融。",
+      "labels": {
+        "inkA": "颜色 1",
+        "inkB": "颜色 2",
+        "inkC": "颜色 3",
+        "density": "密度",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

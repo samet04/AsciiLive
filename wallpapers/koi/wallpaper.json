@@ -106,6 +106,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Stagno di koi",
+      "description": "Visto dall'alto: le koi nuotano in cerchio, le ninfee si spostano e le onde si allargano.",
+      "labels": {
+        "count": "Numero di koi",
+        "pads": "Ninfee",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Lago de carpas",
+      "description": "Visto de cima: carpas nadam em círculos, plantas flutuam e ondas se espalham.",
+      "labels": {
+        "count": "Número de carpas",
+        "pads": "Vitórias-régias",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Koivijver",
+      "description": "Van boven gezien: koi zwemmen in cirkels, waterlelies drijven en rimpels breiden zich uit.",
+      "labels": {
+        "count": "Aantal koi",
+        "pads": "Waterlelies",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Staw z karpiami koi",
+      "description": "Widok z góry: karpie pływają w kółko, lilie dryfują, a kręgi rozchodzą się po wodzie.",
+      "labels": {
+        "count": "Liczba karpi koi",
+        "pads": "Lilie wodne",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Пруд с карпами",
+      "description": "Вид сверху: карпы плавают кругами, кувшинки дрейфуют, расходится рябь.",
+      "labels": {
+        "count": "Количество карпов",
+        "pads": "Кувшинки",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "鯉の池",
+      "description": "上から見た池。鯉が輪を描いて泳ぎ、睡蓮が漂い、波紋が広がります。",
+      "labels": {
+        "count": "鯉の数",
+        "pads": "睡蓮",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "잉어 연못",
+      "description": "위에서 본 연못: 잉어가 원을 그리며 헤엄치고 수련이 떠다니며 물결이 퍼집니다.",
+      "labels": {
+        "count": "잉어 수",
+        "pads": "수련",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "锦鲤池",
+      "description": "俯瞰视角:锦鲤绕圈游动,睡莲漂浮,涟漪扩散。",
+      "labels": {
+        "count": "锦鲤数量",
+        "pads": "睡莲",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

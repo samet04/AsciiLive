@@ -96,6 +96,94 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Carovana al tramonto",
+      "description": "I cammelli attraversano le dune, il sole cala ardente e la sabbia soffia sulle creste.",
+      "labels": {
+        "camels": "Numero di cammelli",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Caravana ao pôr do sol",
+      "description": "Camelos cruzam as dunas, o sol se põe em brasa e a areia sopra sobre as cristas.",
+      "labels": {
+        "camels": "Número de camelos",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Karavaan bij zonsondergang",
+      "description": "Kamelen trekken over de duinen, de zon zakt gloeiend weg en zand waait over de toppen.",
+      "labels": {
+        "camels": "Aantal kamelen",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Karawana o zachodzie",
+      "description": "Wielbłądy przemierzają wydmy, słońce płonie nad horyzontem, a piasek wieje z grzbietów.",
+      "labels": {
+        "camels": "Liczba wielbłądów",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Караван на закате",
+      "description": "Верблюды идут по дюнам, солнце пылает у горизонта, ветер сдувает песок с гребней.",
+      "labels": {
+        "camels": "Количество верблюдов",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "夕暮れのキャラバン",
+      "description": "ラクダが砂丘を越え、夕日が燃えるように沈み、砂が稜線を舞います。",
+      "labels": {
+        "camels": "ラクダの数",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "해 질 녘의 대상",
+      "description": "낙타가 모래언덕을 넘고 해가 타오르듯 지며 모래가 능선 위로 날립니다.",
+      "labels": {
+        "camels": "낙타 수",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "日落商队",
+      "description": "骆驼穿过沙丘,落日如火,沙尘掠过沙脊。",
+      "labels": {
+        "camels": "骆驼数量",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

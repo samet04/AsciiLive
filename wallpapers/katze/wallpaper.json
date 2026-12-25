@@ -103,6 +103,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Gatto",
+      "description": "Un gatto sul davanzale osserva il mouse, muove la coda e si addormenta se non succede nulla.",
+      "labels": {
+        "fur": "Colore del pelo",
+        "eyes": "Colore degli occhi",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Gato",
+      "description": "Um gato no parapeito observa o mouse, balança o rabo e dorme quando nada acontece.",
+      "labels": {
+        "fur": "Cor do pelo",
+        "eyes": "Cor dos olhos",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Kat",
+      "description": "Een kat op de vensterbank volgt je muis, zwaait met haar staart en valt in slaap als er niets gebeurt.",
+      "labels": {
+        "fur": "Vachtkleur",
+        "eyes": "Oogkleur",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Kot",
+      "description": "Kot na parapecie śledzi mysz, macha ogonem i zasypia, gdy nic się nie dzieje.",
+      "labels": {
+        "fur": "Kolor sierści",
+        "eyes": "Kolor oczu",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Кошка",
+      "description": "Кошка на подоконнике следит за мышью, машет хвостом и засыпает, если ничего не происходит.",
+      "labels": {
+        "fur": "Цвет шерсти",
+        "eyes": "Цвет глаз",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "猫",
+      "description": "窓辺の猫がマウスを目で追い、しっぽを振り、何もなければ眠ります。",
+      "labels": {
+        "fur": "毛の色",
+        "eyes": "目の色",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "고양이",
+      "description": "창턱의 고양이가 마우스를 지켜보고 꼬리를 흔들다 아무 일 없으면 잠듭니다.",
+      "labels": {
+        "fur": "털 색",
+        "eyes": "눈 색",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "猫",
+      "description": "窗台上的猫盯着鼠标,摆动尾巴,无事发生时便会睡着。",
+      "labels": {
+        "fur": "毛色",
+        "eyes": "眼睛颜色",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

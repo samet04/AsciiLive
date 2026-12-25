@@ -116,6 +116,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Capodanno",
+      "description": "Conto alla rovescia sullo skyline lungo il fiume. A mezzanotte grandi fuochi d'artificio attorno al nuovo anno.",
+      "labels": {
+        "fireworks": "Fuochi d'artificio",
+        "countdown": "Mostra conto alla rovescia",
+        "rehearsal": "Prova (mezzanotte ogni 40 secondi)",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Réveillon",
+      "description": "Contagem regressiva sobre a cidade à beira do rio. À meia-noite, grandes fogos em torno do novo ano.",
+      "labels": {
+        "fireworks": "Fogos de artifício",
+        "countdown": "Mostrar contagem regressiva",
+        "rehearsal": "Ensaio (meia-noite a cada 40 segundos)",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Oud en nieuw",
+      "description": "Aftellen boven de skyline aan de rivier. Om middernacht barst groot vuurwerk los rond het nieuwe jaartal.",
+      "labels": {
+        "fireworks": "Vuurwerk",
+        "countdown": "Aftellen tonen",
+        "rehearsal": "Repetitie (elke 40 seconden middernacht)",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Sylwester",
+      "description": "Odliczanie nad panoramą miasta nad rzeką. O północy wielkie fajerwerki wokół nowego roku.",
+      "labels": {
+        "fireworks": "Fajerwerki",
+        "countdown": "Pokaż odliczanie",
+        "rehearsal": "Próba (północ co 40 sekund)",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Новый год",
+      "description": "Обратный отсчёт над городом у реки. В полночь большой фейерверк вокруг числа нового года.",
+      "labels": {
+        "fireworks": "Фейерверк",
+        "countdown": "Показывать отсчёт",
+        "rehearsal": "Репетиция (полночь каждые 40 секунд)",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "大みそか",
+      "description": "川沿いの街の上で新年をカウントダウン。午前0時に大きな花火が上がります。",
+      "labels": {
+        "fireworks": "花火",
+        "countdown": "カウントダウンを表示",
+        "rehearsal": "リハーサル(40秒ごとに午前0時)",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "새해 전야",
+      "description": "강변 도시 위의 새해 카운트다운. 자정에 새해 숫자 주위로 큰 불꽃놀이가 펼쳐집니다.",
+      "labels": {
+        "fireworks": "불꽃놀이",
+        "countdown": "카운트다운 표시",
+        "rehearsal": "리허설 (40초마다 자정)",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "跨年夜",
+      "description": "河畔天际线上的新年倒计时。零点时,大型烟花围绕新年数字绽放。",
+      "labels": {
+        "fireworks": "烟花",
+        "countdown": "显示倒计时",
+        "rehearsal": "彩排(每 40 秒到一次零点)",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

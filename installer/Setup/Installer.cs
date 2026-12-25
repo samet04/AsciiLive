@@ -21,8 +21,8 @@ namespace AsciiLiveSetup
         private const string OldInnoKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\{6B0F3C1E-4A57-4C8E-9C2D-AC11E5A1B0F7}_is1";
         private const string MetaEntry = "_setup.json";
 
-        public string ExePath { get; }
-        public long ZipStart { get; }
+        public string ExePath { get; private set; }
+        public long ZipStart { get; private set; }
         public bool HasPayload => ZipStart > 0;
         public string Version { get; private set; } = "";
         public long PayloadBytes { get; private set; }
@@ -47,6 +47,17 @@ namespace AsciiLiveSetup
                 DesktopShortcut = File.Exists(DesktopLink);
             }
             if (HasPayload) ReadMeta();
+        }
+
+        /// <summary>Update: die App-Dateien aus dem geladenen Installer nehmen statt aus dieser .exe.</summary>
+        public void UsePackage(string file, string expectedVersion)
+        {
+            long start = Payload.FindZip(file);
+            if (start <= 0) throw new InvalidDataException(S.Get("errCheck"));
+            ExePath = file;
+            ZipStart = start;
+            ReadMeta();
+            if (Version != expectedVersion) throw new InvalidDataException(S.Get("errCheck"));
         }
 
         public static string DefaultDir =>
@@ -105,7 +116,7 @@ namespace AsciiLiveSetup
             foreach (var sub in new[] { "ui", "wallpapers" })
             {
                 var p = Path.Combine(dir, sub);
-                if (Directory.Exists(p)) Directory.Delete(p, true);
+                DeleteWithRetry(p);
             }
 
             using (var zs = Payload.OpenZip(ExePath, ZipStart))
@@ -169,6 +180,17 @@ namespace AsciiLiveSetup
             Report(1, "");
         }
 
+        /// <summary>Kurz nach dem Beenden der App können noch Dateien geöffnet sein.</summary>
+        private static void DeleteWithRetry(string dir)
+        {
+            for (int i = 0; Directory.Exists(dir); i++)
+            {
+                try { Directory.Delete(dir, true); return; }
+                catch (IOException) when (i < 20) { Thread.Sleep(250); }
+                catch (UnauthorizedAccessException) when (i < 20) { Thread.Sleep(250); }
+            }
+        }
+
         private static FileStream WriteWithRetry(string path)
         {
             for (int i = 0; ; i++)
@@ -186,10 +208,10 @@ namespace AsciiLiveSetup
             foreach (var f in new[] { "unins000.exe", "unins000.dat", "unins000.msg" }) TryDelete(Path.Combine(dir, f));
         }
 
-        public void Launch()
+        public void Launch(string arguments = "")
         {
             var exe = Path.Combine(InstallDir, ExeName);
-            if (File.Exists(exe)) Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = InstallDir });
+            if (File.Exists(exe)) Process.Start(new ProcessStartInfo(exe, arguments) { UseShellExecute = true, WorkingDirectory = InstallDir });
         }
 
         // ================================================================== Deinstallieren

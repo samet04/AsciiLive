@@ -115,6 +115,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Stagno di notte",
+      "description": "Il mouse crea onde nell'acqua, un clic lancia un sasso. Le ninfee dondolano e la luna si riflette.",
+      "labels": {
+        "color": "Colore dell'acqua",
+        "rain": "Gocce di pioggia",
+        "pads": "Ninfee",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Lago à noite",
+      "description": "O mouse cria ondas na água, um clique joga uma pedra. As plantas balançam e a lua se reflete.",
+      "labels": {
+        "color": "Cor da água",
+        "rain": "Gotas de chuva",
+        "pads": "Vitórias-régias",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Vijver bij nacht",
+      "description": "Je muis trekt rimpels door het water, een klik laat een steen vallen. Waterlelies deinen en de maan spiegelt.",
+      "labels": {
+        "color": "Waterkleur",
+        "rain": "Regendruppels",
+        "pads": "Waterlelies",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Staw nocą",
+      "description": "Mysz tworzy fale na wodzie, kliknięcie wrzuca kamień. Lilie się kołyszą, a księżyc odbija się w tafli.",
+      "labels": {
+        "color": "Kolor wody",
+        "rain": "Krople deszczu",
+        "pads": "Lilie wodne",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Ночной пруд",
+      "description": "Мышь рисует рябь на воде, щелчок бросает камень. Кувшинки качаются, отражается луна.",
+      "labels": {
+        "color": "Цвет воды",
+        "rain": "Капли дождя",
+        "pads": "Кувшинки",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "夜の池",
+      "description": "マウスで水面に波紋、クリックで石を投げます。睡蓮が揺れ、月が映ります。",
+      "labels": {
+        "color": "水の色",
+        "rain": "雨粒",
+        "pads": "睡蓮",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "밤의 연못",
+      "description": "마우스로 물결을 그리고 클릭하면 돌이 떨어집니다. 수련이 흔들리고 달이 비칩니다.",
+      "labels": {
+        "color": "물 색",
+        "rain": "빗방울",
+        "pads": "수련",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "夜晚的池塘",
+      "description": "鼠标划出涟漪,点击投下石子。睡莲轻摇,月亮倒映水中。",
+      "labels": {
+        "color": "水的颜色",
+        "rain": "雨滴",
+        "pads": "睡莲",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

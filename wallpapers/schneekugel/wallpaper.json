@@ -106,6 +106,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Palla di neve",
+      "description": "La neve turbina attorno a una casetta illuminata; ogni tanto la palla viene scossa.",
+      "labels": {
+        "snow": "Neve",
+        "shake": "Scuoti ogni tanto",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Globo de neve",
+      "description": "A neve gira em volta de uma casinha iluminada; de vez em quando o globo é agitado.",
+      "labels": {
+        "snow": "Neve",
+        "shake": "Agitar de vez em quando",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Sneeuwbol",
+      "description": "Sneeuw dwarrelt om een huisje met warm licht; af en toe wordt de bol flink geschud.",
+      "labels": {
+        "snow": "Sneeuw",
+        "shake": "Af en toe schudden",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Śnieżna kula",
+      "description": "Śnieg wiruje wokół domku z ciepłym światłem; co jakiś czas ktoś potrząsa kulą.",
+      "labels": {
+        "snow": "Śnieg",
+        "shake": "Czasem potrząśnij",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Снежный шар",
+      "description": "Снег кружится вокруг домика с тёплым светом; иногда шар хорошенько встряхивают.",
+      "labels": {
+        "snow": "Снег",
+        "shake": "Иногда встряхивать",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "スノードーム",
+      "description": "ガラスの中、暖かい灯りの家のまわりを雪が舞います。ときどき大きく振られます。",
+      "labels": {
+        "snow": "雪",
+        "shake": "ときどき振る",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "스노 글로브",
+      "description": "유리구슬 속 따뜻한 불빛의 작은 집 주위로 눈이 흩날립니다. 가끔 세게 흔들립니다.",
+      "labels": {
+        "snow": "눈",
+        "shake": "가끔 흔들기",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "雪花球",
+      "description": "玻璃球里,雪花围绕着透出暖光的小屋飞舞,偶尔还会被摇一摇。",
+      "labels": {
+        "snow": "雪",
+        "shake": "偶尔摇一摇",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

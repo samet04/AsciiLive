@@ -120,6 +120,118 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Orologio",
+      "description": "L'ora in grandi caratteri con la data: semplice, calmo e sempre preciso.",
+      "labels": {
+        "color": "Colore",
+        "h24": "Formato 24 ore",
+        "seconds": "Secondi",
+        "date": "Data",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Relógio",
+      "description": "A hora em caracteres grandes com a data: simples, calmo e sempre certo.",
+      "labels": {
+        "color": "Cor",
+        "h24": "Formato 24 horas",
+        "seconds": "Segundos",
+        "date": "Data",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Klok",
+      "description": "De tijd in grote tekens met de datum: eenvoudig, rustig en altijd actueel.",
+      "labels": {
+        "color": "Kleur",
+        "h24": "24-uursnotatie",
+        "seconds": "Seconden",
+        "date": "Datum",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Zegar",
+      "description": "Godzina dużymi znakami wraz z datą: prosto, spokojnie i zawsze aktualnie.",
+      "labels": {
+        "color": "Kolor",
+        "h24": "Format 24-godzinny",
+        "seconds": "Sekundy",
+        "date": "Data",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Часы",
+      "description": "Время крупными символами и дата: просто, спокойно и всегда точно.",
+      "labels": {
+        "color": "Цвет",
+        "h24": "24-часовой формат",
+        "seconds": "Секунды",
+        "date": "Дата",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "時計",
+      "description": "大きな文字の時刻と日付。シンプルで静か、いつも正確です。",
+      "labels": {
+        "color": "色",
+        "h24": "24時間表示",
+        "seconds": "秒",
+        "date": "日付",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "시계",
+      "description": "큰 글자의 시각과 날짜. 단순하고 차분하며 항상 정확합니다.",
+      "labels": {
+        "color": "색",
+        "h24": "24시간 형식",
+        "seconds": "초",
+        "date": "날짜",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "时钟",
+      "description": "大字显示时间与日期,简洁、安静,始终准确。",
+      "labels": {
+        "color": "颜色",
+        "h24": "24 小时制",
+        "seconds": "秒",
+        "date": "日期",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

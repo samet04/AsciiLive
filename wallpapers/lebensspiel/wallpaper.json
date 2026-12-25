@@ -158,6 +158,166 @@
           "phosphor": "Phosphore vert"
         }
       }
+    },
+    "it": {
+      "name": "Gioco della vita",
+      "description": "Il Gioco della vita di Conway a tutto schermo con scia luminosa. Se si blocca, riparte da solo.",
+      "labels": {
+        "palette": "Colori",
+        "rate": "Generazioni al secondo",
+        "density": "Densità iniziale",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "palette": {
+          "neon": "Neon",
+          "bernstein": "Terminale ambra",
+          "phosphor": "Fosforo verde"
+        }
+      }
+    },
+    "pt": {
+      "name": "Jogo da vida",
+      "description": "O Jogo da Vida de Conway na tela inteira com rastro luminoso. Ele recomeça sozinho quando trava.",
+      "labels": {
+        "palette": "Cores",
+        "rate": "Gerações por segundo",
+        "density": "Densidade inicial",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "palette": {
+          "neon": "Neon",
+          "bernstein": "Terminal âmbar",
+          "phosphor": "Fósforo verde"
+        }
+      }
+    },
+    "nl": {
+      "name": "Game of Life",
+      "description": "Conways Game of Life over het hele scherm met nagloeien. Het begint vanzelf opnieuw als het vastloopt.",
+      "labels": {
+        "palette": "Kleuren",
+        "rate": "Generaties per seconde",
+        "density": "Begindichtheid",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "palette": {
+          "neon": "Neon",
+          "bernstein": "Barnsteenterminal",
+          "phosphor": "Groen fosfor"
+        }
+      }
+    },
+    "pl": {
+      "name": "Gra w życie",
+      "description": "Gra w życie Conwaya na całym ekranie z poświatą. Gdy utknie, zaczyna się od nowa.",
+      "labels": {
+        "palette": "Kolory",
+        "rate": "Pokolenia na sekundę",
+        "density": "Gęstość początkowa",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "palette": {
+          "neon": "Neon",
+          "bernstein": "Bursztynowy terminal",
+          "phosphor": "Zielony luminofor"
+        }
+      }
+    },
+    "ru": {
+      "name": "Игра «Жизнь»",
+      "description": "«Жизнь» Конвея на весь экран с послесвечением. Если застрянет, начнётся заново.",
+      "labels": {
+        "palette": "Цвета",
+        "rate": "Поколений в секунду",
+        "density": "Начальная плотность",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "palette": {
+          "neon": "Неон",
+          "bernstein": "Янтарный терминал",
+          "phosphor": "Зелёный люминофор"
+        }
+      }
+    },
+    "ja": {
+      "name": "ライフゲーム",
+      "description": "画面いっぱいのコンウェイのライフゲーム。止まると自動で新しく始まります。",
+      "labels": {
+        "palette": "カラー",
+        "rate": "1秒あたりの世代数",
+        "density": "初期密度",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "palette": {
+          "neon": "ネオン",
+          "bernstein": "アンバー端末",
+          "phosphor": "緑の蛍光体"
+        }
+      }
+    },
+    "ko": {
+      "name": "생명 게임",
+      "description": "화면 전체의 콘웨이 생명 게임. 멈추면 스스로 다시 시작합니다.",
+      "labels": {
+        "palette": "색상",
+        "rate": "초당 세대 수",
+        "density": "시작 밀도",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "palette": {
+          "neon": "네온",
+          "bernstein": "호박색 터미널",
+          "phosphor": "녹색 형광"
+        }
+      }
+    },
+    "zh": {
+      "name": "生命游戏",
+      "description": "满屏的康威生命游戏,带余辉。停滞时会自动重新开始。",
+      "labels": {
+        "palette": "颜色",
+        "rate": "每秒世代数",
+        "density": "初始密度",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "palette": {
+          "neon": "霓虹",
+          "bernstein": "琥珀终端",
+          "phosphor": "绿色荧光"
+        }
+      }
     }
   }
 }

@@ -11,9 +11,9 @@ and you can extend everything yourself.
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-2ea043?logo=windows&logoColor=white)](#quick-start)
 [![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/8.0)
 <br>
-[![Wallpapers](https://img.shields.io/badge/Wallpapers-80-1f6feb)](#wallpapers)
+[![Wallpapers](https://img.shields.io/badge/Wallpapers-90-1f6feb)](#wallpapers)
 [![Renderer](https://img.shields.io/badge/Renderer-WebGL%20%2B%20WebView2-0e7490?logo=webgl&logoColor=white)](#performance)
-[![Languages](https://img.shields.io/badge/Languages-DE%20%7C%20EN%20%7C%20TR%20%7C%20ES%20%7C%20FR-1f6feb)](#translations)
+[![Languages](https://img.shields.io/badge/Languages-13-1f6feb)](#translations)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
 
 **[Download](https://github.com/samet04/AsciiLive/releases/latest)** ·
@@ -55,9 +55,9 @@ and you can extend everything yourself.
 
 ## Wallpapers
 
-![Some of the 80 wallpapers](docs/wallpapers.jpg)
+![Some of the 90 wallpapers](docs/wallpapers.jpg)
 
-80 built-in ASCII live wallpapers in ten categories:
+90 built-in ASCII live wallpapers in eleven categories:
 
 | Category | Wallpapers |
 |---|---|
@@ -66,6 +66,7 @@ and you can extend everything yourself.
 | **Japan** | Cherry blossom & Fuji · Torii in the water · Bamboo forest in the wind · Koi pond · Neon alley in the rain |
 | **City & sci-fi** | Rainy night · Cyberpunk skyline · Night train · Ringed planet · Black hole · Synthwave · Space station · Subway ride · Rocket launch |
 | **Nature** | Firefly meadow · Underwater · Misty autumn forest · Thunderstorm over the prairie · Constellations · Waterfall · Solar eclipse |
+| **Terminal** | Terminal · Network monitor · Benchmark · Firmware setup · System startup · Bug hunt · Code editor · Process monitor · Calculator (really works, click the keys) · Workspace (four windows at once) |
 | **Showcase (3D)** | Blossom dream · Butterflies · Cherry tree through the year · Coral reef · Crystal cave · Deep-sea jellyfish · Above the clouds · Galaxy · Neon city flight · Blue planet · Liquid metal (real 3D scenes drawn with characters, need more graphics power) |
 | **Festive** | Christmas village · Snow globe · New Year's Eve (counts down to midnight, then fireworks) |
 | **Live & interactive** | My desktop (build your own with the editor) · Time-of-day landscape · Live weather · Seasons tree · Music visualizer · Clock |
@@ -85,14 +86,14 @@ and you can extend everything yourself.
 - **Mouse interaction** – ripples, fireflies following the pointer, a flashlight, fireworks on click. Desktop icons keep working as usual
 - **A different wallpaper on every monitor** – pick a monitor at the top of the gallery (or "All") and apply
 - **Import your own photos** – turns any image into an animated ASCII wallpaper
-- **Import your own videos and GIFs** – converted to ASCII live, with a before/after slider, trimming, crop and zoom, 18 looks, 17 character sets and patterns, dithered retro palettes and optional sound. Looks can be copied and shared as a short code
+- **Import your own videos and GIFs** – converted to ASCII live, with a before/after slider, trimming, crop and zoom, 18 looks, 17 character sets and patterns, dithered retro palettes and optional sound. Looks can be copied and shared as a short code. Delete a video again with the bin icon on its tile
 - **Character looks** – redraw almost any wallpaper in digits, binary, letters, blocks, dots, mosaic, hatching, cross-stitch and more, 13 looks in total
 - **Effects for every wallpaper** – scan lines, curved screen, color fringing, dark edges, film grain and glitch
 - **Per-wallpaper settings** – colors, speed, character size, glow and more, applied live on the desktop
-- **5 languages** – English, German, Turkish, Spanish, French; follows Windows or set it in the settings
+- **13 languages** – English, German, Turkish, Spanish, French, Italian, Portuguese, Dutch, Polish, Russian, Japanese, Korean, Simplified Chinese; follows Windows or set it in the settings
 - **Light and dark** – follows Windows, or set it yourself
 - **Light on resources** – pauses per monitor in fullscreen or when the desktop is covered, FPS limit, previews only play on hover, live CPU and memory display in the settings
-- **Update check** – tells you about new releases, with "Skip this version"
+- **Built-in updates** – tells you about new releases and installs them with one click: download, checksum check, install and restart in the installer's own design. "Skip this version" included
 - **Behind the desktop icons** – icons and the right-click menu keep working, including the new desktop layout of **Windows 11 24H2**
 - **Custom wallpapers** in HTML/JavaScript with a small ASCII engine – see [docs/CUSTOM-WALLPAPERS.md](docs/CUSTOM-WALLPAPERS.md)
 
@@ -198,14 +199,14 @@ Clicks still reach the desktop icons normally. Without a mouse, the interactive 
 
 ## Updates
 
-AsciiLive checks for a new version at startup and every 6 hours, with a single request to the GitHub API for the [latest release](https://github.com/samet04/AsciiLive/releases). No other data is sent. If a newer version exists, a small window offers **Download**, **Later** and **Skip this version**. The check can be turned off in the settings; "Check now" (also in the tray menu) runs it by hand.
+AsciiLive checks for a new version at startup and every 6 hours, with a single request to the GitHub API for the [latest release](https://github.com/samet04/AsciiLive/releases). No other data is sent. If a newer version exists, a small window offers **Update now**, **Later** and **Skip this version**. *Update now* downloads the installer from the GitHub release, compares its SHA-256 checksum with the one GitHub reports, installs it and restarts AsciiLive; your wallpaper keeps running during the download. The portable ZIP version opens the download in your browser instead. The check can be turned off in the settings; "Check now" (also in the tray menu) runs it by hand.
 
 <details>
 <summary>Publishing a new version</summary>
 
-After adding or changing a wallpaper, run `python tools/build_ui_thumbs.py` once to refresh the gallery previews in `ui/thumbs`. Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.5.1`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies download the installer, portable copies the ZIP.
+After adding or changing a wallpaper, run `python tools/build_ui_thumbs.py` once to refresh the gallery previews in `ui/thumbs`. Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.6.0`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies update themselves with the installer (`installer/Setup/Updater.cs`), portable copies download the ZIP. The updater looks for an asset named `AsciiLive-Setup….exe`, so keep that name.
 
-**winget:** after publishing, `python tools/make_winget.py 1.5.1 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
+**winget:** after publishing, `python tools/make_winget.py 1.6.0 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
 
 </details>
 
@@ -253,8 +254,8 @@ dotnet publish src/AsciiLive/AsciiLive.csproj -c Release -r win-x64 --self-conta
 
 ```powershell
 dotnet build installer/Setup/AsciiLiveSetup.csproj -c Release -o dist/setup-stub
-pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.5.1 -Out dist/AsciiLive-Setup-win-x64.exe
-# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.5.1 dist/AsciiLive-Setup-win-x64.exe
+pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.6.0 -Out dist/AsciiLive-Setup-win-x64.exe
+# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.6.0 dist/AsciiLive-Setup-win-x64.exe
 ```
 
 It installs into `%LOCALAPPDATA%\Programs\AsciiLive` (no admin rights), adds a Start menu entry, optionally a desktop shortcut and autostart, registers itself under *Settings → Apps* and asks a running AsciiLive to close before updating. `/S` installs or uninstalls silently. `--preview <folder>` renders all pages as PNG files (also works with Mono on Linux).
@@ -293,6 +294,7 @@ AsciiLive/
 │  ├─ _shared/photo.js       photo → animated ASCII art
 │  ├─ _shared/deep.js        real 3D scenes, matched to characters
 │  ├─ _shared/shader.js      a whole wallpaper as one fragment shader
+│  ├─ _shared/tui.js         text interfaces: windows, tables, terminals
 │  ├─ _shared/video.js       video/GIF → live ASCII
 │  ├─ _vorlage/              template for your own wallpapers
 │  └─ kirschbluete/, teich/, matrix/, …   built-in scenes and animations
@@ -342,7 +344,9 @@ This is detected automatically. If the desktop doesn't look right on a particula
 | Wallpaper names, descriptions, settings, categories | `tools/i18n/translations.py` → `python tools/i18n/apply_i18n.py` writes the `"i18n"` block into every `wallpaper.json` |
 | Tray menu, dialogs, messages | `src/AsciiLive/Settings/Loc.cs` |
 
-To add a language: add a column in all three files, run both scripts and add the code to `Loc.Supported` and `ALL`/`LANGS`. Wallpapers receive the language as `?lang=` and can read it from `AsciiLive.lang`.
+German, English, Turkish, Spanish and French live in these files. Every other language is one file, `tools/i18n/langs/<code>.json`, that maps the English text to its translation; anything missing shows up in English. To improve a translation, edit that file and run `python tools/i18n/build_all.py`. To add a language, also list its code in `tools/i18n/more.py`, in `Supported` in `src/AsciiLive/Settings/Loc.cs` and in the language menu of `ui/gallery.html`. Text drawn inside the character grid stays English for Japanese, Korean and Chinese, because those characters are wider than a cell.
+
+Wallpapers receive the language as `?lang=` and can read it from `AsciiLive.lang`.
 
 </details>
 
@@ -362,6 +366,12 @@ To add a language: add a column in all three files, run both scripts and add the
 Ideas, bug reports, layouts and new wallpapers are welcome – open an [issue](https://github.com/samet04/AsciiLive/issues) or a pull request. A new wallpaper is just a folder with `index.html`, `main.js` and `wallpaper.json`; [docs/CUSTOM-WALLPAPERS.md](docs/CUSTOM-WALLPAPERS.md) explains the engine.
 
 If you like AsciiLive, a star on GitHub helps others find it.
+
+## Inspiration
+
+Some ideas came from other ASCII projects. All code, scenes and texts in AsciiLive are written from scratch.
+
+- [ascii-magic.com](https://www.ascii-magic.com/) and [kailashsr38/ascii-magic-art](https://github.com/kailashsr38/ascii-magic-art) – looks and effects for imported videos
 
 ## License
 

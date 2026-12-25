@@ -16,7 +16,7 @@ public sealed class WallpaperInfo
 
     /// <summary>Name in der gewünschten Sprache (aus "i18n" im Manifest), sonst der deutsche Name.</summary>
     public string LocalName(string lang) =>
-        Manifest["i18n"]?[lang]?["name"] is JsonValue v && v.TryGetValue<string>(out var n) && !string.IsNullOrEmpty(n) ? n : Name;
+        (lang == "de" ? null : Manifest["i18n"]?[lang]?["name"] ?? Manifest["i18n"]?["en"]?["name"]) is JsonValue v && v.TryGetValue<string>(out var n) && !string.IsNullOrEmpty(n) ? n : Name;
 
     /// <summary>Braucht das Wallpaper die Audio-Bänder des Systemtons?</summary>
     /// <summary>Reagiert das Wallpaper auf die Maus? Dann reicht die App die Mausposition weiter.</summary>

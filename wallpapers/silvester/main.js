@@ -95,7 +95,7 @@
 
       if (s.props.countdown === false) return;
       // Anzeige
-      const x = TX[AW.lang] || TX.en;
+      const x = AW.text("newyear", TX[AW.lang]) || TX.en;
       let str, sub;
       if (party) { str = String(year); sub = x[3]; }
       else {

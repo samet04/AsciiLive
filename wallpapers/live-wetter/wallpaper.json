@@ -121,6 +121,118 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Meteo live",
+      "description": "Come fuori: pioggia, neve, nebbia, temporali o sole, secondo il meteo reale della tua zona (Open-Meteo) e l'ora vera.",
+      "labels": {
+        "autoPlace": "Rileva posizione automaticamente",
+        "city": "Località",
+        "showInfo": "Mostra località, temperatura e meteo",
+        "demo": "Time-lapse (1 giorno = 2 minuti)",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Clima ao vivo",
+      "description": "Como lá fora: chuva, neve, neblina, tempestade ou sol, pelo clima real do seu local (Open-Meteo) e a hora real.",
+      "labels": {
+        "autoPlace": "Detectar local automaticamente",
+        "city": "Local",
+        "showInfo": "Mostrar local, temperatura e clima",
+        "demo": "Acelerado (1 dia = 2 minutos)",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Live weer",
+      "description": "Net als buiten: regen, sneeuw, mist, onweer of zon, volgens het echte weer bij jou (Open-Meteo) en de echte tijd.",
+      "labels": {
+        "autoPlace": "Locatie automatisch bepalen",
+        "city": "Locatie",
+        "showInfo": "Plaats, temperatuur en weer tonen",
+        "demo": "Tijdsversnelling (1 dag = 2 minuten)",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Pogoda na żywo",
+      "description": "Jak za oknem: deszcz, śnieg, mgła, burza lub słońce, według prawdziwej pogody u ciebie (Open-Meteo) i prawdziwej godziny.",
+      "labels": {
+        "autoPlace": "Wykryj lokalizację automatycznie",
+        "city": "Miejsce",
+        "showInfo": "Pokaż miejsce, temperaturę i pogodę",
+        "demo": "Przyspieszenie (1 dzień = 2 minuty)",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Живая погода",
+      "description": "Как за окном: дождь, снег, туман, гроза или солнце, по реальной погоде у вас (Open-Meteo) и настоящему времени.",
+      "labels": {
+        "autoPlace": "Определять место автоматически",
+        "city": "Место",
+        "showInfo": "Показывать место, температуру и погоду",
+        "demo": "Ускорение (1 день = 2 минуты)",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "ライブ天気",
+      "description": "外と同じ天気に。お住まいの実際の天気(Open-Meteo)と時刻に合わせて変わります。",
+      "labels": {
+        "autoPlace": "位置情報を自動検出",
+        "city": "場所",
+        "showInfo": "場所、気温、天気を表示",
+        "demo": "早送り(1日 = 2分)",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "실시간 날씨",
+      "description": "바깥과 똑같이: 사는 곳의 실제 날씨(Open-Meteo)와 시각에 맞춰 비, 눈, 안개, 폭풍, 해가 나타납니다.",
+      "labels": {
+        "autoPlace": "위치 자동 감지",
+        "city": "위치",
+        "showInfo": "위치, 기온, 날씨 표시",
+        "demo": "빠르게 (하루 = 2분)",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "实时天气",
+      "description": "与窗外一致:根据你所在地的真实天气(Open-Meteo)和时间显示雨、雪、雾、雷暴或晴天。",
+      "labels": {
+        "autoPlace": "自动检测位置",
+        "city": "位置",
+        "showInfo": "显示位置、温度和天气",
+        "demo": "延时(1 天 = 2 分钟)",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

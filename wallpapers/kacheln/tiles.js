@@ -11,9 +11,8 @@
 (function () {
   "use strict";
   const AW = window.AsciiLive;
-  const L = (de, en, tr, es, fr) => ({ de, en, tr, es, fr });
-  const LANGS = ["de", "en", "tr", "es", "fr"];
-  const li = () => Math.max(0, LANGS.indexOf(AW.lang));
+  const MORE = window.AsciiTileLang || {}; // lang.js: weitere Sprachen, nach dem englischen Text
+  const L = (de, en, tr, es, fr) => Object.assign({ de, en, tr, es, fr }, MORE[en]);
   const tr = (o) => (typeof o === "string" ? o : o[AW.lang] || o.en || o.de);
 
   // ------------------------------------------------------------------ Hilfen

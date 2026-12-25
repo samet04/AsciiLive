@@ -117,6 +117,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Skyline cyberpunk",
+      "description": "Grattacieli su tre livelli, auto volanti con scie di luce e insegne tremolanti sotto la pioggia.",
+      "labels": {
+        "traffic": "Traffico",
+        "rain": "Pioggia",
+        "haze": "Colore della foschia",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Horizonte cyberpunk",
+      "description": "Arranha-céus em três camadas, carros voadores com rastros de luz e painéis piscando na chuva.",
+      "labels": {
+        "traffic": "Trânsito",
+        "rain": "Chuva",
+        "haze": "Cor da névoa",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Cyberpunk-skyline",
+      "description": "Wolkenkrabbers in drie lagen, vliegende auto's met lichtsporen en flikkerende reclames in de regen.",
+      "labels": {
+        "traffic": "Verkeer",
+        "rain": "Regen",
+        "haze": "Nevelkleur",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Cyberpunkowa panorama",
+      "description": "Wieżowce w trzech warstwach, latające auta ze smugami światła i migoczące reklamy w deszczu.",
+      "labels": {
+        "traffic": "Ruch uliczny",
+        "rain": "Deszcz",
+        "haze": "Kolor zamglenia",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Киберпанк-город",
+      "description": "Небоскрёбы в три слоя, летающие машины со световыми следами и мерцающая реклама под дождём.",
+      "labels": {
+        "traffic": "Движение",
+        "rain": "Дождь",
+        "haze": "Цвет дымки",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "サイバーパンクの街並み",
+      "description": "3層の高層ビル、光の跡を残す空飛ぶ車、雨の中でまたたく看板。",
+      "labels": {
+        "traffic": "交通量",
+        "rain": "雨",
+        "haze": "もやの色",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "사이버펑크 스카이라인",
+      "description": "세 겹의 고층 빌딩, 빛의 자취를 남기는 자동차, 빗속에서 깜박이는 광고판.",
+      "labels": {
+        "traffic": "교통량",
+        "rain": "비",
+        "haze": "안개 색",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "赛博朋克天际线",
+      "description": "三层摩天楼、留下光轨的飞车和雨中闪烁的广告牌。",
+      "labels": {
+        "traffic": "车流",
+        "rain": "雨",
+        "haze": "雾霭颜色",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

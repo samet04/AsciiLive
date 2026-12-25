@@ -2,7 +2,7 @@
 """
 winget-Manifeste für ein veröffentlichtes Release erzeugen.
 
-  python tools/make_winget.py 1.5.1 dist/AsciiLive-Setup-win-x64.exe [Ausgabeordner]
+  python tools/make_winget.py 1.6.0 dist/AsciiLive-Setup-win-x64.exe [Ausgabeordner]
 
 Der Installer muss genau die Datei sein, die im GitHub-Release liegt (die Prüfsumme steht im Manifest).
 Ergebnis: manifests/s/samet04/AsciiLive/<Version>/ – prüfen mit  winget validate <Ordner>,

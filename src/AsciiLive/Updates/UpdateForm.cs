@@ -107,7 +107,7 @@ public sealed class UpdateForm : Form
             layout.Controls.Add(box);
         }
 
-        // Knopfleiste: links "Überspringen", rechts "Später" und "Herunterladen"
+        // Knopfleiste: links "Überspringen", rechts "Später" und "Jetzt aktualisieren" (ZIP-Version: "Herunterladen")
         var bar = new TableLayoutPanel { ColumnCount = 3, AutoSize = true, MinimumSize = new Size(S(Inner), 0), MaximumSize = new Size(S(Inner), 0), BackColor = bg, Margin = new Padding(0) };
         bar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         bar.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
@@ -122,7 +122,7 @@ public sealed class UpdateForm : Form
 
         var later = MakeButton(Loc.Get("updateLater"), panel, text, line);
         later.Click += (_, _) => Close(UpdateChoice.Later);
-        var download = MakeButton(Loc.Get("updateDownload"), dark ? Color.FromArgb(244, 244, 245) : Color.FromArgb(24, 24, 27), dark ? Color.FromArgb(15, 15, 16) : Color.White, Color.Transparent);
+        var download = MakeButton(Loc.Get(UpdateChecker.CanSelfUpdate(release) ? "updateNow" : "updateDownload"), dark ? Color.FromArgb(244, 244, 245) : Color.FromArgb(24, 24, 27), dark ? Color.FromArgb(15, 15, 16) : Color.White, Color.Transparent);
         download.Font = F("Segoe UI Semibold", 10.5);
         download.Click += (_, _) => Close(UpdateChoice.Download);
         download.Margin = new Padding(S(8), 0, 0, 0);

@@ -195,6 +195,11 @@ LABELS = {
 }
 
 OPTIONS = {
+ 'Reines ASCII': ('Pure ASCII', 'Yalnızca ASCII', 'ASCII puro', 'ASCII pur'),
+ 'Unicode (Blöcke, Linien)': ('Unicode (blocks, lines)', 'Unicode (bloklar, çizgiler)', 'Unicode (bloques, líneas)', 'Unicode (blocs, lignes)'),
+ 'Bunt': ('Colorful', 'Renkli', 'De colores', 'Coloré'),
+ 'Bernstein': ('Amber', 'Kehribar', 'Ámbar', 'Ambre'),
+ 'Eisblau': ('Ice blue', 'Buz mavisi', 'Azul hielo', 'Bleu glace'),
  'Zahlen': ('Digits', 'Rakamlar', 'Números', 'Chiffres'),
  'Buchstaben': ('Letters', 'Harfler', 'Letras', 'Lettres'),
  'Braille (superfein)': ('Braille (ultra fine)', 'Braille (çok ince)', 'Braille (ultrafino)', 'Braille (ultra fin)'),
@@ -260,6 +265,7 @@ OPTIONS = {
 }
 
 CATEGORIES = {
+ "Terminal": ("Terminal", "Terminal", "Terminal", "Terminal"),
  "Aufwendig (3D)": ("Showcase (3D)", "Gösterişli (3D)", "Espectaculares (3D)", "Spectaculaires (3D)"),
  "Festlich": ("Festive", "Bayram ve yılbaşı", "Fiestas", "Fêtes"),
  "Landschaften": ("Landscapes", "Manzaralar", "Paisajes", "Paysages"),
@@ -277,6 +283,16 @@ CATEGORIES = {
 
 # slug: {lang: (name, description)}
 WALLPAPERS = {
+ "terminal": {'en': ('Terminal', 'A command line types away: browsing folders, building programs, a greeting from the moon.'), 'tr': ('Terminal', 'Bir komut satırı kendi kendine yazar: klasörlere bakar, program derler, aydan selam alır.'), 'es': ('Terminal', 'Una línea de comandos escribe sola: mira carpetas, compila programas y saluda a la luna.'), 'fr': ('Terminal', 'Une ligne de commande tape toute seule : dossiers, compilation, un bonjour de la lune.')},
+ "netzwerk": {'en': ('Network monitor', 'Requests trickle in, each with a status, a duration and a bar in the waterfall chart.'), 'tr': ('Ağ izleyici', 'İstekler tek tek gelir; her birinin durumu, süresi ve şelale grafiğinde bir çubuğu vardır.'), 'es': ('Monitor de red', 'Van llegando peticiones, cada una con estado, duración y su barra en el diagrama de cascada.'), 'fr': ('Moniteur réseau', 'Les requêtes arrivent une à une, avec statut, durée et barre dans le diagramme en cascade.')},
+ "benchmark": {'en': ('Benchmark', 'One measurement after another runs through, bars grow and improvements light up green.'), 'tr': ('Performans testi', 'Ölçümler sırayla çalışır, çubuklar büyür, iyileşmeler yeşil yanar.'), 'es': ('Prueba de rendimiento', 'Una medición tras otra: las barras crecen y las mejoras se iluminan en verde.'), 'fr': ("Banc d'essai", "Les mesures s'enchaînent, les barres grandissent et les progrès s'allument en vert.")},
+ "firmware": {'en': ('Firmware setup', 'The blue menu from back in the day: a cursor wanders through the settings, time and date are real.'), 'tr': ('Donanım ayarları', 'Eski günlerin mavi menüsü: imleç ayarlarda dolaşır, saat ve tarih gerçektir.'), 'es': ('Configuración del firmware', 'El menú azul de antes: un cursor recorre los ajustes; la hora y la fecha son reales.'), 'fr': ('Réglages du firmware', "Le menu bleu d'autrefois : un curseur parcourt les réglages, l'heure et la date sont réelles.")},
+ "systemstart": {'en': ('System startup', 'A system boots line by line, then the logo and a loading bar appear.'), 'tr': ('Sistem açılışı', 'Sistem satır satır açılır, ardından logo ve yükleme çubuğu görünür.'), 'es': ('Arranque del sistema', 'Un sistema arranca línea a línea; luego aparecen el logo y una barra de carga.'), 'fr': ('Démarrage du système', 'Un système démarre ligne par ligne, puis le logo et une barre de chargement apparaissent.')},
+ "fehlersuche": {'en': ('Bug hunt', 'Which change was to blame? A search halves the chain step by step until the culprit is found.'), 'tr': ('Hata avı', 'Hangi değişiklik suçlu? Arama, suçluyu bulana kadar zinciri adım adım ikiye böler.'), 'es': ('A la caza del error', '¿Qué cambio tuvo la culpa? La búsqueda parte la cadena por la mitad hasta dar con él.'), 'fr': ('Chasse au bug', "Quel changement est en cause ? La recherche coupe la chaîne en deux jusqu'à le trouver.")},
+ "code-editor": {'en': ('Code editor', 'A program writes itself, character by character, with colored syntax.'), 'tr': ('Kod düzenleyici', 'Bir program kendini yazar; karakter karakter ve renkli sözdizimiyle.'), 'es': ('Editor de código', 'Un programa se escribe solo, carácter a carácter y con sintaxis en color.'), 'fr': ('Éditeur de code', "Un programme s'écrit tout seul, caractère par caractère, avec une syntaxe colorée.")},
+ "prozesse": {'en': ('Process monitor', 'Load, memory and a list that keeps re-sorting itself. The values are made up.'), 'tr': ('İşlem izleyici', 'Yük, bellek ve sürekli yeniden sıralanan bir liste. Değerler kurgudur.'), 'es': ('Monitor de procesos', 'Carga, memoria y una lista que se reordena sin parar. Los valores son inventados.'), 'fr': ('Moniteur de processus', 'Charge, mémoire et une liste qui se retrie sans cesse. Les valeurs sont inventées.')},
+ "taschenrechner": {'en': ('Calculator', 'A real calculator on your desktop: click the keys and it calculates. Otherwise it keeps itself busy.'), 'tr': ('Hesap makinesi', 'Masaüstünde gerçek bir hesap makinesi: tuşlara tıkla, hesaplasın. Yoksa kendi kendine çalışır.'), 'es': ('Calculadora', 'Una calculadora real en el escritorio: haz clic en las teclas y calcula. Si no, se entretiene sola.'), 'fr': ('Calculatrice', "Une vraie calculatrice sur le bureau : cliquez sur les touches et elle calcule. Sinon, elle s'occupe seule.")},
+ "arbeitsplatz": {'en': ('Workspace', 'Terminal, network, processes and code side by side: a whole screen full of windows made of text.'), 'tr': ('Çalışma alanı', 'Terminal, ağ, işlemler ve kod yan yana: metinden pencerelerle dolu bir ekran.'), 'es': ('Espacio de trabajo', 'Terminal, red, procesos y código juntos: una pantalla llena de ventanas de texto.'), 'fr': ('Espace de travail', 'Terminal, réseau, processus et code côte à côte : un écran rempli de fenêtres en texte.')},
  "heissluftballons": {'en': ('Hot-air balloons', 'Colorful balloons rise over a misty valley at first light, their burners flaring up.'), 'tr': ('Sıcak hava balonları', 'Renkli balonlar ilk ışıkta sisli bir vadinin üzerinde yükselir, brülörleri parlar.'), 'es': ('Globos aerostáticos', 'Globos de colores se elevan sobre un valle con niebla al amanecer, con sus quemadores encendidos.'), 'fr': ('Montgolfières', "Des ballons colorés s'élèvent au petit matin sur une vallée brumeuse, leurs brûleurs s'embrasent.")},
  "windmuehle": {'en': ('Windmill in the tulip fields', 'An old mill turns its sails above endless rows of colorful tulips while clouds drift by.'), 'tr': ('Lale tarlasında yel değirmeni', 'Eski bir değirmen, uçsuz bucaksız renkli lale sıralarının üzerinde kanatlarını çevirir.'), 'es': ('Molino entre tulipanes', 'Un viejo molino gira sus aspas sobre hileras infinitas de tulipanes de colores.'), 'fr': ('Moulin dans les tulipes', 'Un vieux moulin tourne au-dessus de rangées infinies de tulipes colorées.')},
  "wasserfall": {'en': ('Waterfall', 'A wide waterfall drops between mossy rocks into a lake, complete with spray and a rainbow.'), 'tr': ('Şelale', 'Geniş bir şelale yosunlu kayaların arasından göle dökülür, su buharı ve gökkuşağıyla.'), 'es': ('Cascada', 'Una ancha cascada cae entre rocas con musgo a un lago, con bruma y arcoíris.'), 'fr': ('Cascade', 'Une large cascade tombe entre des rochers moussus dans un lac, avec embruns et arc-en-ciel.')},

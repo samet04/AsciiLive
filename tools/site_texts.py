@@ -196,7 +196,7 @@ FEATURES = [
  ('~1.5ms', 'Light on resources', 'Sparsam', 'Drawn on the GPU, pauses in fullscreen or when covered, FPS limit, live usage in the settings.', 'Auf der GPU gezeichnet, pausiert bei Vollbild oder verdeckt, FPS-Limit, Live-Auslastung in den Einstellungen.'),
  ('{ }', 'Share layouts', 'Layouts teilen', 'Save your desktop as a small file, send it to friends or show it in the community gallery.', 'Speichere deinen Desktop als kleine Datei, schick ihn Freunden oder zeig ihn in der Community-Galerie.'),
  ('a//', 'Your own photos', 'Eigene Fotos', 'Turn any picture into an animated ASCII wallpaper – or write your own in HTML and JavaScript.', 'Verwandle jedes Bild in ein animiertes ASCII-Wallpaper – oder schreib dein eigenes in HTML und JavaScript.'),
- ('5x', 'Five languages', 'Fünf Sprachen', 'English, German, Turkish, Spanish and French, in the app and in the wallpapers.', 'Deutsch, Englisch, Türkisch, Spanisch und Französisch, in der App und in den Wallpapern.'),
+ ('13x', '13 languages', '13 Sprachen', 'English, German, Turkish, Spanish, French, Italian, Portuguese, Dutch, Polish, Russian, Japanese, Korean and Chinese.', 'Deutsch, Englisch, Türkisch, Spanisch, Französisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Russisch, Japanisch, Koreanisch und Chinesisch.'),
 ]
 
 ED_TILES = [
@@ -214,7 +214,7 @@ ED_TILES = [
 
 STATS = [
  ('{N}', 'wallpapers', 'Wallpaper'),
- ('5', 'languages', 'Sprachen'),
+ ('13', 'languages', 'Sprachen'),
  ('0<em>€</em>', 'free, forever', 'kostenlos'),
  ('~1.5<em>ms</em>', 'per frame on the GPU', 'pro Bild auf der GPU'),
 ]
@@ -240,6 +240,7 @@ CATS = {
  'Japan': ('Japan', 'Japan'),
  'Stadt & Sci-Fi': ('City & sci-fi', 'Stadt & Sci-Fi'),
  'Natur': ('Nature', 'Natur'),
+ 'Terminal': ('Terminal', 'Terminal'),
  'Festlich': ('Festive', 'Festlich'),
  'Live & Interaktiv': ('Live & interactive', 'Live & Interaktiv'),
  'Maus-Interaktiv': ('Mouse-interactive', 'Maus-Interaktiv'),

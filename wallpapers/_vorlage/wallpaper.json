@@ -88,6 +88,94 @@
         "glow": "Lueur",
         "speed": "Vitesse"
       }
+    },
+    "it": {
+      "name": "Il mio modello",
+      "description": "Un esempio minimo da copiare.",
+      "labels": {
+        "color": "Colore",
+        "text": "Testo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità"
+      }
+    },
+    "pt": {
+      "name": "Meu modelo",
+      "description": "Um exemplo mínimo para copiar.",
+      "labels": {
+        "color": "Cor",
+        "text": "Texto",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade"
+      }
+    },
+    "nl": {
+      "name": "Mijn sjabloon",
+      "description": "Een minimaal voorbeeld om te kopiëren.",
+      "labels": {
+        "color": "Kleur",
+        "text": "Tekst",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid"
+      }
+    },
+    "pl": {
+      "name": "Mój szablon",
+      "description": "Minimalny przykład do skopiowania.",
+      "labels": {
+        "color": "Kolor",
+        "text": "Tekst",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość"
+      }
+    },
+    "ru": {
+      "name": "Мой шаблон",
+      "description": "Минимальный пример для копирования.",
+      "labels": {
+        "color": "Цвет",
+        "text": "Текст",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость"
+      }
+    },
+    "ja": {
+      "name": "自分のテンプレート",
+      "description": "コピーして使う最小限の例です。",
+      "labels": {
+        "color": "色",
+        "text": "テキスト",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度"
+      }
+    },
+    "ko": {
+      "name": "내 템플릿",
+      "description": "복사해서 쓰는 최소 예제입니다.",
+      "labels": {
+        "color": "색",
+        "text": "텍스트",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도"
+      }
+    },
+    "zh": {
+      "name": "我的模板",
+      "description": "可供复制的最简示例。",
+      "labels": {
+        "color": "颜色",
+        "text": "文字",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度"
+      }
     }
   }
 }

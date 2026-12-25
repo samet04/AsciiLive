@@ -98,6 +98,94 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Meduse degli abissi",
+      "description": "Meduse luminose pulsano nell'acqua scura trascinando lunghi tentacoli. Vero 3D.",
+      "labels": {
+        "count": "Meduse",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Águas-vivas do fundo do mar",
+      "description": "Águas-vivas brilhantes pulsam na água escura arrastando longos tentáculos. 3D real.",
+      "labels": {
+        "count": "Águas-vivas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Diepzeekwallen",
+      "description": "Gloeiende kwallen pulseren door donker water met lange tentakels. Echt 3D.",
+      "labels": {
+        "count": "Kwallen",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Głębinowe meduzy",
+      "description": "Świecące meduzy pulsują w ciemnej wodzie, ciągnąc długie czułki. Prawdziwe 3D.",
+      "labels": {
+        "count": "Meduzy",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Глубоководные медузы",
+      "description": "Светящиеся медузы пульсируют в тёмной воде, за ними тянутся длинные щупальца. Настоящее 3D.",
+      "labels": {
+        "count": "Медузы",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "深海のクラゲ",
+      "description": "光るクラゲが長い触手をなびかせ、暗い海を漂います。本物の3D。",
+      "labels": {
+        "count": "クラゲ",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "심해 해파리",
+      "description": "빛나는 해파리가 긴 촉수를 끌며 어두운 물속을 떠다닙니다. 진짜 3D.",
+      "labels": {
+        "count": "해파리",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "深海水母",
+      "description": "发光的水母拖着长长的触手,在暗水中律动。真 3D。",
+      "labels": {
+        "count": "水母",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

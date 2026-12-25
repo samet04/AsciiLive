@@ -139,6 +139,126 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Ciliegio in fiore e Fuji",
+      "description": "Un ciliegio in fiore davanti al Monte Fuji al tramonto. I petali volano nel vento e si posano sulla collina.",
+      "labels": {
+        "blossomColor": "Colore dei fiori",
+        "petals": "Petali che cadono",
+        "wind": "Vento",
+        "sun": "Sole serale",
+        "seed": "Variante dell'albero",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Cerejeira e Fuji",
+      "description": "Uma cerejeira florida diante do Monte Fuji ao pôr do sol. Pétalas voam ao vento e se juntam na colina.",
+      "labels": {
+        "blossomColor": "Cor das flores",
+        "petals": "Pétalas caindo",
+        "wind": "Vento",
+        "sun": "Sol do entardecer",
+        "seed": "Variante da árvore",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Kersenbloesem en Fuji",
+      "description": "Een bloeiende kersenboom voor de Fuji bij zonsondergang. Blaadjes waaien weg en verzamelen zich op de heuvel.",
+      "labels": {
+        "blossomColor": "Bloesemkleur",
+        "petals": "Vallende bloesem",
+        "wind": "Wind",
+        "sun": "Avondzon",
+        "seed": "Boomvariant",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Kwitnąca wiśnia i Fuji",
+      "description": "Kwitnąca wiśnia na tle góry Fuji o zachodzie. Płatki lecą z wiatrem i zbierają się na wzgórzu.",
+      "labels": {
+        "blossomColor": "Kolor kwiatów",
+        "petals": "Opadające płatki",
+        "wind": "Wiatr",
+        "sun": "Wieczorne słońce",
+        "seed": "Wariant drzewa",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Сакура и Фудзи",
+      "description": "Цветущая вишня перед горой Фудзи на закате. Лепестки летят по ветру и ложатся на холм.",
+      "labels": {
+        "blossomColor": "Цвет цветов",
+        "petals": "Падающие лепестки",
+        "wind": "Ветер",
+        "sun": "Вечернее солнце",
+        "seed": "Вариант дерева",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "桜と富士",
+      "description": "夕暮れの富士山と満開の桜。花びらが風に舞い、丘に積もります。",
+      "labels": {
+        "blossomColor": "花の色",
+        "petals": "舞い散る花びら",
+        "wind": "風",
+        "sun": "夕日",
+        "seed": "木の種類",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "벚꽃과 후지산",
+      "description": "해 질 녘 후지산 앞의 만개한 벚나무. 꽃잎이 바람에 날려 언덕에 쌓입니다.",
+      "labels": {
+        "blossomColor": "꽃 색",
+        "petals": "떨어지는 꽃잎",
+        "wind": "바람",
+        "sun": "저녁 해",
+        "seed": "나무 종류",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "樱花与富士山",
+      "description": "日落时富士山前盛开的樱花树,花瓣随风飘落在山坡上。",
+      "labels": {
+        "blossomColor": "花的颜色",
+        "petals": "飘落的花瓣",
+        "wind": "风",
+        "sun": "夕阳",
+        "seed": "树的样式",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

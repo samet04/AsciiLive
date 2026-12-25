@@ -109,6 +109,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Vicolo al neon sotto la pioggia",
+      "description": "Un vicolo stretto di notte: insegne tremolanti in scrittura fantastica, pozzanghere e vapore da un chiosco.",
+      "labels": {
+        "rain": "Pioggia",
+        "flicker": "Tremolio",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Beco neon na chuva",
+      "description": "Um beco estreito à noite: letreiros piscando em escrita fantástica, poças e vapor de uma barraca.",
+      "labels": {
+        "rain": "Chuva",
+        "flicker": "Tremulação",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Neonsteeg in de regen",
+      "description": "Een smalle steeg bij nacht: flikkerende neonborden in fantasieschrift, plassen en stoom van een eetkraam.",
+      "labels": {
+        "rain": "Regen",
+        "flicker": "Flakkeren",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Neonowy zaułek w deszczu",
+      "description": "Wąski zaułek nocą: migoczące neony w fantastycznym piśmie, kałuże i para ze straganu.",
+      "labels": {
+        "rain": "Deszcz",
+        "flicker": "Migotanie",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Неоновый переулок в дождь",
+      "description": "Узкий переулок ночью: мерцающие вывески на вымышленном языке, лужи и пар от уличной кухни.",
+      "labels": {
+        "rain": "Дождь",
+        "flicker": "Мерцание",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "雨のネオン横丁",
+      "description": "夜の細い路地。架空の文字のネオン、水たまりの反射、屋台の湯気。",
+      "labels": {
+        "rain": "雨",
+        "flicker": "ゆらめき",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "비 내리는 네온 골목",
+      "description": "밤의 좁은 골목: 상상의 글자로 된 네온, 웅덩이의 반사, 노점의 김.",
+      "labels": {
+        "rain": "비",
+        "flicker": "흔들림",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "雨中霓虹小巷",
+      "description": "夜晚的窄巷:闪烁的虚构文字霓虹、积水的倒影、小吃摊的热气。",
+      "labels": {
+        "rain": "雨",
+        "flicker": "摇曳",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

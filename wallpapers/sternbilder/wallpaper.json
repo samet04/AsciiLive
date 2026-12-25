@@ -111,6 +111,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Costellazioni",
+      "description": "Il cielo notturno gira lento attorno alla Stella Polare. Le costellazioni note sono collegate e nominate.",
+      "labels": {
+        "lines": "Linee",
+        "names": "Nomi",
+        "milky": "Via Lattea",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Constelações",
+      "description": "O céu noturno gira devagar em torno da Estrela Polar. Constelações conhecidas são ligadas e nomeadas.",
+      "labels": {
+        "lines": "Linhas",
+        "names": "Nomes",
+        "milky": "Via Láctea",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Sterrenbeelden",
+      "description": "De nachthemel draait langzaam om de Poolster. Bekende sterrenbeelden zijn verbonden en benoemd.",
+      "labels": {
+        "lines": "Lijnen",
+        "names": "Namen",
+        "milky": "Melkweg",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Gwiazdozbiory",
+      "description": "Nocne niebo obraca się powoli wokół Gwiazdy Polarnej. Znane gwiazdozbiory są połączone i podpisane.",
+      "labels": {
+        "lines": "Linie",
+        "names": "Nazwy",
+        "milky": "Droga Mleczna",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Созвездия",
+      "description": "Ночное небо медленно вращается вокруг Полярной звезды. Известные созвездия соединены и подписаны.",
+      "labels": {
+        "lines": "Линии",
+        "names": "Названия",
+        "milky": "Млечный Путь",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "星座",
+      "description": "北極星を中心に夜空がゆっくり回ります。有名な星座には線と名前がつきます。",
+      "labels": {
+        "lines": "ライン",
+        "names": "名前",
+        "milky": "天の川",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "별자리",
+      "description": "밤하늘이 북극성을 중심으로 천천히 돕니다. 유명한 별자리는 선과 이름으로 표시됩니다.",
+      "labels": {
+        "lines": "선",
+        "names": "이름",
+        "milky": "은하수",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "星座",
+      "description": "夜空围绕北极星缓缓旋转,著名星座以连线和名称标出。",
+      "labels": {
+        "lines": "线条",
+        "names": "名称",
+        "milky": "银河",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

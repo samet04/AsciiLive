@@ -105,6 +105,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Acquario",
+      "description": "I pesci nuotano nella vasca, le piante ondeggiano, salgono bolle e raggi di luce attraversano l'acqua.",
+      "labels": {
+        "count": "Numero di pesci",
+        "bubbles": "Bollicine",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Aquário",
+      "description": "Peixes deslizam pelo tanque, plantas balançam, bolhas sobem e raios de luz atravessam a água.",
+      "labels": {
+        "count": "Número de peixes",
+        "bubbles": "Bolhas de ar",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Aquarium",
+      "description": "Vissen glijden door de bak, planten wiegen, bellen stijgen en lichtstralen vallen door het water.",
+      "labels": {
+        "count": "Aantal vissen",
+        "bubbles": "Luchtbellen",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Akwarium",
+      "description": "Ryby suną przez zbiornik, rośliny się kołyszą, bąbelki unoszą, a promienie wpadają do wody.",
+      "labels": {
+        "count": "Liczba ryb",
+        "bubbles": "Bąbelki",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Аквариум",
+      "description": "Рыбы скользят в аквариуме, растения качаются, поднимаются пузырьки, лучи света проходят сквозь воду.",
+      "labels": {
+        "count": "Количество рыб",
+        "bubbles": "Пузырьки",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "水槽",
+      "description": "魚が泳ぎ、水草が揺れ、泡が昇り、光の筋が水に差し込みます。",
+      "labels": {
+        "count": "魚の数",
+        "bubbles": "泡",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "수족관",
+      "description": "물고기가 헤엄치고 수초가 흔들리며 거품이 오르고 빛줄기가 물속으로 비칩니다.",
+      "labels": {
+        "count": "물고기 수",
+        "bubbles": "거품",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "水族箱",
+      "description": "鱼儿游动,水草摇曳,气泡升起,光线穿过水中。",
+      "labels": {
+        "count": "鱼的数量",
+        "bubbles": "气泡",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

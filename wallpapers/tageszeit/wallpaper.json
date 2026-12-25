@@ -218,6 +218,222 @@
           "gewitter": "Orage"
         }
       }
+    },
+    "it": {
+      "name": "Paesaggio dell'ora del giorno",
+      "description": "Il paesaggio segue il tuo orologio: alba, mezzogiorno, tramonto e notte con stelle e fase lunare attuale.",
+      "labels": {
+        "weather": "Meteo",
+        "autoPlace": "Rileva posizione automaticamente",
+        "latitude": "Latitudine (per l'ora del sole)",
+        "longitude": "Longitudine",
+        "showInfo": "Mostra ora",
+        "demo": "Time-lapse (1 giorno = 2 minuti)",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "weather": {
+          "klar": "Sereno",
+          "wolkig": "Nuvoloso",
+          "bedeckt": "Coperto",
+          "nebel": "Nebbia",
+          "regen": "Pioggia",
+          "schnee": "Neve",
+          "gewitter": "Temporale"
+        }
+      }
+    },
+    "pt": {
+      "name": "Paisagem da hora do dia",
+      "description": "A paisagem segue o seu relógio: nascer do sol, meio-dia, pôr do sol e noite com estrelas e a fase atual da lua.",
+      "labels": {
+        "weather": "Clima",
+        "autoPlace": "Detectar local automaticamente",
+        "latitude": "Latitude (para o horário do sol)",
+        "longitude": "Longitude",
+        "showInfo": "Mostrar hora",
+        "demo": "Acelerado (1 dia = 2 minutos)",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "weather": {
+          "klar": "Limpo",
+          "wolkig": "Nublado",
+          "bedeckt": "Encoberto",
+          "nebel": "Neblina",
+          "regen": "Chuva",
+          "schnee": "Neve",
+          "gewitter": "Tempestade"
+        }
+      }
+    },
+    "nl": {
+      "name": "Landschap van het uur",
+      "description": "Het landschap volgt je klok: zonsopgang, middag, zonsondergang en nacht met sterren en de actuele maanfase.",
+      "labels": {
+        "weather": "Weer",
+        "autoPlace": "Locatie automatisch bepalen",
+        "latitude": "Breedtegraad (voor zonnetijden)",
+        "longitude": "Lengtegraad",
+        "showInfo": "Tijd tonen",
+        "demo": "Tijdsversnelling (1 dag = 2 minuten)",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "weather": {
+          "klar": "Helder",
+          "wolkig": "Wolkig",
+          "bedeckt": "Bewolkt",
+          "nebel": "Mist",
+          "regen": "Regen",
+          "schnee": "Sneeuw",
+          "gewitter": "Onweer"
+        }
+      }
+    },
+    "pl": {
+      "name": "Krajobraz pory dnia",
+      "description": "Krajobraz podąża za twoim zegarem: wschód, południe, zachód i noc z gwiazdami i bieżącą fazą księżyca.",
+      "labels": {
+        "weather": "Pogoda",
+        "autoPlace": "Wykryj lokalizację automatycznie",
+        "latitude": "Szerokość geogr. (pory słońca)",
+        "longitude": "Długość geograficzna",
+        "showInfo": "Pokaż godzinę",
+        "demo": "Przyspieszenie (1 dzień = 2 minuty)",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "weather": {
+          "klar": "Bezchmurnie",
+          "wolkig": "Zachmurzenie",
+          "bedeckt": "Pochmurno",
+          "nebel": "Mgła",
+          "regen": "Deszcz",
+          "schnee": "Śnieg",
+          "gewitter": "Burza"
+        }
+      }
+    },
+    "ru": {
+      "name": "Пейзаж времени суток",
+      "description": "Пейзаж следует вашим часам: восход, полдень, закат и ночь со звёздами и текущей фазой луны.",
+      "labels": {
+        "weather": "Погода",
+        "autoPlace": "Определять место автоматически",
+        "latitude": "Широта (для времени солнца)",
+        "longitude": "Долгота",
+        "showInfo": "Показывать время",
+        "demo": "Ускорение (1 день = 2 минуты)",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "weather": {
+          "klar": "Ясно",
+          "wolkig": "Облачно",
+          "bedeckt": "Пасмурно",
+          "nebel": "Туман",
+          "regen": "Дождь",
+          "schnee": "Снег",
+          "gewitter": "Гроза"
+        }
+      }
+    },
+    "ja": {
+      "name": "時間帯の風景",
+      "description": "実際の時刻に合わせて変わる風景。日の出、昼、夕焼け、星と今の月齢の夜。",
+      "labels": {
+        "weather": "天気",
+        "autoPlace": "位置情報を自動検出",
+        "latitude": "緯度(太陽の時刻用)",
+        "longitude": "経度",
+        "showInfo": "時刻を表示",
+        "demo": "早送り(1日 = 2分)",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "weather": {
+          "klar": "晴れ",
+          "wolkig": "くもり",
+          "bedeckt": "曇り",
+          "nebel": "霧",
+          "regen": "雨",
+          "schnee": "雪",
+          "gewitter": "雷雨"
+        }
+      }
+    },
+    "ko": {
+      "name": "시간대 풍경",
+      "description": "실제 시계를 따르는 풍경: 일출, 한낮, 일몰, 별과 현재 달 모양의 밤.",
+      "labels": {
+        "weather": "날씨",
+        "autoPlace": "위치 자동 감지",
+        "latitude": "위도 (해 시각용)",
+        "longitude": "경도",
+        "showInfo": "시각 표시",
+        "demo": "빠르게 (하루 = 2분)",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "weather": {
+          "klar": "맑음",
+          "wolkig": "구름 많음",
+          "bedeckt": "흐림",
+          "nebel": "안개",
+          "regen": "비",
+          "schnee": "눈",
+          "gewitter": "뇌우"
+        }
+      }
+    },
+    "zh": {
+      "name": "时段风景",
+      "description": "风景跟随真实时间:日出、正午、日落,以及有星星和当前月相的夜晚。",
+      "labels": {
+        "weather": "天气",
+        "autoPlace": "自动检测位置",
+        "latitude": "纬度(用于日出日落)",
+        "longitude": "经度",
+        "showInfo": "显示时间",
+        "demo": "延时(1 天 = 2 分钟)",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "weather": {
+          "klar": "晴朗",
+          "wolkig": "多云",
+          "bedeckt": "阴天",
+          "nebel": "雾",
+          "regen": "雨",
+          "schnee": "雪",
+          "gewitter": "雷暴"
+        }
+      }
     }
   }
 }

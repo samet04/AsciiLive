@@ -43,7 +43,7 @@
     es: { klar: "Despejado", heiter: "Mayormente despejado", wolkig: "Parcialmente nublado", bedeckt: "Cubierto", nebel: "Niebla", niesel: "Llovizna", regen: "Lluvia", starkregen: "Lluvia fuerte", schauer: "Chubascos", schnee: "Nieve", schneeschauer: "Chubascos de nieve", gewitter: "Tormenta", loading: "Cargando el tiempo …", failed: "Tiempo no disponible" },
     fr: { klar: "Dégagé", heiter: "Plutôt dégagé", wolkig: "Partiellement nuageux", bedeckt: "Couvert", nebel: "Brouillard", niesel: "Bruine", regen: "Pluie", starkregen: "Forte pluie", schauer: "Averses", schnee: "Neige", schneeschauer: "Averses de neige", gewitter: "Orage", loading: "Chargement de la météo …", failed: "Météo indisponible" },
   };
-  const tx = (k) => (TXT[AW.lang] || TXT.en)[k] || TXT.de[k] || k;
+  const tx = (k) => (AW.text("weather", TXT[AW.lang]) || TXT.en)[k] || TXT.de[k] || k;
 
   // ------------------------------------------------------------------ Wetter
   // WMO-Wettercodes → eigene Wetterarten
@@ -74,7 +74,7 @@
   const HERE = { de: "Mein Standort", en: "My location", tr: "Konumum", es: "Mi ubicación", fr: "Ma position" };
   /** where: Ortsname oder { lat, lon } (automatischer Standort der App) */
   async function fetchWeather(where) {
-    const loc = typeof where === "object" ? { name: HERE[AW.lang] || HERE.en, latitude: where.lat, longitude: where.lon } : await findPlace(where);
+    const loc = typeof where === "object" ? { name: AW.text("here", HERE[AW.lang]) || HERE.en, latitude: where.lat, longitude: where.lon } : await findPlace(where);
     const url = "https://api.open-meteo.com/v1/forecast?latitude=" + loc.latitude + "&longitude=" + loc.longitude +
       "&current=weather_code,temperature_2m,wind_speed_10m,is_day&daily=sunrise,sunset&timezone=auto&forecast_days=1";
     const w = await fetch(url).then((r) => r.json());

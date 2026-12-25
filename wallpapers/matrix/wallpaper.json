@@ -114,6 +114,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Pioggia digitale",
+      "description": "Colonne di caratteri verdi che cadono: il classico degli sfondi da terminale.",
+      "labels": {
+        "color": "Colore",
+        "density": "Densità",
+        "katakana": "Caratteri katakana",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Chuva digital",
+      "description": "Colunas de caracteres verdes caindo: o clássico dos fundos de terminal.",
+      "labels": {
+        "color": "Cor",
+        "density": "Densidade",
+        "katakana": "Caracteres katakana",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Digitale regen",
+      "description": "Vallende kolommen groene tekens: de klassieker onder de terminalachtergronden.",
+      "labels": {
+        "color": "Kleur",
+        "density": "Dichtheid",
+        "katakana": "Katakana-tekens",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Cyfrowy deszcz",
+      "description": "Spadające kolumny zielonych znaków: klasyka terminalowych teł.",
+      "labels": {
+        "color": "Kolor",
+        "density": "Gęstość",
+        "katakana": "Znaki katakany",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Цифровой дождь",
+      "description": "Падающие столбцы зелёных символов: классика терминальных фонов.",
+      "labels": {
+        "color": "Цвет",
+        "density": "Плотность",
+        "katakana": "Символы катаканы",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "デジタルレイン",
+      "description": "流れ落ちる緑の文字。ターミナル風背景の定番です。",
+      "labels": {
+        "color": "色",
+        "density": "密度",
+        "katakana": "カタカナ",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "디지털 비",
+      "description": "떨어지는 녹색 문자열. 터미널 배경의 고전입니다.",
+      "labels": {
+        "color": "색",
+        "density": "밀도",
+        "katakana": "가타카나 문자",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "数字雨",
+      "description": "不断落下的绿色字符,终端背景的经典之作。",
+      "labels": {
+        "color": "颜色",
+        "density": "密度",
+        "katakana": "片假名字符",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

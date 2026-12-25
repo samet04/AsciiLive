@@ -17,9 +17,13 @@ namespace AsciiLiveSetup
         private float _scale = 1;
         private bool _busy;
         private bool _uninstallMode;
+        private readonly UpdateJob _job;                 // gesetzt = Update aus der App heraus
+        private System.Threading.CancellationTokenSource _cancel;
+        private bool _appStopped;
 
-        public SetupForm(Installer inst, bool uninstallMode)
+        public SetupForm(Installer inst, bool uninstallMode, UpdateJob job = null)
         {
+            _job = job;
             _inst = inst;
             _uninstallMode = uninstallMode;
             Text = uninstallMode ? "AsciiLive – Deinstallation" : "AsciiLive Setup";
@@ -38,6 +42,14 @@ namespace AsciiLiveSetup
             _ui.OptAutostart = inst.Autostart;
             _ui.Folder = inst.InstallDir;
             if (uninstallMode) _ui.SetPage(Page.UConfirm);
+            if (job != null)
+            {
+                Text = "AsciiLive – Update";
+                _ui.UpdateMode = _ui.IsUpdate = true;
+                _ui.Version = job.Version;
+                _ui.Folder = inst.InstallDir = job.Dir;
+                _ui.SetPage(Page.Download);
+            }
 
             _inst.Progress += (p, text) =>
             {
@@ -130,6 +142,7 @@ namespace AsciiLiveSetup
             _last = DateTime.UtcNow;
             _timer.Start();
             Activate();
+            if (_job != null) StartUpdate();
         }
 
         protected override void OnPaint(PaintEventArgs e) => _ui.Paint(e.Graphics, _scale);
@@ -183,13 +196,13 @@ namespace AsciiLiveSetup
                 switch (_ui.Page)
                 {
                     case Page.Welcome: Act("primary"); break;
-                    case Page.Done: Act("launch"); break;
+                    case Page.Done: Act(_job != null ? "close2" : "launch"); break;
                     case Page.Error: Act("retry"); break;
                     case Page.UConfirm: Act("remove"); break;
                     case Page.UDone: Act("close2"); break;
                 }
             }
-            else if (e.KeyCode == Keys.Escape && !_busy) Act("close");
+            else if (e.KeyCode == Keys.Escape && (!_busy || _ui.Page == Page.Download)) Act("close");
         }
 
         private void Act(string id)
@@ -197,13 +210,16 @@ namespace AsciiLiveSetup
             switch (id)
             {
                 case "min": WindowState = FormWindowState.Minimized; break;
-                case "close": case "cancel": case "close2": if (!_busy) Close(); break;
+                case "close": case "cancel": case "close2":
+                    if (_ui.Page == Page.Download) _cancel?.Cancel();
+                    else if (!_busy) Close();
+                    break;
                 case "desktop": _ui.OptDesktop = !_ui.OptDesktop; break;
                 case "autostart": _ui.OptAutostart = !_ui.OptAutostart; break;
                 case "data": _ui.OptRemoveData = !_ui.OptRemoveData; break;
                 case "folder": PickFolder(); break;
                 case "primary": case "retry":
-                    if (_uninstallMode) StartUninstall(); else StartInstall();
+                    if (_job != null) StartUpdate(); else if (_uninstallMode) StartUninstall(); else StartInstall();
                     break;
                 case "remove": StartUninstall(); break;
                 case "launch":
@@ -254,6 +270,48 @@ namespace AsciiLiveSetup
             finally { _busy = false; }
         }
 
+        /// <summary>Update aus der App: laden, prüfen, einspielen, App wieder starten. AsciiLive läuft bis zum Einspielen weiter.</summary>
+        private async void StartUpdate()
+        {
+            if (_busy) return;
+            _busy = true;
+            _ui.Progress = _ui.ProgressTarget = 0;
+            _ui.ProgressText = "";
+            _ui.SetPage(Page.Download);
+            _cancel = new System.Threading.CancellationTokenSource();
+            var ct = _cancel.Token;
+            try
+            {
+                await Task.Run(() => _job.Download((done, total) =>
+                {
+                    if (total <= 0) return;
+                    _ui.ProgressTarget = Math.Min(1, (double)done / total);
+                    _ui.ProgressText = (done / 1000000) + " / " + (total / 1000000) + " MB";
+                }, ct));
+                await Task.Delay(250);
+                ct.ThrowIfCancellationRequested();
+                _ui.Progress = _ui.ProgressTarget = 0;
+                _ui.ProgressText = "";
+                _ui.SetPage(Page.Progress);
+                await Task.Run(() => { _inst.UsePackage(_job.File, _job.Version); _appStopped = true; _inst.Install(); });
+                await Task.Delay(350);
+                _job.Cleanup();
+                try { _inst.Launch("--tray"); } catch { /* aktualisiert ist es trotzdem */ }
+                _appStopped = false;
+                _ui.SetPage(Page.Done);
+            }
+            catch (OperationCanceledException) { _busy = false; Close(); return; }
+            catch (Exception ex)
+            {
+                _ui.ErrorText = ex.Message;
+                _ui.SetPage(Page.Error);
+                return;
+            }
+            finally { _busy = false; }
+            await Task.Delay(6000);
+            if (!IsDisposed) Close();
+        }
+
         private async void StartUninstall()
         {
             if (_busy) return;
@@ -278,13 +336,15 @@ namespace AsciiLiveSetup
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (_busy) { e.Cancel = true; return; }
+            if (_busy) { if (_ui.Page == Page.Download) _cancel?.Cancel(); e.Cancel = true; return; }
             base.OnFormClosing(e);
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             _timer.Stop();
+            // Fehler beim Einspielen und Fenster geschlossen: AsciiLive nach Möglichkeit wieder starten
+            if (_job != null) { _job.Cleanup(); if (_appStopped) try { _inst.Launch("--tray"); } catch { } }
             if (_uninstallMode && _ui.Page == Page.UDone) _inst.ScheduleSelfDelete();
             base.OnFormClosed(e);
         }

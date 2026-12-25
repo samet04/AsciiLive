@@ -109,6 +109,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Caffè sotto la pioggia",
+      "description": "Dalla strada bagnata si vede un caffè caldo e illuminato: clienti ai tavoli, passanti con ombrelli e riflessi sull'asfalto.",
+      "labels": {
+        "rain": "Pioggia",
+        "people": "Passanti",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Café na chuva",
+      "description": "Da rua molhada se vê um café aconchegante: clientes nas mesas, pedestres com guarda-chuvas e reflexos no asfalto.",
+      "labels": {
+        "rain": "Chuva",
+        "people": "Pedestres",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Café in de regen",
+      "description": "Vanaf de natte straat kijk je in een warm café: gasten aan tafel, voorbijgangers met paraplu's en reflecties op het asfalt.",
+      "labels": {
+        "rain": "Regen",
+        "people": "Voorbijgangers",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Kawiarnia w deszczu",
+      "description": "Z mokrej ulicy widać ciepło oświetloną kawiarnię: goście przy stolikach, przechodnie z parasolami i odbicia na asfalcie.",
+      "labels": {
+        "rain": "Deszcz",
+        "people": "Przechodnie",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Кафе в дождь",
+      "description": "С мокрой улицы видно тёплое кафе: гости за столиками, прохожие с зонтами и отражения на асфальте.",
+      "labels": {
+        "rain": "Дождь",
+        "people": "Прохожие",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "雨のカフェ",
+      "description": "濡れた通りから見る暖かなカフェ。席の客、傘をさす人々、路面の反射。",
+      "labels": {
+        "rain": "雨",
+        "people": "通行人",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "비 오는 카페",
+      "description": "젖은 거리에서 본 따뜻한 카페: 테이블의 손님, 우산 쓴 행인, 아스팔트의 반사.",
+      "labels": {
+        "rain": "비",
+        "people": "행인",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "雨中咖啡馆",
+      "description": "从湿漉的街道望进温暖的咖啡馆:桌边的客人、撑伞的行人和路面的倒影。",
+      "labels": {
+        "rain": "雨",
+        "people": "行人",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

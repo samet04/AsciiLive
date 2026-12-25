@@ -123,6 +123,118 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Pianeta con anelli",
+      "description": "Un gigante gassoso ruota lento, gli anelli proiettano ombre e le lune seguono le orbite.",
+      "labels": {
+        "planetColor": "Colore del pianeta",
+        "ringColor": "Colore degli anelli",
+        "tilt": "Inclinazione",
+        "moons": "Lune",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Planeta com anéis",
+      "description": "Um gigante gasoso gira devagar, seus anéis fazem sombra e luas seguem suas órbitas.",
+      "labels": {
+        "planetColor": "Cor do planeta",
+        "ringColor": "Cor dos anéis",
+        "tilt": "Inclinação",
+        "moons": "Luas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Ringplaneet",
+      "description": "Een gasreus draait langzaam, zijn ringen werpen schaduwen en manen volgen hun banen.",
+      "labels": {
+        "planetColor": "Planeetkleur",
+        "ringColor": "Ringkleur",
+        "tilt": "Helling",
+        "moons": "Manen",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Planeta z pierścieniami",
+      "description": "Gazowy olbrzym obraca się powoli, pierścienie rzucają cień, a księżyce krążą po orbitach.",
+      "labels": {
+        "planetColor": "Kolor planety",
+        "ringColor": "Kolor pierścieni",
+        "tilt": "Nachylenie",
+        "moons": "Księżyce",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Планета с кольцами",
+      "description": "Газовый гигант медленно вращается, кольца отбрасывают тень, луны идут по орбитам.",
+      "labels": {
+        "planetColor": "Цвет планеты",
+        "ringColor": "Цвет колец",
+        "tilt": "Наклон",
+        "moons": "Луны",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "環のある惑星",
+      "description": "巨大ガス惑星がゆっくり回り、環が影を落とし、衛星が軌道をめぐります。",
+      "labels": {
+        "planetColor": "惑星の色",
+        "ringColor": "環の色",
+        "tilt": "傾き",
+        "moons": "衛星",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "고리 행성",
+      "description": "거대 가스 행성이 천천히 돌고 고리가 그림자를 드리우며 위성이 궤도를 돕니다.",
+      "labels": {
+        "planetColor": "행성 색",
+        "ringColor": "고리 색",
+        "tilt": "기울기",
+        "moons": "위성",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "带环行星",
+      "description": "气态巨行星缓缓自转,星环投下阴影,卫星沿轨道运行。",
+      "labels": {
+        "planetColor": "行星颜色",
+        "ringColor": "星环颜色",
+        "tilt": "倾斜",
+        "moons": "卫星",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

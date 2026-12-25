@@ -123,6 +123,118 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Oceano di notte",
+      "description": "La luna è sospesa sul mare scuro e la sua luce brilla sulle onde.",
+      "labels": {
+        "moonColor": "Colore della luna",
+        "waterColor": "Colore dell'acqua",
+        "waves": "Moto ondoso",
+        "stars": "Stelle",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Oceano à noite",
+      "description": "A lua paira sobre o mar escuro e sua luz cintila nas ondas.",
+      "labels": {
+        "moonColor": "Cor da lua",
+        "waterColor": "Cor da água",
+        "waves": "Ondulação",
+        "stars": "Estrelas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Oceaan bij nacht",
+      "description": "De maan hangt boven de donkere zee, haar licht glinstert op de golven.",
+      "labels": {
+        "moonColor": "Maankleur",
+        "waterColor": "Waterkleur",
+        "waves": "Deining",
+        "stars": "Sterren",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Ocean nocą",
+      "description": "Księżyc wisi nad ciemnym morzem, a jego światło skrzy się na falach.",
+      "labels": {
+        "moonColor": "Kolor księżyca",
+        "waterColor": "Kolor wody",
+        "waves": "Falowanie",
+        "stars": "Gwiazdy",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Ночной океан",
+      "description": "Луна висит над тёмным морем, её свет блестит на волнах.",
+      "labels": {
+        "moonColor": "Цвет луны",
+        "waterColor": "Цвет воды",
+        "waves": "Волнение",
+        "stars": "Звёзды",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "夜の海",
+      "description": "暗い海の上に月が浮かび、光が波にきらめきます。",
+      "labels": {
+        "moonColor": "月の色",
+        "waterColor": "水の色",
+        "waves": "うねり",
+        "stars": "星",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "밤바다",
+      "description": "어두운 바다 위에 달이 떠 있고 달빛이 파도에 반짝입니다.",
+      "labels": {
+        "moonColor": "달 색",
+        "waterColor": "물 색",
+        "waves": "너울",
+        "stars": "별",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "夜晚的海洋",
+      "description": "月亮悬在漆黑的海面上,月光在波浪间闪烁。",
+      "labels": {
+        "moonColor": "月亮颜色",
+        "waterColor": "水的颜色",
+        "waves": "涌浪",
+        "stars": "星星",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

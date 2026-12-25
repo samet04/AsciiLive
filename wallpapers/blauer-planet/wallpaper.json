@@ -119,6 +119,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Pianeta blu",
+      "description": "La vista dall'orbita: continenti, nuvole, città scintillanti di notte e una luna lontana.",
+      "labels": {
+        "planet": "Dimensione",
+        "clouds": "Nuvole",
+        "ocean": "Colore degli oceani",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Planeta azul",
+      "description": "A vista da órbita: continentes, nuvens, cidades brilhando à noite e uma lua distante.",
+      "labels": {
+        "planet": "Tamanho",
+        "clouds": "Nuvens",
+        "ocean": "Cor dos oceanos",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Blauwe planeet",
+      "description": "Uitzicht vanuit de ruimte: continenten, wolken, fonkelende steden aan de nachtkant en een verre maan.",
+      "labels": {
+        "planet": "Grootte",
+        "clouds": "Wolken",
+        "ocean": "Kleur van de zeeën",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Błękitna planeta",
+      "description": "Widok z orbity: kontynenty, chmury, migoczące miasta po nocnej stronie i odległy księżyc.",
+      "labels": {
+        "planet": "Rozmiar",
+        "clouds": "Chmury",
+        "ocean": "Kolor oceanów",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Голубая планета",
+      "description": "Вид с орбиты: материки, облака, мерцающие города на ночной стороне и далёкая луна.",
+      "labels": {
+        "planet": "Размер",
+        "clouds": "Облака",
+        "ocean": "Цвет океанов",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "青い惑星",
+      "description": "軌道からの眺め。大陸、流れる雲、夜側にきらめく都市、そして遠くの月。",
+      "labels": {
+        "planet": "サイズ",
+        "clouds": "雲",
+        "ocean": "海の色",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "푸른 행성",
+      "description": "궤도에서 본 풍경: 대륙, 흐르는 구름, 밤에 반짝이는 도시와 먼 달.",
+      "labels": {
+        "planet": "크기",
+        "clouds": "구름",
+        "ocean": "바다 색",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "蓝色星球",
+      "description": "从轨道俯瞰:大陆、流云、夜面闪烁的城市和远处的月亮。",
+      "labels": {
+        "planet": "大小",
+        "clouds": "云",
+        "ocean": "海洋颜色",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

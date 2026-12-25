@@ -175,6 +175,182 @@
           "violett": "Violet"
         }
       }
+    },
+    "it": {
+      "name": "Camino",
+      "description": "Un fuoco scoppiettante a tutto schermo con scintille. Quattro schemi di colore.",
+      "labels": {
+        "scheme": "Schema di colori",
+        "height": "Altezza della fiamma",
+        "wind": "Vento",
+        "embers": "Scintille volanti",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "scheme": {
+          "klassisch": "Classico",
+          "blau": "Fiamma blu",
+          "gruen": "Verde",
+          "violett": "Viola"
+        }
+      }
+    },
+    "pt": {
+      "name": "Lareira",
+      "description": "Um fogo crepitante na tela inteira com faíscas. Quatro esquemas de cores.",
+      "labels": {
+        "scheme": "Esquema de cores",
+        "height": "Altura da chama",
+        "wind": "Vento",
+        "embers": "Faíscas no ar",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "scheme": {
+          "klassisch": "Clássico",
+          "blau": "Chama azul",
+          "gruen": "Verde",
+          "violett": "Violeta"
+        }
+      }
+    },
+    "nl": {
+      "name": "Open haard",
+      "description": "Een knapperend vuur over het hele scherm met opstijgende vonken. Vier kleurenschema's.",
+      "labels": {
+        "scheme": "Kleurenschema",
+        "height": "Vlamhoogte",
+        "wind": "Wind",
+        "embers": "Vliegende vonken",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "scheme": {
+          "klassisch": "Klassiek",
+          "blau": "Blauwe vlam",
+          "gruen": "Groen",
+          "violett": "Violet"
+        }
+      }
+    },
+    "pl": {
+      "name": "Kominek",
+      "description": "Trzaskający ogień na całym ekranie z unoszącymi się iskrami. Cztery schematy kolorów.",
+      "labels": {
+        "scheme": "Schemat kolorów",
+        "height": "Wysokość płomienia",
+        "wind": "Wiatr",
+        "embers": "Lecące iskry",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "scheme": {
+          "klassisch": "Klasyczny",
+          "blau": "Niebieski płomień",
+          "gruen": "Zielony",
+          "violett": "Fioletowy"
+        }
+      }
+    },
+    "ru": {
+      "name": "Камин",
+      "description": "Потрескивающий огонь на весь экран с искрами. Четыре цветовые схемы.",
+      "labels": {
+        "scheme": "Цветовая схема",
+        "height": "Высота пламени",
+        "wind": "Ветер",
+        "embers": "Летящие искры",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "scheme": {
+          "klassisch": "Классический",
+          "blau": "Синее пламя",
+          "gruen": "Зелёный",
+          "violett": "Фиолетовый"
+        }
+      }
+    },
+    "ja": {
+      "name": "暖炉",
+      "description": "画面いっぱいにぱちぱち燃える炎と火の粉。配色は4種類。",
+      "labels": {
+        "scheme": "配色",
+        "height": "炎の高さ",
+        "wind": "風",
+        "embers": "飛び散る火花",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "scheme": {
+          "klassisch": "クラシック",
+          "blau": "青い炎",
+          "gruen": "緑",
+          "violett": "バイオレット"
+        }
+      }
+    },
+    "ko": {
+      "name": "벽난로",
+      "description": "화면 가득 타닥거리는 불과 불티. 네 가지 색 구성.",
+      "labels": {
+        "scheme": "색 구성",
+        "height": "불꽃 높이",
+        "wind": "바람",
+        "embers": "날리는 불티",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "scheme": {
+          "klassisch": "클래식",
+          "blau": "푸른 불꽃",
+          "gruen": "녹색",
+          "violett": "보라색"
+        }
+      }
+    },
+    "zh": {
+      "name": "壁炉",
+      "description": "满屏噼啪作响的火焰和升腾的火星。四种配色。",
+      "labels": {
+        "scheme": "配色方案",
+        "height": "火焰高度",
+        "wind": "风",
+        "embers": "飞散的火星",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "scheme": {
+          "klassisch": "经典",
+          "blau": "蓝色火焰",
+          "gruen": "绿色",
+          "violett": "紫罗兰"
+        }
+      }
     }
   }
 }

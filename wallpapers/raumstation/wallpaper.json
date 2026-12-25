@@ -93,6 +93,94 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Stazione spaziale",
+      "description": "Una stazione spaziale fluttua sopra la Terra. Sotto passano nuvole e di notte brillano le città.",
+      "labels": {
+        "station": "Stazione",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Estação espacial",
+      "description": "Uma estação espacial flutua sobre a Terra. Nuvens passam abaixo e cidades brilham no lado noturno.",
+      "labels": {
+        "station": "Estação",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Ruimtestation",
+      "description": "Een ruimtestation zweeft boven de aarde. Wolken trekken voorbij en steden gloeien aan de nachtkant.",
+      "labels": {
+        "station": "Station",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Stacja kosmiczna",
+      "description": "Stacja kosmiczna unosi się nad Ziemią. W dole płyną chmury, a po nocnej stronie świecą miasta.",
+      "labels": {
+        "station": "Stacja",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Космическая станция",
+      "description": "Космическая станция парит над Землёй. Внизу плывут облака, на ночной стороне светятся города.",
+      "labels": {
+        "station": "Станция",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "宇宙ステーション",
+      "description": "地球の上に浮かぶ宇宙ステーション。眼下を雲が流れ、夜側で都市が輝きます。",
+      "labels": {
+        "station": "駅",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "우주 정거장",
+      "description": "지구 위에 떠 있는 우주 정거장. 아래로 구름이 흐르고 밤에는 도시가 빛납니다.",
+      "labels": {
+        "station": "역",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "空间站",
+      "description": "空间站漂浮在地球上空,云层在下方流动,夜面的城市闪闪发光。",
+      "labels": {
+        "station": "车站",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

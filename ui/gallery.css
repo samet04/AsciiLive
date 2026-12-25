@@ -352,3 +352,13 @@ iframe.shot { position: fixed; left: 0; top: 0; width: 320px; height: 180px; bor
 .group-head { grid-column: 1 / -1; margin: 16px 0 -8px; font-size: 15px; font-weight: 600; } .group-head:first-child { margin-top: 0; }
 .group-head button { border: 0; padding: 4px 0; background: transparent; color: var(--text); font: inherit; cursor: pointer; display: inline-flex; align-items: baseline; gap: 8px; }
 .group-head span { color: var(--faint); font-size: 12px; font-weight: 500; } .group-head button:hover { color: var(--brand); }
+
+/* lange und kurze Übersetzungen: Knöpfe nie umbrechen, lieber den Titel kürzen */
+.toolbar .btn, .ve-compare-toggle { white-space: nowrap; flex: none; width: auto; } .toolbar-right { flex: none; } .toolbar h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Eigene Wallpaper löschen */
+.tile-del { position: absolute; top: 8px; right: 8px; z-index: 2; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: rgba(0, 0, 0, .62); color: #fff; opacity: 0; transition: opacity .15s, background .15s; }
+.tile-del svg { width: 15px; height: 15px; }
+.tile:hover .tile-del, .tile:focus-visible .tile-del, .tile.selected .tile-del { opacity: 1; }
+.tile-del:hover { background: #d13438; }
+.tile.leaving { opacity: .35; pointer-events: none; }

@@ -108,6 +108,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Falò sotto le stelle",
+      "description": "Un fuoco scoppietta davanti alla tenda, le scintille salgono al cielo stellato e gli alberi tremolano nella luce.",
+      "labels": {
+        "fire": "Fuoco",
+        "sparks": "Scintille",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Fogueira sob as estrelas",
+      "description": "O fogo crepita diante da barraca, faíscas sobem ao céu estrelado e as árvores tremulam na luz.",
+      "labels": {
+        "fire": "Fogo",
+        "sparks": "Faíscas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Kampvuur onder de sterren",
+      "description": "Een knapperend vuur voor de tent, vonken stijgen naar de sterren en de bomen flakkeren in het licht.",
+      "labels": {
+        "fire": "Vuur",
+        "sparks": "Vonken",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Ognisko pod gwiazdami",
+      "description": "Trzaskający ogień przed namiotem, iskry lecą ku gwiazdom, a drzewa migoczą w jego blasku.",
+      "labels": {
+        "fire": "Ogień",
+        "sparks": "Iskry",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Костёр под звёздами",
+      "description": "Костёр трещит у палатки, искры летят к звёздам, деревья мерцают в его свете.",
+      "labels": {
+        "fire": "Огонь",
+        "sparks": "Искры",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "星空の焚き火",
+      "description": "テントの前で焚き火がはぜ、火の粉が星空へ昇り、木々が照らされます。",
+      "labels": {
+        "fire": "炎",
+        "sparks": "火花",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "별 아래 모닥불",
+      "description": "텐트 앞에서 모닥불이 타닥이고 불티가 별하늘로 오르며 나무가 일렁입니다.",
+      "labels": {
+        "fire": "불",
+        "sparks": "불티",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "星空下的篝火",
+      "description": "帐篷前篝火噼啪作响,火星飞向星空,树影随光摇曳。",
+      "labels": {
+        "fire": "火",
+        "sparks": "火星",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

@@ -118,6 +118,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Grotta con torcia",
+      "description": "Una grotta buia di stalattiti: si illumina solo dove punta il mouse. I cristalli brillano, la polvere danza nel raggio.",
+      "labels": {
+        "radius": "Cono di luce",
+        "ambient": "Luce ambientale",
+        "warm": "Luce calda",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Caverna com lanterna",
+      "description": "Uma caverna escura de estalactites: só se ilumina onde o mouse aponta. Cristais brilham, a poeira dança no feixe.",
+      "labels": {
+        "radius": "Cone de luz",
+        "ambient": "Luz ambiente",
+        "warm": "Luz quente",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Grot met zaklamp",
+      "description": "Een donkere druipsteengrot: alleen waar je muis schijnt, wordt het licht. Kristallen glinsteren, stof danst in de straal.",
+      "labels": {
+        "radius": "Lichtkegel",
+        "ambient": "Omgevingslicht",
+        "warm": "Warm licht",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Jaskinia z latarką",
+      "description": "Ciemna jaskinia naciekowa: rozjaśnia się tylko tam, gdzie świecisz myszą. Kryształy lśnią, kurz tańczy w świetle.",
+      "labels": {
+        "radius": "Stożek światła",
+        "ambient": "Światło otoczenia",
+        "warm": "Ciepłe światło",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Пещера с фонариком",
+      "description": "Тёмная сталактитовая пещера: светло только там, куда светит мышь. Кристаллы блестят, в луче танцует пыль.",
+      "labels": {
+        "radius": "Конус света",
+        "ambient": "Рассеянный свет",
+        "warm": "Тёплый свет",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "懐中電灯の洞窟",
+      "description": "暗い鍾乳洞。マウスで照らしたところだけ明るくなり、水晶が光ります。",
+      "labels": {
+        "radius": "光の円すい",
+        "ambient": "環境光",
+        "warm": "暖かい光",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "손전등 동굴",
+      "description": "어두운 종유동굴. 마우스가 비추는 곳만 밝아지고 수정이 반짝입니다.",
+      "labels": {
+        "radius": "빛줄기",
+        "ambient": "주변광",
+        "warm": "따뜻한 빛",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "手电筒洞穴",
+      "description": "漆黑的钟乳石洞,只有鼠标照到的地方才亮。水晶闪烁,尘埃在光束中飞舞。",
+      "labels": {
+        "radius": "光锥",
+        "ambient": "环境光",
+        "warm": "暖光",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

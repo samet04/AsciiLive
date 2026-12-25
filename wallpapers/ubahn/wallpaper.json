@@ -94,6 +94,94 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Viaggio in metro",
+      "description": "La vista dalla cabina: anelli del tunnel, lampade e binari sfrecciano, con soste in stazioni luminose.",
+      "labels": {
+        "stops": "Ferma alle stazioni",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Viagem de metrô",
+      "description": "A vista da cabine: anéis do túnel, lâmpadas e trilhos passam rápido, com paradas em estações claras.",
+      "labels": {
+        "stops": "Parar nas estações",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Metrorit",
+      "description": "Uitzicht vanuit de cabine: tunnelringen, lampen en rails schieten voorbij, met stops op lichte stations.",
+      "labels": {
+        "stops": "Stoppen bij stations",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Przejazd metrem",
+      "description": "Widok z kabiny: pierścienie tunelu, lampy i tory pędzą obok, a pociąg staje na jasnych stacjach.",
+      "labels": {
+        "stops": "Postoje na stacjach",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Поездка в метро",
+      "description": "Вид из кабины: мимо несутся кольца тоннеля, лампы и рельсы, поезд останавливается на светлых станциях.",
+      "labels": {
+        "stops": "Остановки на станциях",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "地下鉄の旅",
+      "description": "運転席からの眺め。トンネルの輪、灯り、レールが流れ、明るい駅に停まります。",
+      "labels": {
+        "stops": "駅に停車",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "지하철 여행",
+      "description": "기관실에서 본 풍경: 터널, 등불, 선로가 스쳐 지나가고 밝은 역에 멈춥니다.",
+      "labels": {
+        "stops": "역에 정차",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "地铁之旅",
+      "description": "驾驶室视角:隧道、灯光和铁轨飞驰而过,列车停靠明亮的车站。",
+      "labels": {
+        "stops": "在车站停靠",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

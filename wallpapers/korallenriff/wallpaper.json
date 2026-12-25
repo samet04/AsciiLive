@@ -98,6 +98,94 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Barriera corallina",
+      "description": "Banchi di pesci scivolano su coralli colorati, la luce danza sulla sabbia e salgono bolle. Vero 3D.",
+      "labels": {
+        "fish": "Pesci",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Recife de coral",
+      "description": "Cardumes deslizam sobre corais coloridos, a luz dança na areia e bolhas sobem. 3D real.",
+      "labels": {
+        "fish": "Peixes",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Koraalrif",
+      "description": "Scholen vissen glijden over kleurrijk koraal, zonlicht danst op het zand en bellen stijgen op. Echt 3D.",
+      "labels": {
+        "fish": "Vissen",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Rafa koralowa",
+      "description": "Ławice ryb suną nad kolorowymi koralami, światło tańczy na piasku, a bąbelki się unoszą. Prawdziwe 3D.",
+      "labels": {
+        "fish": "Ryby",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Коралловый риф",
+      "description": "Косяки рыб скользят над яркими кораллами, свет танцует на песке, поднимаются пузырьки. Настоящее 3D.",
+      "labels": {
+        "fish": "Рыбы",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "サンゴ礁",
+      "description": "魚の群れが色鮮やかなサンゴの上を泳ぎ、光が砂に揺れ、泡が昇ります。本物の3D。",
+      "labels": {
+        "fish": "魚",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "산호초",
+      "description": "물고기 떼가 화려한 산호 위를 헤엄치고 햇빛이 모래 위에서 춤춥니다. 진짜 3D.",
+      "labels": {
+        "fish": "물고기",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "珊瑚礁",
+      "description": "鱼群掠过缤纷的珊瑚,阳光在沙上跳动,气泡升起。真 3D。",
+      "labels": {
+        "fish": "鱼",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

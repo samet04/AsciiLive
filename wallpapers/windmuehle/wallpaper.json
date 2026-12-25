@@ -106,6 +106,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Mulino tra i tulipani",
+      "description": "Un vecchio mulino gira le pale sopra file infinite di tulipani colorati.",
+      "labels": {
+        "wind": "Vento",
+        "evening": "Luce serale",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Moinho entre as tulipas",
+      "description": "Um velho moinho gira suas pás sobre fileiras sem fim de tulipas coloridas.",
+      "labels": {
+        "wind": "Vento",
+        "evening": "Luz do entardecer",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Windmolen in het tulpenveld",
+      "description": "Een oude molen draait zijn wieken boven eindeloze rijen kleurrijke tulpen.",
+      "labels": {
+        "wind": "Wind",
+        "evening": "Avondlicht",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Wiatrak wśród tulipanów",
+      "description": "Stary wiatrak obraca skrzydła nad niekończącymi się rzędami kolorowych tulipanów.",
+      "labels": {
+        "wind": "Wiatr",
+        "evening": "Wieczorne światło",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Мельница среди тюльпанов",
+      "description": "Старая мельница вращает крылья над бесконечными рядами ярких тюльпанов.",
+      "labels": {
+        "wind": "Ветер",
+        "evening": "Вечерний свет",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "チューリップ畑の風車",
+      "description": "どこまでも続くチューリップの列の上で、古い風車がゆっくり回ります。",
+      "labels": {
+        "wind": "風",
+        "evening": "夕方の光",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "튤립밭의 풍차",
+      "description": "끝없이 이어진 튤립 위에서 오래된 풍차가 날개를 돌립니다.",
+      "labels": {
+        "wind": "바람",
+        "evening": "저녁 빛",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "郁金香田里的风车",
+      "description": "老风车在一望无际的彩色郁金香上缓缓转动。",
+      "labels": {
+        "wind": "风",
+        "evening": "傍晚光线",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

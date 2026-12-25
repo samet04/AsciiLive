@@ -8,7 +8,7 @@ namespace AsciiLive.Settings;
 /// </summary>
 public static class Loc
 {
-    public static readonly string[] Supported = { "de", "en", "tr", "es", "fr" };
+    public static readonly string[] Supported = { "de", "en", "tr", "es", "fr", "it", "pt", "nl", "pl", "ru", "ja", "ko", "zh" };
 
     /// <summary>Aktuelle Sprache (zweistelliger Code).</summary>
     public static string Lang { get; private set; } = "de";
@@ -69,6 +69,7 @@ public static class Loc
         ["updateText"] = new[] { "AsciiLive {0} ist verfügbar – du nutzt Version {1}.", "AsciiLive {0} is available – you are using version {1}.", "AsciiLive {0} çıktı – şu an {1} sürümünü kullanıyorsun.", "AsciiLive {0} ya está disponible; usas la versión {1}.", "AsciiLive {0} est disponible – vous utilisez la version {1}." },
         ["updateNotes"] = new[] { "Neu in dieser Version", "What's new", "Bu sürümdeki yenilikler", "Novedades", "Nouveautés" },
         ["updateDownload"] = new[] { "Herunterladen", "Download", "İndir", "Descargar", "Télécharger" },
+        ["updateNow"] = new[] { "Jetzt aktualisieren", "Update now", "Şimdi güncelle", "Actualizar ahora", "Mettre à jour" },
         ["updateLater"] = new[] { "Später", "Later", "Sonra", "Más tarde", "Plus tard" },
         ["updateSkip"] = new[] { "Diese Version überspringen", "Skip this version", "Bu sürümü atla", "Omitir esta versión", "Ignorer cette version" },
         ["upToDate"] = new[] { "Du nutzt die neueste Version ({0}).", "You're using the latest version ({0}).", "En yeni sürümü kullanıyorsun ({0}).", "Tienes la versión más reciente ({0}).", "Vous utilisez la dernière version ({0})." },
@@ -92,7 +93,10 @@ public static class Loc
     public static string Get(string key, params object[] args)
     {
         int i = Array.IndexOf(Supported, Lang);
-        var s = T.TryGetValue(key, out var arr) ? arr[Math.Max(0, i)] : key;
+        // die ersten fünf stehen in dieser Datei, alle weiteren in LocMore.cs
+        string s;
+        if (LocMore.T.TryGetValue(Lang, out var more) && more.TryGetValue(key, out var m)) s = m;
+        else s = T.TryGetValue(key, out var arr) ? arr[i is >= 0 and < 5 ? i : 1] : key;
         return args.Length > 0 ? string.Format(s, args) : s;
     }
 }

@@ -106,6 +106,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Meccanismo a orologeria",
+      "description": "Ingranaggi d'ottone combaciano con precisione e girano lenti mentre oscilla il bilanciere.",
+      "labels": {
+        "metal": "Colore del metallo",
+        "spin": "Rotazione",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Mecanismo de relógio",
+      "description": "Engrenagens de latão se encaixam com precisão e giram devagar enquanto o balanço oscila.",
+      "labels": {
+        "metal": "Cor do metal",
+        "spin": "Rotação",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Uurwerk",
+      "description": "Messing tandwielen grijpen precies in elkaar en draaien rustig, terwijl de balans slingert.",
+      "labels": {
+        "metal": "Metaalkleur",
+        "spin": "Draaiing",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Mechanizm zegarowy",
+      "description": "Mosiężne koła zębate zazębiają się precyzyjnie i obracają powoli, a balans się kołysze.",
+      "labels": {
+        "metal": "Kolor metalu",
+        "spin": "Obrót",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Часовой механизм",
+      "description": "Латунные шестерни точно сцепляются и неспешно вращаются, пока качается баланс.",
+      "labels": {
+        "metal": "Цвет металла",
+        "spin": "Вращение",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "時計仕掛け",
+      "description": "真鍮の歯車が正確にかみ合ってゆっくり回り、てんぷが揺れます。",
+      "labels": {
+        "metal": "金属の色",
+        "spin": "回転",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "태엽 장치",
+      "description": "황동 톱니바퀴가 정확히 맞물려 천천히 돌고 밸런스 휠이 흔들립니다.",
+      "labels": {
+        "metal": "금속 색",
+        "spin": "회전",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "钟表机芯",
+      "description": "黄铜齿轮精准啮合,悠然转动,摆轮来回摆动。",
+      "labels": {
+        "metal": "金属颜色",
+        "spin": "旋转",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

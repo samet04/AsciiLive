@@ -103,6 +103,102 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Eclissi solare",
+      "description": "La luna passa davanti al sole: cala il buio, la corona si accende, poi torna la luce.",
+      "labels": {
+        "always": "Sempre totale",
+        "corona": "Colore della corona",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Eclipse solar",
+      "description": "A lua passa diante do sol: escurece, a coroa se acende e depois a luz volta.",
+      "labels": {
+        "always": "Sempre total",
+        "corona": "Cor da coroa",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Zonsverduistering",
+      "description": "De maan schuift voor de zon: het wordt donker, de corona licht op en dan keert het licht terug.",
+      "labels": {
+        "always": "Altijd totaal",
+        "corona": "Kleur van de corona",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Zaćmienie Słońca",
+      "description": "Księżyc przesłania słońce: zapada mrok, rozbłyska korona, a potem wraca światło.",
+      "labels": {
+        "always": "Zawsze całkowite",
+        "corona": "Kolor korony",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Солнечное затмение",
+      "description": "Луна закрывает солнце: темнеет, вспыхивает корона, затем свет возвращается.",
+      "labels": {
+        "always": "Всегда полное",
+        "corona": "Цвет короны",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "日食",
+      "description": "月が太陽を隠し、あたりが暗くなってコロナが輝き、やがて光が戻ります。",
+      "labels": {
+        "always": "常に皆既",
+        "corona": "コロナの色",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "일식",
+      "description": "달이 해를 가리면 어두워지고 코로나가 타오른 뒤 다시 빛이 돌아옵니다.",
+      "labels": {
+        "always": "항상 개기식",
+        "corona": "코로나 색",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "日食",
+      "description": "月亮遮住太阳,天色变暗,日冕闪耀,随后光明重现。",
+      "labels": {
+        "always": "始终全食",
+        "corona": "日冕颜色",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

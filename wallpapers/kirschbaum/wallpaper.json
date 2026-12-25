@@ -153,6 +153,166 @@
           "winter": "Hiver"
         }
       }
+    },
+    "it": {
+      "name": "Ciliegio nelle stagioni",
+      "description": "Un albero 3D fiorisce, mette le foglie, si colora, le perde e poi sta nella neve.",
+      "labels": {
+        "season": "Stagione",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "season": {
+          "cycle": "Variabile",
+          "spring": "Primavera",
+          "summer": "Estate",
+          "autumn": "Autunno",
+          "winter": "Inverno"
+        }
+      }
+    },
+    "pt": {
+      "name": "Cerejeira ao longo do ano",
+      "description": "Uma árvore 3D floresce, ganha folhas, fica colorida, perde a folhagem e depois fica na neve.",
+      "labels": {
+        "season": "Estação do ano",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "season": {
+          "cycle": "Variável",
+          "spring": "Primavera",
+          "summer": "Verão",
+          "autumn": "Outono",
+          "winter": "Inverno"
+        }
+      }
+    },
+    "nl": {
+      "name": "Kersenboom door het jaar",
+      "description": "Een 3D-boom bloeit, krijgt bladeren, kleurt, verliest zijn blad en staat dan in de sneeuw.",
+      "labels": {
+        "season": "Seizoen",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "season": {
+          "cycle": "Wisselend",
+          "spring": "Lente",
+          "summer": "Zomer",
+          "autumn": "Herfst",
+          "winter": "Winter"
+        }
+      }
+    },
+    "pl": {
+      "name": "Wiśnia przez cały rok",
+      "description": "Drzewo 3D kwitnie, wypuszcza liście, barwi się, gubi je, a potem stoi w śniegu.",
+      "labels": {
+        "season": "Pora roku",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "season": {
+          "cycle": "Zmienny",
+          "spring": "Wiosna",
+          "summer": "Lato",
+          "autumn": "Jesień",
+          "winter": "Zima"
+        }
+      }
+    },
+    "ru": {
+      "name": "Вишня круглый год",
+      "description": "3D-дерево цветёт, покрывается листвой, желтеет, сбрасывает её и стоит в снегу.",
+      "labels": {
+        "season": "Время года",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "season": {
+          "cycle": "Меняется",
+          "spring": "Весна",
+          "summer": "Лето",
+          "autumn": "Осень",
+          "winter": "Зима"
+        }
+      }
+    },
+    "ja": {
+      "name": "四季の桜の木",
+      "description": "3Dの木が花を咲かせ、葉を茂らせ、色づき、散って、雪の中に立ちます。",
+      "labels": {
+        "season": "季節",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "season": {
+          "cycle": "変化",
+          "spring": "春",
+          "summer": "夏",
+          "autumn": "秋",
+          "winter": "冬"
+        }
+      }
+    },
+    "ko": {
+      "name": "사계절 벚나무",
+      "description": "3D 나무가 꽃을 피우고 잎이 나고 물들고 떨어진 뒤 눈 속에 섭니다.",
+      "labels": {
+        "season": "계절",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "season": {
+          "cycle": "변화",
+          "spring": "봄",
+          "summer": "여름",
+          "autumn": "가을",
+          "winter": "겨울"
+        }
+      }
+    },
+    "zh": {
+      "name": "四季樱树",
+      "description": "一棵 3D 树开花、长叶、变色、落叶,最后立于雪中。",
+      "labels": {
+        "season": "季节",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "season": {
+          "cycle": "变化",
+          "spring": "春",
+          "summer": "夏",
+          "autumn": "秋",
+          "winter": "冬"
+        }
+      }
     }
   }
 }

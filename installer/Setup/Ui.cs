@@ -8,7 +8,7 @@ using System.Text;
 
 namespace AsciiLiveSetup
 {
-    internal enum Page { Welcome, Progress, Done, Error, UConfirm, UProgress, UDone }
+    internal enum Page { Welcome, Download, Progress, Done, Error, UConfirm, UProgress, UDone }
 
     /// <summary>
     /// Die komplette Oberfläche, selbst gezeichnet (keine Windows-Steuerelemente).
@@ -26,6 +26,7 @@ namespace AsciiLiveSetup
         public DateTime PageSince = DateTime.UtcNow;
         public string Version = "";
         public bool IsUpdate;
+        public bool UpdateMode;       // aus der App gestartet: laden, einspielen, neu starten
         public bool OptDesktop, OptAutostart = true, OptRemoveData;
         public string Folder = "";
         public double Progress;       // angezeigt (weich nachgeführt)
@@ -59,7 +60,7 @@ namespace AsciiLiveSetup
         /// <summary>Animation weiterschalten (ca. 30 Mal pro Sekunde).</summary>
         public void Tick(double dt)
         {
-            double speed = Page == Page.Progress || Page == Page.UProgress ? 3.2 : Page == Page.Done || Page == Page.UDone ? 0.6 : 1.0;
+            double speed = Page == Page.Download || Page == Page.Progress || Page == Page.UProgress ? 3.2 : Page == Page.Done || Page == Page.UDone ? 0.6 : 1.0;
             _donut.Step(dt, speed);
             Progress += (ProgressTarget - Progress) * Math.Min(1, dt * 8);
             if (Math.Abs(ProgressTarget - Progress) < 0.001) Progress = ProgressTarget;
@@ -88,7 +89,11 @@ namespace AsciiLiveSetup
             switch (Page)
             {
                 case Page.Welcome: DrawWelcome(g, a); break;
-                case Page.Progress: DrawProgress(g, a, S.Get("kickerProgress"), S.Get("progress")); break;
+                case Page.Progress: DrawProgress(g, a, UpdateMode ? S.Get("kickerUpdate") + "  ·  v" + Version : S.Get("kickerProgress"), S.Get(UpdateMode ? "updating" : "progress")); break;
+                case Page.Download:
+                    DrawProgress(g, a, S.Get("kickerUpdate") + "  ·  v" + Version, S.Get("downloading"));
+                    Link(g, a, "cancel", S.Get("cancel"), X0, H - 48 - 42 + 11, 13.5f);
+                    break;
                 case Page.Done: DrawDone(g, a); break;
                 case Page.Error: DrawError(g, a); break;
                 case Page.UConfirm: DrawUConfirm(g, a); break;
@@ -230,9 +235,9 @@ namespace AsciiLiveSetup
             float y = 104;
             Kicker(g, a, S.Get("kickerDone") + "  ·  v" + Version, Brand, y);
             y += 30;
-            y = Title(g, a, S.Get("done"), y);
+            y = Title(g, a, S.Get(UpdateMode ? "updated" : "done"), y);
             y += 12;
-            y = Paragraph(g, a, S.Get("doneSub"), y);
+            y = Paragraph(g, a, S.Get(UpdateMode ? "updatedSub" : "doneSub"), y);
             if (WebViewMissing)
             {
                 y += 18;
@@ -240,6 +245,7 @@ namespace AsciiLiveSetup
                 Link(g, a, "webview", S.Get("webview"), X0 + 14, y, 12.5f, Brand);
             }
             float by = H - 48 - 42;
+            if (UpdateMode) { Button(g, a, "close2", S.Get("close"), X0, by, true); return; }
             Button(g, a, "launch", S.Get("launch"), X0, by, true);
             Link(g, a, "close2", S.Get("close"), X0 + ButtonWidth(g, S.Get("launch")) + 22, by + 11, 13.5f);
         }

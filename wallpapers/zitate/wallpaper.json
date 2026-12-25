@@ -114,6 +114,110 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Il tuo testo",
+      "description": "I caratteri cadono e compongono i tuoi testi: frasi, obiettivi, note. Più testi si alternano.",
+      "labels": {
+        "text": "Testo proprio (separa più testi con |)",
+        "hold": "Durata (s)",
+        "color": "Colore",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Seu texto",
+      "description": "Caracteres caem e formam seus próprios textos: frases, metas, notas. Vários textos se alternam.",
+      "labels": {
+        "text": "Texto próprio (separe vários com |)",
+        "hold": "Tempo de exibição (s)",
+        "color": "Cor",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Jouw tekst",
+      "description": "Tekens vallen en vormen jouw teksten: spreuken, doelen, notities. Meerdere teksten wisselen elkaar af.",
+      "labels": {
+        "text": "Eigen tekst (scheid meerdere met |)",
+        "hold": "Weergavetijd (s)",
+        "color": "Kleur",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Twój tekst",
+      "description": "Znaki spadają i układają się w twoje teksty: sentencje, cele, notatki. Kilka tekstów zmienia się kolejno.",
+      "labels": {
+        "text": "Własny tekst (kilka oddziel znakiem |)",
+        "hold": "Czas wyświetlania (s)",
+        "color": "Kolor",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Ваш текст",
+      "description": "Символы падают и складываются в ваши тексты: фразы, цели, заметки. Несколько текстов сменяют друг друга.",
+      "labels": {
+        "text": "Свой текст (несколько через |)",
+        "hold": "Время показа (с)",
+        "color": "Цвет",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "自分のテキスト",
+      "description": "文字が降ってきて、言葉や目標、メモになります。複数のテキストを順に表示します。",
+      "labels": {
+        "text": "自分のテキスト(| で区切る)",
+        "hold": "表示時間(秒)",
+        "color": "色",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "나만의 글",
+      "description": "문자가 떨어져 문구, 목표, 메모가 됩니다. 여러 글이 번갈아 나옵니다.",
+      "labels": {
+        "text": "나만의 텍스트 (여러 개는 |로 구분)",
+        "hold": "표시 시간 (초)",
+        "color": "색",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "你的文字",
+      "description": "字符落下,拼成你的文字:格言、目标、笔记。多段文字轮流显示。",
+      "labels": {
+        "text": "自定义文字(多条用 | 分隔)",
+        "hold": "显示时间(秒)",
+        "color": "颜色",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }

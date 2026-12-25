@@ -98,6 +98,94 @@
         "speed": "Vitesse",
         "fps": "IPS max."
       }
+    },
+    "it": {
+      "name": "Farfalle",
+      "description": "Farfalle colorate volano su un prato fiorito nella luce serale. Vero 3D.",
+      "labels": {
+        "count": "Farfalle",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Borboletas",
+      "description": "Borboletas coloridas voam sobre um campo florido à luz da tarde. 3D real.",
+      "labels": {
+        "count": "Borboletas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Vlinders",
+      "description": "Kleurrijke vlinders fladderen in het avondlicht over een bloemenweide. Echt 3D.",
+      "labels": {
+        "count": "Vlinders",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Motyle",
+      "description": "Kolorowe motyle fruwają nad kwiecistą łąką w wieczornym świetle. Prawdziwe 3D.",
+      "labels": {
+        "count": "Motyle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Бабочки",
+      "description": "Яркие бабочки порхают над цветочным лугом в вечернем свете. Настоящее 3D.",
+      "labels": {
+        "count": "Бабочки",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "蝶",
+      "description": "夕方の光の中、花畑の上を色とりどりの蝶が舞います。本物の3D。",
+      "labels": {
+        "count": "蝶",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "나비",
+      "description": "저녁 빛 속 꽃밭 위로 알록달록한 나비가 날아다닙니다. 진짜 3D.",
+      "labels": {
+        "count": "나비",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "蝴蝶",
+      "description": "傍晚的光线中,彩蝶在花田上飞舞。真 3D。",
+      "labels": {
+        "count": "蝴蝶",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      }
     }
   }
 }
