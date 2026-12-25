@@ -203,9 +203,9 @@ AsciiLive checks for a new version at startup and every 6 hours, with a single r
 <details>
 <summary>Publishing a new version</summary>
 
-Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.5.0`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies download the installer, portable copies the ZIP.
+After adding or changing a wallpaper, run `python tools/build_ui_thumbs.py` once to refresh the gallery previews in `ui/thumbs`. Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.5.1`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies download the installer, portable copies the ZIP.
 
-**winget:** after publishing, `python tools/make_winget.py 1.5.0 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
+**winget:** after publishing, `python tools/make_winget.py 1.5.1 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
 
 </details>
 
@@ -253,8 +253,8 @@ dotnet publish src/AsciiLive/AsciiLive.csproj -c Release -r win-x64 --self-conta
 
 ```powershell
 dotnet build installer/Setup/AsciiLiveSetup.csproj -c Release -o dist/setup-stub
-pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.5.0 -Out dist/AsciiLive-Setup-win-x64.exe
-# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.5.0 dist/AsciiLive-Setup-win-x64.exe
+pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.5.1 -Out dist/AsciiLive-Setup-win-x64.exe
+# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.5.1 dist/AsciiLive-Setup-win-x64.exe
 ```
 
 It installs into `%LOCALAPPDATA%\Programs\AsciiLive` (no admin rights), adds a Start menu entry, optionally a desktop shortcut and autostart, registers itself under *Settings → Apps* and asks a running AsciiLive to close before updating. `/S` installs or uninstalls silently. `--preview <folder>` renders all pages as PNG files (also works with Mono on Linux).

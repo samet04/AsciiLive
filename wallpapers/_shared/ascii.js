@@ -814,6 +814,16 @@ void main(){
     AW._ready = true;
     // Zum Testen/Aufnehmen: n Schritte simulieren und einmal zeichnen.
     AW._step = (n, dt) => { for (let i = 0; i < n; i++) { simT += dt; def.frame(s, simT, dt); } render(); };
+    /** Die Galerie fragt nach einem Bild der Vorschau: Zeichen und Leuchten zusammen als kleines WebP. */
+    window.addEventListener("message", (e) => {
+      if (!e.data || e.data.asciilive !== "shot" || !e.source || gl) return;
+      try {
+        const k = Math.min(2, 640 / main.width), c = document.createElement("canvas"); c.width = Math.round(main.width * k); c.height = Math.round(main.height * k);
+        const x = c.getContext("2d"); x.drawImage(main, 0, 0, c.width, c.height);
+        if (glowCanvas.style.display !== "none") { x.globalCompositeOperation = "screen"; x.globalAlpha = AW.clamp(+props.glow || 0, 0, 1); x.filter = "blur(" + 2 * k + "px) brightness(1.5)"; x.drawImage(glowCanvas, 0, 0, c.width, c.height); }
+        e.source.postMessage({ asciilive: "shot", image: c.toDataURL("image/webp", 0.82) }, "*");
+      } catch (err) { e.source.postMessage({ asciilive: "shot", image: null }, "*"); }
+    });
     if (STILL) { AW.paused = true; if (def.stillAt) AW._step(1, def.stillAt); else AW._step(60, 0.05); }
     raf = requestAnimationFrame(tick);
 

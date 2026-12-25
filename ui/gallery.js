@@ -184,6 +184,7 @@
       try { f.contentWindow.postMessage({ asciilive: "theme", theme: themeValue() }, "*"); } catch (e) { /* noch leer */ }
       if (f.dataset.src) f.dataset.src = "";
     });
+    updateThumbs();
   }
   function renderColorThemes() {
     const cur = state.settings.colorTheme || "";
@@ -363,6 +364,82 @@
     return [wName(w), wDesc(w), m.name, m.author, (m.tags || []).join(" "), I18N.category(cat(w))].join(" ").toLowerCase().includes(q);
   }
 
+  // ------------------------------------------------------------------ Vorschaubilder
+  // Kacheln zeigen fertige Bilder (ui/thumbs). Eine eigene Seite pro Kachel wären bei 80 Hintergründen über 20 WebGL-Flächen;
+  // der Browser erlaubt etwa 16 und lässt dann Vorschauen verschwinden. Live läuft nur die Kachel unter der Maus.
+  // Weicht ein Hintergrund vom Bild ab (Farbthema, eigene Einstellungen, eigene Dateien, Uhrzeit), wird es neu aufgenommen:
+  // nacheinander in zwei unsichtbaren Fenstern und nur für Kacheln, die zu sehen sind.
+  const TIMELY = ["uhr", "kacheln", "zitate", "tageszeit", "live-wetter", "jahreszeiten"]; // zeigen Uhrzeit, Wetter oder eigene Texte
+  const shots = new Map(), queue = []; let shooting = 0;
+  const short = (w) => w.id.split("/").pop();
+  const stockImage = (w) => (w.source === "builtin" ? "thumbs/" + short(w) + ".webp" : "");
+  const needsShot = (w) => w.source !== "builtin" || !!themeValue() || TIMELY.includes(short(w)) || Object.keys(diffValues(w)).length > 0;
+  const seen = new IntersectionObserver((list) => { for (const e of list) { e.target.inView = e.isIntersecting; if (e.isIntersecting) updateThumb(e.target); } }, { root: null, rootMargin: "250px" });
+
+  function updateThumb(tile) {
+    const w = byId(tile.dataset.id); if (!w) return;
+    const img = tile.querySelector("img.still"), show = (src) => { if (src && img.getAttribute("src") !== src) img.src = src; };
+    if (!needsShot(w)) return show(stockImage(w));
+    const url = previewUrl(w, true), hit = shots.get(url);
+    if (hit) show(hit.image); else if (!img.getAttribute("src")) show(stockImage(w));
+    if (hit && !(TIMELY.includes(short(w)) && Date.now() - hit.at > 300000)) return;
+    if (tile.inView && !queue.some((q) => q.url === url)) { queue.push({ url, id: w.id, late: w.source !== "builtin" || short(w) === "live-wetter" }); nextShot(); }
+  }
+  const updateThumbs = () => document.querySelectorAll(".tile").forEach(updateThumb);
+  const tileOf = (id) => document.querySelector('.tile[data-id="' + CSS.escape(id) + '"]');
+
+  function nextShot() {
+    while (shooting < 2 && queue.length) {
+      const job = queue[0], tile = tileOf(job.id), w = byId(job.id);
+      // inzwischen weggescrollt oder überholt (anderes Farbthema, andere Werte)
+      if (!tile || !tile.inView || previewUrl(w, true) !== job.url) { queue.shift(); continue; }
+      queue.shift(); shooting++; shoot(job);
+    }
+  }
+  function shoot(job) {
+    const f = document.createElement("iframe"); let timer = 0, tries = 0, got = false;
+    f.className = "shot"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.setAttribute("sandbox", "allow-scripts allow-same-origin");
+    const ask = () => { tries++; try { f.contentWindow.postMessage({ asciilive: "shot" }, "*"); } catch (e) { /* noch leer */ } timer = setTimeout(() => (tries < (job.late ? 6 : 8) ? ask() : done()), job.late ? 700 : 400); };
+    const answer = (e) => {
+      if (e.source !== f.contentWindow || !e.data || e.data.asciilive !== "shot" || !e.data.image) return;
+      got = true; shots.set(job.url, { image: e.data.image, at: Date.now() });
+      if (shots.size > 300) shots.delete(shots.keys().next().value);
+      const tile = tileOf(job.id); if (tile) updateThumb(tile);
+      if (!job.late || tries >= 4) done(); // Fotos, Videos und Wetter laden nach: ein paar Mal nachfassen
+    };
+    let over = false;
+    function done() {
+      if (over) return; over = true;
+      clearTimeout(timer); clearTimeout(limit); window.removeEventListener("message", answer); f.remove(); shooting--;
+      if (!got) { shots.set(job.url, { image: "", at: Date.now() }); const tile = tileOf(job.id), w = byId(job.id); 
+        if (tile && w && w.source !== "builtin" && !tile.querySelector("iframe")) { // eigenes Wallpaper ohne unsere Engine: Seite direkt zeigen
+          const own = document.createElement("iframe"); own.className = "on"; own.tabIndex = -1; own.title = ""; own.setAttribute("sandbox", "allow-scripts allow-same-origin"); own.src = job.url;
+          tile.querySelector(".thumb").appendChild(own);
+        }
+      }
+      nextShot();
+    }
+    const limit = setTimeout(done, 9000);
+    window.addEventListener("message", answer);
+    f.addEventListener("load", () => { clearTimeout(timer); timer = setTimeout(ask, 60); });
+    f.src = job.url; document.body.appendChild(f);
+  }
+
+  /** Live-Vorschau in einer Kachel, solange die Maus darauf steht */
+  function liveOnHover(tile, thumb, w) {
+    let f = null, wait = 0;
+    const start = () => {
+      if (f) return;
+      const me = (f = document.createElement("iframe")); me.tabIndex = -1; me.title = ""; me.setAttribute("sandbox", "allow-scripts allow-same-origin");
+      me.addEventListener("load", () => setTimeout(() => me.classList.add("on"), 140), { once: true });
+      me.src = previewUrl(w); thumb.querySelector("img.still").after(me);
+    };
+    const stop = () => { clearTimeout(wait); const old = f; f = null; if (old) { old.classList.remove("on"); setTimeout(() => old.remove(), 220); } };
+    tile.addEventListener("pointerenter", () => { clearTimeout(wait); wait = setTimeout(start, 130); });
+    tile.addEventListener("pointerleave", stop);
+    return () => f;
+  }
+
   /**
    * Vorschauen sind Standbilder und laufen nur, solange die Maus darüber ist.
    * el: Bereich, der auf die Maus reagiert; getFrame: das Iframe darin.
@@ -388,8 +465,17 @@
     $("plBar").hidden = !inPl;
     if (inPl) renderPlaylistBar();
     grid.classList.toggle("reorder", inPl && !q);
+    seen.disconnect();
     grid.textContent = "";
+    let group = null;
     list.forEach((w, i) => {
+      if (state.category === "all" && cat(w) !== group) { // unter "Alle": eine Überschrift je Kategorie
+        group = cat(w); const key = group;
+        const h = document.createElement("h2"), b = document.createElement("button"), n = document.createElement("span");
+        h.className = "group-head"; b.type = "button"; b.textContent = I18N.category(key); n.textContent = list.filter((x) => cat(x) === key).length;
+        b.append(n); b.addEventListener("click", () => { state.category = key; renderNav(); renderGrid(true); renderView(); $("scroll").scrollTop = 0; });
+        h.appendChild(b); grid.appendChild(h);
+      }
       const el = makeTile(w);
       el.style.setProperty("--i", Math.min(i, 16));
       if (inPl) {
@@ -398,6 +484,7 @@
         if (!q) makeDraggable(el);
       }
       grid.appendChild(el);
+      updateThumb(el); seen.observe(el);
     });
     if (animate) replay(grid, "enter");
     else grid.classList.remove("enter");
@@ -431,20 +518,18 @@
     tile.dataset.id = w.id;
     const thumb = document.createElement("div");
     thumb.className = "thumb";
-    const frame = document.createElement("iframe");
-    frame.loading = "lazy"; frame.tabIndex = -1; frame.title = "";
-    frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
-    frame.src = previewUrl(w, true);
-    thumb.appendChild(frame);
-    forwardMouse(thumb, () => frame);
-    playOnHover(tile, () => frame);
+    const img = document.createElement("img");
+    img.className = "still"; img.alt = ""; img.decoding = "async"; img.draggable = false;
+    img.addEventListener("error", () => { img.removeAttribute("src"); });
+    thumb.appendChild(img);
+    forwardMouse(thumb, liveOnHover(tile, thumb, w));
     const name = document.createElement("div");
     name.className = "name";
     const dot = document.createElement("span"); dot.className = "live-dot"; dot.hidden = true;
     const nm = document.createElement("span"); nm.textContent = wName(w);
     name.append(dot, nm);
     tile.append(thumb, name);
-    if (state.category === "all" || state.category === PLAYLIST || w.source === "user") {
+    if (state.category === PLAYLIST || w.source === "user") {
       const sub = document.createElement("div");
       sub.className = "sub";
       sub.textContent = w.source === "user" ? t("custom") : I18N.category(cat(w));
@@ -508,8 +593,8 @@
     const w = byId(state.selected);
     if (!w) return;
     $("bigPreview").src = previewUrl(w);
-    const f = document.querySelector('.tile[data-id="' + CSS.escape(w.id) + '"] iframe');
-    if (f) f.src = previewUrl(w, true);
+    const tile = tileOf(w.id);
+    if (tile) updateThumb(tile);
   }, 300);
   const pushValues = debounce(() => { const w = byId(state.selected); if (w) send("values", { id: w.id, values: state.values[w.id] }); }, 500);
 

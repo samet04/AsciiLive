@@ -59,8 +59,13 @@
     shown = sorted().filter((w) => (category === "all" || w.category === category) && (!find || fold(w.name + " " + w.desc + " " + (w.tags || "") + " " + catName(w.category)).includes(find)));
     if ($("nothing")) { $("nothing").hidden = shown.length > 0; $("hits").textContent = shown.length; $("searchClear").hidden = !find; }
     const grid = $("grid");
+    if (SITE.library) grid.classList.toggle("grouped", category === "all");
     grid.textContent = "";
+    let group = null;
     shown.forEach((w, i) => {
+      if (SITE.library && category === "all" && w.category !== group) {
+        group = w.category; const h = document.createElement("h2"); h.className = "group"; h.innerHTML = `${esc(catName(group))}<span>${shown.filter((x) => x.category === w.category).length}</span>`; grid.appendChild(h);
+      }
       const tile = document.createElement("div");
       tile.className = "tile";
       tile.style.animationDelay = Math.min(i, 16) * 25 + "ms";

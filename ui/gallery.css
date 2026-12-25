@@ -344,3 +344,11 @@ input[type="time"] { height: 32px; padding: 0 8px; border-radius: 8px; border: 1
 .ve-code input { min-width: 0; height: 34px; box-sizing: border-box; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 12.5px; }
 /* Bildeffekte */
 .fx-group { border-top: 1px solid var(--line); padding-top: 12px; } .fx-group summary { cursor: pointer; font-size: 13px; font-weight: 600; } .fx-group .prop { margin-top: 12px; }
+
+/* Vorschaubilder und Gruppen */
+.tile .thumb img.still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; } .thumb img.still:not([src]) { visibility: hidden; }
+.tile .thumb iframe { opacity: 0; transition: opacity .2s; } .tile .thumb iframe.on { opacity: 1; }
+iframe.shot { position: fixed; left: 0; top: 0; width: 320px; height: 180px; border: 0; opacity: 0; pointer-events: none; z-index: -1; }
+.group-head { grid-column: 1 / -1; margin: 16px 0 -8px; font-size: 15px; font-weight: 600; } .group-head:first-child { margin-top: 0; }
+.group-head button { border: 0; padding: 4px 0; background: transparent; color: var(--text); font: inherit; cursor: pointer; display: inline-flex; align-items: baseline; gap: 8px; }
+.group-head span { color: var(--faint); font-size: 12px; font-weight: 500; } .group-head button:hover { color: var(--brand); }

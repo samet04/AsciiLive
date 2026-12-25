@@ -170,6 +170,7 @@ for lang, i in LANGS.items():
     feats = lambda fs: "".join(f'<div class="feature"><div class="glyph">{esc(f[0])}</div><h3>{esc(f[1 + i])}</h3><p>{esc(f[3 + i])}</p></div>' for f in fs)
     by_id = {w["id"]: w for w in mine}
     best = [by_id[x] for x in FEATURED]
+    groups = [(c, [w for w in mine if w["category"] == c]) for c in dict.fromkeys(w["category"] for w in mine)]
     page(index, lang, "", head(lang, tx["title"], tx["description"], "", tx["ogTitle"], tx["ogDesc"], (app,), redirect=lang == "en"), {
         "GRID": grid(best, root), "FEATURES": feats(FEATURES[:3]),
         "STATS": "".join(f'<div class="stat reveal"><div class="v">{s[0].replace("{N}", N)}</div><div class="l">{esc(s[1 + i])}</div></div>' for s in STATS),
@@ -177,7 +178,7 @@ for lang, i in LANGS.items():
         "DATA": data("", root, wallpapers=best, keepOrder=True, hero={w["id"]: w["name"] for w in mine}),
     })
     page(library, lang, "library/", head(lang, tx["lbTitleTag"], tx["lbDescription"], "library/", tx["lbTitleTag"], tx["lbDescription"]), {
-        "GRID": grid(mine, root2), "DATA": data("library/", root2, wallpapers=mine, library=True)})
+        "GRID": "".join(f'<h2 class="group">{esc(CATS.get(c, (c,) * 2)[i])}<span>{len(ws)}</span></h2>' + grid(ws, root2) for c, ws in groups), "DATA": data("library/", root2, wallpapers=mine, library=True)})
     page(features, lang, "features/", head(lang, tx["ftTitleTag"], tx["ftDescription"], "features/", tx["ftTitleTag"], tx["ftDescription"]), {
         "FEATURES": feats(FEATURES), "EDLIST": "".join(f"<li>{esc(x[i])}</li>" for x in ED_TILES), "DATA": data("features/", root2)})
     page(faqpage, lang, "faq/", head(lang, tx["fqTitleTag"], tx["fqDescription"], "faq/", tx["fqTitleTag"], tx["fqDescription"], (faq,)), {
