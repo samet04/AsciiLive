@@ -22,6 +22,4 @@
     thumb.addEventListener("click", () => (f ? stop() : start()));
     window.addEventListener("resize", fit);
   });
-  const lang = document.getElementById("lang");
-  if (lang) lang.addEventListener("click", () => { try { localStorage.setItem("al-lang", lang.dataset.to); } catch (e) { /* egal */ } });
 })();

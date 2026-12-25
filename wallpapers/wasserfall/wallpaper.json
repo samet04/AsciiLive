@@ -1,0 +1,111 @@
+{
+  "name": "Wasserfall",
+  "description": "Ein breiter Wasserfall stürzt zwischen moosigen Felsen in einen See, Gischt und Regenbogen inklusive.",
+  "category": "Natur",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "wasserfall",
+    "fels",
+    "wald",
+    "wasser"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "flow": {
+      "type": "slider",
+      "label": "Wassermenge",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "rainbow": {
+      "type": "bool",
+      "label": "Regenbogen",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.3
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Waterfall",
+      "description": "A wide waterfall drops between mossy rocks into a lake, complete with spray and a rainbow.",
+      "labels": {
+        "flow": "Water flow",
+        "rainbow": "Rainbow",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Şelale",
+      "description": "Geniş bir şelale yosunlu kayaların arasından göle dökülür, su buharı ve gökkuşağıyla.",
+      "labels": {
+        "flow": "Su miktarı",
+        "rainbow": "Gökkuşağı",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Cascada",
+      "description": "Una ancha cascada cae entre rocas con musgo a un lago, con bruma y arcoíris.",
+      "labels": {
+        "flow": "Caudal",
+        "rainbow": "Arcoíris",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Cascade",
+      "description": "Une large cascade tombe entre des rochers moussus dans un lac, avec embruns et arc-en-ciel.",
+      "labels": {
+        "flow": "Débit d'eau",
+        "rainbow": "Arc-en-ciel",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

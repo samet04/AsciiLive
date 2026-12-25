@@ -15,6 +15,8 @@ def build(m, slug, i, lang):
         out["name"], out["description"] = WALLPAPERS[slug][lang]
     elif slug == "TEMPLATE":
         out["description"] = PHOTO_TEMPLATE[lang]
+    elif slug == "VIDEO":
+        out["description"] = VIDEO_TEMPLATE[lang]
     labels, options = {}, {}
     for k, v in m.get("properties", {}).items():
         labels[k] = tr_label(v.get("label", k), i)
@@ -29,8 +31,9 @@ for p in sorted(glob.glob(W + "/*/wallpaper.json")):
     if slug not in WALLPAPERS: print("FEHLT Wallpaper:", slug)
     m["i18n"] = {lang: build(m, slug, i, lang) for i, lang in enumerate(LANGS)}
     json.dump(m, open(p, "w"), ensure_ascii=False, indent=2); open(p, "a").write("\n")
-tp = W + "/_shared/photo-template.json"
-m = json.load(open(tp))
-m["i18n"] = {lang: build(m, "TEMPLATE", i, lang) for i, lang in enumerate(LANGS)}
-json.dump(m, open(tp, "w"), ensure_ascii=False, indent=2)
+for name, slug in (("photo", "TEMPLATE"), ("video", "VIDEO")):
+    tp = W + "/_shared/" + name + "-template.json"
+    m = json.load(open(tp))
+    m["i18n"] = {lang: build(m, slug, i, lang) for i, lang in enumerate(LANGS)}
+    json.dump(m, open(tp, "w"), ensure_ascii=False, indent=2)
 print("fehlende Übersetzungen:", missing or "keine")

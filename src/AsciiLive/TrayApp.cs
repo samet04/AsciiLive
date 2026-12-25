@@ -719,6 +719,57 @@ public sealed class TrayApp : ApplicationContext
         _gallery?.PostToast(count == 1 ? Loc.Get("imported1") : Loc.Get("importedN", count));
     }
 
+    private CancellationTokenSource? _import;
+    public void ImportVideos()
+    {
+        if (_import != null) return;
+        _ = ImportFiles(VideoImporter.PickFiles(_gallery));
+    }
+
+    public void CancelImport() => _import?.Cancel();
+
+    /// <summary>Importiert Fotos und Videos (Dateiauswahl oder ins Fenster gezogen) und öffnet beim ersten Video den Editor.</summary>
+    public async Task ImportFiles(IReadOnlyList<string> files)
+    {
+        if (files.Count == 0 || _import != null) return;
+        var cts = _import = new CancellationTokenSource();
+        string? firstPhoto = null, firstVideo = null;
+        var errors = new System.Text.StringBuilder();
+        try
+        {
+            foreach (var file in files)
+            {
+                var name = Path.GetFileName(file);
+                try
+                {
+                    if (!VideoImporter.IsVideo(file)) { firstPhoto ??= PhotoImporter.Import(file); continue; }
+                    PostImport(name, 0, false);
+                    int last = -1;
+                    var progress = new Progress<double>(p => { int n = (int)p; if (n != last && _import == cts) { last = n; PostImport(name, n, false); } });
+                    var id = await VideoImporter.ImportAsync(file, progress, cts.Token);
+                    firstVideo ??= id;
+                }
+                catch (OperationCanceledException) { break; }
+                catch (Exception ex) { errors.AppendLine($"{name}: {ex.Message}"); }
+            }
+        }
+        finally
+        {
+            _import = null;
+            cts.Dispose();
+            PostImport("", 100, true);
+        }
+        var first = firstVideo ?? firstPhoto;
+        if (first != null) Rescan(select: first);
+        if (firstVideo != null) _gallery?.Post(new JsonObject { ["type"] = "openEditor", ["id"] = firstVideo });
+        else if (firstPhoto != null) _gallery?.PostToast(Loc.Get("imported1"));
+        if (errors.Length > 0)
+            MessageBox.Show(_gallery, Loc.Get("importErrorsAny") + "\n\n" + errors, "AsciiLive", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+    }
+
+    private void PostImport(string name, int percent, bool done) =>
+        _gallery?.Post(new JsonObject { ["type"] = "import", ["name"] = name, ["percent"] = percent, ["done"] = done });
+
     public void DeleteWallpaper(string id)
     {
         var w = Library.Find(id);
@@ -755,7 +806,7 @@ public sealed class TrayApp : ApplicationContext
 
     // ================================================================== Playlist
 
-    private static readonly string[] CategoryOrder = { "Aufwendig (3D)", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Fotos", "Eigene" };
+    private static readonly string[] CategoryOrder = { "Aufwendig (3D)", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Videos", "Eigene Fotos", "Eigene" };
 
     /// <summary>Gültige Einträge der Playlist (gelöschte Wallpaper fallen heraus).</summary>
     private List<string> PlaylistItems() =>

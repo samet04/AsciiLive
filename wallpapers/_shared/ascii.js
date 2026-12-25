@@ -52,6 +52,7 @@
   window.addEventListener("message", (e) => {
     const d = e.data;
     if (d && d.asciilive === "pause") AW.setPaused(!!d.paused);
+    if (d && d.asciilive === "view") { AW.viewScale = AW.clamp(+d.scale || 1, 0.1, 1); if (AW.paused && AW._step) AW._step(1, 0); }
     if (d && d.asciilive === "theme") AW.setTheme(d.theme);
   });
 
@@ -220,6 +221,106 @@
     return props;
   }
 
+  // ---------------------------------------------------------------- Selbst gezeichnete Muster
+  // Eigene Zeichen im privaten Unicode-Bereich, unabhängig davon, was die Schrift des Rechners kennt:
+  //   E100–E1FF Braille: Bit n = Punkt in Zeile n>>1, Spalte n&1 (2 x 4 Punkte)
+  //   E200 + Muster*16 + Stufe (0..15): 0 Punkt, 1 Raute, 2 Kreuz, 3 Schrägstrich, 4 Senkrechte, 5 Kachel
+  AW.glyph = { braille: 0xe100, dot: 0xe200, diamond: 0xe210, cross: 0xe220, slash: 0xe230, line: 0xe240, tile: 0xe250 };
+  function drawGlyph(g, code, x, y, w, h, dpr) {
+    if (code < 0xe100 || code > 0xe25f) { g.fillText(String.fromCodePoint(code), x + w / 2, y + h / 2 + dpr * 0.5); return; }
+    const disc = (cx, cy, r) => { g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); };
+    if (code < 0xe200) {
+      for (let n = 0; n < 8; n++) if ((code - 0xe100) >> n & 1) disc(x + w * (0.25 + (n & 1) * 0.5), y + h * (0.125 + (n >> 1) * 0.25), Math.max(0.55, Math.min(w / 4, h / 8) * 0.8));
+      return;
+    }
+    const kind = (code - 0xe200) >> 4, v = ((code & 15) + 1) / 16, cx = x + w / 2, cy = y + h / 2, a = Math.sqrt(v);
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+    if (kind === 0) { g.beginPath(); g.ellipse(cx, cy, w * 0.56 * a, h * 0.5 * a, 0, 0, 7); g.fill(); }
+    else if (kind === 1) { const p = w * 0.66 * a, q = h * 0.6 * a; g.beginPath(); g.moveTo(cx, cy - q); g.lineTo(cx + p, cy); g.lineTo(cx, cy + q); g.lineTo(cx - p, cy); g.fill(); }
+    else if (kind === 5) { const m = Math.max(0.5, w * 0.06); g.fillRect(x + m, y + m, w - 2 * m, h - 2 * m); }
+    else {
+      g.strokeStyle = g.fillStyle; g.lineCap = "butt"; g.beginPath();
+      if (kind === 2) { const p = w * (0.2 + 0.32 * a), q = h * (0.14 + 0.24 * a); g.lineWidth = Math.max(0.6, w * (0.06 + 0.3 * v)); g.moveTo(cx - p, cy - q); g.lineTo(cx + p, cy + q); g.moveTo(cx + p, cy - q); g.lineTo(cx - p, cy + q); }
+      else if (kind === 3) { g.lineWidth = Math.max(0.5, w * (0.06 + 0.75 * v)); for (const d of [-w, 0, w]) { g.moveTo(cx - w + d, cy + h); g.lineTo(cx + w + d, cy - h); } }
+      else { g.lineWidth = Math.max(0.5, w * (0.05 + 0.85 * v)); g.moveTo(cx, y); g.lineTo(cx, y + h); }
+      g.stroke();
+    }
+    g.restore();
+  }
+
+  // ---------------------------------------------------------------- Zeichen-Look
+  // Eigenschaft look: zeichnet jedes Wallpaper in einem anderen Zeichensatz neu. Die Dichte des ursprünglichen
+  // Zeichens und seine Farbhelligkeit bestimmen, welches Zeichen des neuen Satzes erscheint.
+  const steps = (k) => Array.from({ length: 16 }, (_, i) => AW.glyph[k] + i);
+  const codes = (t) => [...t].map((c) => c.codePointAt(0));
+  AW.looks = {
+    ascii: codes(".:-=+*#%@"), dicht: codes(".'`^\",:;Il!i~+_-?][}{1)(|tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"), zahlen: codes("1742350698"), binaer: codes("10"),
+    buchstaben: codes("ilcvjtrsxzoeaunkhbdpqgwmTLYJCVXZSUOAKHENRDGQBWM"), bloecke: codes("░▒▓█"), punkte: steps("dot"), mosaik: [AW.glyph.tile], raster: [AW.glyph.tile],
+    linien: steps("line"), schraffur: steps("slash"), rauten: steps("diamond"), kreuz: steps("cross"),
+  };
+  const DITHER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
+
+  // ---------------------------------------------------------------- Bildeffekte
+  // Gelten für jedes Wallpaper: Eigenschaften fxScan, fxCurve, fxChroma, fxVignette, fxGrain, fxGlitch (je 0..1).
+  // Die Galerie hängt die Regler an jedes Wallpaper an. Sind alle auf 0, läuft der einfache Shader ohne Mehrkosten.
+  AW.effects = ["fxScan", "fxCurve", "fxChroma", "fxVignette", "fxGrain", "fxGlitch"];
+  const FX_SHADER = `
+uniform sampler2D uCells, uColors, uAtlas, uGlow, uUnder;
+uniform vec2 uGrid, uCell, uAtlasSize, uCanvas;
+uniform float uPerRow, uTime, uGlowAmt, uUnderAmt, uDpr, uLine;
+uniform vec3 uBg, uFxA, uFxB;
+float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+vec3 at(vec2 px){
+  px = clamp(px, vec2(0.0), uCanvas - 0.01);
+  vec3 base = uBg;
+  if (uUnderAmt > 0.0) base = mix(uBg, texture2D(uUnder, px / uCanvas).rgb, uUnderAmt);
+  vec2 cell = floor(px / uCell), cuv = (cell + 0.5) / uGrid;
+  vec4 c = texture2D(uCells, cuv);
+  if (c.b < 0.008) return base;
+  float slot = floor(c.r * 255.0 + 0.5) + floor(c.g * 255.0 + 0.5) * 256.0;
+  vec2 sp = vec2(mod(slot, uPerRow), floor(slot / uPerRow));
+  vec2 lp = clamp(px - cell * uCell, vec2(0.5), uCell - 0.5);
+  float g = texture2D(uAtlas, (sp * uCell + lp) / uAtlasSize).a;
+  return mix(base, texture2D(uColors, cuv).rgb, g * c.b);
+}
+vec3 halo(vec2 uv){
+  vec2 d = 1.0 / uGrid; uv *= uCanvas / (uGrid * uCell);
+  vec3 a = texture2D(uGlow, uv).rgb * 0.28;
+  a += (texture2D(uGlow, uv + vec2(d.x, 0.0)).rgb + texture2D(uGlow, uv - vec2(d.x, 0.0)).rgb + texture2D(uGlow, uv + vec2(0.0, d.y * 0.6)).rgb + texture2D(uGlow, uv - vec2(0.0, d.y * 0.6)).rgb) * 0.12;
+  a += (texture2D(uGlow, uv + d * 0.8).rgb + texture2D(uGlow, uv - d * 0.8).rgb + texture2D(uGlow, uv + vec2(d.x, -d.y) * 0.8).rgb + texture2D(uGlow, uv + vec2(-d.x, d.y) * 0.8).rgb) * 0.06;
+  return min(a * 1.5, 1.0) * uGlowAmt;
+}
+void main(){
+  float scan = uFxA.x, curve = uFxA.y, chroma = uFxA.z, vig = uFxB.x, grain = uFxB.y, glitch = uFxB.z;
+  vec2 uv = vec2(gl_FragCoord.x, uCanvas.y - gl_FragCoord.y) / uCanvas, c = uv * 2.0 - 1.0;
+  float inside = 1.0;
+  if (curve > 0.0) {
+    c *= 1.0 + curve * 0.16 * c.yx * c.yx + curve * 0.02;
+    uv = c * 0.5 + 0.5;
+    vec2 e = smoothstep(vec2(1.0), vec2(1.0 - 6.0 * uDpr / uCanvas), abs(c));
+    inside = e.x * e.y;
+    if (inside <= 0.0) { gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return; }
+  }
+  vec2 off = c * chroma * 0.0045;
+  if (glitch > 0.0) {
+    float t = floor(uTime * 11.0), burst = step(1.0 - 0.12 - 0.5 * glitch, hash(vec2(floor(uTime * 2.3), 7.0)));
+    float band = floor(uv.y * (9.0 + 22.0 * hash(vec2(t, 3.0)))), hit = burst * step(1.0 - 0.28 * glitch, hash(vec2(band, t)));
+    uv.x = fract(uv.x + hit * (hash(vec2(t, band + 5.0)) - 0.5) * 0.22 * glitch);
+    off.x += burst * glitch * 0.0035 + hit * 0.007 * glitch;
+  }
+  vec2 px = uv * uCanvas;
+  vec3 col;
+  if (abs(off.x) + abs(off.y) > 0.00001) col = vec3(at(px + off * uCanvas).r, at(px).g, at(px - off * uCanvas).b); else col = at(px);
+  if (uGlowAmt > 0.01) { vec3 h = halo(uv); col = col + h - col * h; }
+  if (scan > 0.0) {
+    col *= 1.0 - scan * 0.55 * (0.5 + 0.5 * cos(uv.y * uCanvas.y * 6.28318 / uLine));
+    col *= 1.0 + scan * 0.10 * smoothstep(0.12, 0.0, abs(fract(uv.y - uTime * 0.07) - 0.5)) + scan * 0.14;
+  }
+  if (vig > 0.0) col *= 1.0 - vig * smoothstep(0.35, 1.45, length(c));
+  if (grain > 0.0) { float n = hash(floor(gl_FragCoord.xy / uDpr) + fract(uTime) * 571.0) - 0.5; col += n * grain * (0.12 + 0.35 * sqrt(max(col.g, 0.0))); }
+  gl_FragColor = vec4(col * inside, 1.0);
+}`;
+
   // ---------------------------------------------------------------- Glyph-Atlas
   function makeAtlas(font, cw, ch, dpr) {
     const size = 2048;
@@ -244,7 +345,7 @@
       ctx.textBaseline = "middle";
       ctx.textAlign = "center";
       ctx.fillStyle = colorStr;
-      ctx.fillText(String.fromCodePoint(code), x + cw / 2, y + ch / 2 + dpr * 0.5);
+      drawGlyph(ctx, code, x, y, cw, ch, dpr);
       ctx.restore();
       map.set(key, s);
       return s;
@@ -331,7 +432,10 @@
     // ================================================================ WebGL-Renderer
     // Ein einziger Zeichenaufruf pro Frame: Der Shader schlägt für jedes Pixel die Zelle nach,
     // holt das Zeichen aus einem (weißen) Glyph-Atlas und färbt es mit der Zellfarbe ein.
-    const wantGL = query.get("renderer") !== "canvas" && !PREVIEW; // Vorschauen: zu viele WebGL-Kontexte vermeiden
+    // Mit Bildeffekten bekommt auch die große Vorschau WebGL, nur die vielen Kacheln (Standbilder) nicht.
+    const fxOn = () => AW.effects.some((k) => +props[k] > 0) || +props.under > 0;
+    const FX = query.has("edit") || fxOn();
+    const wantGL = query.get("renderer") !== "canvas" && (!PREVIEW || (FX && !STILL)); // Vorschauen: zu viele WebGL-Kontexte vermeiden
     let gl = wantGL ? main.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: "low-power" }) : null;
     const ctx = gl ? null : main.getContext("2d", { alpha: false });
     AW.renderer = gl ? "webgl" : "canvas";
@@ -365,7 +469,7 @@
         return o;
       };
       const prog = gl.createProgram();
-      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FX ? FS.split("\n").slice(0, 5).join("\n") + FX_SHADER : FS));
       gl.linkProgram(prog);
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
       gl.useProgram(prog);
@@ -382,6 +486,13 @@
       };
       G = { prog, cells: tex(0), colors: tex(1), atlas: tex(2), u: {} };
       for (const n of ["uCells", "uColors", "uAtlas", "uGrid", "uCell", "uAtlasSize", "uCanvas", "uPerRow", "uBg"]) G.u[n] = gl.getUniformLocation(prog, n);
+      if (FX) {
+        G.glow = tex(3); G.under = tex(4); G.t0 = performance.now();
+        for (const n of ["uGlow", "uUnder", "uGlowAmt", "uUnderAmt", "uFxA", "uFxB", "uTime", "uDpr", "uLine"]) G.u[n] = gl.getUniformLocation(prog, n);
+        gl.uniform1i(G.u.uGlow, 3); gl.uniform1i(G.u.uUnder, 4);
+        for (const [unit, t] of [[2, G.atlas], [3, G.glow], [4, G.under]]) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); }
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+      }
       gl.uniform1i(G.u.uCells, 0); gl.uniform1i(G.u.uColors, 1); gl.uniform1i(G.u.uAtlas, 2);
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     }
@@ -421,7 +532,7 @@
       const g = G.gctx;
       g.clearRect(0, 0, s.cw, s.ch);
       g.font = font; g.textBaseline = "middle"; g.textAlign = "center"; g.fillStyle = "#ffffff";
-      g.fillText(String.fromCodePoint(code), s.cw / 2, s.ch / 2 + dpr * 0.5);
+      drawGlyph(g, code, 0, 0, s.cw, s.ch, dpr);
       gl.activeTexture(gl.TEXTURE2);
       gl.texSubImage2D(gl.TEXTURE_2D, 0, (slot % G.perRow) * s.cw, Math.floor(slot / G.perRow) * s.ch, gl.RGBA, gl.UNSIGNED_BYTE, G.glyph);
       G.slots.set(code, slot);
@@ -510,8 +621,37 @@
       if (def.init) def.init(s);
     }
 
+    let lookBuf = null; const inkOf = new Map();
+    /** Tinte eines Zeichens: wie viel Fläche es bedeckt (0..1) */
+    function ink(code) {
+      let v = inkOf.get(code); if (v !== undefined) return v;
+      const c = document.createElement("canvas"); c.width = 24; c.height = 40;
+      const g = c.getContext("2d", { willReadFrequently: true }); g.font = "32px " + fontStack; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff";
+      drawGlyph(g, code, 0, 0, 24, 40, 1);
+      const d = g.getImageData(0, 0, 24, 40).data; let a = 0; for (let i = 3; i < d.length; i += 4) a += d[i];
+      v = Math.min(1, a / (24 * 40 * 255) / 0.36); inkOf.set(code, v); return v;
+    }
+    const sorted = new Map();
+    function relook(name) {
+      const n = s.cols * s.rows, C = s.cols, { chars, fg, alpha, rgba } = s;
+      if (!lookBuf || lookBuf.c.length !== n) lookBuf = { c: new Uint32Array(n), a: new Float32Array(n) };
+      let set = sorted.get(name);
+      if (!set) { set = AW.looks[name].slice(); if (set[0] < 0xe100) set.sort((a, b) => ink(a) - ink(b)); sorted.set(name, set); }
+      const oc = lookBuf.c, oa = lookBuf.a, m = set.length, tile = name === "mosaik", dith = name === "raster";
+      for (let i = 0; i < n; i++) {
+        const a = alpha[i], c = chars[i];
+        if (a <= 0.02 || c === 32) { oa[i] = 0; oc[i] = 32; continue; }
+        let r, g, b; if (RGB) { r = rgba[i * 4]; g = rgba[i * 4 + 1]; b = rgba[i * 4 + 2]; } else { const q = colorSrc[fg[i]]; r = q[0]; g = q[1]; b = q[2]; }
+        const v = Math.sqrt(ink(c) * a * (0.25 + 0.75 * Math.max(r, g, b) / 255));
+        if (dith) { if (v < DITHER[(((i / C) | 0) & 3) * 4 + (i % C & 3)]) { oa[i] = 0; oc[i] = 32; } else { oc[i] = set[0]; oa[i] = Math.max(a, 0.75); } }
+        else { oc[i] = set[Math.min(m - 1, (v * m) | 0)]; oa[i] = tile ? Math.max(0.08, v) : Math.max(a, 0.6); }
+      }
+      return lookBuf;
+    }
+
     function render() {
-      const { cols, rows, chars, fg, alpha } = s;
+      const { cols, rows, fg } = s, look = AW.looks[props.look] ? relook(props.look) : null;
+      const chars = look ? look.c : s.chars, alpha = look ? look.a : s.alpha;
       const n = cols * rows;
       const glow = +props.glow || 0;
       const gd = glowImg.data;
@@ -538,6 +678,14 @@
         gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, cols, rows, gl.RGBA, gl.UNSIGNED_BYTE, cb);
         gl.activeTexture(gl.TEXTURE1);
         gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, cols, rows, gl.RGBA, gl.UNSIGNED_BYTE, kb);
+        if (FX) {
+          const q = (k) => AW.clamp(+props[k] || 0, 0, 1), under = s.under ? q("under") : 0;
+          if (doGlow) { for (let o = 3; o < gd.length; o += 4) gd[o] = 255; gl.activeTexture(gl.TEXTURE3); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, glowImg); }
+          if (under) { gl.activeTexture(gl.TEXTURE4); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, s.under); }
+          gl.uniform1f(G.u.uGlowAmt, doGlow ? AW.clamp(glow, 0, 1) : 0); gl.uniform1f(G.u.uUnderAmt, under); gl.uniform1f(G.u.uDpr, dpr); gl.uniform1f(G.u.uLine, 3 * dpr / (AW.viewScale || 1)); // verkleinerte Vorschau: gröbere Zeilen, sonst entstehen Wellenmuster
+          gl.uniform3f(G.u.uFxA, q("fxScan"), q("fxCurve"), q("fxChroma")); gl.uniform3f(G.u.uFxB, q("fxVignette"), q("fxGrain"), q("fxGlitch"));
+          gl.uniform1f(G.u.uTime, ((performance.now() - G.t0) / 1000) % 600);
+        }
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       } else {
         const ctx = ctx2d, cw = s.cw, ch = s.ch;
@@ -578,8 +726,9 @@
           ctx.drawImage(colorCanvas, 0, 0, cols * cw, rows * ch);
           ctx.globalCompositeOperation = "source-over";
         }
+        if (FX) canvasFx(ctx);
       }
-      if (doGlow) {
+      if (doGlow && !(gl && FX)) {
         for (let o = 3; o < gd.length; o += 4) gd[o] = 255;
         gctx.putImageData(glowImg, 0, 0);
         glowCanvas.style.opacity = AW.clamp(glow, 0, 1);
@@ -587,6 +736,15 @@
       } else {
         glowCanvas.style.display = "none";
       }
+    }
+
+    /** Kleine Kacheln ohne WebGL: die Effekte, die auch so günstig gehen */
+    function canvasFx(ctx) {
+      const q = (k) => AW.clamp(+props[k] || 0, 0, 1);
+      ctx.globalAlpha = 1;
+      if (s.under && q("under")) { ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = q("under"); ctx.drawImage(s.under, 0, 0, W, H); ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; }
+      if (q("fxScan")) { ctx.fillStyle = "rgba(0,0,0," + q("fxScan") * 0.45 + ")"; for (let y = 0; y < H; y += 3) ctx.fillRect(0, y, W, 1); }
+      if (q("fxVignette")) { const g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.hypot(W, H) / 2); g.addColorStop(0.3, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0," + q("fxVignette") * 0.95 + ")"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
     }
 
     /** Farbthema im laufenden Betrieb wechseln */
@@ -656,7 +814,7 @@
     AW._ready = true;
     // Zum Testen/Aufnehmen: n Schritte simulieren und einmal zeichnen.
     AW._step = (n, dt) => { for (let i = 0; i < n; i++) { simT += dt; def.frame(s, simT, dt); } render(); };
-    if (STILL) { AW.paused = true; AW._step(60, 0.05); }
+    if (STILL) { AW.paused = true; if (def.stillAt) AW._step(1, def.stillAt); else AW._step(60, 0.05); }
     raf = requestAnimationFrame(tick);
 
     document.addEventListener("visibilitychange", () => { if (!document.hidden) AW._wake(); });

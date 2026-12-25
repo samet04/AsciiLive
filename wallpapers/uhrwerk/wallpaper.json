@@ -1,0 +1,111 @@
+{
+  "name": "Uhrwerk",
+  "description": "Messingzahnräder greifen exakt ineinander und drehen sich gemächlich, mittendrin schwingt die Unruh.",
+  "category": "Animationen",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "zahnräder",
+    "mechanik",
+    "uhr",
+    "steampunk"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "metal": {
+      "type": "color",
+      "label": "Metallfarbe",
+      "default": "#d9a04a"
+    },
+    "spin": {
+      "type": "slider",
+      "label": "Drehung",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.25
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Clockwork",
+      "description": "Brass gears mesh precisely and turn at a leisurely pace while the balance wheel swings.",
+      "labels": {
+        "metal": "Metal color",
+        "spin": "Rotation",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Saat mekanizması",
+      "description": "Pirinç dişliler tam olarak birbirine geçer ve yavaşça döner, ortada balans çarkı salınır.",
+      "labels": {
+        "metal": "Metal rengi",
+        "spin": "Dönüş",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Mecanismo de reloj",
+      "description": "Engranajes de latón encajan con precisión y giran sin prisa mientras oscila el volante.",
+      "labels": {
+        "metal": "Color del metal",
+        "spin": "Giro",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Mouvement d'horlogerie",
+      "description": "Des engrenages en laiton s'emboîtent et tournent lentement tandis qu'oscille le balancier.",
+      "labels": {
+        "metal": "Couleur du métal",
+        "spin": "Rotation",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

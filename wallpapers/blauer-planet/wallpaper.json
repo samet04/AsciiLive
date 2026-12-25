@@ -1,0 +1,124 @@
+{
+  "name": "Blauer Planet",
+  "description": "Blick aus der Umlaufbahn: Kontinente, ziehende Wolken, funkelnde Städte auf der Nachtseite und ein ferner Mond.",
+  "category": "Aufwendig (3D)",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "weltraum",
+    "planet",
+    "3d",
+    "erde"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "properties": {
+    "planet": {
+      "type": "slider",
+      "label": "Größe",
+      "min": 0.4,
+      "max": 1.6,
+      "step": 0.05,
+      "default": 0.95
+    },
+    "clouds": {
+      "type": "slider",
+      "label": "Wolken",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "ocean": {
+      "type": "color",
+      "label": "Farbe der Meere",
+      "default": "#1a5fc4"
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.45
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Blue planet",
+      "description": "The view from orbit: continents, drifting clouds, sparkling cities on the night side and a distant moon.",
+      "labels": {
+        "planet": "Size",
+        "clouds": "Clouds",
+        "ocean": "Ocean color",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Mavi gezegen",
+      "description": "Yörüngeden bakış: kıtalar, süzülen bulutlar, gece tarafında parlayan şehirler ve uzak bir ay.",
+      "labels": {
+        "planet": "Boyut",
+        "clouds": "Bulutlar",
+        "ocean": "Okyanus rengi",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Planeta azul",
+      "description": "La vista desde la órbita: continentes, nubes, ciudades que brillan de noche y una luna lejana.",
+      "labels": {
+        "planet": "Tamaño",
+        "clouds": "Nubes",
+        "ocean": "Color de los mares",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Planète bleue",
+      "description": "Vue depuis l'orbite : continents, nuages, villes scintillantes côté nuit et une lune lointaine.",
+      "labels": {
+        "planet": "Taille",
+        "clouds": "Nuages",
+        "ocean": "Couleur des océans",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

@@ -16,8 +16,20 @@
     const c = document.createElement("canvas"); c.width = c.height = 4;
     const gl = c.getContext("webgl2", { alpha: false, antialias: false, depth: false, powerPreference: "high-performance" });
     if (!gl) return null;
-    c.addEventListener("webglcontextlost", (e) => { e.preventDefault(); setTimeout(() => location.reload(), 2500); });
-    return (shared = { gl, progs: new Map() });
+    c.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (!shared.parked) setTimeout(() => location.reload(), 2500); });
+    shared = { gl, progs: new Map(), parked: false };
+    if (/[?&]still=1/.test(location.search)) parking(c, gl);
+    return shared;
+  }
+
+  /** Kacheln der Galerie: Browser erlauben nur etwa 16 WebGL-Flächen. Standbilder geben ihre zurück und holen sie beim Abspielen wieder. */
+  function parking(c, gl) {
+    const AW = window.AsciiLive, ext = gl.getExtension("WEBGL_lose_context"), set = AW.setPaused; if (!ext) return;
+    const park = () => { if (shared.parked || !AW.paused || !shared.drawn) return; shared.parked = true; ext.loseContext(); };
+    c.addEventListener("webglcontextrestored", () => { shared.progs.clear(); shared.free = null; shared.parked = false; shared.drawn = false; window.dispatchEvent(new Event("resize")); });
+    AW.setPaused = (p) => { set(p); if (!p && shared.parked) setTimeout(() => ext.restoreContext(), 0); };
+    window.addEventListener("resize", (e) => { if (shared.parked) e.stopImmediatePropagation(); }); // ohne Fläche nichts neu aufbauen
+    setInterval(() => { park(); if (shared.parked && !AW.paused) ext.restoreContext(); }, 700);
   }
 
   /** Form jedes Zeichens als Deckung in 2 x 4 Feldern messen */
@@ -73,7 +85,7 @@
     };
 
     const D = {
-      ok: true, gl, W, H, aspect: (C * s.cw) / (R * s.ch),
+      get ok() { return !(ctx.parked || gl.isContextLost()); }, gl, W, H, aspect: (C * s.cw) / (R * s.ch),
       program(vs, fs) {
         const key = vs + "\0" + fs; if (ctx.progs.has(key)) return ctx.progs.get(key);
         const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, "#version 300 es\nprecision highp float;\n" + src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
@@ -108,6 +120,7 @@
       tubes(list, sides, rings) { const a = [], b = [], c = []; for (const q of list) { a.push(...q[0]); b.push(...q[1]); c.push(...q[2]); } return D.grid(rings || 1, sides || 6, { 1: [a, 4, true], 2: [b, 4, true], 3: [c, 4, true] }); },
       fullscreen() { if (!D.fs) D.fs = D.mesh({ 0: [[-1, -1, 3, -1, -1, 3], 2] }); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); D.fs.draw(); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); },
       begin(bg) {
+        if (ctx.parked || gl.isContextLost()) return false;
         gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, W, H);
         const b = bg || [0, 0, 0]; gl.clearColor(b[0], b[1], b[2], 1); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); return true;
@@ -117,7 +130,7 @@
         gl.bindVertexArray(null);
         gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo[n & 1]); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, 0);
         if (n > 0 && !window.AsciiLive.paused) gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo[(n + 1) & 1]);
-        gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, px); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); n++;
+        gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, px); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); n++; ctx.drawn = true;
         const chars = s.chars, al = s.alpha, rgba = s.rgba, stride = W * 4;
         for (let y = 0, i = 0; y < R; y++) {
           const top = (H - 1 - y * SY) * stride; // GL liest von unten nach oben

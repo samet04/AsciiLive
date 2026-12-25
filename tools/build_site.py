@@ -4,7 +4,8 @@ Projektseite für GitHub Pages bauen: site/ + alle Wallpaper (laufen direkt im B
 
   python tools/build_site.py [Ausgabeordner]
 
-Ergebnis: /  (Englisch), /de/  (Deutsch), /community/ und /de/community/, sitemap.xml, wallpapers.json.
+Ergebnis: /  (Englisch) und /de/  (Deutsch), jeweils mit library/, features/, community/ und faq/, dazu sitemap.xml und wallpapers.json.
+Kopf, Fuß und Vollbild-Ansicht stehen einmal in site/_parts/.
 Die Texte stehen in tools/site_texts.py und werden fest in die Seiten geschrieben, damit Suchmaschinen sie finden.
 Community-Beiträge kommen aus community/layouts/*.json und community/wallpapers/*/.
 """
@@ -12,7 +13,7 @@ import datetime, html, json, os, re, shutil, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from site_texts import CATS, ED_TILES, FAQ, FEATURES, STATS, T  # noqa: E402
+from site_texts import CATS, ED_TILES, FAQ, FEATURED, FEATURES, STATS, T  # noqa: E402
 
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "_site"))
 BASE = "https://samet04.github.io/AsciiLive/"
@@ -25,7 +26,8 @@ read = lambda *p: open(os.path.join(ROOT, *p), encoding="utf-8").read()
 
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
-shutil.copytree(os.path.join(ROOT, "site"), OUT, ignore=shutil.ignore_patterns("index.html", "community.html", "sitemap.xml"))
+shutil.copytree(os.path.join(ROOT, "site"), OUT, ignore=shutil.ignore_patterns("*.html", "_parts", "sitemap.xml"))
+shutil.copy(os.path.join(ROOT, "site", "googlec2994f061b538e49.html"), OUT)  # Bestätigung für die Google Search Console
 shutil.copytree(os.path.join(ROOT, "wallpapers"), os.path.join(OUT, "wallpapers"), ignore=shutil.ignore_patterns("_vorlage", "__pycache__"))
 os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
 for f in ("title.jpg", "gallery.jpg", "wallpapers.jpg"):
@@ -110,17 +112,26 @@ def head(lang, title, desc, path, og_title, og_desc, data=(), redirect=False):
     return "\n".join("  " + x for x in out)
 
 
+PARTS = {k.upper(): read("site", "_parts", k + ".html").rstrip() for k in ("nav", "foot", "viewer")}
+
+
 def page(template, lang, path, head_html, parts):
     i, depth = LANGS[lang], (1 if lang == "de" else 0) + (1 if path else 0)
     root, tx = "../" * depth, {k: v.replace("{N}", N) for k, v in T[lang].items()}
     other = "de" if lang == "en" else "en"
     to = root + ("de/" if other == "de" else "") + path or "./"
     out = template.replace("<!--HEAD-->", head_html.lstrip())
+    for k, f in PARTS.items():
+        out = out.replace(f"  <!--{k}-->", f)
+    out = out.replace(f'data-page="{path}"', 'aria-current="page"')
+    out = re.sub(r' data-page="[^"]*"', "", out)
     out = out.replace("<!--LANG-->", f'<a class="lang" id="lang" data-to="{other}" href="{to or "./"}" hreflang="{other}" title="{esc(tx["langTitle"])}">{tx["langLabel"]}</a>')
     for k, v in parts.items():
         out = out.replace(f"<!--{k}-->", v)
     home = root + ("de/" if lang == "de" else "") or "./"
-    out = out.replace("{{LANG}}", lang).replace("{{ROOT}}", root).replace("{{HOME}}", home).replace("{{COMMUNITY}}", (home if home != "./" else "") + "community/")
+    out = out.replace("{{LANG}}", lang).replace("{{ROOT}}", root).replace("{{HOME}}", home).replace("{{N}}", N)
+    for k, p in (("COMMUNITY", "community/"), ("LIBRARY", "library/"), ("FEATURES", "features/"), ("FAQPAGE", "faq/")):
+        out = out.replace("{{" + k + "}}", (home if home != "./" else "") + p)
     out = re.sub(r"\{\{T:(\w+)\}\}", lambda m: esc(tx[m[1]]), out)
     out, n = re.subn(r'(<(\w+)[^>]*?) data-t="(\w+)"([^>]*>)(</\2>)', lambda m: m[1] + m[4] + esc(tx[m[3]]) + m[5], out)
     left = re.findall(r"\{\{\w[^}]*\}\}|data-t=\"\w+\"", out)
@@ -132,10 +143,13 @@ def page(template, lang, path, head_html, parts):
 
 
 strip = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s))
-index, community = read("site", "index.html"), read("site", "community.html")
+index, community, library, features, faqpage = (read("site", f + ".html") for f in ("index", "community", "library", "features", "faq"))
 if os.path.exists(os.path.join(OUT, "promo.mp4")):
     index = index.replace('id="video" hidden', 'id="video"')
 order = list(CATS)
+missing = [x for x in FEATURED if x not in {w["id"] for w in items}]
+if missing:
+    sys.exit(f"FEATURED: unbekannt {missing}")
 for lang, i in LANGS.items():
     tx = {k: v.replace("{N}", N) for k, v in T[lang].items()}
     root = "../" if lang == "de" else ""
@@ -144,20 +158,26 @@ for lang, i in LANGS.items():
            "description": tx["description"], "url": BASE + ("de/" if lang == "de" else ""), "downloadUrl": REPO + "/releases/latest", "image": BASE + f"img/social-{lang}.jpg", "inLanguage": ["de", "en", "tr", "es", "fr"],
            "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "samet04", "url": "https://github.com/samet04"}}
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q[i], "acceptedAnswer": {"@type": "Answer", "text": strip(q[2 + i])}} for q in FAQ]}
-    grid = "".join(f'<div class="tile"><div class="thumb"><img loading="lazy" width="640" height="360" src="{root}thumbs/{w["id"]}.webp" alt="{esc(w["name"])} – ASCII Live Wallpaper" title="{esc(w["desc"])}"></div>'
-                   f'<div class="name">{esc(w["name"])}</div><div class="cat">{esc(CATS.get(w["category"], (w["category"],) * 2)[i])}</div></div>' for w in mine)
-    site = {"lang": lang, "root": root, "cats": {k: v[i] for k, v in CATS.items()}, "wallpapers": mine,
-            "t": {k: tx[k] for k in ("all", "mouse", "live", "editor", "heroNow", "viewerMouse", "viewerAudio", "viewerNet")}}
-    page(index, lang, "", head(lang, tx["title"], tx["description"], "", tx["ogTitle"], tx["ogDesc"], (app, faq), redirect=lang == "en"), {
-        "GRID": grid,
-        "FEATURES": "".join(f'<div class="feature"><div class="glyph">{esc(f[0])}</div><h3>{esc(f[1 + i])}</h3><p>{esc(f[3 + i])}</p></div>' for f in FEATURES),
-        "EDLIST": "".join(f"<li>{esc(x[i])}</li>" for x in ED_TILES),
-        "STATS": "".join(f'<div class="stat reveal"><div class="v">{s[0].replace("{N}", N)}</div><div class="l">{esc(s[1 + i])}</div></div>' for s in STATS),
-        "FAQ": "".join(f'<details class="reveal"><summary>{esc(q[i])}</summary><div class="a">{q[2 + i]}</div></details>' for q in FAQ),
-        "WINGET": f'<p class="winget">{esc(tx["wingetLabel"])} <code>{esc(WINGET)}</code></p>' if WINGET else "",
-        "DATA": f"<script>window.SITE={js(site)}</script>",
-    })
     root2 = root + "../"
+    grid = lambda ws, r: "".join(f'<div class="tile"><div class="thumb"><img loading="lazy" width="640" height="360" src="{r}thumbs/{w["id"]}.webp" alt="{esc(w["name"])} – ASCII Live Wallpaper" title="{esc(w["desc"])}"></div>'
+                                 f'<div class="name">{esc(w["name"])}</div><div class="cat">{esc(CATS.get(w["category"], (w["category"],) * 2)[i])}</div></div>' for w in ws)
+    texts = {k: tx[k] for k in ("all", "mouse", "live", "editor", "heroNow", "viewerMouse", "viewerAudio", "viewerNet")}
+    data = lambda path, r, **more: "<script>window.SITE=" + js({"lang": lang, "root": r, "page": path, "cats": {k: v[i] for k, v in CATS.items()}, "t": texts, **more}) + "</script>"
+    feats = lambda fs: "".join(f'<div class="feature"><div class="glyph">{esc(f[0])}</div><h3>{esc(f[1 + i])}</h3><p>{esc(f[3 + i])}</p></div>' for f in fs)
+    by_id = {w["id"]: w for w in mine}
+    best = [by_id[x] for x in FEATURED]
+    page(index, lang, "", head(lang, tx["title"], tx["description"], "", tx["ogTitle"], tx["ogDesc"], (app,), redirect=lang == "en"), {
+        "GRID": grid(best, root), "FEATURES": feats(FEATURES[:3]),
+        "STATS": "".join(f'<div class="stat reveal"><div class="v">{s[0].replace("{N}", N)}</div><div class="l">{esc(s[1 + i])}</div></div>' for s in STATS),
+        "WINGET": f'<p class="winget">{esc(tx["wingetLabel"])} <code>{esc(WINGET)}</code></p>' if WINGET else "",
+        "DATA": data("", root, wallpapers=best, keepOrder=True, hero={w["id"]: w["name"] for w in mine}),
+    })
+    page(library, lang, "library/", head(lang, tx["lbTitleTag"], tx["lbDescription"], "library/", tx["lbTitleTag"], tx["lbDescription"]), {
+        "GRID": grid(mine, root2), "DATA": data("library/", root2, wallpapers=mine, library=True)})
+    page(features, lang, "features/", head(lang, tx["ftTitleTag"], tx["ftDescription"], "features/", tx["ftTitleTag"], tx["ftDescription"]), {
+        "FEATURES": feats(FEATURES), "EDLIST": "".join(f"<li>{esc(x[i])}</li>" for x in ED_TILES), "DATA": data("features/", root2)})
+    page(faqpage, lang, "faq/", head(lang, tx["fqTitleTag"], tx["fqDescription"], "faq/", tx["fqTitleTag"], tx["fqDescription"], (faq,)), {
+        "FAQ": "".join(f'<details><summary>{esc(q[i])}</summary><div class="a">{q[2 + i]}</div></details>' for q in FAQ), "DATA": data("faq/", root2)})
     card = lambda name, author, desc, thumb, live, dl, fname: (
         f'<div class="tile"><div class="thumb" data-live="{esc(live)}"><img loading="lazy" width="640" height="360" src="{esc(thumb)}" alt="{esc(name)}"></div>'
         f'<div class="name">{esc(name)}</div><p class="desc">{esc(desc)}</p><div class="row"><span class="cat">{esc(tx["cmBy"])} {esc(author)}</span><a class="link" href="{esc(dl)}" download="{esc(fname)}">{esc(tx["cmGet"])}</a></div></div>')
@@ -166,12 +186,12 @@ for lang, i in LANGS.items():
     wal = "".join(card(x["name"], x["author"], x["desc"], f'{root2}thumbs/community-{x["slug"]}.webp', f'{root2}community/wallpapers/{x["slug"]}/index.html?lang={lang}&preview=1',
                        f'{root2}community/wallpapers/{x["slug"]}.zip', x["slug"] + ".zip") for x in cwall)
     page(community, lang, "community/", head(lang, tx["cmTitleTag"], tx["cmDescription"], "community/", tx["cmTitleTag"], tx["cmDescription"]), {
-        "LAYOUTS": lay, "CMWALLPAPERS": f'<div class="grid wide">{wal}</div>' if wal else f'<p class="none">{esc(tx["cmNoWallpapers"])}</p>'})
+        "DATA": data("community/", root2), "LAYOUTS": lay, "CMWALLPAPERS": f'<div class="grid wide">{wal}</div>' if wal else f'<p class="none">{esc(tx["cmNoWallpapers"])}</p>'})
 
 # ---------------------------------------------------------------- Sitemap
 today = datetime.date.today().isoformat()
 urls = ""
-for path in ("", "community/"):
+for path in ("", "library/", "features/", "community/", "faq/"):
     alt = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{BASE}{p}{path}"/>' for h, p in (("en", ""), ("de", "de/"), ("x-default", "")))
     for p in ("", "de/"):
         urls += f"  <url><loc>{BASE}{p}{path}</loc><lastmod>{today}</lastmod>{alt}</url>\n"

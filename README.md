@@ -11,7 +11,7 @@ and you can extend everything yourself.
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-2ea043?logo=windows&logoColor=white)](#quick-start)
 [![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/8.0)
 <br>
-[![Wallpapers](https://img.shields.io/badge/Wallpapers-68-1f6feb)](#wallpapers)
+[![Wallpapers](https://img.shields.io/badge/Wallpapers-80-1f6feb)](#wallpapers)
 [![Renderer](https://img.shields.io/badge/Renderer-WebGL%20%2B%20WebView2-0e7490?logo=webgl&logoColor=white)](#performance)
 [![Languages](https://img.shields.io/badge/Languages-DE%20%7C%20EN%20%7C%20TR%20%7C%20ES%20%7C%20FR-1f6feb)](#translations)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
@@ -55,22 +55,22 @@ and you can extend everything yourself.
 
 ## Wallpapers
 
-![68 wallpapers](docs/wallpapers.jpg)
+![Some of the 80 wallpapers](docs/wallpapers.jpg)
 
-68 built-in ASCII live wallpapers in ten categories:
+80 built-in ASCII live wallpapers in ten categories:
 
 | Category | Wallpapers |
 |---|---|
-| **Landscapes** | Northern lights · Mountain lake at sunrise · Desert at night · Lighthouse on the coast · Rice terraces in the rain · Volcano at night · Jungle waterfall · Ocean at night · Caravan at sunset · Pirate ship in a storm · Dragon over the mountains |
-| **Cozy** | Rainy window · Cabin in a snowstorm · Campfire under the stars · Candle · Fireplace · Aquarium · Rainy café · Rainy day in the mountains |
+| **Landscapes** | Northern lights · Mountain lake at sunrise · Desert at night · Lighthouse on the coast · Rice terraces in the rain · Volcano at night · Jungle waterfall · Ocean at night · Caravan at sunset · Pirate ship in a storm · Dragon over the mountains · Hot-air balloons · Windmill in the tulip fields · Icebergs |
+| **Cozy** | Rainy window · Cabin in a snowstorm · Campfire under the stars · Candle · Fireplace · Aquarium · Rainy café · Rainy day in the mountains · Lava lamp |
 | **Japan** | Cherry blossom & Fuji · Torii in the water · Bamboo forest in the wind · Koi pond · Neon alley in the rain |
 | **City & sci-fi** | Rainy night · Cyberpunk skyline · Night train · Ringed planet · Black hole · Synthwave · Space station · Subway ride · Rocket launch |
-| **Nature** | Firefly meadow · Underwater · Misty autumn forest · Thunderstorm over the prairie · Constellations |
-| **Showcase (3D)** | Blossom dream · Butterflies · Cherry tree through the year · Coral reef · Crystal cave · Deep-sea jellyfish · Above the clouds · Galaxy · Neon city flight (real 3D scenes drawn with characters, need more graphics power) |
-| **Festive** | Christmas village · New Year's Eve (counts down to midnight, then fireworks) |
+| **Nature** | Firefly meadow · Underwater · Misty autumn forest · Thunderstorm over the prairie · Constellations · Waterfall · Solar eclipse |
+| **Showcase (3D)** | Blossom dream · Butterflies · Cherry tree through the year · Coral reef · Crystal cave · Deep-sea jellyfish · Above the clouds · Galaxy · Neon city flight · Blue planet · Liquid metal (real 3D scenes drawn with characters, need more graphics power) |
+| **Festive** | Christmas village · Snow globe · New Year's Eve (counts down to midnight, then fireworks) |
 | **Live & interactive** | My desktop (build your own with the editor) · Time-of-day landscape · Live weather · Seasons tree · Music visualizer · Clock |
 | **Mouse-interactive** | Pond at night · Firefly swarm · Magnetic field · Cave with a flashlight · Fireworks · Cat · Gravity |
-| **Animations** | Digital rain · Hyperspace · Torus · Game of Life · Plasma · Your text |
+| **Animations** | Digital rain · Hyperspace · Torus · Game of Life · Plasma · Your text · Clockwork · Kaleidoscope · Ink in water |
 
 ## Features
 
@@ -85,6 +85,9 @@ and you can extend everything yourself.
 - **Mouse interaction** – ripples, fireflies following the pointer, a flashlight, fireworks on click. Desktop icons keep working as usual
 - **A different wallpaper on every monitor** – pick a monitor at the top of the gallery (or "All") and apply
 - **Import your own photos** – turns any image into an animated ASCII wallpaper
+- **Import your own videos and GIFs** – converted to ASCII live, with a before/after slider, trimming, crop and zoom, 18 looks, 17 character sets and patterns, dithered retro palettes and optional sound. Looks can be copied and shared as a short code
+- **Character looks** – redraw almost any wallpaper in digits, binary, letters, blocks, dots, mosaic, hatching, cross-stitch and more, 13 looks in total
+- **Effects for every wallpaper** – scan lines, curved screen, color fringing, dark edges, film grain and glitch
 - **Per-wallpaper settings** – colors, speed, character size, glow and more, applied live on the desktop
 - **5 languages** – English, German, Turkish, Spanish, French; follows Windows or set it in the settings
 - **Light and dark** – follows Windows, or set it yourself
@@ -200,9 +203,9 @@ AsciiLive checks for a new version at startup and every 6 hours, with a single r
 <details>
 <summary>Publishing a new version</summary>
 
-Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.4.1`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies download the installer, portable copies the ZIP.
+Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.5.0`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies download the installer, portable copies the ZIP.
 
-**winget:** after publishing, `python tools/make_winget.py 1.4.1 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
+**winget:** after publishing, `python tools/make_winget.py 1.5.0 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
 
 </details>
 
@@ -250,8 +253,8 @@ dotnet publish src/AsciiLive/AsciiLive.csproj -c Release -r win-x64 --self-conta
 
 ```powershell
 dotnet build installer/Setup/AsciiLiveSetup.csproj -c Release -o dist/setup-stub
-pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.4.1 -Out dist/AsciiLive-Setup-win-x64.exe
-# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.4.1 dist/AsciiLive-Setup-win-x64.exe
+pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.5.0 -Out dist/AsciiLive-Setup-win-x64.exe
+# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.5.0 dist/AsciiLive-Setup-win-x64.exe
 ```
 
 It installs into `%LOCALAPPDATA%\Programs\AsciiLive` (no admin rights), adds a Start menu entry, optionally a desktop shortcut and autostart, registers itself under *Settings → Apps* and asks a running AsciiLive to close before updating. `/S` installs or uninstalls silently. `--preview <folder>` renders all pages as PNG files (also works with Mono on Linux).
@@ -280,7 +283,7 @@ AsciiLive/
 │  ├─ Gallery/               gallery window (bridge between the HTML UI and the app)
 │  ├─ Features/              keyboard shortcuts, usage, lock screen, day/night, location, now playing, pomodoro
 │  ├─ Updates/               update check and update window
-│  ├─ Wallpapers/            library (folders with wallpaper.json) and photo import
+│  ├─ Wallpapers/            library (folders with wallpaper.json) and photo/video import
 │  └─ Settings/              settings.json, autostart, app texts (Loc.cs)
 ├─ ui/                       gallery UI (HTML/CSS/JS)
 ├─ wallpapers/
@@ -288,6 +291,9 @@ AsciiLive/
 │  ├─ _shared/scene.js       scene building blocks: sky, stars, mountains, trees, rain, snow, pointer …
 │  ├─ _shared/livescape.js   live landscape (time, sun position, moon phase, weather)
 │  ├─ _shared/photo.js       photo → animated ASCII art
+│  ├─ _shared/deep.js        real 3D scenes, matched to characters
+│  ├─ _shared/shader.js      a whole wallpaper as one fragment shader
+│  ├─ _shared/video.js       video/GIF → live ASCII
 │  ├─ _vorlage/              template for your own wallpapers
 │  └─ kirschbluete/, teich/, matrix/, …   built-in scenes and animations
 ├─ installer/Setup/         own installer and uninstaller (.NET Framework 4.8, hand-drawn UI)

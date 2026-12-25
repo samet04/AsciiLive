@@ -126,7 +126,7 @@ public static class PhotoImporter
         if (flip != RotateFlipType.RotateNoneFlipNone) img.RotateFlip(flip);
     }
 
-    private static string Sanitize(string s)
+    internal static string Sanitize(string s)
     {
         var sb = new StringBuilder();
         foreach (var c in s.ToLowerInvariant())
@@ -139,9 +139,9 @@ public static class PhotoImporter
         return r.Length == 0 ? "bild" : r;
     }
 
-    private static string Prettify(string s)
+    internal static string Prettify(string s, string fallback = "Mein Foto")
     {
         s = s.Replace('_', ' ').Replace('-', ' ').Trim();
-        return s.Length == 0 ? "Mein Foto" : s;
+        return s.Length == 0 ? fallback : s;
     }
 }

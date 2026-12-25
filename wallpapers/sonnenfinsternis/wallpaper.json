@@ -1,0 +1,108 @@
+{
+  "name": "Sonnenfinsternis",
+  "description": "Der Mond schiebt sich vor die Sonne: Es wird dunkel, die Korona flammt auf, dann kehrt das Licht zurück.",
+  "category": "Natur",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "sonne",
+    "mond",
+    "korona",
+    "himmel"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "always": {
+      "type": "bool",
+      "label": "Immer total verfinstert",
+      "default": false
+    },
+    "corona": {
+      "type": "color",
+      "label": "Farbe der Korona",
+      "default": "#ffe2b8"
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Solar eclipse",
+      "description": "The moon slides in front of the sun: darkness falls, the corona flares up, then the light returns.",
+      "labels": {
+        "always": "Always total",
+        "corona": "Corona color",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Güneş tutulması",
+      "description": "Ay güneşin önüne geçer: hava kararır, korona parlar, sonra ışık geri döner.",
+      "labels": {
+        "always": "Hep tam tutulma",
+        "corona": "Korona rengi",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Eclipse solar",
+      "description": "La luna pasa ante el sol: oscurece, la corona se enciende y luego vuelve la luz.",
+      "labels": {
+        "always": "Siempre total",
+        "corona": "Color de la corona",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Éclipse solaire",
+      "description": "La lune passe devant le soleil : la nuit tombe, la couronne s'embrase, puis la lumière revient.",
+      "labels": {
+        "always": "Toujours totale",
+        "corona": "Couleur de la couronne",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

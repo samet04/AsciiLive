@@ -107,6 +107,16 @@ public sealed class GalleryForm : Form
             case "importPhoto":
                 BeginInvoke(new Action(_app.ImportPhotos)); // Dialog nicht im WebView-Callback öffnen
                 break;
+            case "importVideo":
+                BeginInvoke(new Action(_app.ImportVideos));
+                break;
+            case "importCancel":
+                _app.CancelImport();
+                break;
+            case "importFiles": // ins Fenster gezogene Dateien; den Pfad kennt nur WebView2, nicht die Seite
+                var dropped = e.AdditionalObjects?.OfType<CoreWebView2File>().Select(f => f.Path).Where(File.Exists).ToArray();
+                if (dropped is { Length: > 0 }) BeginInvoke(new Action(() => _ = _app.ImportFiles(dropped)));
+                break;
             case "delete" when id != null:
                 BeginInvoke(new Action(() => _app.DeleteWallpaper(id)));
                 break;

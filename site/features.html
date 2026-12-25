@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--HEAD-->
+  <meta name="theme-color" content="#0f0f10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f10'/%3E%3Ctext x='8' y='44' font-family='monospace' font-weight='700' font-size='30' fill='%23ececee'%3Ea%3Ctspan fill='%23e9be43'%3E//%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ROOT}}style.css">
+</head>
+<body>
+  <!--NAV-->
+
+  <main>
+  <section class="section sub-page">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker" data-t="ftKicker"></p>
+        <h1 data-t="ftTitle"></h1>
+      </div>
+      <div class="features" id="features-list"><!--FEATURES--></div>
+    </div>
+  </section>
+
+  <!-- Kachel-Editor -->
+  <section class="section alt" id="editor">
+    <div class="wrap split">
+      <div>
+        <p class="kicker" data-t="edKicker"></p>
+        <h2 data-t="edTitle"></h2>
+        <p class="sub" data-t="edSub"></p>
+        <ul class="ticks" id="edList"><!--EDLIST--></ul>
+        <p class="more"><a class="link" href="{{COMMUNITY}}" data-t="edMore"></a></p>
+      </div>
+      <div class="frame">
+        <div class="frame-bar"><span></span><span></span><span></span><em data-t="edFrame"></em></div>
+        <div class="frame-view"><iframe id="edDemo" tabindex="-1" title="" loading="lazy"></iframe></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap center">
+      <h2 data-t="dlTitle"></h2>
+      <div class="cta center after-grid">
+        <a class="btn primary big" href="{{HOME}}#download" data-t="dlSetupShort"></a>
+        <a class="btn ghost big" href="{{LIBRARY}}" data-t="toLibrary"></a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!--FOOT-->
+
+  <!--DATA-->
+  <script src="{{ROOT}}site.js"></script>
+</body>
+</html>

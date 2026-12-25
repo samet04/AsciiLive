@@ -1,0 +1,684 @@
+{
+  "_info": "Vorlage für importierte Videos. Die App ersetzt name und author.",
+  "name": "",
+  "description": "Eigenes Video, live in ASCII-Zeichen umgewandelt.",
+  "category": "Eigene Videos",
+  "author": "",
+  "version": "1.0.0",
+  "tags": [
+    "video"
+  ],
+  "entry": "index.html",
+  "editor": true,
+  "editorType": "video",
+  "properties": {
+    "charset": {
+      "type": "select",
+      "label": "Zeichensatz",
+      "default": "form",
+      "options": [
+        {
+          "value": "form",
+          "label": "Formtreu (scharf)"
+        },
+        {
+          "value": "fein",
+          "label": "Fein (70 Zeichen)"
+        },
+        {
+          "value": "klassisch",
+          "label": "Klassisch"
+        },
+        {
+          "value": "bloecke",
+          "label": "Blöcke"
+        },
+        {
+          "value": "binaer",
+          "label": "Binär"
+        },
+        {
+          "value": "zahlen",
+          "label": "Zahlen"
+        },
+        {
+          "value": "buchstaben",
+          "label": "Buchstaben"
+        },
+        {
+          "value": "punkte",
+          "label": "Punkte"
+        },
+        {
+          "value": "braille",
+          "label": "Braille (superfein)"
+        },
+        {
+          "value": "gemischt",
+          "label": "Gemischt"
+        },
+        {
+          "value": "raster",
+          "label": "Druckraster"
+        },
+        {
+          "value": "rauten",
+          "label": "Rauten"
+        },
+        {
+          "value": "kreuz",
+          "label": "Kreuzstich"
+        },
+        {
+          "value": "schraffur",
+          "label": "Schraffur"
+        },
+        {
+          "value": "linien",
+          "label": "Linien"
+        },
+        {
+          "value": "mosaik",
+          "label": "Mosaik"
+        },
+        {
+          "value": "eigene",
+          "label": "Eigene Zeichen"
+        }
+      ]
+    },
+    "customChars": {
+      "type": "text",
+      "label": "Eigene Zeichen",
+      "default": "",
+      "when": {
+        "charset": "eigene"
+      }
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 4,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "colorMode": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "original",
+      "options": [
+        {
+          "value": "original",
+          "label": "Originalfarben"
+        },
+        {
+          "value": "einfarbig",
+          "label": "Einfarbig"
+        },
+        {
+          "value": "grau",
+          "label": "Graustufen"
+        }
+      ]
+    },
+    "tint": {
+      "type": "color",
+      "label": "Farbton (einfarbig)",
+      "default": "#37ff6b",
+      "when": {
+        "colorMode": "einfarbig"
+      }
+    },
+    "palette": {
+      "type": "select",
+      "label": "Farbpalette",
+      "default": "keine",
+      "options": [
+        {
+          "value": "keine",
+          "label": "Keine"
+        },
+        {
+          "value": "handheld",
+          "label": "Handheld (4 Grüntöne)"
+        },
+        {
+          "value": "zweifarbig",
+          "label": "Schwarz-Weiß (1 Bit)"
+        },
+        {
+          "value": "heimcomputer",
+          "label": "Heimcomputer"
+        },
+        {
+          "value": "konsole",
+          "label": "Retro-Konsole"
+        },
+        {
+          "value": "neon4",
+          "label": "Neon (4 Farben)"
+        },
+        {
+          "value": "synthwave",
+          "label": "Synthwave"
+        },
+        {
+          "value": "waerme",
+          "label": "Wärmebild"
+        },
+        {
+          "value": "risodruck",
+          "label": "Risodruck"
+        }
+      ]
+    },
+    "dither": {
+      "type": "slider",
+      "label": "Rasterung",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6,
+      "when": {
+        "palette": "!keine"
+      }
+    },
+    "brightness": {
+      "type": "slider",
+      "label": "Helligkeit",
+      "min": 0.3,
+      "max": 2.5,
+      "step": 0.05,
+      "default": 1.15
+    },
+    "contrast": {
+      "type": "slider",
+      "label": "Kontrast",
+      "min": 0.5,
+      "max": 2.5,
+      "step": 0.05,
+      "default": 1.1
+    },
+    "gamma": {
+      "type": "slider",
+      "label": "Mitteltöne",
+      "min": 0.4,
+      "max": 2.5,
+      "step": 0.05,
+      "default": 1.35
+    },
+    "saturation": {
+      "type": "slider",
+      "label": "Sättigung",
+      "min": 0,
+      "max": 3,
+      "step": 0.05,
+      "default": 1.3
+    },
+    "cut": {
+      "type": "slider",
+      "label": "Dunkles ausblenden",
+      "min": 0,
+      "max": 0.6,
+      "step": 0.01,
+      "default": 0.04
+    },
+    "edges": {
+      "type": "slider",
+      "label": "Konturen",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.4
+    },
+    "smooth": {
+      "type": "slider",
+      "label": "Flimmern glätten",
+      "min": 0,
+      "max": 0.9,
+      "step": 0.05,
+      "default": 0
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.45
+    },
+    "under": {
+      "type": "slider",
+      "label": "Originalbild dahinter",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0
+    },
+    "shimmer": {
+      "type": "slider",
+      "label": "Zeichen flimmern",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0
+    },
+    "autoLevels": {
+      "type": "bool",
+      "label": "Automatischer Kontrast",
+      "default": true
+    },
+    "invert": {
+      "type": "bool",
+      "label": "Farben umkehren",
+      "default": false
+    },
+    "fit": {
+      "type": "select",
+      "label": "Einpassen",
+      "default": "cover",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Bildschirm füllen"
+        },
+        {
+          "value": "contain",
+          "label": "Ganzes Bild"
+        },
+        {
+          "value": "stretch",
+          "label": "Strecken"
+        }
+      ]
+    },
+    "zoom": {
+      "type": "slider",
+      "label": "Zoom",
+      "min": 0.5,
+      "max": 4,
+      "step": 0.05,
+      "default": 1
+    },
+    "posX": {
+      "type": "slider",
+      "label": "Position waagerecht",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.5
+    },
+    "posY": {
+      "type": "slider",
+      "label": "Position senkrecht",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.5
+    },
+    "mirror": {
+      "type": "bool",
+      "label": "Spiegeln",
+      "default": false
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "start": {
+      "type": "slider",
+      "label": "Anfang (Anteil)",
+      "min": 0,
+      "max": 1,
+      "step": 0.001,
+      "default": 0
+    },
+    "end": {
+      "type": "slider",
+      "label": "Ende (Anteil)",
+      "min": 0,
+      "max": 1,
+      "step": 0.001,
+      "default": 1
+    },
+    "fade": {
+      "type": "slider",
+      "label": "Weicher Übergang (Sekunden)",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 0
+    },
+    "volume": {
+      "type": "slider",
+      "label": "Lautstärke",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "description": "Your own video, turned into ASCII characters live.",
+      "labels": {
+        "charset": "Character set",
+        "customChars": "Your own characters",
+        "fontSize": "Character size (px)",
+        "colorMode": "Color",
+        "tint": "Tint (monochrome)",
+        "palette": "Color palette",
+        "dither": "Dithering",
+        "brightness": "Brightness",
+        "contrast": "Contrast",
+        "gamma": "Midtones",
+        "saturation": "Saturation",
+        "cut": "Hide dark areas",
+        "edges": "Outlines",
+        "smooth": "Reduce flicker",
+        "glow": "Glow",
+        "under": "Original image behind",
+        "shimmer": "Character shimmer",
+        "autoLevels": "Automatic contrast",
+        "invert": "Invert colors",
+        "fit": "Fit",
+        "zoom": "Zoom",
+        "posX": "Horizontal position",
+        "posY": "Vertical position",
+        "mirror": "Mirror",
+        "speed": "Speed",
+        "start": "Start (fraction)",
+        "end": "End (fraction)",
+        "fade": "Smooth loop (seconds)",
+        "volume": "Volume",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "charset": {
+          "form": "Shape-matched (sharp)",
+          "fein": "Fine (70 characters)",
+          "klassisch": "Classic",
+          "bloecke": "Blocks",
+          "binaer": "Binary",
+          "zahlen": "Digits",
+          "buchstaben": "Letters",
+          "punkte": "Dots",
+          "braille": "Braille (ultra fine)",
+          "gemischt": "Mixed",
+          "raster": "Halftone",
+          "rauten": "Diamonds",
+          "kreuz": "Cross-stitch",
+          "schraffur": "Hatching",
+          "linien": "Lines",
+          "mosaik": "Mosaic",
+          "eigene": "Your own characters"
+        },
+        "colorMode": {
+          "original": "Original colors",
+          "einfarbig": "Monochrome",
+          "grau": "Grayscale"
+        },
+        "palette": {
+          "keine": "None",
+          "handheld": "Handheld (4 greens)",
+          "zweifarbig": "Black & white (1-bit)",
+          "heimcomputer": "Home computer",
+          "konsole": "Retro console",
+          "neon4": "Neon (4 colors)",
+          "synthwave": "Synthwave",
+          "waerme": "Thermal",
+          "risodruck": "Risograph"
+        },
+        "fit": {
+          "cover": "Fill screen",
+          "contain": "Whole image",
+          "stretch": "Stretch"
+        }
+      }
+    },
+    "tr": {
+      "description": "Kendi videon, canlı olarak ASCII karakterlere dönüştürülür.",
+      "labels": {
+        "charset": "Karakter seti",
+        "customChars": "Kendi karakterlerin",
+        "fontSize": "Karakter boyutu (px)",
+        "colorMode": "Renk",
+        "tint": "Ton (tek renk)",
+        "palette": "Renk paleti",
+        "dither": "Noktalama",
+        "brightness": "Parlaklık",
+        "contrast": "Kontrast",
+        "gamma": "Orta tonlar",
+        "saturation": "Doygunluk",
+        "cut": "Karanlık alanları gizle",
+        "edges": "Kenar çizgileri",
+        "smooth": "Titremeyi azalt",
+        "glow": "Parıltı",
+        "under": "Arkada orijinal görüntü",
+        "shimmer": "Karakter titreşimi",
+        "autoLevels": "Otomatik kontrast",
+        "invert": "Renkleri ters çevir",
+        "fit": "Sığdır",
+        "zoom": "Yakınlaştırma",
+        "posX": "Yatay konum",
+        "posY": "Dikey konum",
+        "mirror": "Aynala",
+        "speed": "Hız",
+        "start": "Başlangıç (oran)",
+        "end": "Bitiş (oran)",
+        "fade": "Yumuşak geçiş (saniye)",
+        "volume": "Ses düzeyi",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "charset": {
+          "form": "Şekle uygun (keskin)",
+          "fein": "İnce (70 karakter)",
+          "klassisch": "Klasik",
+          "bloecke": "Bloklar",
+          "binaer": "İkili",
+          "zahlen": "Rakamlar",
+          "buchstaben": "Harfler",
+          "punkte": "Noktalar",
+          "braille": "Braille (çok ince)",
+          "gemischt": "Karışık",
+          "raster": "Baskı noktaları",
+          "rauten": "Baklava",
+          "kreuz": "Kanaviçe",
+          "schraffur": "Tarama",
+          "linien": "Çizgiler",
+          "mosaik": "Mozaik",
+          "eigene": "Kendi karakterlerin"
+        },
+        "colorMode": {
+          "original": "Orijinal renkler",
+          "einfarbig": "Tek renk",
+          "grau": "Gri tonlar"
+        },
+        "palette": {
+          "keine": "Yok",
+          "handheld": "El konsolu (4 yeşil)",
+          "zweifarbig": "Siyah beyaz (1 bit)",
+          "heimcomputer": "Ev bilgisayarı",
+          "konsole": "Retro konsol",
+          "neon4": "Neon (4 renk)",
+          "synthwave": "Synthwave",
+          "waerme": "Termal",
+          "risodruck": "Risograf"
+        },
+        "fit": {
+          "cover": "Ekranı doldur",
+          "contain": "Tüm görüntü",
+          "stretch": "Esnet"
+        }
+      }
+    },
+    "es": {
+      "description": "Tu propio vídeo, convertido en caracteres ASCII en directo.",
+      "labels": {
+        "charset": "Juego de caracteres",
+        "customChars": "Tus propios caracteres",
+        "fontSize": "Tamaño de carácter (px)",
+        "colorMode": "Color",
+        "tint": "Tono (monocromo)",
+        "palette": "Paleta de colores",
+        "dither": "Tramado",
+        "brightness": "Brillo",
+        "contrast": "Contraste",
+        "gamma": "Tonos medios",
+        "saturation": "Saturación",
+        "cut": "Ocultar zonas oscuras",
+        "edges": "Contornos",
+        "smooth": "Reducir parpadeo",
+        "glow": "Resplandor",
+        "under": "Imagen original detrás",
+        "shimmer": "Parpadeo de caracteres",
+        "autoLevels": "Contraste automático",
+        "invert": "Invertir colores",
+        "fit": "Ajuste",
+        "zoom": "Zoom",
+        "posX": "Posición horizontal",
+        "posY": "Posición vertical",
+        "mirror": "Reflejar",
+        "speed": "Velocidad",
+        "start": "Inicio (fracción)",
+        "end": "Fin (fracción)",
+        "fade": "Transición suave (segundos)",
+        "volume": "Volumen",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "charset": {
+          "form": "Según la forma (nítido)",
+          "fein": "Fino (70 caracteres)",
+          "klassisch": "Clásico",
+          "bloecke": "Bloques",
+          "binaer": "Binario",
+          "zahlen": "Números",
+          "buchstaben": "Letras",
+          "punkte": "Puntos",
+          "braille": "Braille (ultrafino)",
+          "gemischt": "Mixto",
+          "raster": "Semitono",
+          "rauten": "Rombos",
+          "kreuz": "Punto de cruz",
+          "schraffur": "Sombreado",
+          "linien": "Líneas",
+          "mosaik": "Mosaico",
+          "eigene": "Tus propios caracteres"
+        },
+        "colorMode": {
+          "original": "Colores originales",
+          "einfarbig": "Monocromo",
+          "grau": "Escala de grises"
+        },
+        "palette": {
+          "keine": "Ninguna",
+          "handheld": "Portátil (4 verdes)",
+          "zweifarbig": "Blanco y negro (1 bit)",
+          "heimcomputer": "Ordenador doméstico",
+          "konsole": "Consola retro",
+          "neon4": "Neón (4 colores)",
+          "synthwave": "Synthwave",
+          "waerme": "Térmica",
+          "risodruck": "Risografía"
+        },
+        "fit": {
+          "cover": "Llenar pantalla",
+          "contain": "Imagen completa",
+          "stretch": "Estirar"
+        }
+      }
+    },
+    "fr": {
+      "description": "Ta propre vidéo, convertie en caractères ASCII en direct.",
+      "labels": {
+        "charset": "Jeu de caractères",
+        "customChars": "Tes propres caractères",
+        "fontSize": "Taille des caractères (px)",
+        "colorMode": "Couleur",
+        "tint": "Teinte (monochrome)",
+        "palette": "Palette de couleurs",
+        "dither": "Tramage",
+        "brightness": "Luminosité",
+        "contrast": "Contraste",
+        "gamma": "Tons moyens",
+        "saturation": "Saturation",
+        "cut": "Masquer les zones sombres",
+        "edges": "Contours",
+        "smooth": "Réduire le scintillement",
+        "glow": "Lueur",
+        "under": "Image d'origine derrière",
+        "shimmer": "Scintillement des caractères",
+        "autoLevels": "Contraste automatique",
+        "invert": "Inverser les couleurs",
+        "fit": "Ajustement",
+        "zoom": "Zoom",
+        "posX": "Position horizontale",
+        "posY": "Position verticale",
+        "mirror": "Miroir",
+        "speed": "Vitesse",
+        "start": "Début (fraction)",
+        "end": "Fin (fraction)",
+        "fade": "Transition douce (secondes)",
+        "volume": "Volume",
+        "fps": "IPS max."
+      },
+      "options": {
+        "charset": {
+          "form": "Selon la forme (net)",
+          "fein": "Fin (70 caractères)",
+          "klassisch": "Classique",
+          "bloecke": "Blocs",
+          "binaer": "Binaire",
+          "zahlen": "Chiffres",
+          "buchstaben": "Lettres",
+          "punkte": "Points",
+          "braille": "Braille (ultra fin)",
+          "gemischt": "Mélangé",
+          "raster": "Trame d'impression",
+          "rauten": "Losanges",
+          "kreuz": "Point de croix",
+          "schraffur": "Hachures",
+          "linien": "Lignes",
+          "mosaik": "Mosaïque",
+          "eigene": "Tes propres caractères"
+        },
+        "colorMode": {
+          "original": "Couleurs d'origine",
+          "einfarbig": "Monochrome",
+          "grau": "Niveaux de gris"
+        },
+        "palette": {
+          "keine": "Aucune",
+          "handheld": "Console portable (4 verts)",
+          "zweifarbig": "Noir et blanc (1 bit)",
+          "heimcomputer": "Ordinateur familial",
+          "konsole": "Console rétro",
+          "neon4": "Néon (4 couleurs)",
+          "synthwave": "Synthwave",
+          "waerme": "Thermique",
+          "risodruck": "Risographie"
+        },
+        "fit": {
+          "cover": "Remplir l'écran",
+          "contain": "Image entière",
+          "stretch": "Étirer"
+        }
+      }
+    }
+  }
+}

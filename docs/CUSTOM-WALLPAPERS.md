@@ -133,6 +133,17 @@ For this, `index.html` also includes `../_shared/photo.js` (just like the photo 
 and `maxSat` limit an effect to bright/dark or grey parts of the image. All photo wallpapers share
 the properties from `_shared/photo-template.json` (character set, color, brightness, animation …).
 
+## Video wallpapers
+
+The easiest way is **"Import video"** in the gallery, or dropping a file onto the window. MP4, MOV, WebM, MKV, AVI, WMV,
+GIF and animated WebP are accepted. Large videos are converted to H.264 with at most 720 lines while importing.
+By hand: copy the folder `wallpapers/_video`, put your `video.mp4` next to it and save `_shared/video-template.json` as `wallpaper.json`
+(without the `_info` entry). `main.js` only contains:
+
+```js
+AsciiVideo({ src: "video.mp4" });
+```
+
 ## Wallpapers with their own editor
 
 A wallpaper can be designed in the gallery's editor (like `kacheln`, "My desktop"):
@@ -152,3 +163,24 @@ Send it with the [wallpaper form](https://github.com/samet04/AsciiLive/issues/ne
 ## Without the engine
 
 A wallpaper doesn't have to use the engine – any web page works (Canvas, WebGL, CSS …). So AsciiLive can pause it, the page should provide `window.AsciiLive = { setPaused(p) { … } }`.
+
+## Effects
+
+The gallery adds the sliders `fxScan`, `fxCurve`, `fxChroma`, `fxVignette`, `fxGrain` and `fxGlitch` (0 to 1, default 0) to every wallpaper, so you
+do not need to add anything. To ship a wallpaper with an effect switched on, add the property to your `wallpaper.json` with its own `default`.
+A wallpaper can also put a canvas behind the characters: set `s.under = canvas` and a property `under` (0 to 1).
+
+## Shader wallpapers
+
+With `../_shared/deep.js` and `../_shared/shader.js` a wallpaper can be a single fragment shader (WebGL2). `p.y` runs from -1 to 1, `p.x` from `-uAspect` to `uAspect`:
+
+```js
+AsciiShader({ still: 10, fragment: `
+uniform vec3 color; uniform float size;   // properties from wallpaper.json arrive as uniforms
+vec3 scene(vec2 p) {
+  return color * smoothstep(size, 0.0, length(p) + 0.2 * fbm(p * 3.0 + uTime * 0.2));
+}` });
+```
+
+`still` is the time in seconds shown in the gallery preview. See `wallpapers/tinte` or `wallpapers/lavalampe` for complete examples.
+The gallery also offers a character look (`look`) for every wallpaper without its own `charset` property.

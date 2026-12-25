@@ -1,4 +1,5 @@
-/* ascii//live – Projektseite: Galerie mit echten Wallpapern, Vollbild-Ansicht. */
+/* ascii//live – Projektseite: Menü, Startseite, Bibliothek mit echten Wallpapern, Vollbild-Ansicht.
+ * Wird auf jeder Seite geladen; jeder Teil läuft nur, wenn seine Elemente da sind. */
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -24,7 +25,7 @@
   const HERO = ["kirschbluete", "torii", "synthwave", "polarlicht", "leuchtturm", "regennacht", "bergsee", "lagerfeuer"];
 
   const t = (k) => SITE.t[k] || k;
-  let wallpapers = [], category = "all", version = "";
+  let wallpapers = SITE.wallpapers || [], category = "all", find = "", version = "";
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   // ------------------------------------------------------------------ Wallpaper
@@ -36,7 +37,7 @@
     return ROOT + "wallpapers/" + id + "/index.html?" + q.toString();
   };
   const catName = (c) => (CATS[c] || c);
-  const sorted = () => wallpapers.slice().sort((a, b) => {
+  const sorted = () => SITE.keepOrder ? wallpapers : wallpapers.slice().sort((a, b) => {
     const ra = ORDER.indexOf(a.category), rb = ORDER.indexOf(b.category);
     return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb) || a.name.localeCompare(b.name, lang);
   });
@@ -49,10 +50,12 @@
     $("chips").innerHTML = chip("all", t("all"), wallpapers.length) + cats.map((c) => chip(c, catName(c), counts.get(c))).join("");
     $("chips").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { category = b.dataset.cat; renderChips(); renderGrid(); }));
   }
+  const fold = (x) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   let shown = [];
   function renderGrid() {
-    shown = sorted().filter((w) => category === "all" || w.category === category);
+    shown = sorted().filter((w) => (category === "all" || w.category === category) && (!find || fold(w.name + " " + w.desc + " " + catName(w.category)).includes(find)));
+    if ($("nothing")) $("nothing").hidden = shown.length > 0;
     const grid = $("grid");
     grid.textContent = "";
     shown.forEach((w, i) => {
@@ -109,6 +112,7 @@
     $("viewerName").textContent = w.name;
     $("viewerMeta").textContent = [catName(w.category), w.mouse ? t("viewerMouse") : w.audio ? t("viewerAudio") : w.network ? t("viewerNet") : w.desc].filter(Boolean).join(" · ");
     $("viewer").hidden = false;
+    if (SITE.library) history.replaceState(null, "", "#" + w.id); // Link auf genau dieses Wallpaper zum Teilen
     document.body.style.overflow = "hidden";
     wake();
   }
@@ -116,12 +120,14 @@
     $("viewer").hidden = true;
     $("viewerFrame").src = "about:blank";
     document.body.style.overflow = "";
+    if (SITE.library) history.replaceState(null, "", location.pathname + location.search);
   }
   function wake() {
     $("viewer").classList.remove("idle");
     clearTimeout(idleTimer);
     idleTimer = setTimeout(() => $("viewer").classList.add("idle"), 2600);
   }
+  if ($("viewer")) {
   $("viewerClose").addEventListener("click", closeViewer);
   $("viewerPrev").addEventListener("click", () => openViewer(vIndex - 1));
   $("viewerNext").addEventListener("click", () => openViewer(vIndex + 1));
@@ -132,6 +138,7 @@
     else if (e.key === "ArrowRight") openViewer(vIndex + 1);
     else if (e.key === "ArrowLeft") openViewer(vIndex - 1);
   });
+  }
 
   // ------------------------------------------------------------------ Hero
   let heroId = HERO[Math.floor(Math.random() * HERO.length)];
@@ -143,13 +150,13 @@
     f.src = wpUrl(heroId, false, { fpsMax: 30 });
   }
   function renderHeroCaption() {
-    const w = wallpapers.find((x) => x.id === heroId);
-    $("heroCaption").innerHTML = w ? `${esc(t("heroNow"))} <b>${esc(w.name)}</b>` : "";
+    const name = (SITE.hero || {})[heroId];
+    $("heroCaption").innerHTML = name ? `${esc(t("heroNow"))} <b>${esc(name)}</b>` : "";
   }
 
   // ------------------------------------------------------------------ Diverses
   const nav = $("nav");
-  const onScroll = () => nav.classList.toggle("solid", window.scrollY > 40);
+  const onScroll = () => nav.classList.toggle("solid", !$("heroBg") || window.scrollY > 40);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
@@ -163,11 +170,19 @@
     f.style.width = "1280px"; f.style.height = "720px";
     f.style.transform = "scale(" + k + ")";
   }
-  window.addEventListener("resize", fitDemo);
+  if ($("edDemo")) window.addEventListener("resize", fitDemo);
   function observe() { document.querySelectorAll(".reveal:not(.in)").forEach((el) => reveals.observe(el)); }
 
+  // Menü oben rechts
+  const menu = $("menu"), menuBtn = $("menuBtn");
+  function toggleMenu(on) { menu.hidden = !on; menuBtn.setAttribute("aria-expanded", on); nav.classList.toggle("open", on); }
+  menuBtn.addEventListener("click", () => toggleMenu(menu.hidden));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) toggleMenu(false); });
+  document.addEventListener("pointerdown", (e) => { if (!menu.hidden && !e.target.closest("#menu, #menuBtn")) toggleMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { toggleMenu(false); menuBtn.focus(); } });
+
   // Hero-Wallpaper pausieren, wenn es nicht zu sehen ist (spart Akku)
-  new IntersectionObserver(([e]) => {
+  if ($("heroBg")) new IntersectionObserver(([e]) => {
     const f = $("heroBg");
     if (f.contentWindow) f.contentWindow.postMessage({ asciilive: "pause", paused: !e.isIntersecting }, "*");
   }).observe(document.querySelector(".hero"));
@@ -183,20 +198,25 @@
   }
 
   // Sprachwahl merken (die englische Startseite leitet deutsche Browser sonst weiter)
-  $("lang").addEventListener("click", () => { try { localStorage.setItem("al-lang", $("lang").dataset.to); } catch (e) { /* egal */ } $("lang").hash = location.hash; });
+  $("lang").addEventListener("click", () => { try { localStorage.setItem("al-lang", $("lang").dataset.to); } catch (e) { /* egal */ } if (!SITE.library || !$("viewer").hidden) $("lang").hash = location.hash; });
 
   // Promo-Video: lädt erst beim Klick
   const promo = $("promo");
+  if (promo) {
   $("promoPlay").addEventListener("click", () => { promo.controls = true; $("player").classList.add("playing"); promo.play(); });
   promo.addEventListener("ended", () => { promo.controls = false; $("player").classList.remove("playing"); promo.load(); });
-
-  function init() {
-    wallpapers = SITE.wallpapers;
-    renderChips(); renderGrid(); renderHeroCaption(); observe();
-    loadHeroFrame();
-    $("edDemo").src = demoUrl();
-    fitDemo();
-    loadVersion();
   }
-  init();
+
+  // Alte Links auf Abschnitte der früheren Ein-Seiten-Version
+  const MOVED = { "#features": "features/", "#editor": "features/#editor", "#faq": "faq/" };
+  if (SITE.page === "" && MOVED[location.hash]) { location.replace(MOVED[location.hash]); return; }
+
+  if ($("chips")) renderChips();
+  if ($("search")) $("search").addEventListener("input", (e) => { find = fold(e.target.value.trim()); renderGrid(); });
+  if ($("grid")) renderGrid();
+  if ($("heroBg")) { renderHeroCaption(); loadHeroFrame(); }
+  if ($("edDemo")) { $("edDemo").src = demoUrl(); fitDemo(); }
+  if (document.querySelector("[data-ver]")) loadVersion();
+  observe();
+  if (SITE.library && location.hash.length > 1) { const k = shown.findIndex((w) => "#" + w.id === location.hash); if (k >= 0) openViewer(k); }
 })();

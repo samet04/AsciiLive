@@ -1,0 +1,114 @@
+{
+  "name": "Heißluftballons",
+  "description": "Bunte Ballons steigen im ersten Morgenlicht über ein nebliges Tal, ihre Brenner glühen auf.",
+  "category": "Landschaften",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "ballon",
+    "morgen",
+    "tal",
+    "berge"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "balloons": {
+      "type": "slider",
+      "label": "Ballons",
+      "min": 2,
+      "max": 14,
+      "step": 1,
+      "default": 9
+    },
+    "mist": {
+      "type": "slider",
+      "label": "Nebel",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.3
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Hot-air balloons",
+      "description": "Colorful balloons rise over a misty valley at first light, their burners flaring up.",
+      "labels": {
+        "balloons": "Balloons",
+        "mist": "Fog",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Sıcak hava balonları",
+      "description": "Renkli balonlar ilk ışıkta sisli bir vadinin üzerinde yükselir, brülörleri parlar.",
+      "labels": {
+        "balloons": "Balonlar",
+        "mist": "Sis",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Globos aerostáticos",
+      "description": "Globos de colores se elevan sobre un valle con niebla al amanecer, con sus quemadores encendidos.",
+      "labels": {
+        "balloons": "Globos",
+        "mist": "Niebla",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Montgolfières",
+      "description": "Des ballons colorés s'élèvent au petit matin sur une vallée brumeuse, leurs brûleurs s'embrasent.",
+      "labels": {
+        "balloons": "Ballons",
+        "mist": "Brouillard",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

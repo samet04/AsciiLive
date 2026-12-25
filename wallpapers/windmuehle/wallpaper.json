@@ -1,0 +1,111 @@
+{
+  "name": "Windmühle im Tulpenfeld",
+  "description": "Eine alte Mühle dreht ihre Flügel über endlosen bunten Tulpenreihen, Wolken ziehen vorbei.",
+  "category": "Landschaften",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "windmühle",
+    "tulpen",
+    "holland",
+    "frühling"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "wind": {
+      "type": "slider",
+      "label": "Wind",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "evening": {
+      "type": "bool",
+      "label": "Abendlicht",
+      "default": false
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.25
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Windmill in the tulip fields",
+      "description": "An old mill turns its sails above endless rows of colorful tulips while clouds drift by.",
+      "labels": {
+        "wind": "Wind",
+        "evening": "Evening light",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Lale tarlasında yel değirmeni",
+      "description": "Eski bir değirmen, uçsuz bucaksız renkli lale sıralarının üzerinde kanatlarını çevirir.",
+      "labels": {
+        "wind": "Rüzgâr",
+        "evening": "Akşam ışığı",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Molino entre tulipanes",
+      "description": "Un viejo molino gira sus aspas sobre hileras infinitas de tulipanes de colores.",
+      "labels": {
+        "wind": "Viento",
+        "evening": "Luz de tarde",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Moulin dans les tulipes",
+      "description": "Un vieux moulin tourne au-dessus de rangées infinies de tulipes colorées.",
+      "labels": {
+        "wind": "Vent",
+        "evening": "Lumière du soir",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      }
+    }
+  }
+}

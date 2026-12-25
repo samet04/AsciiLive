@@ -35,6 +35,10 @@
           <svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
           <span data-i18n="importPhoto"></span>
         </button>
+        <button class="side-link" id="btnImportVideo">
+          <svg viewBox="0 0 16 16"><rect x="1.8" y="3.6" width="8.6" height="8.8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m10.6 7 3.6-2.1v6.2L10.6 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span data-i18n="importVideo"></span>
+        </button>
         <button class="side-link" id="btnSettings">
           <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8v1.6M8 12.6v1.6M14.2 8h-1.6M3.4 8H1.8M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1M12.4 12.4l-1.1-1.1M4.7 4.7 3.6 3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           <span data-i18n="settings"></span>
@@ -205,6 +209,51 @@
       </div>
     </main>
 
+    <!-- Video-Editor (für importierte Videos) -->
+    <main class="main" id="videoView" hidden>
+      <header class="toolbar">
+        <h1 id="veTitle"></h1>
+        <div class="toolbar-right">
+          <label class="ve-compare-toggle"><input type="checkbox" class="switch" id="veCompareOn" checked><span data-i18n="veCompare"></span></label>
+          <button class="btn" id="veCancel" data-i18n="edCancel"></button>
+          <button class="btn primary" id="veSave" data-i18n="edSave"></button>
+        </div>
+      </header>
+      <div class="ve-body">
+        <div class="ed-stage-wrap ve-wrap" id="veWrap">
+          <div class="ed-stage" id="veStage">
+            <iframe id="veFrame" tabindex="-1" sandbox="allow-scripts allow-same-origin" title=""></iframe>
+            <div class="ve-pan" id="vePan"></div>
+            <span class="ve-tag l" id="veTagL" data-i18n="veOriginal"></span><span class="ve-tag r" id="veTagR">ASCII</span>
+            <div class="ve-split" id="veSplit" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" data-i18n-title="veDrag"><i><svg viewBox="0 0 16 16"><path d="M6 4.5 2.5 8 6 11.5M10 4.5 13.5 8 10 11.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+            <p class="ve-wait" id="veWait"></p>
+          </div>
+          <div class="ve-time">
+            <button class="icon-btn" id="vePlay" data-i18n-title="pause">
+              <svg viewBox="0 0 16 16" class="i-pause"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg>
+              <svg viewBox="0 0 16 16" class="i-play"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z"/></svg>
+            </button>
+            <div class="ve-track" id="veTrack">
+              <div class="ve-range" id="veRange"></div>
+              <div class="ve-head" id="veHead"></div>
+              <div class="ve-grip" id="veA" role="slider" tabindex="0" data-i18n-title="veStart"></div>
+              <div class="ve-grip" id="veB" role="slider" tabindex="0" data-i18n-title="veEnd"></div>
+            </div>
+            <span class="ve-clock" id="veClock"></span>
+          </div>
+          <p class="ed-hint" data-i18n="veHint"></p>
+        </div>
+        <aside class="ed-side right">
+          <h3 data-i18n="veStyles"></h3>
+          <div class="ve-styles" id="veStyles"></div>
+          <div class="ve-code"><button class="btn" type="button" id="veCopy" data-i18n="veCopy"></button><input type="text" id="veCode" data-i18n-placeholder="vePaste" spellcheck="false" autocomplete="off"></div>
+          <h3 data-i18n="veAdjust"></h3>
+          <form class="props" id="veProps" onsubmit="return false"></form>
+          <button class="link" id="veReset" data-i18n="reset"></button>
+        </aside>
+      </div>
+    </main>
+
     <!-- Details -->
     <aside class="detail" id="detail">
       <div class="preview"><iframe id="bigPreview" tabindex="-1" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
@@ -229,9 +278,17 @@
     </aside>
   </div>
 
+  <div class="import-box" id="importBox" hidden>
+    <div class="import-row"><b id="importName"></b><button class="link" id="importCancel" data-i18n="edCancel"></button></div>
+    <div class="import-bar"><i id="importBar"></i></div>
+    <p id="importText"></p>
+  </div>
+  <div class="drop-hint" id="dropHint" hidden><p data-i18n="dropHint"></p></div>
+  <input type="file" id="devVideo" accept="video/*,.gif,.webp" hidden>
   <div class="toast" id="toast" hidden></div>
   <script src="i18n.js"></script>
   <script src="gallery.js"></script>
   <script src="editor.js"></script>
+  <script src="video-editor.js"></script>
 </body>
 </html>

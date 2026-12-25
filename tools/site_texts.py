@@ -2,6 +2,21 @@
 
 T = {
  "en": {
+  'navMenu': 'Menu',
+  'navHome': 'Home',
+  'navLibrary': 'Library',
+  'toLibrary': 'To the library',
+  'allFeatures': 'All features',
+  'lbTitle': 'All {N} wallpapers.',
+  'lbSub': 'Filter by category or search. Hover to play, click for fullscreen.',
+  'lbSearch': 'Search: rain, space, cozy …',
+  'lbNone': 'Nothing found. Try another word or category.',
+  'lbTitleTag': 'All {N} ASCII live wallpapers – ascii//live library',
+  'lbDescription': 'Browse all {N} free ASCII live wallpapers for Windows: landscapes, cozy rooms, Japan, space, 3D scenes and more. Try every one right in the browser.',
+  'ftTitleTag': 'Features – ascii//live, ASCII live wallpapers for Windows',
+  'ftDescription': 'Tile editor with clock, weather and notes, video and photo import, effects, color themes, playlist, day and night, multi-monitor: what ascii//live can do.',
+  'fqTitleTag': 'Questions & answers – ascii//live for Windows 10 & 11',
+  'fqDescription': 'How to set a live wallpaper on Windows, whether it slows down your PC, what SmartScreen means and how to uninstall ascii//live.',
   'navWallpapers': 'Wallpapers',
   'navFeatures': 'Features',
   'navEditor': 'Editor',
@@ -71,6 +86,21 @@ T = {
   'dlSetupShort': 'Get the app',
  },
  "de": {
+  'navMenu': 'Menü',
+  'navHome': 'Startseite',
+  'navLibrary': 'Bibliothek',
+  'toLibrary': 'Zur Bibliothek',
+  'allFeatures': 'Alle Funktionen',
+  'lbTitle': 'Alle {N} Hintergründe.',
+  'lbSub': 'Nach Kategorie filtern oder suchen. Darüberfahren zum Abspielen, klicken für Vollbild.',
+  'lbSearch': 'Suchen: Regen, Weltall, gemütlich …',
+  'lbNone': 'Nichts gefunden. Versuch ein anderes Wort oder eine andere Kategorie.',
+  'lbTitleTag': 'Alle {N} ASCII-Live-Wallpaper – Bibliothek von ascii//live',
+  'lbDescription': 'Alle {N} kostenlosen ASCII-Live-Wallpaper für Windows: Landschaften, gemütliche Räume, Japan, Weltall, 3D-Szenen und mehr. Jedes läuft direkt im Browser.',
+  'ftTitleTag': 'Funktionen – ascii//live, ASCII-Live-Wallpaper für Windows',
+  'ftDescription': 'Kachel-Editor mit Uhr, Wetter und Notizen, Video- und Foto-Import, Effekte, Farbthemen, Playlist, Tag und Nacht, mehrere Monitore: Das kann ascii//live.',
+  'fqTitleTag': 'Fragen & Antworten – ascii//live für Windows 10 & 11',
+  'fqDescription': 'Live-Wallpaper unter Windows einstellen, Auswirkung auf die Leistung, SmartScreen-Meldung und Deinstallation von ascii//live.',
   'navWallpapers': 'Wallpaper',
   'navFeatures': 'Funktionen',
   'navEditor': 'Editor',
@@ -143,6 +173,8 @@ T = {
 
 # Glyphe, Titel en/de, Text en/de
 FEATURES = [
+ ('[>|#]', 'Your own videos', 'Eigene Videos', 'Import a video or GIF and watch it turn into ASCII live – with a before/after slider, trimming and 18 looks.', 'Importier ein Video oder GIF und sieh zu, wie es live zu ASCII wird – mit Vorher/Nachher-Regler, Kürzen und 18 Looks.'),
+ ('01 @#', 'Looks and effects', 'Looks und Effekte', 'Redraw wallpapers in digits, dots or blocks, or add scan lines, a curved screen, film grain and glitches.', 'Zeichne Hintergründe in Zahlen, Punkten oder Blöcken neu, oder gib ihnen Bildzeilen, Röhrenwölbung, Filmkorn und Störungen.'),
  ('[ ]\n[ ]', 'Tile editor', 'Kachel-Editor', 'Clock, weather, calendar, notes, pomodoro timer, world clock, now playing, system monitor – arranged freely.', 'Uhr, Wetter, Kalender, Notizen, Pomodoro-Timer, Weltuhr, laufende Musik, Systemmonitor – frei angeordnet.'),
  ('#a0f', 'Color themes', 'Farbthemen', 'Recolor every wallpaper with one click: amber, matrix green, your Windows accent color or any color you like.', 'Alle Wallpaper mit einem Klick umfärben: Bernstein, Matrix-Grün, deine Windows-Akzentfarbe oder jede andere Farbe.'),
  ('>>|', 'Playlist', 'Playlist', 'Changes the wallpaper every few minutes, hourly, daily or at every start – in order or shuffled.', 'Wechselt das Wallpaper alle paar Minuten, stündlich, täglich oder bei jedem Start – der Reihe nach oder zufällig.'),
@@ -187,7 +219,7 @@ FAQ = [
  ('What is the WebView2 Runtime?', 'Was ist die WebView2 Runtime?', "A component from Microsoft that renders the wallpapers. It's built into Windows 11 and up-to-date Windows 10. If it's missing, the installer tells you and links to the download.", 'Ein Baustein von Microsoft, der die Wallpaper darstellt. In Windows 11 und aktuellem Windows 10 ist er schon drin. Fehlt er, sagt dir der Installer Bescheid und verlinkt den Download.'),
  ('Does it collect any data?', 'Sammelt die App Daten?', 'No. The app only goes online for the update check (one request to GitHub, can be turned off) and for weather data from Open-Meteo. If you switch on automatic location, a rounded position (about 10 km) is sent to Open-Meteo to fetch the weather – it is off by default. Song titles, notes and system data never leave your PC.', 'Nein. Die App geht nur für die Update-Prüfung ins Netz (eine Anfrage an GitHub, abschaltbar) und für Wetterdaten von Open-Meteo. Schaltest du den automatischen Standort ein, geht eine gerundete Position (etwa 10 km genau) für das Wetter an Open-Meteo – standardmäßig ist er aus. Songtitel, Notizen und Systemdaten verlassen deinen PC nie.'),
  ('How do I uninstall it?', 'Wie deinstalliere ich es?', '<b>Settings → Apps → AsciiLive → Uninstall</b>. Your normal wallpaper comes back right away. You can choose to keep or delete your settings.', '<b>Einstellungen → Apps → AsciiLive → Deinstallieren</b>. Dein normales Hintergrundbild ist sofort zurück. Einstellungen kannst du behalten oder löschen.'),
- ('Can I make my own wallpaper?', 'Kann ich eigene Wallpaper machen?', 'Yes – import a photo in the app, or write one in HTML and JavaScript with the small ASCII engine. The <a class="link" href="https://github.com/samet04/AsciiLive/blob/main/docs/CUSTOM-WALLPAPERS.md">guide</a> explains it with a template.', 'Ja – importier ein Foto in der App oder schreib eins in HTML und JavaScript mit der kleinen ASCII-Engine. Die <a class="link" href="https://github.com/samet04/AsciiLive/blob/main/docs/CUSTOM-WALLPAPERS.md">Anleitung</a> erklärt es mit einer Vorlage.'),
+ ('Can I make my own wallpaper?', 'Kann ich eigene Wallpaper machen?', 'Yes – import a photo or video in the app, or write one in HTML and JavaScript with the small ASCII engine. The <a class="link" href="https://github.com/samet04/AsciiLive/blob/main/docs/CUSTOM-WALLPAPERS.md">guide</a> explains it with a template.', 'Ja – importier ein Foto oder Video in der App oder schreib eins in HTML und JavaScript mit der kleinen ASCII-Engine. Die <a class="link" href="https://github.com/samet04/AsciiLive/blob/main/docs/CUSTOM-WALLPAPERS.md">Anleitung</a> erklärt es mit einer Vorlage.'),
 ]
 
 # Kategorien in der Reihenfolge der Seite
@@ -203,3 +235,7 @@ CATS = {
  'Maus-Interaktiv': ('Mouse-interactive', 'Maus-Interaktiv'),
  'Animationen': ('Animations', 'Animationen'),
 }
+
+# Auswahl für die Startseite (20 Stück, in dieser Reihenfolge); alle stehen in der Bibliothek
+FEATURED = ["kirschbluete", "heissluftballons", "blauer-planet", "regennacht", "bluetentraum", "lavalampe", "bergfenster", "neonstadt", "windmuehle", "sonnenfinsternis",
+            "drache", "schwarzes-loch", "quallen", "tinte", "katze", "leuchtturm", "synthwave", "wasserfall", "uhrwerk", "polarlicht"]

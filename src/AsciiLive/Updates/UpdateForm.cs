@@ -14,15 +14,14 @@ public sealed class UpdateForm : Form
 {
     public UpdateChoice Choice { get; private set; } = UpdateChoice.Later;
 
+    private readonly ReleaseInfo _release;
+    private readonly bool _dark;
+    private int _builtDpi;
+
     public UpdateForm(ReleaseInfo release, string theme)
     {
-        bool dark = IsDark(theme);
-        var bg = dark ? Color.FromArgb(24, 24, 27) : Color.FromArgb(250, 250, 250);
-        var panel = dark ? Color.FromArgb(35, 35, 39) : Color.FromArgb(240, 240, 242);
-        var text = dark ? Color.FromArgb(236, 236, 238) : Color.FromArgb(24, 24, 27);
-        var muted = dark ? Color.FromArgb(150, 150, 158) : Color.FromArgb(105, 105, 112);
-        var line = dark ? Color.FromArgb(52, 52, 58) : Color.FromArgb(222, 222, 226);
-
+        _release = release;
+        _dark = IsDark(theme);
         Text = "AsciiLive";
         Icon = Program.AppIcon;
         FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -30,45 +29,86 @@ public sealed class UpdateForm : Form
         MinimizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
         ShowInTaskbar = true;
+        // Skaliert wird von Hand (S und F): Die automatische Skalierung vergrößert bei im Code gebauten Fenstern
+        // nur die Schrift, nicht die festen Maße. Dadurch war das Fenster bei 150 oder 200 % viel zu klein.
+        AutoScaleMode = AutoScaleMode.None;
+        ClientSize = new Size(S(Wide), S(300));
+
+        Load += (_, _) =>
+        {
+            Build();
+            int on = _dark ? 1 : 0;
+            NativeMethods.DwmSetWindowAttribute(Handle, 20, ref on, sizeof(int));
+            int caption = _dark ? 0x001B1818 : 0x00FAFAFA;
+            NativeMethods.DwmSetWindowAttribute(Handle, 35, ref caption, sizeof(int));
+        };
+        Shown += (_, _) => { TopMost = true; Activate(); TopMost = false; (AcceptButton as Control)?.Focus(); };
+    }
+
+    private const int Wide = 540, Inner = Wide - 56; // Maße bei 100 %
+    /// <summary>Maß bei 100 % in Pixel des aktuellen Monitors</summary>
+    private int S(double v) => (int)Math.Round(v * DeviceDpi / 96.0);
+    /// <summary>Schrift in fester Pixelgröße, damit Windows sie nicht ein zweites Mal vergrößert</summary>
+    private Font F(string family, double points) => new(family, (float)(points * DeviceDpi / 72.0), GraphicsUnit.Pixel);
+
+    /// <summary>Auf einen Monitor mit anderer Skalierung gezogen: neu aufbauen</summary>
+    protected override void OnDpiChanged(DpiChangedEventArgs e)
+    {
+        e.Cancel = true;
+        base.OnDpiChanged(e);
+        if (IsHandleCreated) BeginInvoke(new Action(() => { if (!IsDisposed && _builtDpi != 0 && _builtDpi != DeviceDpi) Build(); }));
+    }
+
+    private void Build()
+    {
+        bool dark = _dark;
+        var release = _release;
+        var bg = dark ? Color.FromArgb(24, 24, 27) : Color.FromArgb(250, 250, 250);
+        var panel = dark ? Color.FromArgb(35, 35, 39) : Color.FromArgb(240, 240, 242);
+        var text = dark ? Color.FromArgb(236, 236, 238) : Color.FromArgb(24, 24, 27);
+        var muted = dark ? Color.FromArgb(150, 150, 158) : Color.FromArgb(105, 105, 112);
+        var line = dark ? Color.FromArgb(52, 52, 58) : Color.FromArgb(222, 222, 226);
+
+        _builtDpi = DeviceDpi;
+        SuspendLayout();
+        foreach (var old in Controls.Cast<Control>().ToArray()) { Controls.Remove(old); old.Dispose(); }
         BackColor = bg;
         ForeColor = text;
-        Font = new Font("Segoe UI", 10f);
-        AutoScaleMode = AutoScaleMode.Dpi;
-        ClientSize = new Size(460, 10);
-        Padding = new Padding(24, 22, 24, 20);
+        Font = F("Segoe UI", 10.5);
+        Padding = new Padding(S(28), S(24), S(28), S(24));
 
         var layout = new TableLayoutPanel
         {
             Dock = DockStyle.Fill, ColumnCount = 1, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = bg,
         };
 
-        var title = new Label { Text = Loc.Get("updateTitle"), Font = new Font("Segoe UI Semibold", 14f), AutoSize = true, ForeColor = text, Margin = new Padding(0, 0, 0, 4) };
+        var title = new Label { Text = Loc.Get("updateTitle"), Font = F("Segoe UI Semibold", 16), AutoSize = true, ForeColor = text, Margin = new Padding(0, 0, 0, S(6)) };
         var sub = new Label
         {
             Text = Loc.Get("updateText", release.Version.ToString(3), UpdateChecker.Current.ToString(3)),
-            AutoSize = true, MaximumSize = new Size(412, 0), ForeColor = muted, Margin = new Padding(0, 0, 0, 14),
+            AutoSize = true, MaximumSize = new Size(S(Inner), 0), ForeColor = muted, Margin = new Padding(0, 0, 0, S(18)),
         };
         layout.Controls.Add(title);
         layout.Controls.Add(sub);
 
         if (!string.IsNullOrWhiteSpace(release.Notes))
         {
-            var notesLabel = new Label { Text = Loc.Get("updateNotes"), AutoSize = true, ForeColor = text, Font = new Font("Segoe UI Semibold", 9.5f), Margin = new Padding(0, 0, 0, 6) };
+            var notesLabel = new Label { Text = Loc.Get("updateNotes"), AutoSize = true, ForeColor = text, Font = F("Segoe UI Semibold", 10.5), Margin = new Padding(0, 0, 0, S(8)) };
             var notes = new TextBox
             {
                 Text = Clean(release.Notes), Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical,
-                BorderStyle = BorderStyle.None, BackColor = panel, ForeColor = text, Width = 396, Height = 120,
+                BorderStyle = BorderStyle.None, BackColor = panel, ForeColor = text, Width = S(Inner - 24), Height = S(196),
                 Margin = new Padding(0), TabStop = false,
             };
-            var box = new Panel { BackColor = panel, Padding = new Padding(8), Width = 412, Height = 136, Margin = new Padding(0, 0, 0, 18) };
+            var box = new Panel { BackColor = panel, Width = S(Inner), Height = S(220), Margin = new Padding(0, 0, 0, S(22)) };
             box.Controls.Add(notes);
-            notes.Location = new Point(8, 8);
+            notes.Location = new Point(S(12), S(12));
             layout.Controls.Add(notesLabel);
             layout.Controls.Add(box);
         }
 
         // Knopfleiste: links "Überspringen", rechts "Später" und "Herunterladen"
-        var bar = new TableLayoutPanel { ColumnCount = 3, AutoSize = true, Width = 412, BackColor = bg, Margin = new Padding(0) };
+        var bar = new TableLayoutPanel { ColumnCount = 3, AutoSize = true, MinimumSize = new Size(S(Inner), 0), MaximumSize = new Size(S(Inner), 0), BackColor = bg, Margin = new Padding(0) };
         bar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         bar.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         bar.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
@@ -76,16 +116,16 @@ public sealed class UpdateForm : Form
         var skip = new LinkLabel
         {
             Text = Loc.Get("updateSkip"), AutoSize = true, LinkColor = muted, ActiveLinkColor = text, VisitedLinkColor = muted,
-            LinkBehavior = LinkBehavior.HoverUnderline, Anchor = AnchorStyles.Left, Margin = new Padding(0, 8, 8, 0),
+            LinkBehavior = LinkBehavior.HoverUnderline, Anchor = AnchorStyles.Left, Margin = new Padding(0, S(4), S(8), 0),
         };
         skip.LinkClicked += (_, _) => Close(UpdateChoice.Skip);
 
         var later = MakeButton(Loc.Get("updateLater"), panel, text, line);
         later.Click += (_, _) => Close(UpdateChoice.Later);
         var download = MakeButton(Loc.Get("updateDownload"), dark ? Color.FromArgb(244, 244, 245) : Color.FromArgb(24, 24, 27), dark ? Color.FromArgb(15, 15, 16) : Color.White, Color.Transparent);
-        download.Font = new Font("Segoe UI Semibold", 10f);
+        download.Font = F("Segoe UI Semibold", 10.5);
         download.Click += (_, _) => Close(UpdateChoice.Download);
-        download.Margin = new Padding(8, 0, 0, 0);
+        download.Margin = new Padding(S(8), 0, 0, 0);
 
         bar.Controls.Add(skip, 0, 0);
         bar.Controls.Add(later, 1, 0);
@@ -96,16 +136,13 @@ public sealed class UpdateForm : Form
         AcceptButton = download;
         CancelButton = later;
 
-        Load += (_, _) =>
-        {
-            // Höhe an den Inhalt anpassen, Titelleiste passend färben
-            ClientSize = new Size(ClientSize.Width, layout.PreferredSize.Height + Padding.Vertical);
-            int on = dark ? 1 : 0;
-            NativeMethods.DwmSetWindowAttribute(Handle, 20, ref on, sizeof(int));
-            int caption = dark ? 0x001B1818 : 0x00FAFAFA;
-            NativeMethods.DwmSetWindowAttribute(Handle, 35, ref caption, sizeof(int));
-        };
-        Shown += (_, _) => { TopMost = true; Activate(); TopMost = false; download.Focus(); };
+        ResumeLayout(true);
+
+        // Höhe an den Inhalt anpassen und auf dem Monitor zentrieren
+        ClientSize = new Size(S(Wide), layout.GetPreferredSize(new Size(S(Inner), 0)).Height + Padding.Vertical);
+        var area = Screen.FromControl(this).WorkingArea;
+        Location = new Point(area.X + Math.Max(0, (area.Width - Width) / 2), area.Y + Math.Max(0, (area.Height - Height) / 2));
+        download.Focus();
     }
 
     private void Close(UpdateChoice choice)
@@ -114,12 +151,12 @@ public sealed class UpdateForm : Form
         Close();
     }
 
-    private static Button MakeButton(string text, Color back, Color fore, Color border)
+    private Button MakeButton(string text, Color back, Color fore, Color border)
     {
         var b = new Button
         {
             Text = text, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, FlatStyle = FlatStyle.Flat,
-            BackColor = back, ForeColor = fore, Padding = new Padding(14, 5, 14, 5), Cursor = Cursors.Hand,
+            BackColor = back, ForeColor = fore, Padding = new Padding(S(14), S(5), S(14), S(5)), Cursor = Cursors.Hand,
         };
         b.FlatAppearance.BorderSize = border == Color.Transparent ? 0 : 1;
         if (border != Color.Transparent) b.FlatAppearance.BorderColor = border;

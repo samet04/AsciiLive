@@ -9,7 +9,7 @@
   const $ = (id) => document.getElementById(id);
   const t = (...a) => I18N.t(...a);
 
-  const CATEGORY_ORDER = ["Aufwendig (3D)", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Fotos", "Eigene"];
+  const CATEGORY_ORDER = ["Aufwendig (3D)", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Videos", "Eigene Fotos", "Eigene"];
 
   const state = {
     wallpapers: [],
@@ -38,6 +38,9 @@
     if (host) host.postMessage(msg); else devHandle(msg);
   }
 
+  const EFFECTS = ["fxScan", "fxCurve", "fxChroma", "fxVignette", "fxGrain", "fxGlitch"];
+  const LOOKS = ["original", "ascii", "dicht", "zahlen", "binaer", "buchstaben", "bloecke", "punkte", "mosaik", "raster", "linien", "schraffur", "rauten", "kreuz"], NO_LOOK = ["uhr", "kacheln", "zitate"];
+  let fxOpen = false;
   function onMessage(msg) {
     if (!msg || typeof msg !== "object") return;
     if (msg.type === "state") {
@@ -55,6 +58,12 @@
       const langChanged = msg.lang && msg.lang !== state.lang;
       state.lang = msg.lang || state.lang;
       I18N.set(state.lang);
+      for (const w of state.wallpapers) if (w.manifest) { // Bildeffekte der Engine: Regler für jedes Wallpaper
+        const p = w.manifest.properties || (w.manifest.properties = {});
+        // Zeichen-Look; Videos und Fotos haben einen eigenen Zeichensatz, Uhr, Kacheln und Zitate müssen lesbar bleiben
+        if (!p.charset && !p.look && !NO_LOOK.includes(w.id.split("/").pop())) p.look = { type: "select", default: "original", options: LOOKS.map((v) => ({ value: v })), fx: true, tr: "lk" };
+        for (const k of EFFECTS) if (!p[k]) p[k] = { type: "slider", min: 0, max: 1, step: 0.05, default: 0, fx: true };
+      }
       for (const w of state.wallpapers) state.values[w.id] = Object.assign({}, w.values || {});
       if (state.target !== "all" && !state.monitors.some((m) => m.id === state.target)) state.target = "all";
       if (state.category !== "all" && state.category !== PLAYLIST && !state.wallpapers.some((w) => cat(w) === state.category)) state.category = "all";
@@ -67,6 +76,11 @@
       state.monitors = msg.monitors || state.monitors;
       state.paused = !!msg.paused;
       renderMonitors(); renderNow(); renderTileStates(); renderDetailState();
+    } else if (msg.type === "openEditor") {
+      openEditor(msg.id);
+    } else if (msg.type === "import") {
+      const box = $("importBox"); box.hidden = !!msg.done;
+      if (!msg.done) { $("importName").textContent = msg.name || ""; const p = Math.max(0, Math.min(100, msg.percent || 0)); $("importBar").style.width = p + "%"; $("importText").textContent = t(p > 0 ? "importWorking" : "importReading", Math.round(p)); }
     } else if (msg.type === "toast") {
       toast(msg.text);
     } else if (msg.type === "hotkeys") {
@@ -120,6 +134,7 @@
   function previewUrl(w, still) {
     const q = new URLSearchParams({ preview: "1", lang: state.lang });
     if (still) q.set("still", "1");
+    for (const k in w.query || {}) q.set(k, w.query[k]);
     if (themeValue()) q.set("theme", themeValue());
     if (state.loc) q.set("loc", state.loc);
     const vals = diffValues(w);
@@ -249,14 +264,16 @@
   function renderView() {
     if (lastView && lastView !== state.view) {
       // beim Wechsel die neue Seite weich hereingleiten lassen
-      replay(state.view === "settings" ? $("settingsView") : state.view === "editor" ? $("editorView") : $("libraryView"), "page-enter");
+      replay(state.view === "settings" ? $("settingsView") : state.view === "editor" ? $("editorView") : state.view === "video" ? $("videoView") : $("libraryView"), "page-enter");
       if (state.view === "library") replay($("detail"), "fade-enter");
     }
     lastView = state.view;
     $("libraryView").hidden = state.view !== "library";
     $("settingsView").hidden = state.view !== "settings";
     $("editorView").hidden = state.view !== "editor";
+    $("videoView").hidden = state.view !== "video";
     if (state.view !== "editor" && $("edFrame") && $("edFrame").getAttribute("src") && $("edFrame").getAttribute("src") !== "about:blank") { $("edFrame").src = "about:blank"; renderDetail(); }
+    if (state.view === "video" && window.AsciiVideoEditor) requestAnimationFrame(window.AsciiVideoEditor.relayout);
     if (state.view === "editor" && window.AsciiEditor) requestAnimationFrame(window.AsciiEditor.relayout);
     $("detail").hidden = state.view !== "library";
     document.querySelector(".app").style.gridTemplateColumns = state.view === "library" ? "" : "232px 1fr";
@@ -496,6 +513,11 @@
   }, 300);
   const pushValues = debounce(() => { const w = byId(state.selected); if (w) send("values", { id: w.id, values: state.values[w.id] }); }, 500);
 
+  function openEditor(id) {
+    const w = byId(id); if (!w || !w.manifest || !w.manifest.editor) return;
+    if (w.manifest.editorType === "video") window.AsciiVideoEditor.open(id); else window.AsciiEditor.open(id);
+  }
+
   function fmt(v, step) {
     const dec = String(step || 1).includes(".") ? String(step).split(".")[1].length : 0;
     return Number(v).toLocaleString(state.lang, { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -505,34 +527,50 @@
     input.style.setProperty("--fill", p + "%");
   }
 
-  function renderProps(w) {
-    const form = $("props");
+  /** o: { form, skip: [Schlüssel], onSet(key, wert) } – der Video-Editor nutzt dieselben Regler */
+  function renderProps(w, o) {
+    o = o || {};
+    const form = o.form || $("props");
     form.textContent = "";
     const defs = (w.manifest && w.manifest.properties) || {};
     const labels = loc(w).labels || {}, opts = loc(w).options || {};
     const vals = state.values[w.id] || (state.values[w.id] = {});
     const d = defaults(w);
     // Wallpaper mit eigenem Editor: Knopf statt der Layout-Eigenschaft
-    if (w.manifest && w.manifest.editor && window.AsciiEditor) {
+    if (!o.form && w.manifest && w.manifest.editor && window.AsciiEditor) {
       const b = document.createElement("button");
       b.type = "button"; b.className = "btn ed-open"; b.textContent = t("edOpen");
-      b.addEventListener("click", () => window.AsciiEditor.open(w.id));
+      if (w.manifest.editorType === "video") b.textContent = t("veOpen");
+      b.addEventListener("click", () => openEditor(w.id));
       form.appendChild(b);
     }
+    let box = null;
     for (const key of Object.keys(defs)) {
       const def = defs[key];
-      if (def.type === "layout") continue;
+      if (def.fx && !box) {
+        box = document.createElement("details"); box.className = "fx-group";
+        box.open = fxOpen || EFFECTS.some((k) => +(k in vals ? vals[k] : 0) > 0) || (vals.look && vals.look !== "original");
+        const sum = document.createElement("summary"); sum.textContent = t("fxTitle"); box.appendChild(sum);
+        sum.addEventListener("click", () => { fxOpen = !box.open; });
+        form.appendChild(box);
+      }
+      if (def.type === "layout" || (o.skip && o.skip.includes(key))) continue;
+      if (def.when && Object.keys(def.when).some((k) => { const v = k in vals ? vals[k] : d[k], want = def.when[k]; return typeof want === "string" && want[0] === "!" ? v === want.slice(1) : v !== want; })) continue;
       const cur = key in vals ? vals[key] : d[key];
       const row = document.createElement("div");
       row.className = "prop";
-      const id = "prop_" + key;
+      const id = (o.form ? "ve_" : "prop_") + key;
       const label = document.createElement("label");
       label.htmlFor = id;
       const name = document.createElement("span");
-      name.textContent = labels[key] || def.label || key;
+      name.textContent = def.fx ? t(key) : labels[key] || def.label || key;
       label.appendChild(name);
       let input;
-      const set = (v) => { vals[key] = v; refreshPreview(); pushValues(); };
+      const set = (v) => {
+        vals[key] = v;
+        if (o.onSet) o.onSet(key, v); else { refreshPreview(); pushValues(); }
+        if (def.type === "select" && Object.values(defs).some((x) => x.when && key in x.when)) { renderProps(w, o); const again = document.getElementById(id); if (again) again.focus(); }
+      };
       if (def.type === "slider") {
         const val = document.createElement("span");
         val.className = "val"; val.textContent = fmt(cur, def.step);
@@ -558,7 +596,7 @@
         input = document.createElement("select");
         for (const o of def.options || []) {
           const opt = document.createElement("option");
-          opt.value = o.value; opt.textContent = (opts[key] && opts[key][o.value]) || o.label || o.value;
+          opt.value = o.value; opt.textContent = (def.tr ? t(def.tr + o.value) : opts[key] && opts[key][o.value]) || o.label || o.value;
           input.appendChild(opt);
         }
         input.value = cur;
@@ -571,7 +609,7 @@
         row.append(label, input);
       }
       input.id = id;
-      form.appendChild(row);
+      (def.fx ? box : form).appendChild(row);
     }
   }
 
@@ -784,7 +822,7 @@
 
   $("btnApply").addEventListener("click", () => apply(state.selected));
   // Schnittstelle für den Editor (editor.js)
-  window.AsciiGallery = { state, t, send, apply, byId, previewUrl, setFill, fmt, wName, renderView, renderDetail, toast, comboParts, inApp: !!host };
+  window.AsciiGallery = { state, t, send, apply, defaults, renderProps, pushNow: (id) => send("values", { id, values: state.values[id] }), byId, previewUrl, setFill, fmt, wName, renderView, renderDetail, toast, comboParts, inApp: !!host };
   forwardMouse($("bigPreview").parentElement, () => $("bigPreview"));
   playOnHover(document.querySelector(".now"), () => $("nowFrame"));
   $("btnReset").addEventListener("click", () => {
@@ -796,6 +834,22 @@
   $("btnFolder").addEventListener("click", () => send("openFolder", { target: state.selected }));
   $("btnDelete").addEventListener("click", () => send("delete", { id: state.selected }));
   $("btnImport").addEventListener("click", () => send("importPhoto"));
+  $("btnImportVideo").addEventListener("click", () => send("importVideo"));
+  $("importCancel").addEventListener("click", () => send("importCancel"));
+  // Bilder und Videos lassen sich auch einfach auf das Fenster ziehen
+  let drag = 0;
+  const isFile = (e) => e.dataTransfer && [...e.dataTransfer.types].includes("Files") && state.view !== "editor";
+  document.addEventListener("dragenter", (e) => { if (isFile(e)) { drag++; $("dropHint").hidden = false; } });
+  document.addEventListener("dragleave", (e) => { if (isFile(e) && --drag <= 0) { drag = 0; $("dropHint").hidden = true; } });
+  document.addEventListener("dragover", (e) => { if (isFile(e)) e.preventDefault(); });
+  document.addEventListener("drop", (e) => {
+    if (!isFile(e)) return;
+    e.preventDefault(); drag = 0; $("dropHint").hidden = true;
+    const files = [...e.dataTransfer.files];
+    if (!files.length) return;
+    if (host && host.postMessageWithAdditionalObjects) host.postMessageWithAdditionalObjects({ cmd: "importFiles" }, files);
+    else devVideo(files.find((f) => /^video|gif|webp/.test(f.type)));
+  });
   $("btnPause").addEventListener("click", () => send("pause", { value: !state.paused }));
   $("btnStop").addEventListener("click", () => send("stop", { monitor: state.target }));
   $("btnSettings").addEventListener("click", () => { state.view = state.view === "settings" ? "library" : "settings"; renderNav(); renderView(); });
@@ -841,13 +895,22 @@
       { id: "\\\\.\\DISPLAY2", label: "Monitor 2", primary: false, x: 2560, y: 200, w: 1920, h: 1080, wallpaper: null },
     ],
   };
+  const devVideos = [];
+  /** Browser-Modus: Datei bleibt lokal im Browser (blob:), nichts wird hochgeladen */
+  async function devVideo(file) {
+    if (!file) return;
+    const m = await (await fetch("../wallpapers/_shared/video-template.json")).json(), img = /gif|webp/.test(file.type);
+    const w = { id: "user/video-" + (devVideos.length + 1), source: "user", url: new URL("../wallpapers/_video/index.html", location.href).href, manifest: Object.assign(m, { name: file.name.replace(/\.[^.]+$/, "") }), values: {}, query: Object.assign({ src: URL.createObjectURL(file) }, img ? { kind: "image" } : {}) };
+    devVideos.push(w); await devHandle({ cmd: "init", select: w.id }); openEditor(w.id);
+  }
+  $("devVideo").addEventListener("change", (e) => { devVideo(e.target.files[0]); e.target.value = ""; });
   const devStatus = () => onMessage({ type: "status", monitors: dev.monitors, paused: state.paused });
   async function devHandle(msg) {
     switch (msg.cmd) {
       case "init": case "rescan":
         try {
           const list = await (await fetch("/api/wallpapers", { cache: "no-store" })).json();
-          onMessage({ type: "state", wallpapers: list, monitors: dev.monitors, paused: false, version: "dev", lang: dev.lang, settings: dev.settings, playlist: dev.playlist, dayNight: dev.dayNight, accent: "#0078d4", hotkeys: dev.hotkeys, hotkeyStatus: { next: true, prev: true, pause: true, gallery: false } });
+          onMessage({ type: "state", select: msg.select, wallpapers: list.concat(devVideos), monitors: dev.monitors, paused: false, version: "dev", lang: dev.lang, settings: dev.settings, playlist: dev.playlist, dayNight: dev.dayNight, accent: "#0078d4", hotkeys: dev.hotkeys, hotkeyStatus: { next: true, prev: true, pause: true, gallery: false } });
         } catch (e) { toast(t("devServer")); }
         break;
       case "apply":
@@ -868,6 +931,7 @@
         const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([msg.json], { type: "application/json" }));
         a.download = (msg.name || "layout") + ".asciilive"; a.click(); toast(t("edExported")); break;
       }
+      case "importVideo": $("devVideo").click(); break;
       case "values": case "titlebar": case "hotkeyRecord": break;
       case "playlist": dev.playlist = Object.assign({}, msg.playlist, { items: msg.playlist.items.slice() }); break;
       case "playlistStep": {
