@@ -42,20 +42,22 @@
     return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb) || a.name.localeCompare(b.name, lang);
   });
 
+  function toTop(bar) { const y = $("grid").getBoundingClientRect().top - bar.getBoundingClientRect().bottom; if (y < 0) window.scrollBy({ top: y - 16, behavior: "instant" }); }
+
   function renderChips() {
     const counts = new Map();
     for (const w of wallpapers) counts.set(w.category, (counts.get(w.category) || 0) + 1);
     const cats = ORDER.filter((c) => counts.has(c));
     const chip = (key, label, n) => `<button class="chip${category === key ? " on" : ""}" data-cat="${key}">${esc(label)}<span class="n">${n}</span></button>`;
     $("chips").innerHTML = chip("all", t("all"), wallpapers.length) + cats.map((c) => chip(c, catName(c), counts.get(c))).join("");
-    $("chips").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { category = b.dataset.cat; renderChips(); renderGrid(); }));
+    $("chips").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { category = b.dataset.cat; const x = $("chips").scrollLeft; renderChips(); $("chips").scrollLeft = x; $("chips").querySelector(".on").scrollIntoView({ block: "nearest", inline: "center" }); renderGrid(); toTop(document.querySelector(".lib-bar")); }));
   }
   const fold = (x) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   let shown = [];
   function renderGrid() {
-    shown = sorted().filter((w) => (category === "all" || w.category === category) && (!find || fold(w.name + " " + w.desc + " " + catName(w.category)).includes(find)));
-    if ($("nothing")) $("nothing").hidden = shown.length > 0;
+    shown = sorted().filter((w) => (category === "all" || w.category === category) && (!find || fold(w.name + " " + w.desc + " " + (w.tags || "") + " " + catName(w.category)).includes(find)));
+    if ($("nothing")) { $("nothing").hidden = shown.length > 0; $("hits").textContent = shown.length; $("searchClear").hidden = !find; }
     const grid = $("grid");
     grid.textContent = "";
     shown.forEach((w, i) => {
@@ -125,13 +127,27 @@
   function wake() {
     $("viewer").classList.remove("idle");
     clearTimeout(idleTimer);
+    if (matchMedia("(hover: none), (pointer: coarse), (max-width: 640px)").matches) return; // am Handy bleibt die Leiste, bis man tippt
     idleTimer = setTimeout(() => $("viewer").classList.add("idle"), 2600);
   }
   if ($("viewer")) {
   $("viewerClose").addEventListener("click", closeViewer);
   $("viewerPrev").addEventListener("click", () => openViewer(vIndex - 1));
   $("viewerNext").addEventListener("click", () => openViewer(vIndex + 1));
-  $("viewer").addEventListener("pointermove", wake);
+  $("viewer").addEventListener("pointermove", (e) => { if (e.pointerType !== "touch") wake(); });
+  // Handy: wischen blättert, tippen blendet die Leiste aus und ein. Maus-Wallpaper bekommen den Finger als Mauszeiger.
+  const pad = $("viewerTouch"); let from = null;
+  const finger = (e, down) => { const f = $("viewerFrame").contentWindow; if (f) f.postMessage({ asciilive: "mouse", inside: true, down, fx: e.clientX / innerWidth, fy: e.clientY / innerHeight }, "*"); };
+  pad.addEventListener("pointerdown", (e) => { from = { x: e.clientX, y: e.clientY }; pad.setPointerCapture(e.pointerId); if (shown[vIndex].mouse) finger(e, true); });
+  pad.addEventListener("pointermove", (e) => { if (from && shown[vIndex].mouse) finger(e, true); });
+  pad.addEventListener("pointercancel", () => { from = null; });
+  pad.addEventListener("pointerup", (e) => {
+    if (!from) return;
+    const dx = e.clientX - from.x, dy = e.clientY - from.y; from = null;
+    if (shown[vIndex].mouse) finger(e, false);
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && !shown[vIndex].mouse) openViewer(vIndex + (dx < 0 ? 1 : -1));
+    else if (Math.hypot(dx, dy) < 10) $("viewer").classList.toggle("idle");
+  });
   document.addEventListener("keydown", (e) => {
     if ($("viewer").hidden) return;
     if (e.key === "Escape") closeViewer();
@@ -198,6 +214,7 @@
   }
 
   // Sprachwahl merken (die englische Startseite leitet deutsche Browser sonst weiter)
+  document.querySelector(".menu-lang").addEventListener("click", (e) => { try { localStorage.setItem("al-lang", e.currentTarget.dataset.to); } catch (x) { /* egal */ } });
   $("lang").addEventListener("click", () => { try { localStorage.setItem("al-lang", $("lang").dataset.to); } catch (e) { /* egal */ } if (!SITE.library || !$("viewer").hidden) $("lang").hash = location.hash; });
 
   // Promo-Video: lädt erst beim Klick
@@ -212,7 +229,14 @@
   if (SITE.page === "" && MOVED[location.hash]) { location.replace(MOVED[location.hash]); return; }
 
   if ($("chips")) renderChips();
-  if ($("search")) $("search").addEventListener("input", (e) => { find = fold(e.target.value.trim()); renderGrid(); });
+  if ($("search")) {
+    const box = $("search"), bar = document.querySelector(".lib-bar");
+    // Nach dem Filtern oben in der Liste beginnen, wenn die Leiste schon oben klebt
+    const search = () => { find = fold(box.value.trim()); renderGrid(); toTop(bar); };
+    box.addEventListener("input", search);
+    box.addEventListener("keydown", (e) => { if (e.key === "Enter") box.blur(); if (e.key === "Escape" && box.value) { box.value = ""; search(); } });
+    $("searchClear").addEventListener("click", () => { box.value = ""; search(); box.focus(); });
+  }
   if ($("grid")) renderGrid();
   if ($("heroBg")) { renderHeroCaption(); loadHeroFrame(); }
   if ($("edDemo")) { $("edDemo").src = demoUrl(); fitDemo(); }

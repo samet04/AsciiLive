@@ -2,6 +2,11 @@
 
 T = {
  "en": {
+  'lbSearchLabel': 'Search wallpapers',
+  'lbClear': 'Clear search',
+  'langName': 'Deutsch',
+  'lbSubTouch': 'Filter by category or search. Tap one to see it in fullscreen.',
+  'wpSubTouch': 'Tap one to see it in fullscreen. This is the real thing – the same wallpapers run on your desktop.',
   'navMenu': 'Menu',
   'navHome': 'Home',
   'navLibrary': 'Library',
@@ -9,7 +14,7 @@ T = {
   'allFeatures': 'All features',
   'lbTitle': 'All {N} wallpapers.',
   'lbSub': 'Filter by category or search. Hover to play, click for fullscreen.',
-  'lbSearch': 'Search: rain, space, cozy …',
+  'lbSearch': 'rain, space …',
   'lbNone': 'Nothing found. Try another word or category.',
   'lbTitleTag': 'All {N} ASCII live wallpapers – ascii//live library',
   'lbDescription': 'Browse all {N} free ASCII live wallpapers for Windows: landscapes, cozy rooms, Japan, space, 3D scenes and more. Try every one right in the browser.',
@@ -86,6 +91,11 @@ T = {
   'dlSetupShort': 'Get the app',
  },
  "de": {
+  'lbSearchLabel': 'Hintergründe durchsuchen',
+  'lbClear': 'Suche leeren',
+  'langName': 'English',
+  'lbSubTouch': 'Nach Kategorie filtern oder suchen. Antippen öffnet das Vollbild.',
+  'wpSubTouch': 'Antippen öffnet das Vollbild. Was du hier siehst, ist echt – dieselben Wallpaper laufen auf deinem Desktop.',
   'navMenu': 'Menü',
   'navHome': 'Startseite',
   'navLibrary': 'Bibliothek',
@@ -93,7 +103,7 @@ T = {
   'allFeatures': 'Alle Funktionen',
   'lbTitle': 'Alle {N} Hintergründe.',
   'lbSub': 'Nach Kategorie filtern oder suchen. Darüberfahren zum Abspielen, klicken für Vollbild.',
-  'lbSearch': 'Suchen: Regen, Weltall, gemütlich …',
+  'lbSearch': 'Regen, Weltall …',
   'lbNone': 'Nichts gefunden. Versuch ein anderes Wort oder eine andere Kategorie.',
   'lbTitleTag': 'Alle {N} ASCII-Live-Wallpaper – Bibliothek von ascii//live',
   'lbDescription': 'Alle {N} kostenlosen ASCII-Live-Wallpaper für Windows: Landschaften, gemütliche Räume, Japan, Weltall, 3D-Szenen und mehr. Jedes läuft direkt im Browser.',
@@ -239,3 +249,9 @@ CATS = {
 # Auswahl für die Startseite (20 Stück, in dieser Reihenfolge); alle stehen in der Bibliothek
 FEATURED = ["kirschbluete", "heissluftballons", "blauer-planet", "regennacht", "bluetentraum", "lavalampe", "bergfenster", "neonstadt", "windmuehle", "sonnenfinsternis",
             "drache", "schwarzes-loch", "quallen", "tinte", "katze", "leuchtturm", "synthwave", "wasserfall", "uhrwerk", "polarlicht"]
+
+# Schlagwort aus wallpaper.json -> weitere Suchwörter (Bibliothek), deutsch und englisch
+SYNONYMS = {
+ 'weltraum': 'weltall space universum', 'sterne': 'weltall space stars himmel', 'planet': 'weltall space', 'mond': 'moon', 'regen': 'rain', 'schnee': 'snow winter', 'winter': 'snow schnee', 'weihnachten': 'christmas xmas',
+ 'nacht': 'night', 'berge': 'mountains', 'meer': 'sea ocean', 'wasser': 'water', 'wald': 'forest', 'feuer': 'fire', 'stadt': 'city', 'blumen': 'flowers', 'tiere': 'animals', 'katze': 'cat', '3d': '3-d', 'herbst': 'autumn fall', 'frühling': 'spring',
+}

@@ -13,7 +13,7 @@ import datetime, html, json, os, re, shutil, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from site_texts import CATS, ED_TILES, FAQ, FEATURED, FEATURES, STATS, T  # noqa: E402
+from site_texts import CATS, ED_TILES, FAQ, FEATURED, FEATURES, STATS, SYNONYMS, T  # noqa: E402
 
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "_site"))
 BASE = "https://samet04.github.io/AsciiLive/"
@@ -49,6 +49,7 @@ for d in sorted(os.listdir(os.path.join(ROOT, "wallpapers"))):
         "id": d, "category": m.get("category", "Eigene"),
         "name": {"de": m.get("name", d), "en": en.get("name") or m.get("name", d)},
         "desc": {"de": m.get("description", ""), "en": en.get("description") or m.get("description", "")},
+        "tags": " ".join(sorted({x for tag in m.get("tags", []) for x in [tag, *SYNONYMS.get(tag, "").split()] if x})),
         "mouse": bool(m.get("mouse")), "audio": bool(m.get("audio")), "editor": bool(m.get("editor")), "network": bool(m.get("network")),
     })
 json.dump(items, open(os.path.join(OUT, "wallpapers.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
@@ -126,6 +127,7 @@ def page(template, lang, path, head_html, parts):
     out = out.replace(f'data-page="{path}"', 'aria-current="page"')
     out = re.sub(r' data-page="[^"]*"', "", out)
     out = out.replace("<!--LANG-->", f'<a class="lang" id="lang" data-to="{other}" href="{to or "./"}" hreflang="{other}" title="{esc(tx["langTitle"])}">{tx["langLabel"]}</a>')
+    out = out.replace("<!--MENULANG-->", f'<a class="menu-lang" data-to="{other}" href="{to or "./"}" hreflang="{other}">{tx["langName"]}</a>')
     for k, v in parts.items():
         out = out.replace(f"<!--{k}-->", v)
     home = root + ("de/" if lang == "de" else "") or "./"

@@ -16,10 +16,16 @@
       <div class="head">
         <p class="kicker" data-t="navLibrary"></p>
         <h1 data-t="lbTitle"></h1>
-        <p class="sub" data-t="lbSub"></p>
+        <p class="sub for-mouse" data-t="lbSub"></p>
+        <p class="sub for-touch" data-t="lbSubTouch"></p>
       </div>
       <div class="lib-bar">
-        <input type="search" id="search" placeholder="{{T:lbSearch}}" aria-label="{{T:lbSearch}}" autocomplete="off" spellcheck="false">
+        <label class="search" for="search">
+          <span class="prompt" aria-hidden="true">//</span>
+          <input type="text" inputmode="search" enterkeyhint="search" id="search" placeholder="{{T:lbSearch}}" aria-label="{{T:lbSearchLabel}}" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <span class="hits" id="hits" aria-live="polite">{{N}}</span>
+          <button type="button" class="clear" id="searchClear" hidden aria-label="{{T:lbClear}}"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        </label>
         <div class="chips" id="chips"></div>
       </div>
       <div class="grid" id="grid"><!--GRID--></div>
