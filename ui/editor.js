@@ -379,5 +379,10 @@
   $("editorView").addEventListener("dragover", (e) => { if ([...e.dataTransfer.types].includes("Files")) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } });
   $("editorView").addEventListener("drop", (e) => { if (e.dataTransfer.files.length) { e.preventDefault(); importFile(e.dataTransfer.files[0]); } });
 
-  window.AsciiEditor = { open, relayout: layoutStage };
+  /** Layout aus der Community: Editor öffnen und einsetzen, sobald das Wallpaper sein Schema gemeldet hat */
+  async function openWith(id, text, name) {
+    open(id); for (let i = 0; i < 60 && (ed.id !== id || !ed.schema); i++) await new Promise((r) => setTimeout(r, 100));
+    await importFile(new File([text], (name || "Layout") + ".asciilive"));
+  }
+  window.AsciiEditor = { open, openWith, relayout: layoutStage };
 })();

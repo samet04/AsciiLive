@@ -197,7 +197,7 @@ input[type=text] { height: 32px; border-radius: 8px; border: 1px solid var(--lin
 ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
 ::-webkit-scrollbar-track { background: transparent; }
 
-@media (max-width: 1100px) { .app { grid-template-columns: 200px 1fr 300px; } .search { width: 160px; } }
+@media (max-width: 1100px) { .app { grid-template-columns: 200px 1fr 300px; } .search { width: 160px; min-width: 0; flex: 0 1 160px; } .toolbar { gap: 10px; padding-left: 20px; padding-right: 20px; } .toolbar .toolbar-right { flex: 0 1 auto; min-width: 0; gap: 8px; } .ct-btn span:last-child { display: none; } .toolbar .search { flex: 1 1 90px; } }
 @media (max-width: 860px) { .app { grid-template-columns: 1fr; } .sidebar, .detail { display: none; } }
 .row-actions .switch { margin: 0; }
 
@@ -362,3 +362,32 @@ iframe.shot { position: fixed; left: 0; top: 0; width: 320px; height: 180px; bor
 .tile:hover .tile-del, .tile:focus-visible .tile-del, .tile.selected .tile-del { opacity: 1; }
 .tile-del:hover { background: #d13438; }
 .tile.leaving { opacity: .35; pointer-events: none; }
+
+/* ---------------------------------------------------------------- Community */
+.cm-note { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin-bottom: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--muted); line-height: 1.5; max-width: 860px; }
+.cm-note svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--brand); }
+.cm-note p { margin: 0; }
+.group-head.cm-head { margin: 26px 0 12px; } .cm-note + .empty + .cm-head { margin-top: 0; } .cm-head span { font-size: 15px; font-weight: 600; color: var(--text); }
+#cmLayouts { margin-bottom: 30px; }
+#cmWallpapers { margin-bottom: 30px; }
+.cm-tile { display: flex; flex-direction: column; cursor: default; }
+.cm-tile .cm-desc { margin: 4px 0 10px; color: var(--muted); font-size: 12.5px; line-height: 1.45; flex: 1; }
+.cm-tile .btn { align-self: flex-start; }
+
+/* ---------------------------------------------------------------- Dialoge */
+.modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, .58); }
+.modal[hidden] { display: none; }
+.modal-card { width: min(480px, 100%); max-height: 100%; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .7); }
+.modal-card h2 { margin: 0 0 12px; font-size: 17px; }
+.modal-card p { margin: 0 0 14px; line-height: 1.55; color: var(--muted); white-space: pre-line; }
+.modal-card .warn-name { color: var(--text); font-weight: 600; margin-bottom: 8px; }
+.warn-ok { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; margin-bottom: 18px; }
+.warn-ok input { width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--brand); flex: none; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 10px; } .modal-foot .btn { margin: 0; width: auto; flex: none; }
+.clip-card { width: min(720px, 100%); }
+.clip-stage { position: relative; height: min(380px, 46vh); border-radius: 10px; overflow: hidden; background: var(--tile); margin-bottom: 16px; }
+.clip-stage iframe { position: absolute; left: 50%; top: 50%; border: 0; pointer-events: none; background: #000; }
+.clip-opts { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-bottom: 16px; }
+.clip-opts label { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.clip-run p { margin: 8px 0 14px; font-size: 12.5px; }
+.group.off .row:not(:first-child) { opacity: .5; }

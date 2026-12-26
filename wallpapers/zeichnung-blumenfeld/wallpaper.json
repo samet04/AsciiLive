@@ -1,0 +1,338 @@
+{
+  "name": "Blumenfeld, Blüte für Blüte",
+  "description": "Himmel, Hügel und Wiese entstehen, dann wächst Blume für Blume ein ganzes Feld heran. Danach wiegt es sich im Wind.",
+  "category": "Zeichnungen",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "blumen",
+    "wiese",
+    "zeichnung",
+    "natur"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "sky": {
+      "type": "select",
+      "label": "Himmel",
+      "default": "wechselnd",
+      "options": [
+        {
+          "value": "wechselnd",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "morgen",
+          "label": "Morgen"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "abend",
+          "label": "Abend"
+        }
+      ]
+    },
+    "pace": {
+      "type": "slider",
+      "label": "Maltempo",
+      "min": 0.3,
+      "max": 4,
+      "step": 0.1,
+      "default": 1
+    },
+    "hold": {
+      "type": "slider",
+      "label": "Fertiges Bild zeigen (s)",
+      "min": 5,
+      "max": 300,
+      "step": 5,
+      "default": 30
+    },
+    "sparks": {
+      "type": "bool",
+      "label": "Funken",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Flower field, bloom by bloom",
+      "description": "Sky, hills and meadow take shape, then a whole field grows flower by flower. Afterwards it sways in the wind.",
+      "labels": {
+        "sky": "Sky",
+        "pace": "Drawing speed",
+        "hold": "Show finished picture (s)",
+        "sparks": "Sparks",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Changing",
+          "morgen": "Morning",
+          "tag": "Day",
+          "abend": "Evening"
+        }
+      }
+    },
+    "tr": {
+      "name": "Çiçek çiçek tarla",
+      "description": "Gökyüzü, tepeler ve çayır oluşur, sonra çiçek çiçek koca bir tarla büyür. Ardından rüzgârda salınır.",
+      "labels": {
+        "sky": "Gökyüzü",
+        "pace": "Çizim hızı",
+        "hold": "Bitmiş resmi göster (sn)",
+        "sparks": "Kıvılcımlar",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Değişken",
+          "morgen": "Sabah",
+          "tag": "Gündüz",
+          "abend": "Akşam"
+        }
+      }
+    },
+    "es": {
+      "name": "Campo de flores, flor a flor",
+      "description": "Nacen el cielo, las colinas y el prado; después crece un campo entero flor a flor y se mece con el viento.",
+      "labels": {
+        "sky": "Cielo",
+        "pace": "Velocidad de dibujo",
+        "hold": "Mostrar el dibujo terminado (s)",
+        "sparks": "Chispas",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Cambiante",
+          "morgen": "Mañana",
+          "tag": "Día",
+          "abend": "Tarde"
+        }
+      }
+    },
+    "fr": {
+      "name": "Champ de fleurs, fleur après fleur",
+      "description": "Le ciel, les collines et la prairie apparaissent, puis un champ entier pousse fleur après fleur et ondule au vent.",
+      "labels": {
+        "sky": "Ciel",
+        "pace": "Vitesse de dessin",
+        "hold": "Afficher le dessin terminé (s)",
+        "sparks": "Étincelles",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "fps": "IPS max."
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Changeant",
+          "morgen": "Matin",
+          "tag": "Jour",
+          "abend": "Soir"
+        }
+      }
+    },
+    "it": {
+      "name": "Campo di fiori, fiore dopo fiore",
+      "description": "Nascono cielo, colline e prato, poi un intero campo cresce fiore dopo fiore e ondeggia al vento.",
+      "labels": {
+        "sky": "Cielo",
+        "pace": "Velocità di disegno",
+        "hold": "Mostra il disegno finito (s)",
+        "sparks": "Scintille",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "fps": "FPS max"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Variabile",
+          "morgen": "Mattina",
+          "tag": "Giorno",
+          "abend": "Sera"
+        }
+      }
+    },
+    "pt": {
+      "name": "Campo de flores, flor a flor",
+      "description": "Surgem o céu, as colinas e o prado; depois um campo inteiro cresce flor a flor e balança ao vento.",
+      "labels": {
+        "sky": "Céu",
+        "pace": "Velocidade do desenho",
+        "hold": "Mostrar o desenho pronto (s)",
+        "sparks": "Faíscas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Variável",
+          "morgen": "Manhã",
+          "tag": "Dia",
+          "abend": "Entardecer"
+        }
+      }
+    },
+    "nl": {
+      "name": "Bloemenveld, bloem voor bloem",
+      "description": "Lucht, heuvels en weide ontstaan, daarna groeit bloem voor bloem een heel veld dat wuift in de wind.",
+      "labels": {
+        "sky": "Lucht",
+        "pace": "Tekensnelheid",
+        "hold": "Voltooide tekening tonen (s)",
+        "sparks": "Vonken",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Wisselend",
+          "morgen": "Ochtend",
+          "tag": "Dag",
+          "abend": "Avond"
+        }
+      }
+    },
+    "pl": {
+      "name": "Pole kwiatów, kwiat po kwiecie",
+      "description": "Powstają niebo, wzgórza i łąka, a potem kwiat po kwiecie wyrasta całe pole i kołysze się na wietrze.",
+      "labels": {
+        "sky": "Niebo",
+        "pace": "Szybkość rysowania",
+        "hold": "Pokazuj gotowy rysunek (s)",
+        "sparks": "Iskry",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Zmienny",
+          "morgen": "Poranek",
+          "tag": "Dzień",
+          "abend": "Wieczór"
+        }
+      }
+    },
+    "ru": {
+      "name": "Поле цветов, цветок за цветком",
+      "description": "Появляются небо, холмы и луг, затем цветок за цветком вырастает целое поле и колышется на ветру.",
+      "labels": {
+        "sky": "Небо",
+        "pace": "Скорость рисования",
+        "hold": "Показывать готовый рисунок (с)",
+        "sparks": "Искры",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Меняется",
+          "morgen": "Утро",
+          "tag": "День",
+          "abend": "Вечер"
+        }
+      }
+    },
+    "ja": {
+      "name": "一輪ずつ咲く花畑",
+      "description": "空、丘、草原が現れ、花が一輪ずつ咲いて一面の花畑に。その後、風に揺れます。",
+      "labels": {
+        "sky": "空",
+        "pace": "描く速さ",
+        "hold": "完成した絵の表示時間(秒)",
+        "sparks": "火花",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "変化",
+          "morgen": "朝",
+          "tag": "昼",
+          "abend": "夕方"
+        }
+      }
+    },
+    "ko": {
+      "name": "한 송이씩 피는 꽃밭",
+      "description": "하늘과 언덕, 초원이 생기고 꽃이 한 송이씩 피어 꽃밭이 됩니다. 그 뒤 바람에 흔들립니다.",
+      "labels": {
+        "sky": "하늘",
+        "pace": "그리는 속도",
+        "hold": "완성된 그림 표시 시간(초)",
+        "sparks": "불티",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "변화",
+          "morgen": "아침",
+          "tag": "낮",
+          "abend": "저녁"
+        }
+      }
+    },
+    "zh": {
+      "name": "一朵一朵的花田",
+      "description": "天空、山丘和草地逐渐成形,接着花朵一朵朵长满整片田野,随后在风中摇曳。",
+      "labels": {
+        "sky": "天空",
+        "pace": "绘制速度",
+        "hold": "成品显示时间(秒)",
+        "sparks": "火星",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "变化",
+          "morgen": "清晨",
+          "tag": "白天",
+          "abend": "傍晚"
+        }
+      }
+    }
+  }
+}

@@ -2,6 +2,13 @@
 LANGS = ["en", "tr", "es", "fr"]
 
 LABELS = {
+ 'Maltempo': ('Drawing speed', 'Çizim hızı', 'Velocidad de dibujo', 'Vitesse de dessin'),
+ 'Fertiges Bild zeigen (s)': ('Show finished picture (s)', 'Bitmiş resmi göster (sn)', 'Mostrar el dibujo terminado (s)', 'Afficher le dessin terminé (s)'),
+ 'Himmel': ('Sky', 'Gökyüzü', 'Cielo', 'Ciel'),
+ 'Stimmung': ('Mood', 'Atmosfer', 'Ambiente', 'Ambiance'),
+ 'Text (| = neue Zeile)': ('Text (| = new line)', 'Metin (| = yeni satır)', 'Texto (| = nueva línea)', 'Texte (| = nouvelle ligne)'),
+ 'Schrift': ('Font', 'Yazı tipi', 'Fuente', 'Police'),
+ 'Langsam drehen': ('Rotate slowly', 'Yavaşça döndür', 'Girar despacio', 'Rotation lente'),
  'Ballons': ('Balloons', 'Balonlar', 'Globos', 'Ballons'),
  'Abendlicht': ('Evening light', 'Akşam ışığı', 'Luz de tarde', 'Lumière du soir'),
  'Regenbogen': ('Rainbow', 'Gökkuşağı', 'Arcoíris', 'Arc-en-ciel'),
@@ -195,6 +202,30 @@ LABELS = {
 }
 
 OPTIONS = {
+ 'Rot': ('Red', 'Kırmızı', 'Rojo', 'Rouge'),
+ 'Rosa': ('Pink', 'Pembe', 'Rosa', 'Rose'),
+ 'Weiß': ('White', 'Beyaz', 'Blanco', 'Blanc'),
+ 'Gelb': ('Yellow', 'Sarı', 'Amarillo', 'Jaune'),
+ 'Lila': ('Purple', 'Mor', 'Morado', 'Violet'),
+ 'Morgen': ('Morning', 'Sabah', 'Mañana', 'Matin'),
+ 'Abend': ('Evening', 'Akşam', 'Tarde', 'Soir'),
+ 'Naturfarben': ('Natural', 'Doğal', 'Natural', 'Naturel'),
+ 'Feuer': ('Fire', 'Ateş', 'Fuego', 'Feu'),
+ 'Gold': ('Gold', 'Altın', 'Dorado', 'Or'),
+ 'Lotus': ('Lotus', 'Lotus', 'Loto', 'Lotus'),
+ 'Jade': ('Jade', 'Yeşim', 'Jade', 'Jade'),
+ 'Eis': ('Ice', 'Buz', 'Hielo', 'Glace'),
+ 'Monarchfalter': ('Monarch', 'Kral kelebeği', 'Monarca', 'Monarque'),
+ 'Morphofalter': ('Blue morpho', 'Mavi morfo', 'Morfo azul', 'Morpho bleu'),
+ 'Smaragd': ('Emerald', 'Zümrüt', 'Esmeralda', 'Émeraude'),
+ 'Abendrot': ('Sunset', 'Gün batımı', 'Atardecer', 'Crépuscule'),
+ 'Wald': ('Forest', 'Orman', 'Bosque', 'Forêt'),
+ 'Sterne': ('Stars', 'Yıldızlar', 'Estrellas', 'Étoiles'),
+ 'Fett': ('Bold', 'Kalın', 'Negrita', 'Gras'),
+ 'Schmal': ('Narrow', 'Dar', 'Estrecha', 'Étroite'),
+ 'Serifen': ('Serif', 'Serifli', 'Con serifa', 'Serif'),
+ 'Schreibmaschine': ('Typewriter', 'Daktilo', 'Máquina de escribir', 'Machine à écrire'),
+ 'Handschrift': ('Handwriting', 'El yazısı', 'Manuscrita', 'Manuscrite'),
  'Reines ASCII': ('Pure ASCII', 'Yalnızca ASCII', 'ASCII puro', 'ASCII pur'),
  'Unicode (Blöcke, Linien)': ('Unicode (blocks, lines)', 'Unicode (bloklar, çizgiler)', 'Unicode (bloques, líneas)', 'Unicode (blocs, lignes)'),
  'Bunt': ('Colorful', 'Renkli', 'De colores', 'Coloré'),
@@ -265,6 +296,8 @@ OPTIONS = {
 }
 
 CATEGORIES = {
+ 'Zeichnungen': ('Drawings', 'Çizimler', 'Dibujos', 'Dessins'),
+ 'Community': ('Community', 'Topluluk', 'Comunidad', 'Communauté'),
  "Terminal": ("Terminal", "Terminal", "Terminal", "Terminal"),
  "Aufwendig (3D)": ("Showcase (3D)", "Gösterişli (3D)", "Espectaculares (3D)", "Spectaculaires (3D)"),
  "Festlich": ("Festive", "Bayram ve yılbaşı", "Fiestas", "Fêtes"),
@@ -283,6 +316,60 @@ CATEGORIES = {
 
 # slug: {lang: (name, description)}
 WALLPAPERS = {
+ 'zeichnung-rose': {
+  'en': ('Rose, stroke by stroke', 'A rose appears before your eyes: first the pencil sketch, then petal by petal the color, and finally the dew.'),
+  'tr': ('Çizgi çizgi gül', 'Gözlerinin önünde bir gül beliriyor: önce kalem taslağı, sonra yaprak yaprak renk, en son çiy taneleri.'),
+  'es': ('Una rosa, trazo a trazo', 'Una rosa nace ante tus ojos: primero el boceto, luego el color pétalo a pétalo y al final el rocío.'),
+  'fr': ('Une rose, trait par trait', "Une rose naît sous vos yeux : d'abord l'esquisse, puis la couleur pétale par pétale, enfin la rosée."),
+ },
+ 'zeichnung-blumenfeld': {
+  'en': ('Flower field, bloom by bloom', 'Sky, hills and meadow take shape, then a whole field grows flower by flower. Afterwards it sways in the wind.'),
+  'tr': ('Çiçek çiçek tarla', 'Gökyüzü, tepeler ve çayır oluşur, sonra çiçek çiçek koca bir tarla büyür. Ardından rüzgârda salınır.'),
+  'es': ('Campo de flores, flor a flor', 'Nacen el cielo, las colinas y el prado; después crece un campo entero flor a flor y se mece con el viento.'),
+  'fr': ('Champ de fleurs, fleur après fleur', 'Le ciel, les collines et la prairie apparaissent, puis un champ entier pousse fleur après fleur et ondule au vent.'),
+ },
+ 'zeichnung-kirschzweig': {
+  'en': ('Cherry branch in the moonlight', 'Moon, branches, buds and blossoms are painted one after another. In the end, single petals fall.'),
+  'tr': ('Ay ışığında kiraz dalı', 'Ay, dallar, tomurcuklar ve çiçekler sırayla çizilir. Sonunda tek tek yapraklar düşer.'),
+  'es': ('Rama de cerezo a la luz de la luna', 'La luna, las ramas, los brotes y las flores se pintan uno tras otro. Al final caen algunos pétalos.'),
+  'fr': ('Branche de cerisier au clair de lune', "La lune, les branches, les bourgeons et les fleurs sont peints l'un après l'autre. À la fin, quelques pétales tombent."),
+ },
+ 'zeichnung-pfau': {
+  'en': ('Peacock fanning its tail', 'Feather by feather, a magnificent peacock fan with around a hundred eyes appears. Then it shimmers and quivers.'),
+  'tr': ('Kuyruğunu açan tavus kuşu', 'Yüze yakın gözüyle görkemli bir tavus kuşu yelpazesi tüy tüy oluşur. Sonra parıldar ve titrer.'),
+  'es': ('Pavo real desplegando la cola', 'Pluma a pluma nace el magnífico abanico de un pavo real con un centenar de ojos. Después brilla y tiembla.'),
+  'fr': ('Paon faisant la roue', "Plume après plume, une magnifique roue de paon ornée d'une centaine d'ocelles apparaît, puis scintille et frémit."),
+ },
+ 'zeichnung-mandala': {
+  'en': ('Mandala, ring by ring', 'A mandala grows from the inside out, with new patterns and colors every time. Then it slowly turns.'),
+  'tr': ('Halka halka mandala', 'Her seferinde farklı desen ve renklerle içten dışa büyüyen bir mandala. Sonra yavaşça döner.'),
+  'es': ('Mandala, anillo a anillo', 'Un mandala crece de dentro hacia fuera, cada vez con otros motivos y colores. Después gira despacio.'),
+  'fr': ('Mandala, anneau par anneau', "Un mandala grandit de l'intérieur vers l'extérieur, chaque fois avec d'autres motifs et couleurs, puis tourne lentement."),
+ },
+ 'zeichnung-skyline': {
+  'en': ('Riverside skyline', 'A big city rises building by building, then the lights go on and everything is mirrored in the water.'),
+  'tr': ('Nehir kıyısında şehir', 'Bina bina bir metropol yükselir, sonra ışıklar yanar ve her şey suya yansır.'),
+  'es': ('Skyline junto al río', 'Una gran ciudad surge edificio a edificio; luego se encienden las luces y todo se refleja en el agua.'),
+  'fr': ('Skyline au bord du fleuve', "Une métropole s'élève immeuble par immeuble, puis les lumières s'allument et tout se reflète dans l'eau."),
+ },
+ 'zeichnung-schmetterling': {
+  'en': ('Giant butterfly', 'Outline, veins and scales of a butterfly appear cell by cell. Then it slowly beats its wings.'),
+  'tr': ('Büyük kelebek', 'Bir kelebeğin hatları, damarları ve pulları bölüm bölüm oluşur. Sonra yavaşça kanat çırpar.'),
+  'es': ('Gran mariposa', 'El contorno, las venas y las escamas de una mariposa aparecen celda a celda. Después bate las alas despacio.'),
+  'fr': ('Grand papillon', "Le contour, les nervures et les écailles d'un papillon apparaissent case par case. Puis il bat lentement des ailes."),
+ },
+ 'zeichnung-berge': {
+  'en': ('Mountain lake, painted', 'Sun, mountain ranges, lake and pines take shape as if in ink and watercolor. Then the water glitters.'),
+  'tr': ('Boyanan dağ gölü', 'Güneş, sıradağlar, göl ve çamlar mürekkep ve suluboya gibi oluşur. Sonra su parıldar.'),
+  'es': ('Lago de montaña pintado', 'El sol, las montañas, el lago y los pinos nacen como con tinta y acuarela. Después el agua centellea.'),
+  'fr': ('Lac de montagne peint', "Le soleil, les montagnes, le lac et les pins naissent comme à l'encre et à l'aquarelle. Puis l'eau scintille."),
+ },
+ 'schriftzug': {
+  'en': ('Your text', 'Your name, gamertag or motto as a wallpaper: made of fire, rain, stars, snow or neon. Just type it below.'),
+  'tr': ('Senin yazın', 'Adın, oyuncu etiketin ya da sözün duvar kâğıdında: ateş, yağmur, yıldız, kar veya neondan. Aşağıya yazman yeterli.'),
+  'es': ('Tu texto', 'Tu nombre, gamertag o lema como fondo: de fuego, lluvia, estrellas, nieve o neón. Escríbelo abajo.'),
+  'fr': ('Votre texte', "Votre nom, gamertag ou devise en fond d'écran : en feu, pluie, étoiles, neige ou néon. Saisissez-le ci-dessous."),
+ },
  "terminal": {'en': ('Terminal', 'A command line types away: browsing folders, building programs, a greeting from the moon.'), 'tr': ('Terminal', 'Bir komut satırı kendi kendine yazar: klasörlere bakar, program derler, aydan selam alır.'), 'es': ('Terminal', 'Una línea de comandos escribe sola: mira carpetas, compila programas y saluda a la luna.'), 'fr': ('Terminal', 'Une ligne de commande tape toute seule : dossiers, compilation, un bonjour de la lune.')},
  "netzwerk": {'en': ('Network monitor', 'Requests trickle in, each with a status, a duration and a bar in the waterfall chart.'), 'tr': ('Ağ izleyici', 'İstekler tek tek gelir; her birinin durumu, süresi ve şelale grafiğinde bir çubuğu vardır.'), 'es': ('Monitor de red', 'Van llegando peticiones, cada una con estado, duración y su barra en el diagrama de cascada.'), 'fr': ('Moniteur réseau', 'Les requêtes arrivent une à une, avec statut, durée et barre dans le diagramme en cascade.')},
  "benchmark": {'en': ('Benchmark', 'One measurement after another runs through, bars grow and improvements light up green.'), 'tr': ('Performans testi', 'Ölçümler sırayla çalışır, çubuklar büyür, iyileşmeler yeşil yanar.'), 'es': ('Prueba de rendimiento', 'Una medición tras otra: las barras crecen y las mejoras se iluminan en verde.'), 'fr': ("Banc d'essai", "Les mesures s'enchaînent, les barres grandissent et les progrès s'allument en vert.")},

@@ -87,6 +87,11 @@ public static class Loc
         ["layoutFiles"] = new[] { "AsciiLive-Layout", "AsciiLive layout", "AsciiLive düzeni", "Diseño de AsciiLive", "Disposition AsciiLive" },
         ["exported"] = new[] { "Layout gespeichert – ohne Notizen und Wetter-Ort.", "Layout saved – without notes and weather location.", "Düzen kaydedildi – notlar ve hava durumu konumu olmadan.", "Diseño guardado, sin notas ni lugar del tiempo.", "Disposition enregistrée – sans notes ni lieu météo." },
         ["exportFailed"] = new[] { "Speichern fehlgeschlagen: ", "Saving failed: ", "Kaydedilemedi: ", "Error al guardar: ", "Échec de l'enregistrement : " },
+        ["spanMonitors"] = new[] { "Ein Bild über alle Monitore", "One image across all monitors", "Tüm monitörlerde tek görüntü", "Una imagen en todos los monitores", "Une image sur tous les écrans" },
+        ["saverFailed"] = new[] { "Bildschirmschoner konnte nicht eingerichtet werden: ", "Could not set up the screen saver: ", "Ekran koruyucu ayarlanamadı: ", "No se pudo configurar el salvapantallas: ", "Impossible de configurer l'écran de veille : " },
+        ["communityDone"] = new[] { "Wallpaper geladen.", "Wallpaper downloaded.", "Duvar kâğıdı indirildi.", "Fondo descargado.", "Fond d'écran téléchargé." },
+        ["communityFailed"] = new[] { "Das Wallpaper konnte nicht geladen werden.", "The wallpaper could not be downloaded.", "Duvar kâğıdı indirilemedi.", "No se pudo descargar el fondo.", "Impossible de télécharger le fond d'écran." },
+        ["clipTitle"] = new[] { "Clip speichern", "Save clip", "Klibi kaydet", "Guardar clip", "Enregistrer le clip" },
         ["autostartFailed"] = new[] { "Autostart konnte nicht gesetzt werden: ", "Could not set autostart: ", "Otomatik başlatma ayarlanamadı: ", "No se pudo configurar el inicio automático: ", "Impossible de définir le démarrage automatique : " },
     };
 

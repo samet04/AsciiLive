@@ -1,0 +1,338 @@
+{
+  "name": "Skyline am Fluss",
+  "description": "Haus für Haus entsteht eine Großstadt, dann gehen die Lichter an und alles spiegelt sich im Wasser.",
+  "category": "Zeichnungen",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "stadt",
+    "skyline",
+    "nacht",
+    "zeichnung"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "sky": {
+      "type": "select",
+      "label": "Himmel",
+      "default": "wechselnd",
+      "options": [
+        {
+          "value": "wechselnd",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "nacht",
+          "label": "Nacht"
+        },
+        {
+          "value": "abend",
+          "label": "Abend"
+        },
+        {
+          "value": "eis",
+          "label": "Eis"
+        }
+      ]
+    },
+    "pace": {
+      "type": "slider",
+      "label": "Maltempo",
+      "min": 0.3,
+      "max": 4,
+      "step": 0.1,
+      "default": 1
+    },
+    "hold": {
+      "type": "slider",
+      "label": "Fertiges Bild zeigen (s)",
+      "min": 5,
+      "max": 300,
+      "step": 5,
+      "default": 30
+    },
+    "sparks": {
+      "type": "bool",
+      "label": "Funken",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Riverside skyline",
+      "description": "A big city rises building by building, then the lights go on and everything is mirrored in the water.",
+      "labels": {
+        "sky": "Sky",
+        "pace": "Drawing speed",
+        "hold": "Show finished picture (s)",
+        "sparks": "Sparks",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Changing",
+          "nacht": "Night",
+          "abend": "Evening",
+          "eis": "Ice"
+        }
+      }
+    },
+    "tr": {
+      "name": "Nehir kıyısında şehir",
+      "description": "Bina bina bir metropol yükselir, sonra ışıklar yanar ve her şey suya yansır.",
+      "labels": {
+        "sky": "Gökyüzü",
+        "pace": "Çizim hızı",
+        "hold": "Bitmiş resmi göster (sn)",
+        "sparks": "Kıvılcımlar",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Değişken",
+          "nacht": "Gece",
+          "abend": "Akşam",
+          "eis": "Buz"
+        }
+      }
+    },
+    "es": {
+      "name": "Skyline junto al río",
+      "description": "Una gran ciudad surge edificio a edificio; luego se encienden las luces y todo se refleja en el agua.",
+      "labels": {
+        "sky": "Cielo",
+        "pace": "Velocidad de dibujo",
+        "hold": "Mostrar el dibujo terminado (s)",
+        "sparks": "Chispas",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Cambiante",
+          "nacht": "Noche",
+          "abend": "Tarde",
+          "eis": "Hielo"
+        }
+      }
+    },
+    "fr": {
+      "name": "Skyline au bord du fleuve",
+      "description": "Une métropole s'élève immeuble par immeuble, puis les lumières s'allument et tout se reflète dans l'eau.",
+      "labels": {
+        "sky": "Ciel",
+        "pace": "Vitesse de dessin",
+        "hold": "Afficher le dessin terminé (s)",
+        "sparks": "Étincelles",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "fps": "IPS max."
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Changeant",
+          "nacht": "Nuit",
+          "abend": "Soir",
+          "eis": "Glace"
+        }
+      }
+    },
+    "it": {
+      "name": "Skyline sul fiume",
+      "description": "Una metropoli nasce palazzo dopo palazzo, poi si accendono le luci e tutto si riflette nell'acqua.",
+      "labels": {
+        "sky": "Cielo",
+        "pace": "Velocità di disegno",
+        "hold": "Mostra il disegno finito (s)",
+        "sparks": "Scintille",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "fps": "FPS max"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Variabile",
+          "nacht": "Notte",
+          "abend": "Sera",
+          "eis": "Ghiaccio"
+        }
+      }
+    },
+    "pt": {
+      "name": "Skyline à beira do rio",
+      "description": "Uma metrópole surge prédio por prédio; depois as luzes se acendem e tudo se reflete na água.",
+      "labels": {
+        "sky": "Céu",
+        "pace": "Velocidade do desenho",
+        "hold": "Mostrar o desenho pronto (s)",
+        "sparks": "Faíscas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Variável",
+          "nacht": "Noite",
+          "abend": "Entardecer",
+          "eis": "Gelo"
+        }
+      }
+    },
+    "nl": {
+      "name": "Skyline aan de rivier",
+      "description": "Gebouw voor gebouw verrijst een grote stad, dan gaan de lichten aan en spiegelt alles in het water.",
+      "labels": {
+        "sky": "Lucht",
+        "pace": "Tekensnelheid",
+        "hold": "Voltooide tekening tonen (s)",
+        "sparks": "Vonken",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Wisselend",
+          "nacht": "Nacht",
+          "abend": "Avond",
+          "eis": "IJs"
+        }
+      }
+    },
+    "pl": {
+      "name": "Panorama miasta nad rzeką",
+      "description": "Budynek po budynku powstaje metropolia, potem zapalają się światła i wszystko odbija się w wodzie.",
+      "labels": {
+        "sky": "Niebo",
+        "pace": "Szybkość rysowania",
+        "hold": "Pokazuj gotowy rysunek (s)",
+        "sparks": "Iskry",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Zmienny",
+          "nacht": "Noc",
+          "abend": "Wieczór",
+          "eis": "Lód"
+        }
+      }
+    },
+    "ru": {
+      "name": "Город у реки",
+      "description": "Дом за домом вырастает мегаполис, затем зажигаются огни и всё отражается в воде.",
+      "labels": {
+        "sky": "Небо",
+        "pace": "Скорость рисования",
+        "hold": "Показывать готовый рисунок (с)",
+        "sparks": "Искры",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "Меняется",
+          "nacht": "Ночь",
+          "abend": "Вечер",
+          "eis": "Лёд"
+        }
+      }
+    },
+    "ja": {
+      "name": "川辺のスカイライン",
+      "description": "ビルが一棟ずつ建ち上がり、灯りがともって、すべてが水面に映ります。",
+      "labels": {
+        "sky": "空",
+        "pace": "描く速さ",
+        "hold": "完成した絵の表示時間(秒)",
+        "sparks": "火花",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "変化",
+          "nacht": "夜",
+          "abend": "夕方",
+          "eis": "氷"
+        }
+      }
+    },
+    "ko": {
+      "name": "강변 스카이라인",
+      "description": "건물이 하나씩 올라가며 도시가 생기고, 불이 켜지면 모든 것이 물에 비칩니다.",
+      "labels": {
+        "sky": "하늘",
+        "pace": "그리는 속도",
+        "hold": "완성된 그림 표시 시간(초)",
+        "sparks": "불티",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "변화",
+          "nacht": "밤",
+          "abend": "저녁",
+          "eis": "얼음"
+        }
+      }
+    },
+    "zh": {
+      "name": "河畔天际线",
+      "description": "一栋栋高楼拔地而起,随后灯火亮起,一切倒映在水中。",
+      "labels": {
+        "sky": "天空",
+        "pace": "绘制速度",
+        "hold": "成品显示时间(秒)",
+        "sparks": "火星",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "sky": {
+          "wechselnd": "变化",
+          "nacht": "夜晚",
+          "abend": "傍晚",
+          "eis": "冰"
+        }
+      }
+    }
+  }
+}

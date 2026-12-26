@@ -1,0 +1,536 @@
+{
+  "name": "Dein Text",
+  "description": "Dein Name, Gamertag oder Spruch als Hintergrund: aus Feuer, Regen, Sternen, Schnee oder Neon. Einfach unten eintippen.",
+  "category": "Live & Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "text",
+    "name",
+    "gamertag",
+    "feuer",
+    "neon"
+  ],
+  "entry": "index.html",
+  "mouse": true,
+  "properties": {
+    "text": {
+      "type": "text",
+      "label": "Text (| = neue Zeile)",
+      "default": "ascii//live"
+    },
+    "style": {
+      "type": "select",
+      "label": "Stil",
+      "default": "feuer",
+      "options": [
+        {
+          "value": "feuer",
+          "label": "Feuer"
+        },
+        {
+          "value": "regen",
+          "label": "Regen"
+        },
+        {
+          "value": "sterne",
+          "label": "Sterne"
+        },
+        {
+          "value": "schnee",
+          "label": "Schnee"
+        },
+        {
+          "value": "neon",
+          "label": "Neon"
+        }
+      ]
+    },
+    "font": {
+      "type": "select",
+      "label": "Schrift",
+      "default": "fett",
+      "options": [
+        {
+          "value": "fett",
+          "label": "Fett"
+        },
+        {
+          "value": "schmal",
+          "label": "Schmal"
+        },
+        {
+          "value": "serife",
+          "label": "Serifen"
+        },
+        {
+          "value": "schreibmaschine",
+          "label": "Schreibmaschine"
+        },
+        {
+          "value": "handschrift",
+          "label": "Handschrift"
+        }
+      ]
+    },
+    "color": {
+      "type": "color",
+      "label": "Farbe",
+      "default": "#ff7a1c"
+    },
+    "color2": {
+      "type": "color",
+      "label": "Farbe 2",
+      "default": "#4ad8ff",
+      "when": {
+        "style": "neon"
+      }
+    },
+    "size": {
+      "type": "slider",
+      "label": "Größe",
+      "min": 0.3,
+      "max": 1.3,
+      "step": 0.05,
+      "default": 1
+    },
+    "y": {
+      "type": "slider",
+      "label": "Position senkrecht",
+      "min": 0.1,
+      "max": 0.9,
+      "step": 0.05,
+      "default": 0.5
+    },
+    "power": {
+      "type": "slider",
+      "label": "Stärke",
+      "min": 0.3,
+      "max": 2.5,
+      "step": 0.1,
+      "default": 1
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.45
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Your text",
+      "description": "Your name, gamertag or motto as a wallpaper: made of fire, rain, stars, snow or neon. Just type it below.",
+      "labels": {
+        "text": "Text (| = new line)",
+        "style": "Style",
+        "font": "Font",
+        "color": "Color",
+        "color2": "Color 2",
+        "size": "Size",
+        "y": "Vertical position",
+        "power": "Intensity",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "style": {
+          "feuer": "Fire",
+          "regen": "Rain",
+          "sterne": "Stars",
+          "schnee": "Snow",
+          "neon": "Neon"
+        },
+        "font": {
+          "fett": "Bold",
+          "schmal": "Narrow",
+          "serife": "Serif",
+          "schreibmaschine": "Typewriter",
+          "handschrift": "Handwriting"
+        }
+      }
+    },
+    "tr": {
+      "name": "Senin yazın",
+      "description": "Adın, oyuncu etiketin ya da sözün duvar kâğıdında: ateş, yağmur, yıldız, kar veya neondan. Aşağıya yazman yeterli.",
+      "labels": {
+        "text": "Metin (| = yeni satır)",
+        "style": "Stil",
+        "font": "Yazı tipi",
+        "color": "Renk",
+        "color2": "Renk 2",
+        "size": "Boyut",
+        "y": "Dikey konum",
+        "power": "Yoğunluk",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "style": {
+          "feuer": "Ateş",
+          "regen": "Yağmur",
+          "sterne": "Yıldızlar",
+          "schnee": "Kar",
+          "neon": "Neon"
+        },
+        "font": {
+          "fett": "Kalın",
+          "schmal": "Dar",
+          "serife": "Serifli",
+          "schreibmaschine": "Daktilo",
+          "handschrift": "El yazısı"
+        }
+      }
+    },
+    "es": {
+      "name": "Tu texto",
+      "description": "Tu nombre, gamertag o lema como fondo: de fuego, lluvia, estrellas, nieve o neón. Escríbelo abajo.",
+      "labels": {
+        "text": "Texto (| = nueva línea)",
+        "style": "Estilo",
+        "font": "Fuente",
+        "color": "Color",
+        "color2": "Color 2",
+        "size": "Tamaño",
+        "y": "Posición vertical",
+        "power": "Intensidad",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "style": {
+          "feuer": "Fuego",
+          "regen": "Lluvia",
+          "sterne": "Estrellas",
+          "schnee": "Nieve",
+          "neon": "Neón"
+        },
+        "font": {
+          "fett": "Negrita",
+          "schmal": "Estrecha",
+          "serife": "Con serifa",
+          "schreibmaschine": "Máquina de escribir",
+          "handschrift": "Manuscrita"
+        }
+      }
+    },
+    "fr": {
+      "name": "Votre texte",
+      "description": "Votre nom, gamertag ou devise en fond d'écran : en feu, pluie, étoiles, neige ou néon. Saisissez-le ci-dessous.",
+      "labels": {
+        "text": "Texte (| = nouvelle ligne)",
+        "style": "Style",
+        "font": "Police",
+        "color": "Couleur",
+        "color2": "Couleur 2",
+        "size": "Taille",
+        "y": "Position verticale",
+        "power": "Intensité",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "fps": "IPS max."
+      },
+      "options": {
+        "style": {
+          "feuer": "Feu",
+          "regen": "Pluie",
+          "sterne": "Étoiles",
+          "schnee": "Neige",
+          "neon": "Néon"
+        },
+        "font": {
+          "fett": "Gras",
+          "schmal": "Étroite",
+          "serife": "Serif",
+          "schreibmaschine": "Machine à écrire",
+          "handschrift": "Manuscrite"
+        }
+      }
+    },
+    "it": {
+      "name": "Il tuo testo",
+      "description": "Il tuo nome, gamertag o motto come sfondo: di fuoco, pioggia, stelle, neve o neon. Scrivilo qui sotto.",
+      "labels": {
+        "text": "Testo (| = nuova riga)",
+        "style": "Stile",
+        "font": "Carattere",
+        "color": "Colore",
+        "color2": "Colore 2",
+        "size": "Dimensione",
+        "y": "Posizione verticale",
+        "power": "Intensità",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "fps": "FPS max"
+      },
+      "options": {
+        "style": {
+          "feuer": "Fuoco",
+          "regen": "Pioggia",
+          "sterne": "Stelle",
+          "schnee": "Neve",
+          "neon": "Neon"
+        },
+        "font": {
+          "fett": "Grassetto",
+          "schmal": "Stretto",
+          "serife": "Con grazie",
+          "schreibmaschine": "Macchina da scrivere",
+          "handschrift": "Scrittura a mano"
+        }
+      }
+    },
+    "pt": {
+      "name": "Seu texto",
+      "description": "Seu nome, gamertag ou lema como papel de parede: de fogo, chuva, estrelas, neve ou neon. É só digitar abaixo.",
+      "labels": {
+        "text": "Texto (| = nova linha)",
+        "style": "Estilo",
+        "font": "Fonte",
+        "color": "Cor",
+        "color2": "Cor 2",
+        "size": "Tamanho",
+        "y": "Posição vertical",
+        "power": "Intensidade",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "style": {
+          "feuer": "Fogo",
+          "regen": "Chuva",
+          "sterne": "Estrelas",
+          "schnee": "Neve",
+          "neon": "Neon"
+        },
+        "font": {
+          "fett": "Negrito",
+          "schmal": "Estreita",
+          "serife": "Com serifa",
+          "schreibmaschine": "Máquina de escrever",
+          "handschrift": "Manuscrita"
+        }
+      }
+    },
+    "nl": {
+      "name": "Jouw tekst",
+      "description": "Je naam, gamertag of motto als achtergrond: van vuur, regen, sterren, sneeuw of neon. Typ hem hieronder.",
+      "labels": {
+        "text": "Tekst (| = nieuwe regel)",
+        "style": "Stijl",
+        "font": "Lettertype",
+        "color": "Kleur",
+        "color2": "Kleur 2",
+        "size": "Grootte",
+        "y": "Verticale positie",
+        "power": "Intensiteit",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "style": {
+          "feuer": "Vuur",
+          "regen": "Regen",
+          "sterne": "Sterren",
+          "schnee": "Sneeuw",
+          "neon": "Neon"
+        },
+        "font": {
+          "fett": "Vet",
+          "schmal": "Smal",
+          "serife": "Met schreef",
+          "schreibmaschine": "Typemachine",
+          "handschrift": "Handschrift"
+        }
+      }
+    },
+    "pl": {
+      "name": "Twój tekst",
+      "description": "Twoje imię, gamertag lub motto na tapecie: z ognia, deszczu, gwiazd, śniegu lub neonu. Wpisz je poniżej.",
+      "labels": {
+        "text": "Tekst (| = nowy wiersz)",
+        "style": "Styl",
+        "font": "Czcionka",
+        "color": "Kolor",
+        "color2": "Kolor 2",
+        "size": "Rozmiar",
+        "y": "Położenie w pionie",
+        "power": "Intensywność",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "style": {
+          "feuer": "Ogień",
+          "regen": "Deszcz",
+          "sterne": "Gwiazdy",
+          "schnee": "Śnieg",
+          "neon": "Neon"
+        },
+        "font": {
+          "fett": "Pogrubiona",
+          "schmal": "Wąska",
+          "serife": "Szeryfowa",
+          "schreibmaschine": "Maszynowa",
+          "handschrift": "Odręczna"
+        }
+      }
+    },
+    "ru": {
+      "name": "Ваш текст",
+      "description": "Ваше имя, геймертег или девиз на обоях: из огня, дождя, звёзд, снега или неона. Просто введите ниже.",
+      "labels": {
+        "text": "Текст (| = новая строка)",
+        "style": "Стиль",
+        "font": "Шрифт",
+        "color": "Цвет",
+        "color2": "Цвет 2",
+        "size": "Размер",
+        "y": "Положение по вертикали",
+        "power": "Интенсивность",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "style": {
+          "feuer": "Огонь",
+          "regen": "Дождь",
+          "sterne": "Звёзды",
+          "schnee": "Снег",
+          "neon": "Неон"
+        },
+        "font": {
+          "fett": "Жирный",
+          "schmal": "Узкий",
+          "serife": "С засечками",
+          "schreibmaschine": "Пишущая машинка",
+          "handschrift": "Рукописный"
+        }
+      }
+    },
+    "ja": {
+      "name": "自分のテキスト",
+      "description": "名前やゲーマータグ、好きな言葉を壁紙に。炎、雨、星、雪、ネオンで表示します。下に入力するだけです。",
+      "labels": {
+        "text": "テキスト(| = 改行)",
+        "style": "スタイル",
+        "font": "フォント",
+        "color": "色",
+        "color2": "色2",
+        "size": "サイズ",
+        "y": "縦位置",
+        "power": "強さ",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "style": {
+          "feuer": "炎",
+          "regen": "雨",
+          "sterne": "星",
+          "schnee": "雪",
+          "neon": "ネオン"
+        },
+        "font": {
+          "fett": "太字",
+          "schmal": "細長",
+          "serife": "セリフ体",
+          "schreibmaschine": "タイプライター",
+          "handschrift": "手書き"
+        }
+      }
+    },
+    "ko": {
+      "name": "나만의 글",
+      "description": "이름, 게이머태그, 좌우명을 배경화면으로. 불, 비, 별, 눈, 네온으로 표현됩니다. 아래에 입력하세요.",
+      "labels": {
+        "text": "텍스트 (| = 줄 바꿈)",
+        "style": "스타일",
+        "font": "글꼴",
+        "color": "색",
+        "color2": "색 2",
+        "size": "크기",
+        "y": "세로 위치",
+        "power": "세기",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "style": {
+          "feuer": "불",
+          "regen": "비",
+          "sterne": "별",
+          "schnee": "눈",
+          "neon": "네온"
+        },
+        "font": {
+          "fett": "굵게",
+          "schmal": "좁게",
+          "serife": "세리프",
+          "schreibmaschine": "타자기",
+          "handschrift": "손글씨"
+        }
+      }
+    },
+    "zh": {
+      "name": "你的文字",
+      "description": "把你的名字、游戏昵称或座右铭变成壁纸:火焰、雨水、星星、雪或霓虹。在下方输入即可。",
+      "labels": {
+        "text": "文字(| = 换行)",
+        "style": "样式",
+        "font": "字体",
+        "color": "颜色",
+        "color2": "颜色 2",
+        "size": "大小",
+        "y": "垂直位置",
+        "power": "强度",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "style": {
+          "feuer": "火",
+          "regen": "雨",
+          "sterne": "星星",
+          "schnee": "雪",
+          "neon": "霓虹"
+        },
+        "font": {
+          "fett": "粗体",
+          "schmal": "窄体",
+          "serife": "衬线",
+          "schreibmaschine": "打字机",
+          "handschrift": "手写体"
+        }
+      }
+    }
+  }
+}

@@ -57,11 +57,16 @@ public static class WebViewSetup
         catch { /* ignorieren */ }
     }
 
+    /// <summary>Der Bildschirmschoner ist ein eigener Prozess (oft auf einem eigenen Desktop) und braucht deshalb einen eigenen Browser-Ordner.</summary>
+    public static bool ForSaver { get; set; }
+
     public static Task<CoreWebView2Environment> GetEnvironmentAsync()
     {
         return _env ??= CoreWebView2Environment.CreateAsync(
             browserExecutableFolder: null,
-            userDataFolder: Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AsciiLive", "WebView2"),
+            userDataFolder: Features.StoreApp.IsPackaged
+                ? Path.Combine(Features.StoreApp.CacheDir, "WebView2")
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AsciiLive", ForSaver ? "WebView2-Saver" : "WebView2"),
             options: new CoreWebView2EnvironmentOptions
             {
                 // Chromium soll nicht glauben, das Fenster sei verdeckt (es liegt ja hinter den Symbolen)
@@ -82,6 +87,8 @@ public static class WebViewSetup
         core.SetVirtualHostNameToFolderMapping(WallpaperLibrary.UserHost, WallpaperLibrary.UserDir, CoreWebView2HostResourceAccessKind.Allow);
         core.SetVirtualHostNameToFolderMapping(WallpaperLibrary.UiHost, WallpaperLibrary.UiDir, CoreWebView2HostResourceAccessKind.Allow);
 
+        ServeCommunity(core);
+
         var s = core.Settings;
         s.AreDefaultContextMenusEnabled = false;
         s.IsZoomControlEnabled = false;
@@ -96,5 +103,63 @@ public static class WebViewSetup
 
         // Links und Popups nie im Wallpaper/Galerie-Fenster öffnen
         core.NewWindowRequested += (_, e) => e.Handled = true;
+        // Keine Seite darf zu einer fremden Adresse weiterleiten
+        core.NavigationStarting += (_, e) => { if (!IsOurs(e.Uri)) e.Cancel = true; };
+        core.FrameNavigationStarting += (_, e) => { if (!IsOurs(e.Uri)) e.Cancel = true; };
     }
+
+    private static bool IsOurs(string uri) =>
+        !Uri.TryCreate(uri, UriKind.Absolute, out var u) || u.Scheme is "about" or "data" or "blob" || u.Host.EndsWith(".asciilive.example", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Wallpaper aus der Community sind fremder Code. Sie werden nicht als Ordner freigegeben, sondern Datei für Datei mit einer
+    /// strengen Content-Security-Policy ausgeliefert: kein Zugriff aufs Internet, keine fremden Skripte, keine Formulare.
+    /// Die Engine (_shared) kommt immer aus dem Programmordner.
+    /// </summary>
+    private static void ServeCommunity(CoreWebView2 core)
+    {
+        const string prefix = "https://" + WallpaperLibrary.CommunityHost + "/";
+        core.AddWebResourceRequestedFilter(prefix + "*", CoreWebView2WebResourceContext.All, CoreWebView2WebResourceRequestSourceKinds.All);
+        core.WebResourceRequested += (_, e) =>
+        {
+            if (!e.Request.Uri.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) return;
+            try
+            {
+                var path = Uri.UnescapeDataString(new Uri(e.Request.Uri).AbsolutePath).TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
+                var root = path.StartsWith("_shared" + Path.DirectorySeparatorChar, StringComparison.Ordinal) ? WallpaperLibrary.BuiltinDir : WallpaperLibrary.CommunityDir;
+                var file = Path.GetFullPath(Path.Combine(root, path));
+                if (!file.StartsWith(Path.GetFullPath(root) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || !File.Exists(file))
+                {
+                    e.Response = core.Environment.CreateWebResourceResponse(null, 404, "Not Found", "");
+                    return;
+                }
+                var headers = "Content-Type: " + MimeType(file) + "\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\n" +
+                    "Content-Security-Policy: default-src 'self' blob: data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data:; " +
+                    "worker-src 'self' blob:; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'";
+                e.Response = core.Environment.CreateWebResourceResponse(new MemoryStream(File.ReadAllBytes(file)), 200, "OK", headers);
+            }
+            catch (Exception ex)
+            {
+                Log("Community: " + ex.Message);
+                e.Response = core.Environment.CreateWebResourceResponse(null, 500, "Error", "");
+            }
+        };
+    }
+
+    private static string MimeType(string file) => Path.GetExtension(file).ToLowerInvariant() switch
+    {
+        ".html" => "text/html; charset=utf-8",
+        ".js" => "text/javascript; charset=utf-8",
+        ".json" => "application/json; charset=utf-8",
+        ".css" => "text/css; charset=utf-8",
+        ".png" => "image/png",
+        ".jpg" or ".jpeg" => "image/jpeg",
+        ".webp" => "image/webp",
+        ".gif" => "image/gif",
+        ".svg" => "image/svg+xml",
+        ".mp4" => "video/mp4",
+        ".webm" => "video/webm",
+        ".woff2" => "font/woff2",
+        _ => "text/plain; charset=utf-8",
+    };
 }

@@ -7,7 +7,7 @@ namespace AsciiLive.Wallpapers;
 public sealed class WallpaperInfo
 {
     public required string Id { get; init; }          // z. B. "builtin/kirschbluete" oder "user/meinbaum"
-    public required string Source { get; init; }      // "builtin" | "user"
+    public required string Source { get; init; }      // "builtin" | "user" | "community"
     public required string Folder { get; init; }      // absoluter Pfad
     public required string Url { get; init; }         // https://builtin.asciilive.example/kirschbluete/index.html
     public required JsonObject Manifest { get; init; }
@@ -44,7 +44,7 @@ public sealed class WallpaperInfo
     }
 
     /// <summary>URL inklusive der Eigenschaften als ?p={json}. theme: Farbthema, loc: "Breite,Länge".</summary>
-    public string BuildUrl(JsonObject? values, int fpsMax = 0, string? lang = null, string? theme = null, string? loc = null)
+    public string BuildUrl(JsonObject? values, int fpsMax = 0, string? lang = null, string? theme = null, string? loc = null, string? pet = null, int petFloor = 0)
     {
         var q = new List<string>();
         if (values != null && values.Count > 0) q.Add("p=" + Uri.EscapeDataString(values.ToJsonString()));
@@ -52,25 +52,31 @@ public sealed class WallpaperInfo
         if (!string.IsNullOrEmpty(lang)) q.Add("lang=" + lang);
         if (!string.IsNullOrEmpty(theme)) q.Add("theme=" + Uri.EscapeDataString(theme));
         if (!string.IsNullOrEmpty(loc) && WantsLocation(values)) q.Add("loc=" + Uri.EscapeDataString(loc));
+        if (!string.IsNullOrEmpty(pet)) q.Add("pet=" + Uri.EscapeDataString(pet) + "&petFloor=" + petFloor);
         return q.Count == 0 ? Url : Url + "?" + string.Join("&", q);
     }
 }
 
 /// <summary>
-/// Sucht Wallpaper in zwei Ordnern:
+/// Sucht Wallpaper in drei Ordnern:
 ///  - mitgeliefert:  &lt;Programmordner&gt;\wallpapers
 ///  - eigene:        %USERPROFILE%\Documents\AsciiLive\wallpapers
+///  - Community:     %USERPROFILE%\Documents\AsciiLive\community
 /// Jeder Unterordner mit einer wallpaper.json ist ein Wallpaper. Ordner, die mit "_" beginnen, werden übersprungen.
 /// </summary>
 public sealed class WallpaperLibrary
 {
     public const string BuiltinHost = "builtin.asciilive.example";
     public const string UserHost = "user.asciilive.example";
+    public const string CommunityHost = "community.asciilive.example";
     public const string UiHost = "ui.asciilive.example";
 
     public static string BuiltinDir => Path.Combine(AppContext.BaseDirectory, "wallpapers");
     public static string UiDir => Path.Combine(AppContext.BaseDirectory, "ui");
     public static string UserDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "AsciiLive", "wallpapers");
+
+    /// <summary>Aus der Community geladen: eigener Ordner und eigene Adresse, damit sie vom Rest getrennt bleiben (siehe CommunityStore).</summary>
+    public static string CommunityDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "AsciiLive", "community");
 
     public IReadOnlyList<WallpaperInfo> Items { get; private set; } = Array.Empty<WallpaperInfo>();
 
@@ -82,6 +88,7 @@ public sealed class WallpaperLibrary
         var list = new List<WallpaperInfo>();
         list.AddRange(ScanDir(BuiltinDir, "builtin", BuiltinHost));
         list.AddRange(ScanDir(UserDir, "user", UserHost));
+        list.AddRange(ScanDir(CommunityDir, "community", CommunityHost));
         Items = list;
     }
 

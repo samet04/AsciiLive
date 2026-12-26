@@ -57,6 +57,7 @@ public sealed class TrayApp : ApplicationContext
 
     /// <summary>Wallpaper-Fenster je Monitor (Schlüssel: Gerätename, z. B. \\.\DISPLAY1).</summary>
     private readonly Dictionary<string, WallpaperHostForm> _hosts = new();
+    private readonly List<WallpaperHostForm> _retired = new(); // laufen weiter, bis der Ersatz geladen ist
     private HashSet<string> _hiddenMonitors = new();
     private DesktopTarget? _target;
     private GalleryForm? _gallery;
@@ -69,7 +70,7 @@ public sealed class TrayApp : ApplicationContext
         _ui = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
         bool firstRun = !File.Exists(Path.Combine(AppSettings.AppDataDir, "settings.json"));
         Settings = AppSettings.Load();
-        _ = Task.Run(Updates.UpdateChecker.CleanUp);
+        if (!Features.StoreApp.IsPackaged) _ = Task.Run(Updates.UpdateChecker.CleanUp);
         Loc.Set(Settings.Language);
         WebViewSetup.BrowserProcessExited += () => _ui.Post(_ => RecoverFromBrowserCrash(), null);
         Library.Scan();
@@ -85,6 +86,7 @@ public sealed class TrayApp : ApplicationContext
         _watcher.HiddenMonitorsChanged += set => { _hiddenMonitors = set; UpdatePause(); };
         _watcher.Start();
 
+        if (!Features.StoreApp.IsPackaged) Features.ScreenSaver.Refresh();
         _health.Tick += (_, _) => CheckHealth();
         _health.Start();
         _audioTimer.Tick += (_, _) => PumpAudio();
@@ -95,7 +97,7 @@ public sealed class TrayApp : ApplicationContext
             _updateTimer.Interval = 6 * 60 * 60 * 1000; // danach alle 6 Stunden
             if (Settings.CheckUpdates) await CheckForUpdates(manual: false);
         };
-        _updateTimer.Start();
+        if (!Features.StoreApp.IsPackaged) _updateTimer.Start(); // im Store übernimmt Windows die Updates
 
         _displayDebounce.Tick += (_, _) => { _displayDebounce.Stop(); Sync(rebuild: true); };
         _playlistTimer.Tick += (_, _) => { if (!Settings.Paused) PlaylistStep(1); };
@@ -147,6 +149,20 @@ public sealed class TrayApp : ApplicationContext
         return list.Select((s, i) => (s, Loc.Get("monitor", i + 1))).ToList();
     }
 
+    /// <summary>Schlüssel des Fensters, wenn ein Bild über alle Monitore läuft.</summary>
+    private const string SpanKey = "*";
+
+    /// <summary>Welche Wallpaper-Fenster es geben soll: eins pro Monitor oder ein einziges über alle.</summary>
+    private List<(string Key, Screen Screen, Rectangle Area)> Slots()
+    {
+        var all = Monitors();
+        if (Settings.Span && all.Count > 1 && Settings.EmbedMode != EmbedMode.Window)
+            return new() { (SpanKey, all.FirstOrDefault(m => m.Screen.Primary).Screen ?? all[0].Screen, SystemInformation.VirtualScreen) };
+        return all.Select(m => (m.Screen.DeviceName, m.Screen, m.Screen.Bounds)).ToList();
+    }
+
+    private string? WallpaperIdFor(string key) => key == SpanKey ? Settings.DefaultWallpaper : Settings.WallpaperFor(key);
+
     // ================================================================== Wallpaper-Fenster abgleichen
 
     /// <summary>
@@ -166,18 +182,22 @@ public sealed class TrayApp : ApplicationContext
         }
 
         bool testWindow = Settings.EmbedMode == EmbedMode.Window;
-        var wanted = Monitors().Select(m => (m.Screen, Wallpaper: Library.Find(Settings.WallpaperFor(m.Screen.DeviceName)))).ToList();
+        var wanted = Slots().Select(m => (m.Key, m.Screen, m.Area, Wallpaper: Library.Find(WallpaperIdFor(m.Key)))).ToList();
+
+        // Bekommt jeder Monitor wieder ein Wallpaper, laufen die alten Fenster weiter, bis die neuen da sind. Das Windows-Bild darf
+        // dann nicht neu gesetzt werden: Explorer zeichnet es verzögert und legt es dabei über frisch eingebettete Fenster.
+        bool full = !testWindow && wanted.Count > 0 && wanted.All(x => x.Wallpaper != null);
 
         // Überflüssige oder kaputte Fenster schließen
         foreach (var (id, host) in _hosts.ToList())
         {
-            var entry = wanted.FirstOrDefault(x => x.Screen.DeviceName == id);
+            var entry = wanted.FirstOrDefault(x => x.Key == id);
             bool keep = entry.Screen != null && entry.Wallpaper != null && !host.IsDisposed && host.IsEmbeddedAlive &&
-                        host.Screen.Bounds == entry.Screen.Bounds;
+                        host.Area == entry.Area;
             if (!keep)
             {
-                CloseHost(host);
                 _hosts.Remove(id);
+                if (full && !host.IsDisposed && host.IsEmbeddedAlive) _retired.Add(host); else CloseHost(host);
                 refresh = true;
             }
         }
@@ -201,25 +221,27 @@ public sealed class TrayApp : ApplicationContext
             Debug.WriteLine("Einbettung: " + _target.Description);
         }
 
+        if (refresh && !full) DesktopEmbedder.RefreshSystemWallpaper(); // vor den neuen Fenstern
+
         // Fehlende Fenster anlegen, bestehende ggf. umschalten
         var created = new List<WallpaperHostForm>();
-        foreach (var (screen, w) in wanted)
+        foreach (var (key, screen, area, w) in wanted)
         {
             if (w == null) continue;
-            var url = UrlFor(w, Settings.GetValues(w.Id));
-            if (_hosts.TryGetValue(screen.DeviceName, out var existing))
+            var url = UrlFor(w, Settings.GetValues(w.Id), screen, area);
+            if (_hosts.TryGetValue(key, out var existing))
             {
                 existing.WallpaperId = w.Id;
                 if (existing.Url != url) existing.Navigate(url);
                 continue;
             }
-            var host = new WallpaperHostForm(screen, testWindow) { WallpaperId = w.Id };
+            var host = new WallpaperHostForm(screen, testWindow, testWindow ? null : area) { WallpaperId = w.Id };
             host.FormClosed += (_, _) =>
             {
-                if (_hosts.TryGetValue(screen.DeviceName, out var h) && ReferenceEquals(h, host)) _hosts.Remove(screen.DeviceName);
+                if (_hosts.TryGetValue(key, out var h) && ReferenceEquals(h, host)) _hosts.Remove(key);
             };
             host.Loaded += h => { if (NeedsTile(h.WallpaperId, "pomodoroTile")) h.PostJson(_pomodoro.ToJson()); _lastMedia = null; };
-            _hosts[screen.DeviceName] = host;
+            _hosts[key] = host;
             host.Show();
             if (!testWindow && _target != null && !host.Embed(_target))
                 Debug.WriteLine("Einbettung fehlgeschlagen für " + screen.DeviceName);
@@ -227,7 +249,6 @@ public sealed class TrayApp : ApplicationContext
             created.Add(host);
         }
 
-        if (refresh) DesktopEmbedder.RefreshSystemWallpaper();
         UpdatePause();
         NotifyStatus();
 
@@ -252,7 +273,18 @@ public sealed class TrayApp : ApplicationContext
                 // Fenster wurde inzwischen geschlossen – nichts zu tun
             }
         }
+        CloseRetired();
         UpdatePause();
+        if (created.Count == 0) return;
+        await Task.Delay(1500); // zur Sicherheit: noch einmal direkt hinter die Symbole legen, falls Explorer etwas verschoben hat
+        foreach (var host in created) host.Reposition();
+    }
+
+    /// <summary>Alte Fenster schließen, die noch liefen, bis die neuen bereit waren.</summary>
+    private void CloseRetired()
+    {
+        foreach (var h in _retired.ToList()) CloseHost(h);
+        _retired.Clear();
     }
 
     private static void CloseHost(WallpaperHostForm host)
@@ -264,12 +296,13 @@ public sealed class TrayApp : ApplicationContext
     {
         foreach (var h in _hosts.Values.ToList()) CloseHost(h);
         _hosts.Clear();
+        CloseRetired();
     }
 
     private void UpdatePause()
     {
         foreach (var (id, h) in _hosts)
-            h.SetPaused(Settings.Paused || _hiddenMonitors.Contains(id));
+            h.SetPaused(Settings.Paused || (id == SpanKey ? Monitors().All(m => _hiddenMonitors.Contains(m.Screen.DeviceName)) : _hiddenMonitors.Contains(id)));
         UpdateAudio();
     }
 
@@ -373,7 +406,7 @@ public sealed class TrayApp : ApplicationContext
         return AccentColor();
     }
 
-    private static string AccentColor()
+    public static string AccentColor()
     {
         try
         {
@@ -510,18 +543,21 @@ public sealed class TrayApp : ApplicationContext
     private void UpdateMouse()
     {
         bool needed = !_exiting && Settings.EmbedMode != EmbedMode.Window &&
-                      _hosts.Values.Any(h => !h.IsDisposed && !h.IsPaused && Library.Find(h.WallpaperId)?.UsesMouse == true);
+                      _hosts.Values.Any(h => !h.IsDisposed && !h.IsPaused && NeedsMouse(h));
         if (needed && !_mouseTimer.Enabled) { _lastMouse.Clear(); _mouseTimer.Start(); }
         else if (!needed && _mouseTimer.Enabled) _mouseTimer.Stop();
     }
+
+    /// <summary>Maus für Wallpaper, die darauf reagieren, und für das Haustier.</summary>
+    private bool NeedsMouse(WallpaperHostForm h) => Library.Find(h.WallpaperId)?.UsesMouse == true || (Settings.Pet != "" && h.Screen.Primary);
 
     private void PumpMouse()
     {
         var m = MouseTracker.Read();
         foreach (var (id, h) in _hosts)
         {
-            if (h.IsDisposed || h.IsPaused || Library.Find(h.WallpaperId)?.UsesMouse != true) continue;
-            var b = h.Screen.Bounds;
+            if (h.IsDisposed || h.IsPaused || !NeedsMouse(h)) continue;
+            var b = h.Area;
             bool inside = m.OverDesktop && b.Contains(m.X, m.Y);
             var json = inside
                 ? $"{{\"type\":\"mouse\",\"inside\":true,\"down\":{(m.Down ? "true" : "false")},\"x\":{m.X - b.X},\"y\":{m.Y - b.Y}}}"
@@ -553,10 +589,10 @@ public sealed class TrayApp : ApplicationContext
     private void CheckHealth()
     {
         if (_exiting || Settings.EmbedMode == EmbedMode.Window) return;
-        bool wantsAny = Monitors().Any(m => Library.Find(Settings.WallpaperFor(m.Screen.DeviceName)) != null);
+        bool wantsAny = Slots().Any(m => Library.Find(WallpaperIdFor(m.Key)) != null);
         if (!wantsAny) return;
         bool healthy = _hosts.Count > 0 && _hosts.Values.All(h => h.IsEmbeddedAlive) &&
-                       Monitors().All(m => Library.Find(Settings.WallpaperFor(m.Screen.DeviceName)) == null || _hosts.ContainsKey(m.Screen.DeviceName));
+                       Slots().All(m => Library.Find(WallpaperIdFor(m.Key)) == null || _hosts.ContainsKey(m.Key));
         if (healthy) { _restartAttempts = 0; return; }
         if (_restartAttempts++ > 30) return; // nach ca. einer Minute aufgeben, um keine Endlosschleife zu bauen
         Debug.WriteLine("Einbettung verloren – bette neu ein");
@@ -568,12 +604,13 @@ public sealed class TrayApp : ApplicationContext
 
     // ================================================================== Aktionen (Galerie & Tray)
 
-    /// <summary>Wallpaper setzen. monitor = "all" (oder null) für alle Monitore, sonst Gerätename.</summary>
+    /// <summary>Wallpaper setzen. monitor = "all" (oder null) für alle Monitore, "span" für ein Bild über alle, sonst Gerätename.</summary>
     public void Apply(string id, JsonObject? values, string? monitor)
     {
         if (Library.Find(id) == null) return;
         if (values != null) Settings.Values[id] = values;
-        if (string.IsNullOrEmpty(monitor) || monitor == "all")
+        Settings.Span = monitor == "span";
+        if (string.IsNullOrEmpty(monitor) || monitor is "all" or "span")
         {
             Settings.DefaultWallpaper = id;
             Settings.MonitorWallpapers.Clear();
@@ -585,7 +622,7 @@ public sealed class TrayApp : ApplicationContext
 
         // Bei "neu laden" desselben Wallpapers die betroffenen Fenster wirklich neu laden
         foreach (var (mid, h) in _hosts)
-            if (h.WallpaperId == id && (monitor is null or "all" || monitor == mid)) h.Reload();
+            if (h.WallpaperId == id && (monitor is null or "all" or "span" || monitor == mid)) h.Reload();
         Sync();
         RestartPlaylistTimer(); // eigene Wahl bleibt ein volles Intervall stehen
         ScheduleLockScreen();
@@ -599,18 +636,23 @@ public sealed class TrayApp : ApplicationContext
         Settings.Save();
         var w = Library.Find(id);
         if (w == null) return;
-        var url = UrlFor(w, values);
         foreach (var h in _hosts.Values)
-            if (h.WallpaperId == id && h.Url != url) h.Navigate(url);
+            if (h.WallpaperId == id && UrlFor(w, values, h.Screen, h.Area) is var url && h.Url != url) h.Navigate(url);
         UpdateLocation();
         UpdateAudio(); // neue Kacheln brauchen evtl. andere Datenquellen
     }
 
-    private string UrlFor(WallpaperInfo w, JsonObject? values) => w.BuildUrl(values, Settings.FpsMax, Loc.Lang, ResolveTheme(), LocationParam());
+    /// <summary>Das Haustier lebt auf dem Hauptmonitor und läuft auf der Oberkante der Taskleiste.</summary>
+    private string UrlFor(WallpaperInfo w, JsonObject? values, Screen screen, Rectangle area)
+    {
+        bool pet = Settings.Pet != "" && screen.Primary;
+        int floor = pet ? Math.Max(0, area.Bottom - screen.WorkingArea.Bottom) : 0;
+        return w.BuildUrl(values, Settings.FpsMax, Loc.Lang, ResolveTheme(), w.Source == "community" ? null : LocationParam(), pet ? Settings.Pet : null, floor);
+    }
 
     public void StopWallpaper(string? monitor)
     {
-        if (string.IsNullOrEmpty(monitor) || monitor == "all")
+        if (string.IsNullOrEmpty(monitor) || monitor is "all" or "span")
         {
             Settings.DefaultWallpaper = null;
             Settings.MonitorWallpapers.Clear();
@@ -682,6 +724,26 @@ public sealed class TrayApp : ApplicationContext
                 Settings.LockScreenAuto = value?.GetValue<bool>() ?? false;
                 if (Settings.LockScreenAuto) ScheduleLockScreen();
                 break;
+            case "pet":
+                Settings.Pet = value?.GetValue<string>() ?? "";
+                Settings.Save();
+                Sync(); // Adresse ändert sich → Wallpaper laden mit Haustier
+                UpdateMouse();
+                return;
+            case "saverOn":
+            case "saverMinutes":
+                try
+                {
+                    bool on = key == "saverOn" ? value?.GetValue<bool>() ?? false : Features.ScreenSaver.IsEnabled;
+                    int min = key == "saverMinutes" && int.TryParse(value?.ToString(), out var v) ? v : Features.ScreenSaver.Minutes;
+                    Features.ScreenSaver.Set(on, min);
+                }
+                catch (Exception ex) { WebViewSetup.Log("Bildschirmschoner: " + ex.Message); _gallery?.PostToast(Loc.Get("saverFailed") + ex.Message); }
+                _gallery?.PostState();
+                return;
+            case "saverWallpaper":
+                Settings.SaverWallpaper = value?.GetValue<string>() ?? "";
+                break;
             case "embedMode":
                 Settings.EmbedMode = AppSettings.EmbedModeFromString(value?.GetValue<string>());
                 Settings.Save();
@@ -697,6 +759,7 @@ public sealed class TrayApp : ApplicationContext
         {
             "user" => WallpaperLibrary.UserDir,
             "builtin" => WallpaperLibrary.BuiltinDir,
+            "clips" => ClipDir,
             _ => Library.Find(target)?.Folder,
         };
         if (path == null || !Directory.Exists(path)) return;
@@ -774,10 +837,10 @@ public sealed class TrayApp : ApplicationContext
     public async void DeleteWallpaper(string id)
     {
         var w = Library.Find(id);
-        if (w == null || w.Source != "user") return;
-        // Nur Ordner im Benutzerverzeichnis dürfen gelöscht werden
+        if (w == null || w.Source is not ("user" or "community")) return;
+        // Nur Ordner im Benutzer- und im Community-Verzeichnis dürfen gelöscht werden
         var full = Path.GetFullPath(w.Folder);
-        if (!full.StartsWith(Path.GetFullPath(WallpaperLibrary.UserDir) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) return;
+        if (!full.StartsWith(Path.GetFullPath(w.Source == "user" ? WallpaperLibrary.UserDir : WallpaperLibrary.CommunityDir) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) return;
 
         var r = MessageBox.Show(_gallery, Loc.Get("confirmDelete", w.LocalName(Loc.Lang)), "AsciiLive",
             MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
@@ -825,9 +888,83 @@ public sealed class TrayApp : ApplicationContext
         }
     }
 
+    // ================================================================== Community
+
+    private bool _communityBusy;
+
+    /// <summary>Wallpaper aus der Community laden. Die Galerie hat vorher gewarnt und eine Bestätigung geholt.</summary>
+    public async void InstallCommunity(string slug, string name)
+    {
+        if (_communityBusy || _import != null) return;
+        _communityBusy = true;
+        PostImport(name, 0, false);
+        try
+        {
+            var id = "community/" + slug;
+            foreach (var (mid, h) in _hosts.ToList()) if (h.WallpaperId == id) { CloseHost(h); _hosts.Remove(mid); } // wird ersetzt
+            id = await Features.CommunityStore.InstallAsync(slug, new Progress<int>(p => { if (_communityBusy) PostImport(name, p, false); }), CancellationToken.None);
+            _communityBusy = false;
+            PostImport("", 100, true);
+            Rescan(select: id);
+            _gallery?.PostToast(Loc.Get("communityDone"));
+        }
+        catch (Exception ex)
+        {
+            WebViewSetup.Log("Community: " + ex);
+            PostImport("", 100, true);
+            _gallery?.PostToast(Loc.Get("communityFailed"));
+            Sync();
+        }
+        finally { _communityBusy = false; }
+    }
+
+    // ================================================================== Clips speichern
+
+    private static string ClipDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "AsciiLive");
+    private FileStream? _clip;
+
+    /// <summary>Die Galerie schickt den fertigen Clip in Stücken: begin, data (Base64) …, end.</summary>
+    public void ClipData(string op, string? data, string? name, string? ext)
+    {
+        try
+        {
+            switch (op)
+            {
+                case "begin":
+                    _clip?.Dispose();
+                    _clip = new FileStream(Path.Combine(Path.GetTempPath(), "AsciiLive-" + Guid.NewGuid().ToString("N") + ".tmp"), FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 1 << 16, FileOptions.DeleteOnClose);
+                    break;
+                case "data" when _clip != null && data != null:
+                    _clip.Write(Convert.FromBase64String(data));
+                    break;
+                case "end" when _clip != null:
+                    ext = ext == "gif" ? "gif" : "mp4";
+                    foreach (var c in Path.GetInvalidFileNameChars()) name = name?.Replace(c, '-');
+                    Directory.CreateDirectory(ClipDir);
+                    using (var dlg = new SaveFileDialog { Title = Loc.Get("clipTitle"), Filter = (ext == "gif" ? "GIF" : "MP4") + $" (*.{ext})|*.{ext}", InitialDirectory = ClipDir, FileName = $"AsciiLive {name}.{ext}", DefaultExt = ext })
+                    {
+                        if (dlg.ShowDialog(_gallery) == DialogResult.OK)
+                        {
+                            using (var target = File.Create(dlg.FileName)) { _clip.Position = 0; _clip.CopyTo(target); }
+                            Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{dlg.FileName}\"") { UseShellExecute = true });
+                        }
+                    }
+                    _clip.Dispose();
+                    _clip = null;
+                    break;
+            }
+        }
+        catch (Exception ex)
+        {
+            _clip?.Dispose();
+            _clip = null;
+            _gallery?.PostToast(Loc.Get("exportFailed") + ex.Message);
+        }
+    }
+
     // ================================================================== Playlist
 
-    private static readonly string[] CategoryOrder = { "Aufwendig (3D)", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Videos", "Eigene Fotos", "Eigene" };
+    private static readonly string[] CategoryOrder = { "Aufwendig (3D)", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Community", "Eigene Videos", "Eigene Fotos", "Eigene" };
 
     /// <summary>Gültige Einträge der Playlist (gelöschte Wallpaper fallen heraus).</summary>
     private List<string> PlaylistItems() =>
@@ -1024,7 +1161,7 @@ public sealed class TrayApp : ApplicationContext
         if (_lockBusy || _exiting) return;
         var primary = Monitors().Select(m => m.Screen).FirstOrDefault(sc => sc.Primary);
         WallpaperHostForm? host = null;
-        if (primary != null && _hosts.TryGetValue(primary.DeviceName, out var h) && !h.IsDisposed && h.Ready) host = h;
+        if (primary != null && (_hosts.TryGetValue(primary.DeviceName, out var h) || _hosts.TryGetValue(SpanKey, out h)) && !h.IsDisposed && h.Ready) host = h;
         host ??= _hosts.Values.FirstOrDefault(x => !x.IsDisposed && x.Ready);
         if (host == null)
         {
@@ -1090,6 +1227,7 @@ public sealed class TrayApp : ApplicationContext
             ["wallpapers"] = arr,
             ["monitors"] = BuildMonitors(),
             ["paused"] = Settings.Paused,
+            ["span"] = Settings.Span,
             ["select"] = select,
             ["version"] = typeof(TrayApp).Assembly.GetName().Version?.ToString(3) ?? "1.0.0",
             ["lang"] = Loc.Lang,
@@ -1107,7 +1245,12 @@ public sealed class TrayApp : ApplicationContext
                 ["hotkeysEnabled"] = Settings.HotkeysEnabled,
                 ["lockScreenAuto"] = Settings.LockScreenAuto,
                 ["colorTheme"] = Settings.ColorTheme,
+                ["pet"] = Settings.Pet,
+                ["saverOn"] = SafeSaver(),
+                ["saverMinutes"] = Features.ScreenSaver.Minutes.ToString(),
+                ["saverWallpaper"] = Settings.SaverWallpaper,
             },
+            ["store"] = Features.StoreApp.IsPackaged,
             ["accent"] = AccentColor(),
             ["loc"] = LocationParam(),
             ["dayNight"] = new JsonObject
@@ -1132,6 +1275,11 @@ public sealed class TrayApp : ApplicationContext
         };
     }
 
+    private static bool SafeSaver()
+    {
+        try { return Features.ScreenSaver.IsEnabled; } catch { return false; }
+    }
+
     private static bool SafeAutostart()
     {
         try { return Autostart.IsEnabled; } catch { return false; }
@@ -1153,7 +1301,7 @@ public sealed class TrayApp : ApplicationContext
     /// </summary>
     public async Task CheckForUpdates(bool manual)
     {
-        if (_updateBusy || _exiting) return;
+        if (_updateBusy || _exiting || Features.StoreApp.IsPackaged) return;
         if (_updateForm != null && !_updateForm.IsDisposed) { _updateForm.Activate(); return; }
         _updateBusy = true;
         Updates.ReleaseInfo? rel;
@@ -1263,13 +1411,14 @@ public sealed class TrayApp : ApplicationContext
         else
         {
             _menu.Items.Add(WallpaperMenu(Loc.Get("allMonitors"), "all"));
+            _menu.Items.Add(WallpaperMenu(Loc.Get("spanMonitors"), "span"));
             foreach (var (s, label) in monitors)
                 _menu.Items.Add(WallpaperMenu(label + (s.Primary ? " (" + Loc.Get("primary") + ")" : ""), s.DeviceName));
         }
 
         _menu.Items.Add(new ToolStripMenuItem(Loc.Get("setLockScreen"), null, async (_, _) => await SetLockScreen(manual: true)) { Enabled = _hosts.Count > 0, ShortcutKeyDisplayString = HotkeyText("lockscreen") });
         _menu.Items.Add(new ToolStripMenuItem(Loc.Get("reembed"), null, (_, _) => Sync(rebuild: true)));
-        _menu.Items.Add(new ToolStripMenuItem(Loc.Get("checkUpdates"), null, async (_, _) => await CheckForUpdates(manual: true)));
+        if (!Features.StoreApp.IsPackaged) _menu.Items.Add(new ToolStripMenuItem(Loc.Get("checkUpdates"), null, async (_, _) => await CheckForUpdates(manual: true)));
         _menu.Items.Add(new ToolStripSeparator());
         _menu.Items.Add(new ToolStripMenuItem(Loc.Get("exit"), null, (_, _) => ExitApp()));
     }
@@ -1284,7 +1433,7 @@ public sealed class TrayApp : ApplicationContext
     private ToolStripMenuItem WallpaperMenu(string title, string monitor)
     {
         var sub = new ToolStripMenuItem(title);
-        string? current = monitor == "all" ? Settings.DefaultWallpaper : Settings.WallpaperFor(monitor);
+        string? current = monitor == "all" ? (Settings.Span ? null : Settings.DefaultWallpaper) : monitor == "span" ? (Settings.Span ? Settings.DefaultWallpaper : null) : Settings.Span ? null : Settings.WallpaperFor(monitor);
         string? lastCat = null;
         foreach (var w in Library.Items.OrderBy(w => w.Manifest["category"]?.GetValue<string>() ?? "").ThenBy(w => w.Name))
         {

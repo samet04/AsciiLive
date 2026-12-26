@@ -97,7 +97,7 @@ window.AsciiTileLang = {"Clear":{"it":"Sereno","pt":"Limpo","nl":"Helder","pl":"
 "Display":{"it":"Visualizzazione","pt":"Exibição","nl":"Weergave","pl":"Wyświetlanie","ru":"Вид","ja":"表示","ko":"표시 방식","zh":"显示方式"},
 "Digital":{"it":"Digitale","nl":"Digitaal","pl":"Cyfrowy","ru":"Цифровые","ja":"デジタル","ko":"디지털","zh":"数字式"},
 "Analog":{"it":"Analogico","pt":"Analógico","nl":"Analoog","pl":"Analogowy","ru":"Стрелочные","ja":"アナログ","ko":"아날로그","zh":"指针式"},
-"Font":{"pt":"Fonte","nl":"Lettertype","pl":"Czcionka","ru":"Шрифт","ja":"フォント","ko":"글꼴","zh":"字体"},
+"Font":{"it":"Carattere","pt":"Fonte","nl":"Lettertype","pl":"Czcionka","ru":"Шрифт","ja":"フォント","ko":"글꼴","zh":"字体"},
 "7-segment":{"it":"7 segmenti","pt":"7 segmentos","nl":"7 segmenten","pl":"7-segmentowa","ru":"7-сегментный","ja":"7セグメント","ko":"7세그먼트","zh":"7 段数码"},
 "Modern":{"it":"Moderno","pt":"Moderna","pl":"Nowoczesna","ru":"Современный","ja":"モダン","ko":"모던","zh":"现代"},
 "Bold":{"it":"Grassetto","pt":"Negrito","nl":"Vet","pl":"Pogrubiona","ru":"Жирный","ja":"太字","ko":"굵게","zh":"粗体"},

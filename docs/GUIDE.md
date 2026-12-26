@@ -117,6 +117,13 @@ Minimized windows, windows on other virtual desktops, transparent overlays and t
 
 AsciiLive checks for a new version at startup and every 6 hours, with a single request to the GitHub API for the [latest release](https://github.com/samet04/AsciiLive/releases). No other data is sent. If there is one, a small window offers **Download**, **Later** and **Skip this version**. You can turn the check off in the settings or run it by hand with **Check now**.
 
+## Screen saver, clips, pets
+
+- **Settings → Screen saver** makes any wallpaper your Windows screen saver.
+- **Save clip** below the apply button saves the wallpaper as MP4 or GIF in `Videos\AsciiLive`. The ascii//live logo is part of every clip.
+- **Settings → Pet** puts a cat or goldfish on your main monitor.
+- **Across all** at the top of the gallery shows one image across all monitors.
+
 ## Files and folders
 
 | What | Where |

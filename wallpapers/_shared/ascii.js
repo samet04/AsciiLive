@@ -377,7 +377,7 @@ void main(){
     const fpsMax = parseFloat(query.get("fpsMax"));
     if (fpsMax > 0) props.fps = Math.min(+props.fps || 30, fpsMax); // Leistungsprofil der App
     if (PREVIEW) {
-      props.fontSize = Math.max(5, Math.round(props.fontSize * 0.45));
+      props.fontSize = window.AsciiCells ? Math.max(3, Math.round(props.fontSize * 0.36)) : Math.max(5, Math.round(props.fontSize * 0.45));
       props.fps = Math.min(props.fps, 12);
     }
 
@@ -634,6 +634,7 @@ void main(){
           s.rgba = colorImg.data;
         }
       }
+      if (AW.pet) AW.pet.reset();
       if (gl) glLayout();
       else atlas = makeAtlas(font, s.cw, s.ch, dpr);
       if (def.init) def.init(s);
@@ -800,6 +801,13 @@ void main(){
       M.clicks.length = 0;
     }
 
+    /** Ein Schritt des Wallpapers. Ein Haustier liegt darüber: vor dem nächsten Schritt kommt der alte Inhalt zurück. */
+    function step(dt) {
+      if (AW.pet) AW.pet.restore(s);
+      def.frame(s, simT, dt);
+      if (AW.pet) AW.pet.draw(s, dt, RGB);
+    }
+
     function tick(now) {
       raf = 0;
       if (AW.paused) { last = now; return; } // Schleife ruht, bis setPaused(false)
@@ -811,7 +819,7 @@ void main(){
         acc = 0;
         simT += dt;
         updateMouse(now, Math.max(0.001, dt));
-        def.frame(s, simT, dt);
+        step(dt);
         s.mouse.clicks = [];
         render();
       }
@@ -822,16 +830,23 @@ void main(){
     AW._bench = (n, dt) => {
       let tf = 0, tr = 0, cells = 0;
       for (let i = 0; i < n; i++) {
-        const a = performance.now(); simT += dt; def.frame(s, simT, dt);
+        const a = performance.now(); simT += dt; step(dt);
         const b = performance.now(); render(); const c = performance.now();
         tf += b - a; tr += c - b;
       }
       for (let i = 0; i < s.alpha.length; i++) if (s.alpha[i] > 0.02 && s.chars[i] !== 32) cells++;
       return { frame: tf / n, render: tr / n, cells, cols: s.cols, rows: s.rows };
     };
+    // Zusätze der App: Haustier (Einstellungen) und Clip-Aufnahme (Galerie)
+    const root = ((document.querySelector('script[src*="_shared/ascii.js"]') || {}).src || "").replace(/ascii\.js.*$/, "");
+    const load = (file) => new Promise((ok, no) => { const e = document.createElement("script"); e.onload = ok; e.onerror = no; e.src = root + file; document.head.appendChild(e); });
+    if (query.get("pet") && !STILL && root) (window.AsciiCells ? Promise.resolve() : load("cells.js")).then(() => load("pet.js")).then(() => { AW.pet = window.AsciiPet(query.get("pet"), { floor: PREVIEW ? 0 : +query.get("petFloor") || 0, preview: PREVIEW }); }).catch(() => { /* ältere _shared-Kopie */ });
+    if (query.get("clip") === "1" && root) load("clip.js");
+    /** Zeichenflächen für die Aufnahme: glow liegt weichgezeichnet darüber (nur, wenn der Shader es nicht schon tut) */
+    AW._surface = () => ({ main, glow: glowCanvas.style.display === "none" ? null : glowCanvas, amount: AW.clamp(+props.glow || 0, 0, 1), blur: 6 * dpr });
     AW._ready = true;
     // Zum Testen/Aufnehmen: n Schritte simulieren und einmal zeichnen.
-    AW._step = (n, dt) => { for (let i = 0; i < n; i++) { simT += dt; def.frame(s, simT, dt); } render(); };
+    AW._step = (n, dt) => { for (let i = 0; i < n; i++) { simT += dt; step(dt); } render(); };
     /** Die Galerie fragt nach einem Bild der Vorschau: Zeichen und Leuchten zusammen als kleines WebP. */
     window.addEventListener("message", (e) => {
       if (!e.data || e.data.asciilive !== "shot" || !e.source || gl) return;

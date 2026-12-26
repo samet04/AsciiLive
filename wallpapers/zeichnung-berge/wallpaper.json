@@ -1,0 +1,354 @@
+{
+  "name": "Bergsee, gemalt",
+  "description": "Sonne, Bergketten, See und Kiefern entstehen wie mit Tusche und Aquarell. Danach glitzert das Wasser.",
+  "category": "Zeichnungen",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "berge",
+    "see",
+    "wald",
+    "zeichnung"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "mood": {
+      "type": "select",
+      "label": "Stimmung",
+      "default": "wechselnd",
+      "options": [
+        {
+          "value": "wechselnd",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "morgen",
+          "label": "Morgen"
+        },
+        {
+          "value": "abend",
+          "label": "Abend"
+        },
+        {
+          "value": "nacht",
+          "label": "Nacht"
+        },
+        {
+          "value": "wald",
+          "label": "Wald"
+        }
+      ]
+    },
+    "pace": {
+      "type": "slider",
+      "label": "Maltempo",
+      "min": 0.3,
+      "max": 4,
+      "step": 0.1,
+      "default": 1
+    },
+    "hold": {
+      "type": "slider",
+      "label": "Fertiges Bild zeigen (s)",
+      "min": 5,
+      "max": 300,
+      "step": 5,
+      "default": 30
+    },
+    "sparks": {
+      "type": "bool",
+      "label": "Funken",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Mountain lake, painted",
+      "description": "Sun, mountain ranges, lake and pines take shape as if in ink and watercolor. Then the water glitters.",
+      "labels": {
+        "mood": "Mood",
+        "pace": "Drawing speed",
+        "hold": "Show finished picture (s)",
+        "sparks": "Sparks",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "mood": {
+          "wechselnd": "Changing",
+          "morgen": "Morning",
+          "abend": "Evening",
+          "nacht": "Night",
+          "wald": "Forest"
+        }
+      }
+    },
+    "tr": {
+      "name": "Boyanan dağ gölü",
+      "description": "Güneş, sıradağlar, göl ve çamlar mürekkep ve suluboya gibi oluşur. Sonra su parıldar.",
+      "labels": {
+        "mood": "Atmosfer",
+        "pace": "Çizim hızı",
+        "hold": "Bitmiş resmi göster (sn)",
+        "sparks": "Kıvılcımlar",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "mood": {
+          "wechselnd": "Değişken",
+          "morgen": "Sabah",
+          "abend": "Akşam",
+          "nacht": "Gece",
+          "wald": "Orman"
+        }
+      }
+    },
+    "es": {
+      "name": "Lago de montaña pintado",
+      "description": "El sol, las montañas, el lago y los pinos nacen como con tinta y acuarela. Después el agua centellea.",
+      "labels": {
+        "mood": "Ambiente",
+        "pace": "Velocidad de dibujo",
+        "hold": "Mostrar el dibujo terminado (s)",
+        "sparks": "Chispas",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "mood": {
+          "wechselnd": "Cambiante",
+          "morgen": "Mañana",
+          "abend": "Tarde",
+          "nacht": "Noche",
+          "wald": "Bosque"
+        }
+      }
+    },
+    "fr": {
+      "name": "Lac de montagne peint",
+      "description": "Le soleil, les montagnes, le lac et les pins naissent comme à l'encre et à l'aquarelle. Puis l'eau scintille.",
+      "labels": {
+        "mood": "Ambiance",
+        "pace": "Vitesse de dessin",
+        "hold": "Afficher le dessin terminé (s)",
+        "sparks": "Étincelles",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "fps": "IPS max."
+      },
+      "options": {
+        "mood": {
+          "wechselnd": "Changeant",
+          "morgen": "Matin",
+          "abend": "Soir",
+          "nacht": "Nuit",
+          "wald": "Forêt"
+        }
+      }
+    },
+    "it": {
+      "name": "Lago di montagna dipinto",
+      "description": "Sole, catene montuose, lago e pini nascono come a china e acquerello. Poi l'acqua luccica.",
+      "labels": {
+        "mood": "Atmosfera",
+        "pace": "Velocità di disegno",
+        "hold": "Mostra il disegno finito (s)",
+        "sparks": "Scintille",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "fps": "FPS max"
+      },
+      "options": {
+        "mood": {
+          "wechselnd": "Variabile",
+          "morgen": "Mattina",
+          "abend": "Sera",
+          "nacht": "Notte",
+          "wald": "Foresta"
+        }
+      }
+    },
+    "pt": {
+      "name": "Lago de montanha pintado",
+      "description": "Sol, montanhas, lago e pinheiros surgem como em nanquim e aquarela. Depois a água cintila.",
+      "labels": {
+        "mood": "Clima",
+        "pace": "Velocidade do desenho",
+        "hold": "Mostrar o desenho pronto (s)",
+        "sparks": "Faíscas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "mood": {
+          "wechselnd": "Variável",
+          "morgen": "Manhã",
+          "abend": "Entardecer",
+          "nacht": "Noite",
+          "wald": "Floresta"
+        }
+      }
+    },
+    "nl": {
+      "name": "Bergmeer, geschilderd",
+      "description": "Zon, bergketens, meer en dennen ontstaan als met inkt en waterverf. Daarna glinstert het water.",
+      "labels": {
+        "mood": "Sfeer",
+        "pace": "Tekensnelheid",
+        "hold": "Voltooide tekening tonen (s)",
+        "sparks": "Vonken",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "mood": {
+          "wechselnd": "Wisselend",
+          "morgen": "Ochtend",
+          "abend": "Avond",
+          "nacht": "Nacht",
+          "wald": "Bos"
+        }
+      }
+    },
+    "pl": {
+      "name": "Malowane górskie jezioro",
+      "description": "Słońce, pasma gór, jezioro i sosny powstają jak tuszem i akwarelą. Potem woda się skrzy.",
+      "labels": {
+        "mood": "Nastrój",
+        "pace": "Szybkość rysowania",
+        "hold": "Pokazuj gotowy rysunek (s)",
+        "sparks": "Iskry",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "mood": {
+          "wechselnd": "Zmienny",
+          "morgen": "Poranek",
+          "abend": "Wieczór",
+          "nacht": "Noc",
+          "wald": "Las"
+        }
+      }
+    },
+    "ru": {
+      "name": "Нарисованное горное озеро",
+      "description": "Солнце, горные хребты, озеро и сосны возникают словно тушью и акварелью. Затем вода искрится.",
+      "labels": {
+        "mood": "Настроение",
+        "pace": "Скорость рисования",
+        "hold": "Показывать готовый рисунок (с)",
+        "sparks": "Искры",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "mood": {
+          "wechselnd": "Меняется",
+          "morgen": "Утро",
+          "abend": "Вечер",
+          "nacht": "Ночь",
+          "wald": "Лес"
+        }
+      }
+    },
+    "ja": {
+      "name": "描かれる山の湖",
+      "description": "太陽、山並み、湖、松が墨と水彩のように現れ、やがて水面がきらめきます。",
+      "labels": {
+        "mood": "雰囲気",
+        "pace": "描く速さ",
+        "hold": "完成した絵の表示時間(秒)",
+        "sparks": "火花",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "mood": {
+          "wechselnd": "変化",
+          "morgen": "朝",
+          "abend": "夕方",
+          "nacht": "夜",
+          "wald": "森"
+        }
+      }
+    },
+    "ko": {
+      "name": "그려지는 산속 호수",
+      "description": "해와 산맥, 호수, 소나무가 먹과 수채화처럼 나타나고, 이어서 물이 반짝입니다.",
+      "labels": {
+        "mood": "분위기",
+        "pace": "그리는 속도",
+        "hold": "완성된 그림 표시 시간(초)",
+        "sparks": "불티",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "mood": {
+          "wechselnd": "변화",
+          "morgen": "아침",
+          "abend": "저녁",
+          "nacht": "밤",
+          "wald": "숲"
+        }
+      }
+    },
+    "zh": {
+      "name": "绘出的山湖",
+      "description": "太阳、群山、湖泊和松树如水墨水彩般呈现,随后水面波光粼粼。",
+      "labels": {
+        "mood": "氛围",
+        "pace": "绘制速度",
+        "hold": "成品显示时间(秒)",
+        "sparks": "火星",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "mood": {
+          "wechselnd": "变化",
+          "morgen": "清晨",
+          "abend": "傍晚",
+          "nacht": "夜晚",
+          "wald": "森林"
+        }
+      }
+    }
+  }
+}

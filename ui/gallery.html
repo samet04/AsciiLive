@@ -79,6 +79,20 @@
       </div>
     </main>
 
+    <!-- Community: Wallpaper und Layouts von anderen -->
+    <main class="main" id="communityView" hidden>
+      <header class="toolbar"><h1 data-i18n="community"></h1>
+        <div class="toolbar-right"><button class="btn" id="cmShare" data-i18n="cmShare"></button></div></header>
+      <div class="scroll">
+        <div class="cm-note"><svg viewBox="0 0 16 16"><path d="M8 1.8 15 14H1L8 1.8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 6.2v3.6M8 11.7v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><p data-i18n="cmNote"></p></div>
+        <p class="empty" id="cmState"></p>
+        <h2 class="group-head cm-head" id="cmHeadW" hidden><span data-i18n="cmWallpapers"></span></h2>
+        <div class="grid" id="cmWallpapers"></div>
+        <h2 class="group-head cm-head" id="cmHeadL" hidden><span data-i18n="edCommunity"></span></h2>
+        <div class="grid" id="cmLayouts"></div>
+      </div>
+    </main>
+
     <!-- Einstellungen -->
     <main class="main" id="settingsView" hidden>
       <header class="toolbar"><h1 data-i18n="settings"></h1></header>
@@ -100,8 +114,29 @@
                 <option value="system" data-i18n="themeSystem"></option><option value="dark" data-i18n="themeDark"></option><option value="light" data-i18n="themeLight"></option>
               </select></div>
             <label class="row"><div><div class="row-title" data-i18n="autostart"></div></div><input type="checkbox" class="switch" data-setting="autostart"></label>
-            <div class="row"><div><div class="row-title" data-i18n="checkUpdates"></div><div class="row-sub" data-i18n="checkUpdatesSub"></div></div>
+            <div class="row" id="rowUpdates"><div><div class="row-title" data-i18n="checkUpdates"></div><div class="row-sub" data-i18n="checkUpdatesSub"></div></div>
               <div class="row-actions"><button class="btn" id="btnCheckNow" data-i18n="checkNow"></button><input type="checkbox" class="switch" data-setting="checkUpdates" aria-labelledby=""></div></div>
+            </div>
+          </section>
+          <section>
+            <h2 data-i18n="pet"></h2>
+            <div class="group">
+            <div class="row"><div><div class="row-title" data-i18n="petOn"></div><div class="row-sub" data-i18n="petSub"></div></div>
+              <select data-setting="pet">
+                <option value="" data-i18n="petNone"></option><option value="cat-orange" data-i18n="petCatOrange"></option><option value="cat-grey" data-i18n="petCatGrey"></option>
+                <option value="cat-white" data-i18n="petCatWhite"></option><option value="cat-black" data-i18n="petCatBlack"></option>
+                <option value="fish-gold" data-i18n="petFishGold"></option><option value="fish-blue" data-i18n="petFishBlue"></option>
+              </select></div>
+            </div>
+          </section>
+          <section id="saverSection">
+            <h2 data-i18n="saver"></h2>
+            <div class="group" id="saverGroup">
+            <label class="row"><div><div class="row-title" data-i18n="saverOn"></div><div class="row-sub" data-i18n="saverOnSub"></div></div><input type="checkbox" class="switch" data-setting="saverOn"></label>
+            <div class="row"><div><div class="row-title" data-i18n="saverWallpaper"></div></div>
+              <div class="row-actions"><select data-setting="saverWallpaper" id="saverWallpaper"></select><button class="btn" id="saverTest" data-i18n="saverTest"></button></div></div>
+            <div class="row"><div><div class="row-title" data-i18n="saverAfter"></div></div>
+              <select data-setting="saverMinutes" id="saverMinutes"></select></div>
             </div>
           </section>
           <section>
@@ -271,6 +306,7 @@
       <div class="detail-foot">
         <button class="btn primary" id="btnApply"></button>
         <div class="foot-links">
+          <button class="link" id="btnClip" data-i18n="clipSave"></button>
           <button class="link" id="btnPlaylist"></button>
           <button class="link" id="btnReset" data-i18n="reset"></button>
           <button class="link" id="btnFolder" data-i18n="openFolder"></button>
@@ -279,6 +315,28 @@
       </div>
     </aside>
   </div>
+
+  <!-- Clip aufnehmen -->
+  <div class="modal" id="clipModal" hidden><div class="modal-card clip-card" role="dialog" aria-modal="true" aria-labelledby="clipTitle">
+    <h2 id="clipTitle" data-i18n="clipSave"></h2>
+    <div class="clip-stage" id="clipStage"><iframe id="clipFrame" tabindex="-1" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
+    <div class="clip-opts">
+      <label><span data-i18n="clipFormat"></span><select id="clipFormat"><option value="mp4" data-i18n="clipMp4"></option><option value="gif" data-i18n="clipGif"></option></select></label>
+      <label><span data-i18n="clipSize"></span><select id="clipSize"><option value="1920x1080" data-i18n="clipWide"></option><option value="1080x1920" data-i18n="clipTall"></option><option value="1080x1080" data-i18n="clipSquare"></option></select></label>
+      <label><span data-i18n="clipLength"></span><select id="clipLength"><option>5</option><option selected>10</option><option>15</option><option>30</option></select></label>
+    </div>
+    <div class="clip-run" id="clipRun" hidden><div class="import-bar"><i id="clipBar"></i></div><p id="clipText"></p></div>
+    <div class="modal-foot"><button class="btn" id="clipCancel" data-i18n="edCancel"></button><button class="btn primary" id="clipStart" data-i18n="clipStart"></button></div>
+  </div></div>
+
+  <!-- Sicherheitshinweis vor dem Laden fremder Wallpaper -->
+  <div class="modal" id="warnModal" hidden><div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="warnTitle" aria-describedby="warnText">
+    <h2 id="warnTitle" data-i18n="cmWarnTitle"></h2>
+    <p class="warn-name" id="warnName"></p>
+    <p id="warnText" data-i18n="cmWarnText"></p>
+    <label class="warn-ok"><input type="checkbox" id="warnOk"><span data-i18n="cmWarnOk"></span></label>
+    <div class="modal-foot"><button class="btn" id="warnCancel" data-i18n="edCancel"></button><button class="btn primary" id="warnGo" data-i18n="cmWarnGo" disabled></button></div>
+  </div></div>
 
   <div class="import-box" id="importBox" hidden>
     <div class="import-row"><b id="importName"></b><button class="link" id="importCancel" data-i18n="edCancel"></button></div>
@@ -291,6 +349,7 @@
   <script src="i18n.js"></script>
   <script src="gallery.js"></script>
   <script src="editor.js"></script>
+  <script src="extras.js"></script>
   <script src="video-editor.js"></script>
 </body>
 </html>

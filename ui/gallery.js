@@ -9,12 +9,13 @@
   const $ = (id) => document.getElementById(id);
   const t = (...a) => I18N.t(...a);
 
-  const CATEGORY_ORDER = ["Aufwendig (3D)", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Eigene Videos", "Eigene Fotos", "Eigene"];
+  const CATEGORY_ORDER = ["Aufwendig (3D)", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Community", "Eigene Videos", "Eigene Fotos", "Eigene"];
 
   const state = {
     wallpapers: [],
     monitors: [],        // [{ id, label, primary, x, y, w, h, wallpaper }]
     paused: false,
+    span: false,         // ein Bild über alle Monitore
     settings: {},
     lang: "de",
     selected: null,
@@ -39,7 +40,7 @@
   }
 
   const EFFECTS = ["fxScan", "fxCurve", "fxChroma", "fxVignette", "fxGrain", "fxGlitch"];
-  const LOOKS = ["original", "ascii", "dicht", "zahlen", "binaer", "buchstaben", "bloecke", "punkte", "mosaik", "raster", "linien", "schraffur", "rauten", "kreuz"], NO_LOOK = ["uhr", "kacheln", "zitate"];
+  const LOOKS = ["original", "ascii", "dicht", "zahlen", "binaer", "buchstaben", "bloecke", "punkte", "mosaik", "raster", "linien", "schraffur", "rauten", "kreuz"], NO_LOOK = ["uhr", "kacheln", "zitate", "schriftzug"];
   let fxOpen = false;
   function onMessage(msg) {
     if (!msg || typeof msg !== "object") return;
@@ -47,6 +48,7 @@
       state.wallpapers = msg.wallpapers || [];
       state.monitors = msg.monitors || [];
       state.paused = !!msg.paused;
+      const wasSpan = state.span; state.span = !!msg.span;
       state.settings = msg.settings || {};
       state.version = msg.version || "";
       if (msg.playlist) state.playlist = Object.assign(state.playlist, msg.playlist);
@@ -54,6 +56,7 @@
       state.hotkeyStatus = msg.hotkeyStatus || {};
       if (msg.dayNight) state.dayNight = msg.dayNight;
       if (msg.accent) state.accent = msg.accent;
+      if (msg.store) $("rowUpdates").hidden = $("saverSection").hidden = true; // Version aus dem Microsoft Store: Updates kommen von dort
       state.loc = msg.loc || null;
       const langChanged = msg.lang && msg.lang !== state.lang;
       state.lang = msg.lang || state.lang;
@@ -65,7 +68,8 @@
         for (const k of EFFECTS) if (!p[k]) p[k] = { type: "slider", min: 0, max: 1, step: 0.05, default: 0, fx: true };
       }
       for (const w of state.wallpapers) state.values[w.id] = Object.assign({}, w.values || {});
-      if (state.target !== "all" && !state.monitors.some((m) => m.id === state.target)) state.target = "all";
+      if (state.span && !wasSpan) state.target = "span";
+      if (state.target !== "all" && !(state.target === "span" && multi()) && !state.monitors.some((m) => m.id === state.target)) state.target = "all";
       if (state.category !== "all" && state.category !== PLAYLIST && !state.wallpapers.some((w) => cat(w) === state.category)) state.category = "all";
       if (msg.select && byId(msg.select)) state.selected = msg.select;
       if (!state.selected || !byId(state.selected)) state.selected = (byId(firstActive()) || {}).id || (sorted()[0] && sorted()[0].id);
@@ -74,7 +78,7 @@
       if (msg.select) scrollToTile(msg.select);
     } else if (msg.type === "status") {
       state.monitors = msg.monitors || state.monitors;
-      state.paused = !!msg.paused;
+      state.paused = !!msg.paused; if ("span" in msg) state.span = !!msg.span;
       renderMonitors(); renderNow(); renderTileStates(); renderDetailState();
     } else if (msg.type === "release") { // wird gleich gelöscht: alle Vorschauen davon schließen, damit die Datei frei ist
       if (state.selected === msg.id) $("bigPreview").src = "about:blank";
@@ -105,10 +109,11 @@
 
   // ------------------------------------------------------------------ Hilfen
   const byId = (id) => state.wallpapers.find((w) => w.id === id);
-  const cat = (w) => (w.manifest && w.manifest.category) || "Eigene";
+  const cat = (w) => (w.source === "community" ? "Community" : (w.manifest && w.manifest.category) || "Eigene");
   const loc = (w) => (state.lang !== "de" && w.manifest.i18n && (w.manifest.i18n[state.lang] || w.manifest.i18n.en)) || {}; // ältere eigene Dateien kennen nur fünf Sprachen
   const wName = (w) => loc(w).name || w.manifest.name;
   const wDesc = (w) => loc(w).description || w.manifest.description || "";
+  const removable = (w) => w.source === "user" || w.source === "community";
   const multi = () => state.monitors.length > 1;
   const monitorsWith = (id) => state.monitors.filter((m) => m.wallpaper === id);
   const firstActive = () => (state.monitors.find((m) => m.wallpaper) || {}).wallpaper;
@@ -121,7 +126,8 @@
   }
 
   function activeOnTarget() {
-    if (state.target !== "all") return (state.monitors.find((m) => m.id === state.target) || {}).wallpaper || null;
+    if (state.target === "span" ? !state.span : state.span) return null;
+    if (state.target !== "all" && state.target !== "span") return (state.monitors.find((m) => m.id === state.target) || {}).wallpaper || null;
     const ids = [...new Set(state.monitors.map((m) => m.wallpaper || null))];
     return ids.length === 1 ? ids[0] : null;
   }
@@ -143,6 +149,7 @@
     for (const k in w.query || {}) q.set(k, w.query[k]);
     if (themeValue()) q.set("theme", themeValue());
     if (state.loc) q.set("loc", state.loc);
+    if (!still && state.settings.pet) q.set("pet", state.settings.pet); // Haustier in der großen Vorschau
     const vals = diffValues(w);
     if (Object.keys(vals).length) q.set("p", JSON.stringify(vals));
     return w.url + "?" + q.toString();
@@ -271,7 +278,7 @@
   function renderView() {
     if (lastView && lastView !== state.view) {
       // beim Wechsel die neue Seite weich hereingleiten lassen
-      replay(state.view === "settings" ? $("settingsView") : state.view === "editor" ? $("editorView") : state.view === "video" ? $("videoView") : $("libraryView"), "page-enter");
+      replay(state.view === "settings" ? $("settingsView") : state.view === "editor" ? $("editorView") : state.view === "video" ? $("videoView") : state.view === "community" ? $("communityView") : $("libraryView"), "page-enter");
       if (state.view === "library") replay($("detail"), "fade-enter");
     }
     lastView = state.view;
@@ -279,6 +286,7 @@
     $("settingsView").hidden = state.view !== "settings";
     $("editorView").hidden = state.view !== "editor";
     $("videoView").hidden = state.view !== "video";
+    $("communityView").hidden = state.view !== "community";
     if (state.view !== "editor" && $("edFrame") && $("edFrame").getAttribute("src") && $("edFrame").getAttribute("src") !== "about:blank") { $("edFrame").src = "about:blank"; renderDetail(); }
     if (state.view === "video" && window.AsciiVideoEditor) requestAnimationFrame(window.AsciiVideoEditor.relayout);
     if (state.view === "editor" && window.AsciiEditor) requestAnimationFrame(window.AsciiEditor.relayout);
@@ -337,6 +345,7 @@
     };
     item("all", t("all"), state.wallpapers.length);
     item(PLAYLIST, t("playlist"), playlistIds().length);
+    if (window.AsciiExtras) window.AsciiExtras.navItem(nav);
     const sep = document.createElement("li"); sep.className = "sep"; nav.appendChild(sep);
     for (const c of cats) item(c, I18N.category(c), counts.get(c));
     moveIndicator(ind);
@@ -358,6 +367,7 @@
       box.appendChild(b);
     };
     btn("all", t("allMonitors"), t("applyAll"));
+    btn("span", t("spanShort"), t("spanSub"));
     for (const m of state.monitors) {
       const w = byId(m.wallpaper);
       btn(m.id, monNum(m), monName(m) + " · " + m.w + "×" + m.h + (m.primary ? " · " + t("primary") : "") + " — " + (w ? wName(w) : t("off")), !!w);
@@ -535,7 +545,7 @@
     const nm = document.createElement("span"); nm.textContent = wName(w);
     name.append(dot, nm);
     tile.append(thumb, name);
-    if (w.source === "user") { // eigene Videos, Fotos und Ordner: Papierkorb direkt auf der Kachel
+    if (removable(w)) { // eigene Videos, Fotos und Ordner: Papierkorb direkt auf der Kachel
       const del = document.createElement("span");
       del.className = "tile-del"; del.title = t("delete"); del.setAttribute("role", "button"); del.setAttribute("aria-label", t("delete") + ": " + wName(w));
       del.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 4.3h10.4M6.2 4.3V2.8h3.6v1.5M4.2 4.3l.6 8.9h6.4l.6-8.9M6.7 6.8v4M9.3 6.8v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -543,10 +553,10 @@
       del.addEventListener("click", (e) => { e.stopPropagation(); send("delete", { id: w.id }); });
       thumb.appendChild(del);
     }
-    if (state.category === PLAYLIST || w.source === "user") {
+    if (state.category === PLAYLIST || removable(w)) {
       const sub = document.createElement("div");
       sub.className = "sub";
-      sub.textContent = w.source === "user" ? t("custom") : I18N.category(cat(w));
+      sub.textContent = w.source === "community" ? t("by", w.manifest.author || "?") : w.source === "user" ? t("custom") : I18N.category(cat(w));
       tile.appendChild(sub);
     }
     tile.addEventListener("click", () => select(w.id));
@@ -583,9 +593,9 @@
     const pill = $("dActive");
     pill.hidden = ms.length === 0;
     pill.textContent = !multi() || ms.length === state.monitors.length ? t("active") : t("activeOn", ms.map(monNum).join(", "));
-    const onTarget = state.target === "all" ? (state.monitors.length > 0 && ms.length === state.monitors.length) : activeOnTarget() === id;
+    const every = state.monitors.length > 0 && ms.length === state.monitors.length, onTarget = state.target === "all" ? every && !state.span : state.target === "span" ? every && state.span : activeOnTarget() === id;
     const m = state.monitors.find((x) => x.id === state.target);
-    $("btnApply").textContent = onTarget ? t("reloadActive") : state.target === "all" ? (multi() ? t("applyAll") : t("apply")) : t("applyOn", monName(m));
+    $("btnApply").textContent = onTarget ? t("reloadActive") : state.target === "span" ? t("applySpan") : state.target === "all" ? (multi() ? t("applyAll") : t("apply")) : t("applyOn", monName(m));
   }
 
   function renderDetail() {
@@ -596,7 +606,7 @@
     $("dName").textContent = wName(w);
     $("dMeta").textContent = [m.author && t("by", m.author), I18N.category(cat(w)), m.mouse && t("mouseHint"), m.heavy && t("heavyHint")].filter(Boolean).join(" · ");
     $("dDesc").textContent = wDesc(w);
-    $("btnDelete").hidden = w.source !== "user";
+    $("btnDelete").hidden = !removable(w);
     $("btnPlaylist").textContent = inPlaylist(w.id) ? t("plRemove") : t("plAdd");
     $("bigPreview").src = previewUrl(w);
     renderProps(w);
@@ -704,7 +714,7 @@
       } else {
         input = document.createElement("input");
         input.type = "text"; input.value = cur == null ? "" : cur;
-        input.addEventListener("change", () => set(input.value));
+        const later = debounce(() => set(input.value), 350); input.maxLength = 500; input.addEventListener("input", later);
         row.append(label, input);
       }
       input.id = id;
@@ -713,6 +723,7 @@
   }
 
   function renderSettings() {
+    if (window.AsciiExtras) window.AsciiExtras.fillSettings();
     document.querySelectorAll("[data-setting]").forEach((el) => {
       const k = el.dataset.setting;
       if (el.type === "checkbox") el.checked = !!state.settings[k];
@@ -721,6 +732,7 @@
     $("about").textContent = t("about", state.version || "");
     renderHotkeys();
     renderDayNight();
+    if (window.AsciiExtras) window.AsciiExtras.renderSettings();
     renderColorThemes();
   }
 
@@ -921,7 +933,7 @@
 
   $("btnApply").addEventListener("click", () => apply(state.selected));
   // Schnittstelle für den Editor (editor.js)
-  window.AsciiGallery = { state, t, send, apply, defaults, renderProps, pushNow: (id) => send("values", { id, values: state.values[id] }), byId, previewUrl, setFill, fmt, wName, renderView, renderDetail, toast, comboParts, inApp: !!host };
+  window.AsciiGallery = { PLAYLIST, cat, sorted, diffValues, themeValue, renderNav, renderGrid, select, state, t, send, apply, defaults, renderProps, pushNow: (id) => send("values", { id, values: state.values[id] }), byId, previewUrl, setFill, fmt, wName, renderView, renderDetail, toast, comboParts, inApp: !!host };
   forwardMouse($("bigPreview").parentElement, () => $("bigPreview"));
   playOnHover(document.querySelector(".now"), () => $("nowFrame"));
   $("btnReset").addEventListener("click", () => {
@@ -971,15 +983,16 @@
   $("btnLockNow").addEventListener("click", () => send("lockscreen"));
   document.addEventListener("keydown", (e) => { // Entf löscht das ausgewählte eigene Wallpaper (die App fragt nach)
     if (e.key !== "Delete" || e.repeat || recording || state.view !== "library" || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-    const w = byId(state.selected); if (w && w.source === "user") send("delete", { id: w.id });
+    const w = byId(state.selected); if (w && removable(w)) send("delete", { id: w.id });
   });
   $("search").addEventListener("input", renderGrid);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.view === "settings") { state.view = "library"; renderNav(); renderView(); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && (state.view === "settings" || state.view === "community")) { state.view = "library"; renderNav(); renderView(); } });
   document.querySelectorAll("[data-setting]").forEach((el) => {
     el.addEventListener("change", () => {
       const v = el.type === "checkbox" ? el.checked : el.value;
       state.settings[el.dataset.setting] = v;
       if (el.dataset.setting === "theme") applyTheme();
+      if (el.dataset.setting === "pet") refreshPreview();
       if (el.dataset.setting === "hotkeysEnabled") renderHotkeys();
       send("setting", { key: el.dataset.setting, value: v });
     });
@@ -992,7 +1005,7 @@
     hotkeys: { next: "Ctrl+Alt+Right", prev: "Ctrl+Alt+Left", pause: "Ctrl+Alt+P", gallery: "Ctrl+Alt+G", lockscreen: "", pomodoro: "Ctrl+Alt+T" },
     dayNight: { enabled: false, day: "builtin/bergsee", night: "builtin/polarlicht", bySun: false, dayStart: "07:00", nightStart: "19:00" },
     perfTimer: 0, perfCpu: 3,
-    settings: { hotkeysEnabled: true, lockScreenAuto: false, checkUpdates: true, language: "auto", theme: (new URLSearchParams(location.search).get("theme")) || "system", pauseOnFullscreen: true, pauseWhenCovered: true, pauseOnBattery: true, performance: "ausgewogen", embedMode: "auto", colorTheme: (new URLSearchParams(location.search).get("colors")) || "" },
+    settings: { hotkeysEnabled: true, lockScreenAuto: false, checkUpdates: true, language: "auto", theme: (new URLSearchParams(location.search).get("theme")) || "system", pauseOnFullscreen: true, pauseWhenCovered: true, pauseOnBattery: true, performance: "ausgewogen", embedMode: "auto", colorTheme: (new URLSearchParams(location.search).get("colors")) || "", pet: "", saverOn: false, saverMinutes: "10", saverWallpaper: "" },
     monitors: [
       { id: "\\\\.\\DISPLAY1", label: "Monitor 1", primary: true, x: 0, y: 0, w: 2560, h: 1440, wallpaper: null },
       { id: "\\\\.\\DISPLAY2", label: "Monitor 2", primary: false, x: 2560, y: 200, w: 1920, h: 1080, wallpaper: null },
@@ -1007,21 +1020,21 @@
     devVideos.push(w); await devHandle({ cmd: "init", select: w.id }); openEditor(w.id);
   }
   $("devVideo").addEventListener("change", (e) => { devVideo(e.target.files[0]); e.target.value = ""; });
-  const devStatus = () => onMessage({ type: "status", monitors: dev.monitors, paused: state.paused });
+  const devStatus = () => onMessage({ type: "status", monitors: dev.monitors, span: dev.span, paused: state.paused });
   async function devHandle(msg) {
     switch (msg.cmd) {
       case "init": case "rescan":
         try {
           const list = await (await fetch("/api/wallpapers", { cache: "no-store" })).json();
-          onMessage({ type: "state", select: msg.select, wallpapers: list.concat(devVideos), monitors: dev.monitors, paused: false, version: "dev", lang: dev.lang, settings: dev.settings, playlist: dev.playlist, dayNight: dev.dayNight, accent: "#0078d4", hotkeys: dev.hotkeys, hotkeyStatus: { next: true, prev: true, pause: true, gallery: false } });
+          onMessage({ type: "state", select: msg.select, wallpapers: list.concat(devVideos), monitors: dev.monitors, span: dev.span, paused: false, version: "dev", lang: dev.lang, settings: dev.settings, playlist: dev.playlist, dayNight: dev.dayNight, accent: "#0078d4", hotkeys: dev.hotkeys, hotkeyStatus: { next: true, prev: true, pause: true, gallery: false } });
         } catch (e) { toast(t("devServer")); }
         break;
       case "apply":
-        for (const m of dev.monitors) if (msg.monitor === "all" || msg.monitor === m.id) m.wallpaper = msg.id;
+        dev.span = msg.monitor === "span"; for (const m of dev.monitors) if (msg.monitor === "all" || dev.span || msg.monitor === m.id) m.wallpaper = msg.id;
         devStatus(); toast(t("browserApply")); break;
       case "checkUpdates": toast("Update-Prüfung läuft nur in der Windows-App."); break;
       case "stop":
-        for (const m of dev.monitors) if (msg.monitor === "all" || msg.monitor === m.id) m.wallpaper = null;
+        for (const m of dev.monitors) if (msg.monitor === "all" || msg.monitor === "span" || msg.monitor === m.id) m.wallpaper = null;
         devStatus(); break;
       case "pause": state.paused = msg.value; devStatus(); break;
       case "setting":

@@ -293,3 +293,8 @@ html { scrollbar-color: #34343a var(--bg); }
 .grid .group { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; margin: 26px 0 -4px; font-size: 21px; } .grid .group:first-child { margin-top: 0; }
 .grid .group span { font: 600 12.5px var(--mono); letter-spacing: 0; color: var(--faint); } .grid.grouped .tile .cat { display: none; }
 @media (max-width: 640px) { .section .grid .group { font-size: 19px; margin-top: 14px; } }
+
+/* Fließtext (Datenschutz) */
+.prose h2 { font-size: 21px; margin: 34px 0 10px; }
+.prose p { color: var(--muted); font-size: 15.5px; line-height: 1.65; }
+.prose code { font-family: var(--mono); font-size: 13px; }

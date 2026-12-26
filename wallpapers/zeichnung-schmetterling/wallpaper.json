@@ -1,0 +1,353 @@
+{
+  "name": "Großer Schmetterling",
+  "description": "Umriss, Adern und Schuppen eines Schmetterlings entstehen Feld für Feld. Dann schlägt er langsam mit den Flügeln.",
+  "category": "Zeichnungen",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "schmetterling",
+    "tier",
+    "zeichnung"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "wechselnd",
+      "options": [
+        {
+          "value": "wechselnd",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "monarch",
+          "label": "Monarchfalter"
+        },
+        {
+          "value": "morpho",
+          "label": "Morphofalter"
+        },
+        {
+          "value": "smaragd",
+          "label": "Smaragd"
+        },
+        {
+          "value": "abendrot",
+          "label": "Abendrot"
+        }
+      ]
+    },
+    "pace": {
+      "type": "slider",
+      "label": "Maltempo",
+      "min": 0.3,
+      "max": 4,
+      "step": 0.1,
+      "default": 1
+    },
+    "hold": {
+      "type": "slider",
+      "label": "Fertiges Bild zeigen (s)",
+      "min": 5,
+      "max": 300,
+      "step": 5,
+      "default": 25
+    },
+    "sparks": {
+      "type": "bool",
+      "label": "Funken",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Giant butterfly",
+      "description": "Outline, veins and scales of a butterfly appear cell by cell. Then it slowly beats its wings.",
+      "labels": {
+        "color": "Color",
+        "pace": "Drawing speed",
+        "hold": "Show finished picture (s)",
+        "sparks": "Sparks",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Changing",
+          "monarch": "Monarch",
+          "morpho": "Blue morpho",
+          "smaragd": "Emerald",
+          "abendrot": "Sunset"
+        }
+      }
+    },
+    "tr": {
+      "name": "Büyük kelebek",
+      "description": "Bir kelebeğin hatları, damarları ve pulları bölüm bölüm oluşur. Sonra yavaşça kanat çırpar.",
+      "labels": {
+        "color": "Renk",
+        "pace": "Çizim hızı",
+        "hold": "Bitmiş resmi göster (sn)",
+        "sparks": "Kıvılcımlar",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Değişken",
+          "monarch": "Kral kelebeği",
+          "morpho": "Mavi morfo",
+          "smaragd": "Zümrüt",
+          "abendrot": "Gün batımı"
+        }
+      }
+    },
+    "es": {
+      "name": "Gran mariposa",
+      "description": "El contorno, las venas y las escamas de una mariposa aparecen celda a celda. Después bate las alas despacio.",
+      "labels": {
+        "color": "Color",
+        "pace": "Velocidad de dibujo",
+        "hold": "Mostrar el dibujo terminado (s)",
+        "sparks": "Chispas",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Cambiante",
+          "monarch": "Monarca",
+          "morpho": "Morfo azul",
+          "smaragd": "Esmeralda",
+          "abendrot": "Atardecer"
+        }
+      }
+    },
+    "fr": {
+      "name": "Grand papillon",
+      "description": "Le contour, les nervures et les écailles d'un papillon apparaissent case par case. Puis il bat lentement des ailes.",
+      "labels": {
+        "color": "Couleur",
+        "pace": "Vitesse de dessin",
+        "hold": "Afficher le dessin terminé (s)",
+        "sparks": "Étincelles",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Changeant",
+          "monarch": "Monarque",
+          "morpho": "Morpho bleu",
+          "smaragd": "Émeraude",
+          "abendrot": "Crépuscule"
+        }
+      }
+    },
+    "it": {
+      "name": "Grande farfalla",
+      "description": "Contorno, venature e squame di una farfalla appaiono cella dopo cella. Poi batte lentamente le ali.",
+      "labels": {
+        "color": "Colore",
+        "pace": "Velocità di disegno",
+        "hold": "Mostra il disegno finito (s)",
+        "sparks": "Scintille",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Variabile",
+          "monarch": "Monarca",
+          "morpho": "Morfo blu",
+          "smaragd": "Smeraldo",
+          "abendrot": "Tramonto"
+        }
+      }
+    },
+    "pt": {
+      "name": "Grande borboleta",
+      "description": "Contorno, nervuras e escamas de uma borboleta surgem célula por célula. Depois ela bate as asas devagar.",
+      "labels": {
+        "color": "Cor",
+        "pace": "Velocidade do desenho",
+        "hold": "Mostrar o desenho pronto (s)",
+        "sparks": "Faíscas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Variável",
+          "monarch": "Monarca",
+          "morpho": "Morfo azul",
+          "smaragd": "Esmeralda",
+          "abendrot": "Pôr do sol"
+        }
+      }
+    },
+    "nl": {
+      "name": "Grote vlinder",
+      "description": "Omtrek, aders en schubben van een vlinder ontstaan vak voor vak. Daarna slaat hij langzaam met zijn vleugels.",
+      "labels": {
+        "color": "Kleur",
+        "pace": "Tekensnelheid",
+        "hold": "Voltooide tekening tonen (s)",
+        "sparks": "Vonken",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Wisselend",
+          "monarch": "Monarch",
+          "morpho": "Blauwe morpho",
+          "smaragd": "Smaragd",
+          "abendrot": "Zonsondergang"
+        }
+      }
+    },
+    "pl": {
+      "name": "Wielki motyl",
+      "description": "Kontur, żyłki i łuski motyla powstają pole po polu. Potem powoli porusza skrzydłami.",
+      "labels": {
+        "color": "Kolor",
+        "pace": "Szybkość rysowania",
+        "hold": "Pokazuj gotowy rysunek (s)",
+        "sparks": "Iskry",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Zmienny",
+          "monarch": "Monarcha",
+          "morpho": "Morfo niebieski",
+          "smaragd": "Szmaragd",
+          "abendrot": "Zachód słońca"
+        }
+      }
+    },
+    "ru": {
+      "name": "Большая бабочка",
+      "description": "Контур, прожилки и чешуйки бабочки появляются ячейка за ячейкой. Затем она медленно взмахивает крыльями.",
+      "labels": {
+        "color": "Цвет",
+        "pace": "Скорость рисования",
+        "hold": "Показывать готовый рисунок (с)",
+        "sparks": "Искры",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Меняется",
+          "monarch": "Монарх",
+          "morpho": "Синий морфо",
+          "smaragd": "Изумруд",
+          "abendrot": "Закат"
+        }
+      }
+    },
+    "ja": {
+      "name": "大きな蝶",
+      "description": "輪郭、翅脈、鱗粉がひと区画ずつ描かれ、やがてゆっくり羽ばたきます。",
+      "labels": {
+        "color": "色",
+        "pace": "描く速さ",
+        "hold": "完成した絵の表示時間(秒)",
+        "sparks": "火花",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "変化",
+          "monarch": "オオカバマダラ",
+          "morpho": "モルフォ蝶",
+          "smaragd": "エメラルド",
+          "abendrot": "夕焼け"
+        }
+      }
+    },
+    "ko": {
+      "name": "커다란 나비",
+      "description": "나비의 윤곽과 날개맥, 비늘이 한 칸씩 완성되고, 이어서 천천히 날갯짓합니다.",
+      "labels": {
+        "color": "색",
+        "pace": "그리는 속도",
+        "hold": "완성된 그림 표시 시간(초)",
+        "sparks": "불티",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "변화",
+          "monarch": "제왕나비",
+          "morpho": "모르포나비",
+          "smaragd": "에메랄드",
+          "abendrot": "노을"
+        }
+      }
+    },
+    "zh": {
+      "name": "大蝴蝶",
+      "description": "蝴蝶的轮廓、翅脉和鳞片逐格呈现,随后缓缓扇动翅膀。",
+      "labels": {
+        "color": "颜色",
+        "pace": "绘制速度",
+        "hold": "成品显示时间(秒)",
+        "sparks": "火星",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "变化",
+          "monarch": "帝王蝶",
+          "morpho": "蓝闪蝶",
+          "smaragd": "祖母绿",
+          "abendrot": "晚霞"
+        }
+      }
+    }
+  }
+}

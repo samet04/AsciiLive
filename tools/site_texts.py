@@ -58,6 +58,11 @@ T = {
   'faqTitle': 'Questions & answers',
   'footLicense': 'CC BY-NC-SA 4.0 · made with characters',
   'footCustom': 'Make your own wallpaper',
+  'footPrivacy': 'Privacy',
+  'pvTitle': 'Privacy',
+  'pvUpdated': 'Last updated:',
+  'pvTitleTag': 'Privacy – ascii//live',
+  'pvDescription': 'Which data the ascii//live app and website use, and what stays on your PC.',
   'footIssues': 'Report a problem',
   'viewerMouse': 'Move the mouse – this one reacts.',
   'viewerAudio': 'Reacts to music on your desktop (simulated here).',
@@ -78,6 +83,7 @@ T = {
   'cmTitle': 'Layouts and wallpapers to share.',
   'cmSub': 'Download a layout and import it in the app: My desktop → Edit → Import. Then change whatever you like.',
   'cmLayouts': 'Desktop layouts',
+  'cmWarn': 'Made by other people. Wallpapers contain code that runs on your PC. Submissions are checked as well as possible, but there is no guarantee.',
   'cmWallpapers': 'Wallpapers',
   'cmNoWallpapers': 'Nothing here yet – yours could be the first.',
   'cmGet': 'Download',
@@ -147,6 +153,11 @@ T = {
   'faqTitle': 'Fragen & Antworten',
   'footLicense': 'CC BY-NC-SA 4.0 · gemacht aus Zeichen',
   'footCustom': 'Eigenes Wallpaper bauen',
+  'footPrivacy': 'Datenschutz',
+  'pvTitle': 'Datenschutz',
+  'pvUpdated': 'Stand:',
+  'pvTitleTag': 'Datenschutz – ascii//live',
+  'pvDescription': 'Welche Daten die App und die Website von ascii//live nutzen und was auf deinem PC bleibt.',
   'footIssues': 'Problem melden',
   'viewerMouse': 'Beweg die Maus – dieses Wallpaper reagiert.',
   'viewerAudio': 'Reagiert auf Musik auf deinem Desktop (hier simuliert).',
@@ -167,6 +178,7 @@ T = {
   'cmTitle': 'Layouts und Wallpaper zum Teilen.',
   'cmSub': 'Lade ein Layout herunter und importiere es in der App: Mein Desktop → Bearbeiten → Importieren. Danach kannst du alles anpassen.',
   'cmLayouts': 'Desktop-Layouts',
+  'cmWarn': 'Von anderen gemacht. Wallpaper enthalten Code, der auf deinem PC läuft. Einsendungen werden so gut wie möglich geprüft, eine Garantie gibt es nicht.',
   'cmWallpapers': 'Wallpaper',
   'cmNoWallpapers': 'Noch nichts da – deins könnte das erste sein.',
   'cmGet': 'Herunterladen',
@@ -183,6 +195,10 @@ T = {
 
 # Glyphe, Titel en/de, Text en/de
 FEATURES = [
+ ('=^.^=', 'Pets', 'Haustiere', 'An ASCII cat or goldfish lives on your desktop, follows the mouse and sleeps at night.', 'Eine ASCII-Katze oder ein Goldfisch lebt auf deinem Desktop, folgt der Maus und schläft nachts.'),
+ ('_/~', 'Drawn before your eyes', 'Vor deinen Augen gezeichnet', 'A rose, a flower field or a peacock appear stroke by stroke. Or your own name, made of fire, rain or stars.', 'Eine Rose, ein Blumenfeld oder ein Pfau entstehen Strich für Strich. Oder dein Name aus Feuer, Regen oder Sternen.'),
+ ('(o)', 'Save clips', 'Clips speichern', 'Save any wallpaper as a video or GIF with one click – landscape, portrait or square.', 'Speichere jedes Wallpaper mit einem Klick als Video oder GIF – quer, hoch oder quadratisch.'),
+ ('zZz', 'Screen saver', 'Bildschirmschoner', 'Every wallpaper also works as a Windows screen saver.', 'Jedes Wallpaper läuft auch als Windows-Bildschirmschoner.'),
  ('[>|#]', 'Your own videos', 'Eigene Videos', 'Import a video or GIF and watch it turn into ASCII live – with a before/after slider, trimming and 18 looks.', 'Importier ein Video oder GIF und sieh zu, wie es live zu ASCII wird – mit Vorher/Nachher-Regler, Kürzen und 18 Looks.'),
  ('01 @#', 'Looks and effects', 'Looks und Effekte', 'Redraw wallpapers in digits, dots or blocks, or add scan lines, a curved screen, film grain and glitches.', 'Zeichne Hintergründe in Zahlen, Punkten oder Blöcken neu, oder gib ihnen Bildzeilen, Röhrenwölbung, Filmkorn und Störungen.'),
  ('[ ]\n[ ]', 'Tile editor', 'Kachel-Editor', 'Clock, weather, calendar, notes, pomodoro timer, world clock, now playing, system monitor – arranged freely.', 'Uhr, Wetter, Kalender, Notizen, Pomodoro-Timer, Weltuhr, laufende Musik, Systemmonitor – frei angeordnet.'),
@@ -190,11 +206,13 @@ FEATURES = [
  ('>>|', 'Playlist', 'Playlist', 'Changes the wallpaper every few minutes, hourly, daily or at every start – in order or shuffled.', 'Wechselt das Wallpaper alle paar Minuten, stündlich, täglich oder bei jedem Start – der Reihe nach oder zufällig.'),
  ('(* ', 'Day and night', 'Tag und Nacht', 'One wallpaper by day, another by night – at fixed times or at sunrise and sunset.', 'Tagsüber ein Wallpaper, nachts ein anderes – zu festen Zeiten oder nach Sonnenauf- und -untergang.'),
  ('^ +', 'Mouse interaction', 'Maus-Interaktion', 'Ripples, fireflies following your pointer, a flashlight in a cave, fireworks on click.', 'Wellen, Glühwürmchen, die dem Zeiger folgen, eine Taschenlampe in der Höhle, Feuerwerk per Klick.'),
- ('[=][=]', 'Every monitor', 'Jeder Monitor', 'A different wallpaper on each screen – or the playlist spreads itself across them.', 'Auf jedem Bildschirm ein anderes Wallpaper – oder die Playlist verteilt sich darauf.'),
+ ('[=][=]', 'Every monitor', 'Jeder Monitor', 'A different wallpaper on each screen – or one big image across all of them.', 'Auf jedem Bildschirm ein anderes Wallpaper – oder ein großes Bild über alle.'),
  ('ctrl+alt', 'Shortcuts', 'Tastenkürzel', 'Next, previous, pause, gallery, lock screen – global and freely assignable.', 'Nächstes, vorheriges, Pause, Galerie, Sperrbildschirm – global und frei belegbar.'),
  ('[#]', 'Lock screen', 'Sperrbildschirm', 'A still image of your current wallpaper as the Windows lock screen, automatically if you like.', 'Ein Standbild deines Wallpapers als Windows-Sperrbildschirm, auf Wunsch automatisch.'),
  ('~1.5ms', 'Light on resources', 'Sparsam', 'Drawn on the GPU, pauses in fullscreen or when covered, FPS limit, live usage in the settings.', 'Auf der GPU gezeichnet, pausiert bei Vollbild oder verdeckt, FPS-Limit, Live-Auslastung in den Einstellungen.'),
- ('{ }', 'Share layouts', 'Layouts teilen', 'Save your desktop as a small file, send it to friends or show it in the community gallery.', 'Speichere deinen Desktop als kleine Datei, schick ihn Freunden oder zeig ihn in der Community-Galerie.'),
+ ('{ }', 'Share layouts', 'Layouts teilen', 'Save your desktop as a small file, send it to friends, or load layouts and wallpapers by others from the community gallery.', 'Speichere deinen Desktop als kleine Datei, schick ihn Freunden oder lade Layouts und Wallpaper von anderen aus der Community-Galerie.'),
+ ('<3', 'Community', 'Community', 'Browse wallpapers and layouts by others right in the app – with a clear warning before you download code.', 'Stöbere direkt in der App in Wallpapern und Layouts von anderen – mit klarem Hinweis, bevor du Code lädst.'),
+ ('v++', 'One-click updates', 'Updates per Klick', 'New versions are downloaded, checked and installed for you.', 'Neue Versionen werden für dich geladen, geprüft und installiert.'),
  ('a//', 'Your own photos', 'Eigene Fotos', 'Turn any picture into an animated ASCII wallpaper – or write your own in HTML and JavaScript.', 'Verwandle jedes Bild in ein animiertes ASCII-Wallpaper – oder schreib dein eigenes in HTML und JavaScript.'),
  ('13x', '13 languages', '13 Sprachen', 'English, German, Turkish, Spanish, French, Italian, Portuguese, Dutch, Polish, Russian, Japanese, Korean and Chinese.', 'Deutsch, Englisch, Türkisch, Spanisch, Französisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Russisch, Japanisch, Koreanisch und Chinesisch.'),
 ]
@@ -227,7 +245,8 @@ FAQ = [
  ('Does it slow down my PC or games?', 'Bremst das meinen PC oder Spiele aus?', 'Hardly. The character grid is drawn on the GPU in one go, the frame rate is capped, and each monitor pauses as soon as a game, video or maximized window covers it. The settings show the live CPU and memory usage.', 'Kaum. Das Zeichenraster wird auf der GPU in einem Rutsch gezeichnet, die Bildrate ist begrenzt, und jeder Monitor pausiert, sobald ein Spiel, Video oder maximiertes Fenster ihn verdeckt. Die Einstellungen zeigen CPU und Arbeitsspeicher live.'),
  ('Do my desktop icons still work?', 'Funktionieren meine Desktop-Symbole weiter?', 'Yes. AsciiLive sits behind the icons, like a normal wallpaper – including the new desktop of Windows 11 24H2. Mouse-interactive wallpapers react while your icons stay clickable.', 'Ja. AsciiLive liegt hinter den Symbolen wie ein normales Hintergrundbild – auch beim neuen Desktop von Windows 11 24H2. Maus-Wallpaper reagieren, die Symbole bleiben klickbar.'),
  ('What is the WebView2 Runtime?', 'Was ist die WebView2 Runtime?', "A component from Microsoft that renders the wallpapers. It's built into Windows 11 and up-to-date Windows 10. If it's missing, the installer tells you and links to the download.", 'Ein Baustein von Microsoft, der die Wallpaper darstellt. In Windows 11 und aktuellem Windows 10 ist er schon drin. Fehlt er, sagt dir der Installer Bescheid und verlinkt den Download.'),
- ('Does it collect any data?', 'Sammelt die App Daten?', 'No. The app only goes online for the update check (one request to GitHub, can be turned off) and for weather data from Open-Meteo. If you switch on automatic location, a rounded position (about 10 km) is sent to Open-Meteo to fetch the weather – it is off by default. Song titles, notes and system data never leave your PC.', 'Nein. Die App geht nur für die Update-Prüfung ins Netz (eine Anfrage an GitHub, abschaltbar) und für Wetterdaten von Open-Meteo. Schaltest du den automatischen Standort ein, geht eine gerundete Position (etwa 10 km genau) für das Wetter an Open-Meteo – standardmäßig ist er aus. Songtitel, Notizen und Systemdaten verlassen deinen PC nie.'),
+ ('Does it collect any data?', 'Sammelt die App Daten?', 'No. The app only goes online for updates (it asks GitHub for the latest version, which can be turned off, and downloads an update when you click “Update now”), for weather data from Open-Meteo, and for the community gallery when you open it. If you switch on automatic location, a rounded position (about 10 km) is sent to Open-Meteo to fetch the weather – it is off by default. Song titles, notes and system data never leave your PC.', 'Nein. Die App geht nur für Updates ins Netz (sie fragt GitHub nach der neuesten Version, das ist abschaltbar, und lädt ein Update, wenn du auf „Jetzt aktualisieren“ klickst), für Wetterdaten von Open-Meteo und für die Community-Galerie, wenn du sie öffnest. Schaltest du den automatischen Standort ein, geht eine gerundete Position (etwa 10 km genau) für das Wetter an Open-Meteo – standardmäßig ist er aus. Songtitel, Notizen und Systemdaten verlassen deinen PC nie.'),
+ ('Are community wallpapers safe?', 'Sind Community-Wallpaper sicher?', 'They are made by other people and contain code that runs on your PC, so there is always a risk. Submissions are read before they are listed, but there is no guarantee. The app blocks internet access for them and asks you before every download.', 'Sie stammen von anderen und enthalten Code, der auf deinem PC läuft – ein Risiko bleibt also immer. Einsendungen werden vor der Aufnahme gelesen, eine Garantie gibt es aber nicht. Die App sperrt ihnen den Internetzugriff und fragt vor jedem Laden nach.'),
  ('How do I uninstall it?', 'Wie deinstalliere ich es?', '<b>Settings → Apps → AsciiLive → Uninstall</b>. Your normal wallpaper comes back right away. You can choose to keep or delete your settings.', '<b>Einstellungen → Apps → AsciiLive → Deinstallieren</b>. Dein normales Hintergrundbild ist sofort zurück. Einstellungen kannst du behalten oder löschen.'),
  ('Can I make my own wallpaper?', 'Kann ich eigene Wallpaper machen?', 'Yes – import a photo or video in the app, or write one in HTML and JavaScript with the small ASCII engine. The <a class="link" href="https://github.com/samet04/AsciiLive/blob/main/docs/CUSTOM-WALLPAPERS.md">guide</a> explains it with a template.', 'Ja – importier ein Foto oder Video in der App oder schreib eins in HTML und JavaScript mit der kleinen ASCII-Engine. Die <a class="link" href="https://github.com/samet04/AsciiLive/blob/main/docs/CUSTOM-WALLPAPERS.md">Anleitung</a> erklärt es mit einer Vorlage.'),
 ]
@@ -235,6 +254,7 @@ FAQ = [
 # Kategorien in der Reihenfolge der Seite
 CATS = {
  'Aufwendig (3D)': ('Showcase (3D)', 'Aufwendig (3D)'),
+ 'Zeichnungen': ('Drawings', 'Zeichnungen'),
  'Landschaften': ('Landscapes', 'Landschaften'),
  'Gemütlich': ('Cozy', 'Gemütlich'),
  'Japan': ('Japan', 'Japan'),
@@ -248,11 +268,11 @@ CATS = {
 }
 
 # Auswahl für die Startseite (20 Stück, in dieser Reihenfolge); alle stehen in der Bibliothek
-FEATURED = ["kirschbluete", "heissluftballons", "blauer-planet", "regennacht", "bluetentraum", "lavalampe", "bergfenster", "neonstadt", "windmuehle", "sonnenfinsternis",
-            "drache", "schwarzes-loch", "quallen", "tinte", "katze", "leuchtturm", "synthwave", "wasserfall", "uhrwerk", "polarlicht"]
+FEATURED = ["kirschbluete", "zeichnung-rose", "heissluftballons", "blauer-planet", "regennacht", "bluetentraum", "lavalampe", "bergfenster", "neonstadt", "zeichnung-blumenfeld", "sonnenfinsternis",
+            "drache", "schwarzes-loch", "quallen", "tinte", "katze", "schriftzug", "synthwave", "zeichnung-pfau", "polarlicht"]
 
 # Schlagwort aus wallpaper.json -> weitere Suchwörter (Bibliothek), deutsch und englisch
 SYNONYMS = {
  'weltraum': 'weltall space universum', 'sterne': 'weltall space stars himmel', 'planet': 'weltall space', 'mond': 'moon', 'regen': 'rain', 'schnee': 'snow winter', 'winter': 'snow schnee', 'weihnachten': 'christmas xmas',
- 'nacht': 'night', 'berge': 'mountains', 'meer': 'sea ocean', 'wasser': 'water', 'wald': 'forest', 'feuer': 'fire', 'stadt': 'city', 'blumen': 'flowers', 'tiere': 'animals', 'katze': 'cat', '3d': '3-d', 'herbst': 'autumn fall', 'frühling': 'spring',
+ 'nacht': 'night', 'berge': 'mountains', 'meer': 'sea ocean', 'wasser': 'water', 'wald': 'forest', 'feuer': 'fire', 'stadt': 'city', 'blumen': 'flowers', 'tiere': 'animals', 'katze': 'cat', 'rose': 'flower blume', 'zeichnung': 'drawing sketch', 'schmetterling': 'butterfly', 'pfau': 'peacock bird', '3d': '3-d', 'herbst': 'autumn fall', 'frühling': 'spring',
 }

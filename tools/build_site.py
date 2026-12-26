@@ -14,6 +14,7 @@ import datetime, hashlib, html, json, os, re, shutil, sys, urllib.parse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from site_texts import CATS, ED_TILES, FAQ, FEATURED, FEATURES, STATS, SYNONYMS, T  # noqa: E402
+from privacy_texts import PRIVACY, UPDATED
 
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "_site"))
 BASE = "https://samet04.github.io/AsciiLive/"
@@ -89,7 +90,15 @@ for d in sorted(os.listdir(src)) if os.path.isdir(src) else []:
     dest = os.path.join(OUT, "community", "wallpapers", d)
     shutil.copytree(os.path.join(src, d), dest)
     shutil.make_archive(dest, "zip", src, d)
-    cwall.append({"slug": d, "name": m.get("name", d), "author": m.get("author", "?"), "desc": m.get("description", "")})
+    ml = lambda k: {l: ((m.get("i18n") or {}).get(l) or {}).get(k) or m.get(k, "") for l in LANGS}
+    files = sorted(os.path.relpath(os.path.join(r, f), dest).replace(os.sep, "/") for r, _, fs in os.walk(dest) for f in fs)
+    entry = lambda f: (lambda b: {"path": f, "size": len(b), "sha256": hashlib.sha256(b).hexdigest()})(open(os.path.join(dest, f), "rb").read())
+    cwall.append({"slug": d, "name": ml("name"), "author": str(m.get("author", "?")), "desc": ml("description"), "version": str(m.get("version", "1.0.0")), "files": [entry(f) for f in files]})
+# Verzeichnis für die Community-Seite in der App: Die App lädt nur Dateien, deren Größe und Prüfsumme hier stehen
+json.dump({"version": 1,
+           "wallpapers": [{"id": x["slug"], "name": x["name"], "author": x["author"], "description": x["desc"], "version": x["version"], "thumb": f"../thumbs/community-{x['slug']}.webp", "files": x["files"]} for x in cwall],
+           "layouts": [{"id": x["slug"], "name": x["name"], "author": x["author"], "description": x["desc"], "thumb": f"../thumbs/layout-{x['slug']}.webp"} for x in layouts]},
+          open(os.path.join(OUT, "community", "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 if cwall:  # Wallpaper laden ../_shared/ascii.js
     shutil.copytree(os.path.join(ROOT, "wallpapers", "_shared"), os.path.join(OUT, "community", "wallpapers", "_shared"))
 
@@ -132,7 +141,7 @@ def page(template, lang, path, head_html, parts):
         out = out.replace(f"<!--{k}-->", v)
     home = root + ("de/" if lang == "de" else "") or "./"
     out = out.replace("{{LANG}}", lang).replace("{{ROOT}}", root).replace("{{HOME}}", home).replace("{{N}}", N)
-    for k, p in (("COMMUNITY", "community/"), ("LIBRARY", "library/"), ("FEATURES", "features/"), ("FAQPAGE", "faq/")):
+    for k, p in (("COMMUNITY", "community/"), ("LIBRARY", "library/"), ("FEATURES", "features/"), ("FAQPAGE", "faq/"), ("PRIVACYPAGE", "privacy/")):
         out = out.replace("{{" + k + "}}", (home if home != "./" else "") + p)
     out = re.sub(r"\{\{T:(\w+)\}\}", lambda m: esc(tx[m[1]]), out)
     out, n = re.subn(r'(<(\w+)[^>]*?) data-t="(\w+)"([^>]*>)(</\2>)', lambda m: m[1] + m[4] + esc(tx[m[3]]) + m[5], out)
@@ -147,7 +156,7 @@ def page(template, lang, path, head_html, parts):
 
 
 strip = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s))
-index, community, library, features, faqpage = (read("site", f + ".html") for f in ("index", "community", "library", "features", "faq"))
+index, community, library, features, faqpage, privacy = (read("site", f + ".html") for f in ("index", "community", "library", "features", "faq", "privacy"))
 if os.path.exists(os.path.join(OUT, "promo.mp4")):
     index = index.replace('id="video" hidden', 'id="video"')
 order = list(CATS)
@@ -183,12 +192,14 @@ for lang, i in LANGS.items():
         "FEATURES": feats(FEATURES), "EDLIST": "".join(f"<li>{esc(x[i])}</li>" for x in ED_TILES), "DATA": data("features/", root2)})
     page(faqpage, lang, "faq/", head(lang, tx["fqTitleTag"], tx["fqDescription"], "faq/", tx["fqTitleTag"], tx["fqDescription"], (faq,)), {
         "FAQ": "".join(f'<details><summary>{esc(q[i])}</summary><div class="a">{q[2 + i]}</div></details>' for q in FAQ), "DATA": data("faq/", root2)})
+    page(privacy, lang, "privacy/", head(lang, tx["pvTitleTag"], tx["pvDescription"], "privacy/", tx["pvTitleTag"], tx["pvDescription"]), {
+        "PRIVACY": "".join(f"<h2>{esc(p[i])}</h2><p>{p[2 + i]}</p>" for p in PRIVACY), "UPDATED": tx["pvUpdated"] + " " + UPDATED[i], "DATA": data("privacy/", root2)})
     card = lambda name, author, desc, thumb, live, dl, fname: (
         f'<div class="tile"><div class="thumb" data-live="{esc(live)}"><img loading="lazy" width="640" height="360" src="{esc(thumb)}" alt="{esc(name)}"></div>'
         f'<div class="name">{esc(name)}</div><p class="desc">{esc(desc)}</p><div class="row"><span class="cat">{esc(tx["cmBy"])} {esc(author)}</span><a class="link" href="{esc(dl)}" download="{esc(fname)}">{esc(tx["cmGet"])}</a></div></div>')
     lay = "".join(card(x["name"], x["author"], x["desc"].get(lang) or x["desc"].get("en") or "", f'{root2}thumbs/layout-{x["slug"]}.webp', f'{root2}wallpapers/kacheln/index.html?lang={lang}&preview=1&{x["query"]}',
                        f'{root2}community/layouts/{x["slug"]}.asciilive', x["slug"] + ".asciilive") for x in layouts)
-    wal = "".join(card(x["name"], x["author"], x["desc"], f'{root2}thumbs/community-{x["slug"]}.webp', f'{root2}community/wallpapers/{x["slug"]}/index.html?lang={lang}&preview=1',
+    wal = "".join(card(x["name"][lang], x["author"], x["desc"][lang], f'{root2}thumbs/community-{x["slug"]}.webp', f'{root2}community/wallpapers/{x["slug"]}/index.html?lang={lang}&preview=1',
                        f'{root2}community/wallpapers/{x["slug"]}.zip', x["slug"] + ".zip") for x in cwall)
     page(community, lang, "community/", head(lang, tx["cmTitleTag"], tx["cmDescription"], "community/", tx["cmTitleTag"], tx["cmDescription"]), {
         "DATA": data("community/", root2), "LAYOUTS": lay, "CMWALLPAPERS": f'<div class="grid wide">{wal}</div>' if wal else f'<p class="none">{esc(tx["cmNoWallpapers"])}</p>'})
@@ -196,7 +207,7 @@ for lang, i in LANGS.items():
 # ---------------------------------------------------------------- Sitemap
 today = datetime.date.today().isoformat()
 urls = ""
-for path in ("", "library/", "features/", "community/", "faq/"):
+for path in ("", "library/", "features/", "community/", "faq/", "privacy/"):
     alt = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{BASE}{p}{path}"/>' for h, p in (("en", ""), ("de", "de/"), ("x-default", "")))
     for p in ("", "de/"):
         urls += f"  <url><loc>{BASE}{p}{path}</loc><lastmod>{today}</lastmod>{alt}</url>\n"

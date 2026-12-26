@@ -12,10 +12,25 @@ public static class Migration
 
     public static void Run()
     {
+        if (Features.StoreApp.IsPackaged) { CopySettings(); return; }
         MoveFolder(Environment.SpecialFolder.ApplicationData);   // settings.json, error.log
         MoveFolder(Environment.SpecialFolder.MyDocuments);       // eigene Wallpaper
         DeleteFolder(Environment.SpecialFolder.LocalApplicationData); // alter WebView2-Cache
         MoveAutostart();
+    }
+
+    /// <summary>Erster Start der Store-Version: Einstellungen der Version von GitHub übernehmen (dort bleiben sie unverändert).</summary>
+    private static void CopySettings()
+    {
+        try
+        {
+            var old = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AsciiLive", "settings.json");
+            var target = Path.Combine(AppSettings.AppDataDir, "settings.json");
+            if (!File.Exists(old) || File.Exists(target)) return;
+            Directory.CreateDirectory(AppSettings.AppDataDir);
+            File.Copy(old, target);
+        }
+        catch { /* dann eben mit den Standardwerten */ }
     }
 
     private static void MoveFolder(Environment.SpecialFolder root)

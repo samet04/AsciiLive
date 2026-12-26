@@ -1,0 +1,25 @@
+name: Store package
+
+# Von Hand starten (Actions → Store package → Run workflow): baut das MSIX für den Microsoft Store.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  msix:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish (win-x64, eigenständig, einzelne Dateien)
+        run: dotnet publish src/AsciiLive/AsciiLive.csproj -c Release -r win-x64 --self-contained true -o dist/store
+      - name: MSIX bauen
+        shell: pwsh
+        run: ./tools/build-msix.ps1 -Source dist/store -Out dist/AsciiLive.msix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AsciiLive-Store
+          path: dist/AsciiLive.msix

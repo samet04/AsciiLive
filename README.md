@@ -11,7 +11,7 @@ and you can extend everything yourself.
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-2ea043?logo=windows&logoColor=white)](#quick-start)
 [![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/8.0)
 <br>
-[![Wallpapers](https://img.shields.io/badge/Wallpapers-90-1f6feb)](#wallpapers)
+[![Wallpapers](https://img.shields.io/badge/Wallpapers-99-1f6feb)](#wallpapers)
 [![Renderer](https://img.shields.io/badge/Renderer-WebGL%20%2B%20WebView2-0e7490?logo=webgl&logoColor=white)](#performance)
 [![Languages](https://img.shields.io/badge/Languages-13-1f6feb)](#translations)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
@@ -40,6 +40,8 @@ and you can extend everything yourself.
 - [Day and night](#day-and-night)
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Lock screen](#lock-screen)
+- [Screen saver](#screen-saver)
+- [Community wallpapers](#community-wallpapers)
 - [Mouse interaction](#mouse-interaction)
 - [Live wallpapers](#live-wallpapers)
 - [Updates](#updates)
@@ -55,9 +57,9 @@ and you can extend everything yourself.
 
 ## Wallpapers
 
-![Some of the 90 wallpapers](docs/wallpapers.jpg)
+![Some of the 99 wallpapers](docs/wallpapers.jpg)
 
-90 built-in ASCII live wallpapers in eleven categories:
+99 built-in ASCII live wallpapers in twelve categories:
 
 | Category | Wallpapers |
 |---|---|
@@ -68,8 +70,9 @@ and you can extend everything yourself.
 | **Nature** | Firefly meadow · Underwater · Misty autumn forest · Thunderstorm over the prairie · Constellations · Waterfall · Solar eclipse |
 | **Terminal** | Terminal · Network monitor · Benchmark · Firmware setup · System startup · Bug hunt · Code editor · Process monitor · Calculator (really works, click the keys) · Workspace (four windows at once) |
 | **Showcase (3D)** | Blossom dream · Butterflies · Cherry tree through the year · Coral reef · Crystal cave · Deep-sea jellyfish · Above the clouds · Galaxy · Neon city flight · Blue planet · Liquid metal (real 3D scenes drawn with characters, need more graphics power) |
+| **Drawings** | Rose, stroke by stroke · Flower field, bloom by bloom · Cherry branch in the moonlight · Peacock fanning its tail · Mandala, ring by ring · Riverside skyline · Giant butterfly · Mountain lake, painted (each one is drawn piece by piece in front of you) |
 | **Festive** | Christmas village · Snow globe · New Year's Eve (counts down to midnight, then fireworks) |
-| **Live & interactive** | My desktop (build your own with the editor) · Time-of-day landscape · Live weather · Seasons tree · Music visualizer · Clock |
+| **Live & interactive** | My desktop (build your own with the editor) · Your text (your name or gamertag made of fire, rain, stars, snow or neon) · Time-of-day landscape · Live weather · Seasons tree · Music visualizer · Clock |
 | **Mouse-interactive** | Pond at night · Firefly swarm · Magnetic field · Cave with a flashlight · Fireworks · Cat · Gravity |
 | **Animations** | Digital rain · Hyperspace · Torus · Game of Life · Plasma · Your text · Clockwork · Kaleidoscope · Ink in water |
 
@@ -77,6 +80,11 @@ and you can extend everything yourself.
 
 - **Tile editor** – build your own wallpaper from a clock, calendar, weather, world clock, notes, pomodoro timer, now playing, system monitor and more – in pure ASCII or with Unicode blocks
 - **Share layouts** – save your desktop as a small `.asciilive` file, import others, browse the [community gallery](https://samet04.github.io/AsciiLive/community/)
+- **Pets** – an ASCII cat or goldfish lives on your desktop, on top of any wallpaper: it follows the mouse, enjoys clicks and sleeps at night
+- **Community gallery in the app** – download wallpapers made by others, with a clear warning before you do
+- **Save clips** – any wallpaper as an MP4 or GIF with one click, landscape, portrait or square
+- **Screen saver** – every wallpaper also works as a Windows screen saver
+- **One image across all monitors** – the dragon flies from one screen to the next
 - **Color themes** – recolor every wallpaper with one click: amber, matrix green, your Windows accent color or any color you like
 - **Day and night** – one wallpaper by day, another by night, at fixed times or at sunrise and sunset
 - **Playlist** – changes the wallpaper automatically (every few minutes, hourly, daily or at every start), in order or shuffled, optionally a different one per monitor
@@ -178,6 +186,16 @@ Work anywhere in Windows, even when the gallery is closed:
 
 **Settings → Lock screen → Set now** takes a still image of the wallpaper on your main monitor at full resolution and sets it as the Windows lock screen. With **Automatically on every change**, this happens a few seconds after every wallpaper change – including changes by the playlist. Also available in the tray menu and as a shortcut. The images are kept in `%APPDATA%\AsciiLive\lockscreen` (only the latest one). Windows uses this as the *Picture* lock screen; Windows Spotlight is switched off by that.
 
+## Screen saver
+
+**Settings → Screen saver** registers AsciiLive as your Windows screen saver (for your user only, no admin rights). Pick a wallpaper, the current one or a different one each time, and when it starts. Any key, click or mouse movement ends it. Uninstalling AsciiLive removes the entry again.
+
+## Community wallpapers
+
+The **Community** page in the gallery shows wallpapers and layouts made by other people. A wallpaper is program code that runs on your PC, so there is always some risk, and AsciiLive asks you to confirm that before every download. Submissions are read before they are listed, but **there is no guarantee**. Only download wallpapers from people you trust.
+
+To limit what such a wallpaper can do, AsciiLive checks size and SHA-256 checksum of every file, keeps community wallpapers in their own folder and on their own origin, and blocks internet access for them. The list is only fetched when you open the page. [Submit yours](https://github.com/samet04/AsciiLive/issues/new?template=wallpaper.yml)
+
 ## Mouse interaction
 
 Wallpapers sit behind the desktop icons, so Windows never sends them mouse events. Like Wallpaper Engine and Lively, AsciiLive reads the cursor position about 30 times per second (`GetCursorPos`, no global hook) and passes it on – but only
@@ -204,9 +222,9 @@ AsciiLive checks for a new version at startup and every 6 hours, with a single r
 <details>
 <summary>Publishing a new version</summary>
 
-After adding or changing a wallpaper, run `python tools/build_ui_thumbs.py` once to refresh the gallery previews in `ui/thumbs`. Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.6.0`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies update themselves with the installer (`installer/Setup/Updater.cs`), portable copies download the ZIP. The updater looks for an asset named `AsciiLive-Setup….exe`, so keep that name.
+After adding or changing a wallpaper, run `python tools/build_ui_thumbs.py` once to refresh the gallery previews in `ui/thumbs`. Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.7.0`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies update themselves with the installer (`installer/Setup/Updater.cs`), portable copies download the ZIP. The updater looks for an asset named `AsciiLive-Setup….exe`, so keep that name.
 
-**winget:** after publishing, `python tools/make_winget.py 1.6.0 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
+**winget:** after publishing, `python tools/make_winget.py 1.7.0 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
 
 </details>
 
@@ -254,8 +272,8 @@ dotnet publish src/AsciiLive/AsciiLive.csproj -c Release -r win-x64 --self-conta
 
 ```powershell
 dotnet build installer/Setup/AsciiLiveSetup.csproj -c Release -o dist/setup-stub
-pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.6.0 -Out dist/AsciiLive-Setup-win-x64.exe
-# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.6.0 dist/AsciiLive-Setup-win-x64.exe
+pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.7.0 -Out dist/AsciiLive-Setup-win-x64.exe
+# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.7.0 dist/AsciiLive-Setup-win-x64.exe
 ```
 
 It installs into `%LOCALAPPDATA%\Programs\AsciiLive` (no admin rights), adds a Start menu entry, optionally a desktop shortcut and autostart, registers itself under *Settings → Apps* and asks a running AsciiLive to close before updating. `/S` installs or uninstalls silently. `--preview <folder>` renders all pages as PNG files (also works with Mono on Linux).
@@ -282,7 +300,7 @@ AsciiLive/
 │  ├─ Desktop/               embedding behind the icons, pause detection, mouse tracking, Win32 calls
 │  ├─ Host/                  wallpaper window per monitor, shared WebView2 environment, crash recovery
 │  ├─ Gallery/               gallery window (bridge between the HTML UI and the app)
-│  ├─ Features/              keyboard shortcuts, usage, lock screen, day/night, location, now playing, pomodoro
+│  ├─ Features/              keyboard shortcuts, usage, lock screen, screen saver, community, day/night, location, now playing, pomodoro
 │  ├─ Updates/               update check and update window
 │  ├─ Wallpapers/            library (folders with wallpaper.json) and photo/video import
 │  └─ Settings/              settings.json, autostart, app texts (Loc.cs)
@@ -296,6 +314,10 @@ AsciiLive/
 │  ├─ _shared/shader.js      a whole wallpaper as one fragment shader
 │  ├─ _shared/tui.js         text interfaces: windows, tables, terminals
 │  ├─ _shared/video.js       video/GIF → live ASCII
+│  ├─ _shared/cells.js       small pixel images → best matching characters
+│  ├─ _shared/sketch.js      scenes that are drawn piece by piece
+│  ├─ _shared/pet.js         cat and goldfish
+│  ├─ _shared/clip.js        MP4 and GIF recording
 │  ├─ _vorlage/              template for your own wallpapers
 │  └─ kirschbluete/, teich/, matrix/, …   built-in scenes and animations
 ├─ installer/Setup/         own installer and uninstaller (.NET Framework 4.8, hand-drawn UI)
@@ -329,6 +351,8 @@ This is detected automatically. If the desktop doesn't look right on a particula
 | Settings | `%APPDATA%\AsciiLive\settings.json` |
 | Error log | `%APPDATA%\AsciiLive\error.log` |
 | Custom wallpapers | `Documents\AsciiLive\wallpapers\` |
+| Community wallpapers | `Documents\AsciiLive\community\` |
+| Saved clips | `Videos\AsciiLive\` |
 | WebView2 cache | `%LOCALAPPDATA%\AsciiLive\WebView2\` |
 
 </details>
@@ -359,6 +383,8 @@ Wallpapers receive the language as `?lang=` and can read it from `AsciiLive.lang
 - [x] Automatic location detection for live weather
 - [x] Share tile layouts as a file, community gallery
 - [x] Color themes, day and night switching
+- [x] Pets, clips, screen saver, one image across all monitors
+- [x] Community gallery in the app
 - [ ] `winget install`
 
 ## Contributing

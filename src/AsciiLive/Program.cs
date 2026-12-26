@@ -16,8 +16,9 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
+        if (Features.ScreenSaver.HandleArgs(args)) return; // von Windows als Bildschirmschoner gestartet
         DevMode = args.Contains("--dev", StringComparer.OrdinalIgnoreCase);
-        bool startInTray = args.Contains("--tray", StringComparer.OrdinalIgnoreCase);
+        bool startInTray = args.Contains("--tray", StringComparer.OrdinalIgnoreCase) || Features.StoreApp.StartedAtLogin;
 
         using var mutex = new Mutex(initiallyOwned: true, MutexName, out bool isFirst);
         if (!isFirst)
@@ -28,12 +29,7 @@ internal static class Program
         }
 
         ApplicationConfiguration.Initialize();
-        try
-        {
-            // Das Icon steckt in der .exe (ApplicationIcon im .csproj)
-            if (Environment.ProcessPath is { } exe && Icon.ExtractAssociatedIcon(exe) is { } ico) AppIcon = ico;
-        }
-        catch { /* Standard-Icon verwenden */ }
+        LoadIcon();
 
         Application.ThreadException += (_, e) => ShowError(e.Exception);
         AppDomain.CurrentDomain.UnhandledException += (_, e) => { if (e.ExceptionObject is Exception ex) ShowError(ex); };
@@ -54,6 +50,13 @@ internal static class Program
     {
         try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true }); }
         catch { /* ignorieren */ }
+    }
+
+    /// <summary>Icon laden (steckt in der .exe, ApplicationIcon im .csproj).</summary>
+    public static void LoadIcon()
+    {
+        try { if (Environment.ProcessPath is { } exe && Icon.ExtractAssociatedIcon(exe) is { } ico) AppIcon = ico; }
+        catch { /* Standard-Icon verwenden */ }
     }
 
     private static void ShowError(Exception ex)

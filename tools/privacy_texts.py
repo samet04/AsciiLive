@@ -1,0 +1,36 @@
+"""Datenschutzerklärung der App und der Website (Englisch, Deutsch). Bei neuen Verbindungen der App hier ergänzen."""
+UPDATED = ("December 26, 2026", "26. Dezember 2026")
+_L = lambda u, t=None: f'<a class="link" href="{u}">{t or u}</a>'
+# (Überschrift en, Überschrift de, Text en, Text de)
+PRIVACY = [
+ ('In short', 'Kurz gesagt',
+  'AsciiLive has no account, no ads and no analytics. The developer receives no data from the app. Your settings, photos, videos and notes stay on your PC.',
+  'AsciiLive hat kein Konto, keine Werbung und keine Analyse-Dienste. Der Entwickler erhält keine Daten aus der App. Deine Einstellungen, Fotos, Videos und Notizen bleiben auf deinem PC.'),
+ ('What stays on your PC', 'Was auf deinem PC bleibt',
+  'Settings, layouts and notes, imported photos and videos, and an error log. The app reads the sound that is playing (for wallpapers that move to music), the title of the current song, system load and the mouse position only to draw the wallpaper. None of this is recorded or sent anywhere. The microphone is not used.',
+  'Einstellungen, Layouts und Notizen, importierte Fotos und Videos sowie ein Fehlerprotokoll. Den gerade laufenden Ton (für Hintergründe, die sich zur Musik bewegen), den Titel des aktuellen Songs, die Auslastung und die Mausposition liest die App nur, um den Hintergrund zu zeichnen. Nichts davon wird aufgezeichnet oder verschickt. Das Mikrofon wird nicht benutzt.'),
+ ('Weather', 'Wetter',
+  'If you use a wallpaper or tile with weather, the app asks the service Open-Meteo for it. Open-Meteo receives your IP address and the place you typed in. If you switch on automatic location (off by default), Windows asks for your permission, and a rounded position (about 10 km) is sent instead. You can switch it off in the app or in the Windows privacy settings at any time. ' + _L('https://open-meteo.com/en/terms', 'Open-Meteo: terms and privacy'),
+  'Wenn du einen Hintergrund oder eine Kachel mit Wetter benutzt, fragt die App den Dienst Open-Meteo ab. Open-Meteo erhält dabei deine IP-Adresse und den eingegebenen Ort. Schaltest du den automatischen Standort ein (ab Werk aus), fragt Windows nach deiner Erlaubnis, und statt des Orts wird eine gerundete Position (rund 10 km) gesendet. Das kannst du jederzeit in der App oder in den Datenschutz-Einstellungen von Windows abschalten. ' + _L('https://open-meteo.com/en/terms', 'Open-Meteo: Bedingungen und Datenschutz')),
+ ('Updates', 'Updates',
+  'The version from the Microsoft Store is updated by the Store. The version from GitHub asks GitHub for the latest release when it starts and every six hours, and downloads an update when you click “Update now”. GitHub receives your IP address. You can turn the check off in the settings. ' + _L('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub privacy statement'),
+  'Die Version aus dem Microsoft Store wird vom Store aktualisiert. Die Version von GitHub fragt beim Start und alle sechs Stunden bei GitHub nach dem neuesten Release und lädt ein Update herunter, wenn du auf „Jetzt aktualisieren“ klickst. GitHub erhält dabei deine IP-Adresse. Die Prüfung lässt sich in den Einstellungen abschalten. ' + _L('https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement', 'Datenschutzerklärung von GitHub')),
+ ('Community gallery', 'Community-Galerie',
+  'When you open the community page in the app, it loads the list and preview images from this website, and a wallpaper only after you confirm the download. GitHub, which hosts the site, receives your IP address. Community wallpapers run without internet access.',
+  'Wenn du die Community-Seite in der App öffnest, lädt sie die Liste und die Vorschaubilder von dieser Website, ein Wallpaper erst nach deiner Bestätigung. GitHub als Betreiber des Webspeichers erhält dabei deine IP-Adresse. Community-Wallpaper laufen ohne Internetzugriff.'),
+ ('Microsoft components', 'Bestandteile von Microsoft',
+  'Wallpapers are drawn with Microsoft Edge WebView2, a part of Windows. Microsoft may collect diagnostic data for it, depending on your Windows settings. ' + _L('https://privacy.microsoft.com/privacystatement', 'Microsoft privacy statement'),
+  'Die Hintergründe zeichnet Microsoft Edge WebView2, ein Bestandteil von Windows. Je nach deinen Windows-Einstellungen kann Microsoft dazu Diagnosedaten erheben. ' + _L('https://privacy.microsoft.com/de-de/privacystatement', 'Datenschutzerklärung von Microsoft')),
+ ('Your own wallpapers', 'Eigene Hintergründe',
+  'Wallpapers made by other people that you copy into the folder yourself can open their own connections. Only use ones you trust.',
+  'Hintergründe von anderen, die du selbst in den Ordner kopierst, können eigene Verbindungen aufbauen. Benutze nur solche, denen du vertraust.'),
+ ('Deleting your data', 'Daten löschen',
+  'You can delete your photos and videos in the gallery at any time. Uninstalling removes the app. Your own wallpapers stay in <code>Documents\\AsciiLive</code> until you delete that folder.',
+  'Fotos und Videos kannst du jederzeit in der Galerie löschen. Beim Deinstallieren wird die App entfernt. Deine eigenen Hintergründe bleiben unter <code>Dokumente\\AsciiLive</code>, bis du diesen Ordner löschst.'),
+ ('This website', 'Diese Website',
+  'The website runs on GitHub Pages and uses no cookies and no analytics. GitHub processes your IP address to deliver the pages.',
+  'Die Website läuft auf GitHub Pages und nutzt keine Cookies und keine Analyse-Dienste. GitHub verarbeitet deine IP-Adresse, um die Seiten auszuliefern.'),
+ ('Contact', 'Kontakt',
+  'AsciiLive is a private, free project by samet04. Questions about privacy: ' + _L('https://github.com/samet04/AsciiLive/issues', 'GitHub issues') + '. Issues are public, so please don’t post personal data there.',
+  'AsciiLive ist ein privates, kostenloses Projekt von samet04. Fragen zum Datenschutz: ' + _L('https://github.com/samet04/AsciiLive/issues', 'GitHub Issues') + '. Die Einträge dort sind öffentlich, schreib also bitte keine persönlichen Daten hinein.'),
+]

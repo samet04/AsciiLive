@@ -18,6 +18,9 @@ public sealed class WallpaperHostForm : Form
 
     public Screen Screen { get; }
 
+    /// <summary>Bereich auf dem Desktop: ein Monitor oder, bei einem Bild über alle Monitore, der ganze Desktop.</summary>
+    public Rectangle Area { get; }
+
     /// <summary>Seite fertig geladen: jetzt kommen Nachrichten an (z. B. Stand des Pomodoro-Timers).</summary>
     public event Action<WallpaperHostForm>? Loaded;
 
@@ -29,9 +32,10 @@ public sealed class WallpaperHostForm : Form
     /// <summary>Zuletzt angeforderte Adresse (inkl. Eigenschaften).</summary>
     public string? Url => _pendingUrl;
 
-    public WallpaperHostForm(Screen screen, bool testWindow)
+    public WallpaperHostForm(Screen screen, bool testWindow, Rectangle? area = null)
     {
         Screen = screen;
+        Area = area ?? screen.Bounds;
         _testWindow = testWindow;
         Text = testWindow ? "AsciiLive – Testfenster" : "AsciiLive Wallpaper";
         BackColor = Color.Black;
@@ -50,7 +54,7 @@ public sealed class WallpaperHostForm : Form
         {
             FormBorderStyle = FormBorderStyle.None;
             // Erst außerhalb des sichtbaren Bereichs anzeigen, dann einbetten – verhindert kurzes Aufblitzen.
-            Bounds = new Rectangle(-32000, -32000, screen.Bounds.Width, screen.Bounds.Height);
+            Bounds = new Rectangle(-32000, -32000, Area.Width, Area.Height);
         }
         Controls.Add(_web);
     }
@@ -76,7 +80,7 @@ public sealed class WallpaperHostForm : Form
     public bool Embed(DesktopTarget target)
     {
         _target = target;
-        return DesktopEmbedder.Attach(Handle, target, Screen.Bounds);
+        return DesktopEmbedder.Attach(Handle, target, Area);
     }
 
     // Achtung: Handle nur lesen, wenn es existiert – sonst würde WinForms ein neues Fenster erzeugen.
@@ -84,7 +88,7 @@ public sealed class WallpaperHostForm : Form
 
     public void Reposition()
     {
-        if (_target != null && !IsDisposed && IsHandleCreated) DesktopEmbedder.Reposition(Handle, _target, Screen.Bounds);
+        if (_target != null && !IsDisposed && IsHandleCreated) DesktopEmbedder.Reposition(Handle, _target, Area);
     }
 
     public async Task InitializeAsync()
@@ -125,9 +129,23 @@ public sealed class WallpaperHostForm : Form
     public async Task<bool> CaptureAsync(string path)
     {
         if (!Ready || IsDisposed) return false;
-        await using var fs = File.Create(path);
-        await _web.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, fs);
-        return fs.Length > 0;
+        if (Area == Screen.Bounds)
+        {
+            await using var fs = File.Create(path);
+            await _web.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, fs);
+            return fs.Length > 0;
+        }
+        // Ein Bild über alle Monitore: nur den Ausschnitt des Hauptmonitors nehmen
+        using var ms = new MemoryStream();
+        await _web.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, ms);
+        if (ms.Length == 0) return false;
+        ms.Position = 0;
+        using var all = new Bitmap(ms);
+        var part = Rectangle.Intersect(new Rectangle(Screen.Bounds.X - Area.X, Screen.Bounds.Y - Area.Y, Screen.Bounds.Width, Screen.Bounds.Height), new Rectangle(Point.Empty, all.Size));
+        if (part.Width < 1 || part.Height < 1) return false;
+        using var cut = all.Clone(part, all.PixelFormat);
+        cut.Save(path, System.Drawing.Imaging.ImageFormat.Png);
+        return true;
     }
 
     public void Reload()

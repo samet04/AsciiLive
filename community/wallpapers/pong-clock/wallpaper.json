@@ -1,0 +1,59 @@
+{
+  "name": "Pong clock",
+  "description": "Pong that plays itself. The score is the current time.",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "clock",
+    "retro",
+    "game"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "#d8ffe4"
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Character size (px)",
+      "min": 8,
+      "max": 28,
+      "step": 1,
+      "default": 14
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Glow",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Pong clock",
+      "description": "Pong that plays itself. The score is the current time."
+    },
+    "de": {
+      "name": "Pong-Uhr",
+      "description": "Pong spielt gegen sich selbst. Der Spielstand ist die Uhrzeit.",
+      "labels": {
+        "color": "Farbe",
+        "fontSize": "Zeichengröße (px)",
+        "glow": "Leuchten",
+        "fps": "Max. FPS"
+      }
+    }
+  }
+}

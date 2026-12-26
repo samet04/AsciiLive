@@ -111,6 +111,18 @@ Good examples to learn from: `polarlicht`, `bergsee`, `torii`.
 
 **Hiding:** `"hidden": true` in `wallpaper.json` hides a wallpaper in the app without deleting it.
 
+## Drawn piece by piece (`_shared/sketch.js`)
+
+`AsciiSketch` turns a scene into a drawing that appears stroke by stroke, stays for a while, fades and starts again. Every pixel remembers when it is painted, so the running cost is small. Include `ascii.js`, `cells.js` and `sketch.js`, and look at `zeichnung-kirschzweig` or `zeichnung-rose` for complete examples.
+
+## Sharing your wallpaper
+
+Put the folder into `community/wallpapers/<name>/` in a pull request, or [send it as a ZIP](https://github.com/samet04/AsciiLive/issues/new?template=wallpaper.yml). Accepted wallpapers appear on the website and on the **Community** page of the app. Rules:
+
+- folder name: lowercase letters, digits and `-`
+- load only your own files and `../_shared/…`; community wallpapers have no internet access in the app
+- raise `version` in `wallpaper.json` when you change something, so that others see the update
+
 ## Photo wallpapers
 
 The easiest way is **"Import photo"** in the gallery. For more control, create a folder with `photo.jpg` and write in `main.js`:

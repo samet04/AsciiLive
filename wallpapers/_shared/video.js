@@ -127,6 +127,7 @@
     const own = query.get("src"), url = own && own.startsWith("blob:") ? own : cfg.src;
     const isImage = /\.(gif|webp)$/i.test(cfg.src || "") || query.get("kind") === "image";
 
+    AW.realtime = true; // die Clip-Aufnahme lässt das Video mitlaufen
     AW.run({
       colorMode: "rgb",
       props: Object.assign({

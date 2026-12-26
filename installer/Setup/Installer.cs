@@ -227,6 +227,12 @@ namespace AsciiLiveSetup
             TryDelete(DesktopLink);
             using (var run = Registry.CurrentUser.OpenSubKey(RunKey, true))
                 if (run?.GetValue(AppName) != null) run.DeleteValue(AppName);
+            try // Bildschirmschoner abmelden, falls er auf diesen Ordner zeigt
+            {
+                using (var desk = Registry.CurrentUser.OpenSubKey(@"Control Panel\Desktop", true))
+                    if (desk?.GetValue("SCRNSAVE.EXE") is string scr && string.Equals(Path.GetFileName(scr), "AsciiLive.scr", StringComparison.OrdinalIgnoreCase)) desk.DeleteValue("SCRNSAVE.EXE");
+            }
+            catch { }
             try { Registry.CurrentUser.DeleteSubKeyTree(UninstallKey, false); } catch { }
             try { Registry.CurrentUser.DeleteSubKeyTree(OldInnoKey, false); } catch { }
             Report(0.5, "");

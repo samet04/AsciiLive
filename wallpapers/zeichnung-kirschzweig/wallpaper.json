@@ -1,0 +1,242 @@
+{
+  "name": "Kirschzweig im Mondlicht",
+  "description": "Mond, Äste, Knospen und Blüten werden nacheinander gemalt. Am Ende fallen einzelne Blütenblätter.",
+  "category": "Zeichnungen",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "kirschblüte",
+    "sakura",
+    "mond",
+    "zeichnung",
+    "japan"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "color": {
+      "type": "color",
+      "label": "Blütenfarbe",
+      "default": "#ff9fc4"
+    },
+    "moon": {
+      "type": "bool",
+      "label": "Mond",
+      "default": true
+    },
+    "pace": {
+      "type": "slider",
+      "label": "Maltempo",
+      "min": 0.3,
+      "max": 4,
+      "step": 0.1,
+      "default": 1
+    },
+    "hold": {
+      "type": "slider",
+      "label": "Fertiges Bild zeigen (s)",
+      "min": 5,
+      "max": 300,
+      "step": 5,
+      "default": 30
+    },
+    "sparks": {
+      "type": "bool",
+      "label": "Funken",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Cherry branch in the moonlight",
+      "description": "Moon, branches, buds and blossoms are painted one after another. In the end, single petals fall.",
+      "labels": {
+        "color": "Blossom color",
+        "moon": "Moon",
+        "pace": "Drawing speed",
+        "hold": "Show finished picture (s)",
+        "sparks": "Sparks",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "Ay ışığında kiraz dalı",
+      "description": "Ay, dallar, tomurcuklar ve çiçekler sırayla çizilir. Sonunda tek tek yapraklar düşer.",
+      "labels": {
+        "color": "Çiçek rengi",
+        "moon": "Ay",
+        "pace": "Çizim hızı",
+        "hold": "Bitmiş resmi göster (sn)",
+        "sparks": "Kıvılcımlar",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "Rama de cerezo a la luz de la luna",
+      "description": "La luna, las ramas, los brotes y las flores se pintan uno tras otro. Al final caen algunos pétalos.",
+      "labels": {
+        "color": "Color de las flores",
+        "moon": "Luna",
+        "pace": "Velocidad de dibujo",
+        "hold": "Mostrar el dibujo terminado (s)",
+        "sparks": "Chispas",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "Branche de cerisier au clair de lune",
+      "description": "La lune, les branches, les bourgeons et les fleurs sont peints l'un après l'autre. À la fin, quelques pétales tombent.",
+      "labels": {
+        "color": "Couleur des fleurs",
+        "moon": "Lune",
+        "pace": "Vitesse de dessin",
+        "hold": "Afficher le dessin terminé (s)",
+        "sparks": "Étincelles",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "fps": "IPS max."
+      }
+    },
+    "it": {
+      "name": "Ramo di ciliegio al chiaro di luna",
+      "description": "Luna, rami, boccioli e fiori vengono dipinti uno dopo l'altro. Alla fine cadono singoli petali.",
+      "labels": {
+        "color": "Colore dei fiori",
+        "moon": "Luna",
+        "pace": "Velocità di disegno",
+        "hold": "Mostra il disegno finito (s)",
+        "sparks": "Scintille",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "Ramo de cerejeira ao luar",
+      "description": "Lua, galhos, botões e flores são pintados um após o outro. No fim, caem algumas pétalas.",
+      "labels": {
+        "color": "Cor das flores",
+        "moon": "Lua",
+        "pace": "Velocidade do desenho",
+        "hold": "Mostrar o desenho pronto (s)",
+        "sparks": "Faíscas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "Kersentak in het maanlicht",
+      "description": "Maan, takken, knoppen en bloesems worden na elkaar geschilderd. Aan het eind vallen er losse blaadjes.",
+      "labels": {
+        "color": "Bloesemkleur",
+        "moon": "Maan",
+        "pace": "Tekensnelheid",
+        "hold": "Voltooide tekening tonen (s)",
+        "sparks": "Vonken",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "Gałązka wiśni w świetle księżyca",
+      "description": "Księżyc, gałęzie, pąki i kwiaty powstają po kolei. Na końcu opadają pojedyncze płatki.",
+      "labels": {
+        "color": "Kolor kwiatów",
+        "moon": "Księżyc",
+        "pace": "Szybkość rysowania",
+        "hold": "Pokazuj gotowy rysunek (s)",
+        "sparks": "Iskry",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "Ветка вишни в лунном свете",
+      "description": "Луна, ветви, почки и цветы рисуются друг за другом. В конце опадают отдельные лепестки.",
+      "labels": {
+        "color": "Цвет цветов",
+        "moon": "Луна",
+        "pace": "Скорость рисования",
+        "hold": "Показывать готовый рисунок (с)",
+        "sparks": "Искры",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "月明かりの桜の枝",
+      "description": "月、枝、つぼみ、花が順に描かれ、最後に花びらが舞い落ちます。",
+      "labels": {
+        "color": "花の色",
+        "moon": "月",
+        "pace": "描く速さ",
+        "hold": "完成した絵の表示時間(秒)",
+        "sparks": "火花",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "달빛 아래 벚꽃 가지",
+      "description": "달, 가지, 꽃봉오리, 꽃이 차례로 그려지고 마지막에 꽃잎이 떨어집니다.",
+      "labels": {
+        "color": "꽃 색",
+        "moon": "달",
+        "pace": "그리는 속도",
+        "hold": "완성된 그림 표시 시간(초)",
+        "sparks": "불티",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "月光下的樱花枝",
+      "description": "月亮、枝条、花苞和花朵依次绘出,最后花瓣片片飘落。",
+      "labels": {
+        "color": "花的颜色",
+        "moon": "月亮",
+        "pace": "绘制速度",
+        "hold": "成品显示时间(秒)",
+        "sparks": "火星",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "fps": "最大 FPS"
+      }
+    }
+  }
+}

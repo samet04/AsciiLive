@@ -162,6 +162,16 @@ public sealed class GalleryForm : Form
             case "exportLayout" when Str(msg, "json") is { } json:
                 BeginInvoke(new Action(() => _app.ExportLayout(json, Str(msg, "name") ?? "layout"))); // Dialog nicht im WebView-Callback öffnen
                 break;
+            case "communityInstall" when id != null:
+                _app.InstallCommunity(id, Str(msg, "name") ?? id);
+                break;
+            case "saverTest":
+                Features.ScreenSaver.Test();
+                break;
+            case "clip" when Str(msg, "op") is { } op:
+                if (op == "end") BeginInvoke(new Action(() => _app.ClipData(op, null, Str(msg, "name"), Str(msg, "ext")))); // Dialog nicht im WebView-Callback öffnen
+                else _app.ClipData(op, Str(msg, "data"), null, null);
+                break;
             case "community":
                 _app.OpenCommunity();
                 break;
@@ -187,6 +197,7 @@ public sealed class GalleryForm : Form
         ["type"] = "status",
         ["monitors"] = _app.BuildMonitors(),
         ["paused"] = _app.Settings.Paused,
+        ["span"] = _app.Settings.Span,
     });
 
     public void PostToast(string text) => Post(new JsonObject { ["type"] = "toast", ["text"] = text });

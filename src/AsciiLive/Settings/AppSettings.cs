@@ -59,6 +59,15 @@ public sealed class AppSettings
     /// <summary>Farbthema für alle Wallpaper: "" (Originalfarben), "accent" (Windows-Akzentfarbe), ein Name wie "amber" oder "#rrggbb".</summary>
     public string ColorTheme { get; set; } = "";
 
+    /// <summary>Haustier über den Wallpapern: "" (keins), z. B. "cat-orange" oder "fish-gold".</summary>
+    public string Pet { get; set; } = "";
+
+    /// <summary>Ein einziges Bild über alle Monitore statt eines Bildes pro Monitor.</summary>
+    public bool Span { get; set; }
+
+    /// <summary>Wallpaper für den Bildschirmschoner: "" = das aktuelle, "random" = jedes Mal ein anderes, sonst eine Id.</summary>
+    public string SaverWallpaper { get; set; } = "";
+
     /// <summary>Tag/Nacht-Wechsel.</summary>
     public DayNightSettings DayNight { get; set; } = new();
 
@@ -80,7 +89,9 @@ public sealed class AppSettings
     public Dictionary<string, JsonObject> Values { get; set; } = new();
 
     // ------------------------------------------------------------------
-    public static string AppDataDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AsciiLive");
+    public static string AppDataDir { get; } = Features.StoreApp.IsPackaged
+        ? Features.StoreApp.DataDir
+        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AsciiLive");
     private static string FilePath => Path.Combine(AppDataDir, "settings.json");
 
     private static readonly JsonSerializerOptions Options = new()

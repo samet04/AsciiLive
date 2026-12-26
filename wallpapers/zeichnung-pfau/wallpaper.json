@@ -1,0 +1,354 @@
+{
+  "name": "Pfau schlägt ein Rad",
+  "description": "Feder für Feder entsteht ein prächtiges Pfauenrad mit über hundert Augen. Danach schimmert und zittert es.",
+  "category": "Zeichnungen",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "pfau",
+    "vogel",
+    "tier",
+    "zeichnung"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "natur",
+      "options": [
+        {
+          "value": "natur",
+          "label": "Naturfarben"
+        },
+        {
+          "value": "weiss",
+          "label": "Weiß"
+        },
+        {
+          "value": "feuer",
+          "label": "Feuer"
+        },
+        {
+          "value": "violett",
+          "label": "Violett"
+        },
+        {
+          "value": "wechselnd",
+          "label": "Wechselnd"
+        }
+      ]
+    },
+    "pace": {
+      "type": "slider",
+      "label": "Maltempo",
+      "min": 0.3,
+      "max": 4,
+      "step": 0.1,
+      "default": 1
+    },
+    "hold": {
+      "type": "slider",
+      "label": "Fertiges Bild zeigen (s)",
+      "min": 5,
+      "max": 300,
+      "step": 5,
+      "default": 25
+    },
+    "sparks": {
+      "type": "bool",
+      "label": "Funken",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Peacock fanning its tail",
+      "description": "Feather by feather, a magnificent peacock fan with around a hundred eyes appears. Then it shimmers and quivers.",
+      "labels": {
+        "color": "Color",
+        "pace": "Drawing speed",
+        "hold": "Show finished picture (s)",
+        "sparks": "Sparks",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "natur": "Natural",
+          "weiss": "White",
+          "feuer": "Fire",
+          "violett": "Violet",
+          "wechselnd": "Changing"
+        }
+      }
+    },
+    "tr": {
+      "name": "Kuyruğunu açan tavus kuşu",
+      "description": "Yüze yakın gözüyle görkemli bir tavus kuşu yelpazesi tüy tüy oluşur. Sonra parıldar ve titrer.",
+      "labels": {
+        "color": "Renk",
+        "pace": "Çizim hızı",
+        "hold": "Bitmiş resmi göster (sn)",
+        "sparks": "Kıvılcımlar",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "natur": "Doğal",
+          "weiss": "Beyaz",
+          "feuer": "Ateş",
+          "violett": "Mor",
+          "wechselnd": "Değişken"
+        }
+      }
+    },
+    "es": {
+      "name": "Pavo real desplegando la cola",
+      "description": "Pluma a pluma nace el magnífico abanico de un pavo real con un centenar de ojos. Después brilla y tiembla.",
+      "labels": {
+        "color": "Color",
+        "pace": "Velocidad de dibujo",
+        "hold": "Mostrar el dibujo terminado (s)",
+        "sparks": "Chispas",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "natur": "Natural",
+          "weiss": "Blanco",
+          "feuer": "Fuego",
+          "violett": "Violeta",
+          "wechselnd": "Cambiante"
+        }
+      }
+    },
+    "fr": {
+      "name": "Paon faisant la roue",
+      "description": "Plume après plume, une magnifique roue de paon ornée d'une centaine d'ocelles apparaît, puis scintille et frémit.",
+      "labels": {
+        "color": "Couleur",
+        "pace": "Vitesse de dessin",
+        "hold": "Afficher le dessin terminé (s)",
+        "sparks": "Étincelles",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "natur": "Naturel",
+          "weiss": "Blanc",
+          "feuer": "Feu",
+          "violett": "Violet",
+          "wechselnd": "Changeant"
+        }
+      }
+    },
+    "it": {
+      "name": "Pavone che fa la ruota",
+      "description": "Piuma dopo piuma nasce una splendida ruota di pavone con un centinaio di occhi. Poi brilla e vibra.",
+      "labels": {
+        "color": "Colore",
+        "pace": "Velocità di disegno",
+        "hold": "Mostra il disegno finito (s)",
+        "sparks": "Scintille",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "natur": "Naturale",
+          "weiss": "Bianco",
+          "feuer": "Fuoco",
+          "violett": "Viola",
+          "wechselnd": "Variabile"
+        }
+      }
+    },
+    "pt": {
+      "name": "Pavão abrindo a cauda",
+      "description": "Pena por pena surge um magnífico leque de pavão com cerca de cem olhos. Depois ele cintila e treme.",
+      "labels": {
+        "color": "Cor",
+        "pace": "Velocidade do desenho",
+        "hold": "Mostrar o desenho pronto (s)",
+        "sparks": "Faíscas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "natur": "Natural",
+          "weiss": "Branco",
+          "feuer": "Fogo",
+          "violett": "Violeta",
+          "wechselnd": "Variável"
+        }
+      }
+    },
+    "nl": {
+      "name": "Pauw zet zijn staart op",
+      "description": "Veer voor veer ontstaat een prachtige pauwenstaart met zo'n honderd ogen. Daarna glinstert en trilt hij.",
+      "labels": {
+        "color": "Kleur",
+        "pace": "Tekensnelheid",
+        "hold": "Voltooide tekening tonen (s)",
+        "sparks": "Vonken",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "natur": "Natuurlijk",
+          "weiss": "Wit",
+          "feuer": "Vuur",
+          "violett": "Violet",
+          "wechselnd": "Wisselend"
+        }
+      }
+    },
+    "pl": {
+      "name": "Paw rozkładający ogon",
+      "description": "Pióro po piórze powstaje wspaniały pawi ogon z setką oczek. Potem mieni się i drży.",
+      "labels": {
+        "color": "Kolor",
+        "pace": "Szybkość rysowania",
+        "hold": "Pokazuj gotowy rysunek (s)",
+        "sparks": "Iskry",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "natur": "Naturalny",
+          "weiss": "Biały",
+          "feuer": "Ogień",
+          "violett": "Fioletowy",
+          "wechselnd": "Zmienny"
+        }
+      }
+    },
+    "ru": {
+      "name": "Павлин распускает хвост",
+      "description": "Перо за пером появляется роскошный хвост павлина с сотней глазков. Затем он мерцает и дрожит.",
+      "labels": {
+        "color": "Цвет",
+        "pace": "Скорость рисования",
+        "hold": "Показывать готовый рисунок (с)",
+        "sparks": "Искры",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "natur": "Естественный",
+          "weiss": "Белый",
+          "feuer": "Огонь",
+          "violett": "Фиолетовый",
+          "wechselnd": "Меняется"
+        }
+      }
+    },
+    "ja": {
+      "name": "羽を広げる孔雀",
+      "description": "百近い目玉模様を持つ見事な羽が一枚ずつ描かれ、やがてきらめき震えます。",
+      "labels": {
+        "color": "色",
+        "pace": "描く速さ",
+        "hold": "完成した絵の表示時間(秒)",
+        "sparks": "火花",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "natur": "ナチュラル",
+          "weiss": "白",
+          "feuer": "炎",
+          "violett": "バイオレット",
+          "wechselnd": "変化"
+        }
+      }
+    },
+    "ko": {
+      "name": "꼬리를 펼치는 공작",
+      "description": "백 개에 가까운 눈무늬의 화려한 꼬리가 깃털 하나씩 완성되고, 이어서 반짝이며 떨립니다.",
+      "labels": {
+        "color": "색",
+        "pace": "그리는 속도",
+        "hold": "완성된 그림 표시 시간(초)",
+        "sparks": "불티",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "natur": "자연스럽게",
+          "weiss": "흰색",
+          "feuer": "불",
+          "violett": "보라색",
+          "wechselnd": "변화"
+        }
+      }
+    },
+    "zh": {
+      "name": "孔雀开屏",
+      "description": "一根根羽毛绘成带有近百个眼斑的华丽尾屏,随后闪烁颤动。",
+      "labels": {
+        "color": "颜色",
+        "pace": "绘制速度",
+        "hold": "成品显示时间(秒)",
+        "sparks": "火星",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "natur": "自然",
+          "weiss": "白色",
+          "feuer": "火",
+          "violett": "紫罗兰",
+          "wechselnd": "变化"
+        }
+      }
+    }
+  }
+}

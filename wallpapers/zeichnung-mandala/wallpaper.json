@@ -1,0 +1,387 @@
+{
+  "name": "Mandala, Ring für Ring",
+  "description": "Ein Mandala wächst von innen nach außen, jedes Mal mit anderen Mustern und Farben. Dann dreht es sich langsam.",
+  "category": "Zeichnungen",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "mandala",
+    "muster",
+    "zeichnung",
+    "entspannung"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "wechselnd",
+      "options": [
+        {
+          "value": "wechselnd",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "gold",
+          "label": "Gold"
+        },
+        {
+          "value": "ozean",
+          "label": "Ozean"
+        },
+        {
+          "value": "lotus",
+          "label": "Lotus"
+        },
+        {
+          "value": "jade",
+          "label": "Jade"
+        },
+        {
+          "value": "regenbogen",
+          "label": "Regenbogen"
+        }
+      ]
+    },
+    "spin": {
+      "type": "bool",
+      "label": "Langsam drehen",
+      "default": true
+    },
+    "pace": {
+      "type": "slider",
+      "label": "Maltempo",
+      "min": 0.3,
+      "max": 4,
+      "step": 0.1,
+      "default": 1
+    },
+    "hold": {
+      "type": "slider",
+      "label": "Fertiges Bild zeigen (s)",
+      "min": 5,
+      "max": 300,
+      "step": 5,
+      "default": 25
+    },
+    "sparks": {
+      "type": "bool",
+      "label": "Funken",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 6,
+      "max": 28,
+      "step": 1,
+      "default": 9
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Mandala, ring by ring",
+      "description": "A mandala grows from the inside out, with new patterns and colors every time. Then it slowly turns.",
+      "labels": {
+        "color": "Color",
+        "spin": "Rotate slowly",
+        "pace": "Drawing speed",
+        "hold": "Show finished picture (s)",
+        "sparks": "Sparks",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Changing",
+          "gold": "Gold",
+          "ozean": "Ocean",
+          "lotus": "Lotus",
+          "jade": "Jade",
+          "regenbogen": "Rainbow"
+        }
+      }
+    },
+    "tr": {
+      "name": "Halka halka mandala",
+      "description": "Her seferinde farklı desen ve renklerle içten dışa büyüyen bir mandala. Sonra yavaşça döner.",
+      "labels": {
+        "color": "Renk",
+        "spin": "Yavaşça döndür",
+        "pace": "Çizim hızı",
+        "hold": "Bitmiş resmi göster (sn)",
+        "sparks": "Kıvılcımlar",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Değişken",
+          "gold": "Altın",
+          "ozean": "Okyanus",
+          "lotus": "Lotus",
+          "jade": "Yeşim",
+          "regenbogen": "Gökkuşağı"
+        }
+      }
+    },
+    "es": {
+      "name": "Mandala, anillo a anillo",
+      "description": "Un mandala crece de dentro hacia fuera, cada vez con otros motivos y colores. Después gira despacio.",
+      "labels": {
+        "color": "Color",
+        "spin": "Girar despacio",
+        "pace": "Velocidad de dibujo",
+        "hold": "Mostrar el dibujo terminado (s)",
+        "sparks": "Chispas",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Cambiante",
+          "gold": "Dorado",
+          "ozean": "Océano",
+          "lotus": "Loto",
+          "jade": "Jade",
+          "regenbogen": "Arcoíris"
+        }
+      }
+    },
+    "fr": {
+      "name": "Mandala, anneau par anneau",
+      "description": "Un mandala grandit de l'intérieur vers l'extérieur, chaque fois avec d'autres motifs et couleurs, puis tourne lentement.",
+      "labels": {
+        "color": "Couleur",
+        "spin": "Rotation lente",
+        "pace": "Vitesse de dessin",
+        "hold": "Afficher le dessin terminé (s)",
+        "sparks": "Étincelles",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Changeant",
+          "gold": "Or",
+          "ozean": "Océan",
+          "lotus": "Lotus",
+          "jade": "Jade",
+          "regenbogen": "Arc-en-ciel"
+        }
+      }
+    },
+    "it": {
+      "name": "Mandala, anello dopo anello",
+      "description": "Un mandala cresce dall'interno verso l'esterno, ogni volta con motivi e colori diversi. Poi gira lentamente.",
+      "labels": {
+        "color": "Colore",
+        "spin": "Ruota lentamente",
+        "pace": "Velocità di disegno",
+        "hold": "Mostra il disegno finito (s)",
+        "sparks": "Scintille",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Variabile",
+          "gold": "Oro",
+          "ozean": "Oceano",
+          "lotus": "Loto",
+          "jade": "Giada",
+          "regenbogen": "Arcobaleno"
+        }
+      }
+    },
+    "pt": {
+      "name": "Mandala, anel por anel",
+      "description": "Uma mandala cresce de dentro para fora, sempre com novos padrões e cores. Depois gira devagar.",
+      "labels": {
+        "color": "Cor",
+        "spin": "Girar devagar",
+        "pace": "Velocidade do desenho",
+        "hold": "Mostrar o desenho pronto (s)",
+        "sparks": "Faíscas",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Variável",
+          "gold": "Dourado",
+          "ozean": "Oceano",
+          "lotus": "Lótus",
+          "jade": "Jade",
+          "regenbogen": "Arco-íris"
+        }
+      }
+    },
+    "nl": {
+      "name": "Mandala, ring voor ring",
+      "description": "Een mandala groeit van binnen naar buiten, elke keer met andere patronen en kleuren. Daarna draait hij langzaam.",
+      "labels": {
+        "color": "Kleur",
+        "spin": "Langzaam draaien",
+        "pace": "Tekensnelheid",
+        "hold": "Voltooide tekening tonen (s)",
+        "sparks": "Vonken",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Wisselend",
+          "gold": "Goud",
+          "ozean": "Oceaan",
+          "lotus": "Lotus",
+          "jade": "Jade",
+          "regenbogen": "Regenboog"
+        }
+      }
+    },
+    "pl": {
+      "name": "Mandala, pierścień po pierścieniu",
+      "description": "Mandala rośnie od środka na zewnątrz, za każdym razem z innymi wzorami i kolorami. Potem powoli się obraca.",
+      "labels": {
+        "color": "Kolor",
+        "spin": "Powolny obrót",
+        "pace": "Szybkość rysowania",
+        "hold": "Pokazuj gotowy rysunek (s)",
+        "sparks": "Iskry",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Zmienny",
+          "gold": "Złoty",
+          "ozean": "Ocean",
+          "lotus": "Lotos",
+          "jade": "Jadeit",
+          "regenbogen": "Tęcza"
+        }
+      }
+    },
+    "ru": {
+      "name": "Мандала, кольцо за кольцом",
+      "description": "Мандала растёт изнутри наружу, каждый раз с новыми узорами и цветами. Затем медленно вращается.",
+      "labels": {
+        "color": "Цвет",
+        "spin": "Медленное вращение",
+        "pace": "Скорость рисования",
+        "hold": "Показывать готовый рисунок (с)",
+        "sparks": "Искры",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "Меняется",
+          "gold": "Золотой",
+          "ozean": "Океан",
+          "lotus": "Лотос",
+          "jade": "Нефрит",
+          "regenbogen": "Радуга"
+        }
+      }
+    },
+    "ja": {
+      "name": "輪を重ねるマンダラ",
+      "description": "内側から外へ、毎回違う模様と色でマンダラが広がり、やがてゆっくり回ります。",
+      "labels": {
+        "color": "色",
+        "spin": "ゆっくり回転",
+        "pace": "描く速さ",
+        "hold": "完成した絵の表示時間(秒)",
+        "sparks": "火花",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "変化",
+          "gold": "ゴールド",
+          "ozean": "海",
+          "lotus": "蓮",
+          "jade": "翡翠",
+          "regenbogen": "虹"
+        }
+      }
+    },
+    "ko": {
+      "name": "고리마다 자라는 만다라",
+      "description": "매번 다른 무늬와 색으로 안에서 밖으로 만다라가 자라고, 이어서 천천히 회전합니다.",
+      "labels": {
+        "color": "색",
+        "spin": "천천히 회전",
+        "pace": "그리는 속도",
+        "hold": "완성된 그림 표시 시간(초)",
+        "sparks": "불티",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "변화",
+          "gold": "금색",
+          "ozean": "바다",
+          "lotus": "연꽃",
+          "jade": "비취",
+          "regenbogen": "무지개"
+        }
+      }
+    },
+    "zh": {
+      "name": "一圈一圈的曼陀罗",
+      "description": "曼陀罗由内向外生长,每次都有不同的图案和颜色,随后缓缓旋转。",
+      "labels": {
+        "color": "颜色",
+        "spin": "缓慢旋转",
+        "pace": "绘制速度",
+        "hold": "成品显示时间(秒)",
+        "sparks": "火星",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "wechselnd": "变化",
+          "gold": "金色",
+          "ozean": "海洋",
+          "lotus": "莲花",
+          "jade": "翡翠",
+          "regenbogen": "彩虹"
+        }
+      }
+    }
+  }
+}

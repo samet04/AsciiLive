@@ -1,0 +1,70 @@
+{
+  "name": "Spirograph",
+  "description": "Endless curves, drawn with a single line.",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "geometry",
+    "calm"
+  ],
+  "entry": "index.html",
+  "properties": {
+    "pace": {
+      "type": "slider",
+      "label": "Drawing speed",
+      "min": 0.2,
+      "max": 4,
+      "step": 0.1,
+      "default": 1
+    },
+    "trail": {
+      "type": "slider",
+      "label": "Trail (s)",
+      "min": 3,
+      "max": 60,
+      "step": 1,
+      "default": 14
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Character size (px)",
+      "min": 8,
+      "max": 28,
+      "step": 1,
+      "default": 14
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Glow",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Spirograph",
+      "description": "Endless curves, drawn with a single line."
+    },
+    "de": {
+      "name": "Spirograf",
+      "description": "Endlose Kurven, mit einer einzigen Linie gezeichnet.",
+      "labels": {
+        "pace": "Maltempo",
+        "trail": "Nachleuchten (s)",
+        "fontSize": "Zeichengröße (px)",
+        "glow": "Leuchten",
+        "fps": "Max. FPS"
+      }
+    }
+  }
+}
