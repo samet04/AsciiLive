@@ -1,6 +1,6 @@
 # AsciiLive for Linux
 
-The Linux app shows the same 131 wallpapers and the same gallery as the Windows app. The code is in [`linux/`](../linux).
+The Linux app shows the same 134 wallpapers and the same gallery as the Windows app. The code is in [`linux/`](../linux).
 
 ![AsciiLive on Ubuntu with GNOME, on KDE Plasma and on i3](linux.jpg)
 

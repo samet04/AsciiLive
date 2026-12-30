@@ -9,7 +9,7 @@
   const $ = (id) => document.getElementById(id);
   const t = (...a) => I18N.t(...a), M = window.AsciiMotion;
 
-  const CATEGORY_ORDER = ["Aufwendig (3D)", "Spiele", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Community", "Eigene Videos", "Eigene Fotos", "Eigene"];
+  const CATEGORY_ORDER = ["Pixel-Art", "Aufwendig (3D)", "Spiele", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Community", "Eigene Videos", "Eigene Fotos", "Eigene"];
 
   const state = {
     wallpapers: [],

@@ -1,0 +1,602 @@
+{
+  "name": "Bergtempel",
+  "description": "Gemalte Pixel-Art: Eine Pagode steht hoch über dem Nebelmeer, eine rote Bogenbrücke führt hinüber. Jahreszeiten, Tag und Nacht wechseln sich ab, abends gehen die Laternen an. Die Maus bewegt das Laub.",
+  "category": "Pixel-Art",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "tempel",
+    "pagode",
+    "japan",
+    "pixel-art",
+    "jahreszeiten"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "properties": {
+    "season": {
+      "type": "select",
+      "label": "Jahreszeit",
+      "default": "wandel",
+      "options": [
+        {
+          "value": "wandel",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "echt",
+          "label": "Automatisch (heutiges Datum)"
+        },
+        {
+          "value": "fruehling",
+          "label": "Frühling"
+        },
+        {
+          "value": "sommer",
+          "label": "Sommer"
+        },
+        {
+          "value": "herbst",
+          "label": "Herbst"
+        },
+        {
+          "value": "winter",
+          "label": "Winter"
+        }
+      ]
+    },
+    "time": {
+      "type": "select",
+      "label": "Tageszeit",
+      "default": "wandel",
+      "options": [
+        {
+          "value": "wandel",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "uhr",
+          "label": "Echte Uhrzeit"
+        },
+        {
+          "value": "morgen",
+          "label": "Morgen"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "abend",
+          "label": "Abend"
+        },
+        {
+          "value": "nacht",
+          "label": "Nacht"
+        }
+      ]
+    },
+    "weather": {
+      "type": "select",
+      "label": "Wetter",
+      "default": "schoen",
+      "options": [
+        {
+          "value": "schoen",
+          "label": "Klar"
+        },
+        {
+          "value": "nebel",
+          "label": "Nebel"
+        },
+        {
+          "value": "regen",
+          "label": "Regen"
+        },
+        {
+          "value": "gewitter",
+          "label": "Gewitter"
+        }
+      ]
+    },
+    "wind": {
+      "type": "slider",
+      "label": "Wind",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    "cell": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 4,
+      "max": 14,
+      "step": 1,
+      "default": 5
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.45
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Mountain Temple",
+      "description": "Painted pixel art: a pagoda stands high above a sea of mist, reached by a red arched bridge. Seasons, day and night take turns, and the lanterns light up in the evening. The mouse moves the leaves.",
+      "labels": {
+        "season": "Season",
+        "time": "Time of day",
+        "weather": "Weather",
+        "wind": "Wind",
+        "cell": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Changing",
+          "echt": "Automatic (today's date)",
+          "fruehling": "Spring",
+          "sommer": "Summer",
+          "herbst": "Autumn",
+          "winter": "Winter"
+        },
+        "time": {
+          "wandel": "Changing",
+          "uhr": "Real time of day",
+          "morgen": "Morning",
+          "tag": "Day",
+          "abend": "Evening",
+          "nacht": "Night"
+        },
+        "weather": {
+          "schoen": "Clear",
+          "nebel": "Fog",
+          "regen": "Rain",
+          "gewitter": "Thunderstorm"
+        }
+      }
+    },
+    "tr": {
+      "name": "Dağ Tapınağı",
+      "description": "Boyama piksel sanatı: bir pagoda sis denizinin üzerinde yükselir, ona kırmızı kemerli bir köprü uzanır. Mevsimler, gündüz ve gece değişir, akşam fenerler yanar. Fare yaprakları oynatır.",
+      "labels": {
+        "season": "Mevsim",
+        "time": "Günün saati",
+        "weather": "Hava durumu",
+        "wind": "Rüzgâr",
+        "cell": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Değişken",
+          "echt": "Otomatik (bugünün tarihi)",
+          "fruehling": "İlkbahar",
+          "sommer": "Yaz",
+          "herbst": "Sonbahar",
+          "winter": "Kış"
+        },
+        "time": {
+          "wandel": "Değişken",
+          "uhr": "Gerçek saat",
+          "morgen": "Sabah",
+          "tag": "Gündüz",
+          "abend": "Akşam",
+          "nacht": "Gece"
+        },
+        "weather": {
+          "schoen": "Açık",
+          "nebel": "Sis",
+          "regen": "Yağmur",
+          "gewitter": "Fırtına"
+        }
+      }
+    },
+    "es": {
+      "name": "Templo de montaña",
+      "description": "Pixel art pintado: una pagoda se alza sobre un mar de niebla y un puente rojo en arco lleva hasta ella. Se alternan las estaciones, el día y la noche, y al atardecer se encienden los faroles. El ratón mueve las hojas.",
+      "labels": {
+        "season": "Estación",
+        "time": "Hora del día",
+        "weather": "Tiempo",
+        "wind": "Viento",
+        "cell": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "season": {
+          "wandel": "Cambiante",
+          "echt": "Automático (fecha de hoy)",
+          "fruehling": "Primavera",
+          "sommer": "Verano",
+          "herbst": "Otoño",
+          "winter": "Invierno"
+        },
+        "time": {
+          "wandel": "Cambiante",
+          "uhr": "Hora real",
+          "morgen": "Mañana",
+          "tag": "Día",
+          "abend": "Tarde",
+          "nacht": "Noche"
+        },
+        "weather": {
+          "schoen": "Despejado",
+          "nebel": "Niebla",
+          "regen": "Lluvia",
+          "gewitter": "Tormenta"
+        }
+      }
+    },
+    "fr": {
+      "name": "Temple de montagne",
+      "description": "Pixel art peint : une pagode domine une mer de brume, un pont rouge en arc y mène. Saisons, jour et nuit se succèdent, et le soir les lanternes s'allument. La souris agite le feuillage.",
+      "labels": {
+        "season": "Saison",
+        "time": "Moment de la journée",
+        "weather": "Météo",
+        "wind": "Vent",
+        "cell": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "season": {
+          "wandel": "Changeant",
+          "echt": "Automatique (date du jour)",
+          "fruehling": "Printemps",
+          "sommer": "Été",
+          "herbst": "Automne",
+          "winter": "Hiver"
+        },
+        "time": {
+          "wandel": "Changeant",
+          "uhr": "Heure réelle",
+          "morgen": "Matin",
+          "tag": "Jour",
+          "abend": "Soir",
+          "nacht": "Nuit"
+        },
+        "weather": {
+          "schoen": "Dégagé",
+          "nebel": "Brouillard",
+          "regen": "Pluie",
+          "gewitter": "Orage"
+        }
+      }
+    },
+    "it": {
+      "name": "Tempio di montagna",
+      "description": "Pixel art dipinta: una pagoda si erge sopra un mare di nebbia, raggiunta da un ponte rosso ad arco. Si alternano stagioni, giorno e notte, e la sera si accendono le lanterne. Il mouse muove le foglie.",
+      "labels": {
+        "season": "Stagione",
+        "time": "Ora del giorno",
+        "weather": "Meteo",
+        "wind": "Vento",
+        "cell": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "season": {
+          "wandel": "Variabile",
+          "echt": "Automatico (data di oggi)",
+          "fruehling": "Primavera",
+          "sommer": "Estate",
+          "herbst": "Autunno",
+          "winter": "Inverno"
+        },
+        "time": {
+          "wandel": "Variabile",
+          "uhr": "Ora reale",
+          "morgen": "Mattina",
+          "tag": "Giorno",
+          "abend": "Sera",
+          "nacht": "Notte"
+        },
+        "weather": {
+          "schoen": "Sereno",
+          "nebel": "Nebbia",
+          "regen": "Pioggia",
+          "gewitter": "Temporale"
+        }
+      }
+    },
+    "pt": {
+      "name": "Templo na montanha",
+      "description": "Pixel art pintada: um pagode se ergue acima de um mar de névoa, e uma ponte vermelha em arco leva até ele. Estações, dia e noite se alternam, e ao anoitecer as lanternas se acendem. O mouse move as folhas.",
+      "labels": {
+        "season": "Estação do ano",
+        "time": "Hora do dia",
+        "weather": "Clima",
+        "wind": "Vento",
+        "cell": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "season": {
+          "wandel": "Variável",
+          "echt": "Automático (data de hoje)",
+          "fruehling": "Primavera",
+          "sommer": "Verão",
+          "herbst": "Outono",
+          "winter": "Inverno"
+        },
+        "time": {
+          "wandel": "Variável",
+          "uhr": "Hora real",
+          "morgen": "Manhã",
+          "tag": "Dia",
+          "abend": "Entardecer",
+          "nacht": "Noite"
+        },
+        "weather": {
+          "schoen": "Limpo",
+          "nebel": "Neblina",
+          "regen": "Chuva",
+          "gewitter": "Tempestade"
+        }
+      }
+    },
+    "nl": {
+      "name": "Bergtempel",
+      "description": "Geschilderde pixelart: een pagode staat hoog boven een zee van mist, een rode boogbrug leidt erheen. Seizoenen, dag en nacht wisselen elkaar af en ’s avonds gaan de lantaarns aan. De muis beweegt de bladeren.",
+      "labels": {
+        "season": "Seizoen",
+        "time": "Tijd van de dag",
+        "weather": "Weer",
+        "wind": "Wind",
+        "cell": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Wisselend",
+          "echt": "Automatisch (datum van vandaag)",
+          "fruehling": "Lente",
+          "sommer": "Zomer",
+          "herbst": "Herfst",
+          "winter": "Winter"
+        },
+        "time": {
+          "wandel": "Wisselend",
+          "uhr": "Echte tijd",
+          "morgen": "Ochtend",
+          "tag": "Dag",
+          "abend": "Avond",
+          "nacht": "Nacht"
+        },
+        "weather": {
+          "schoen": "Helder",
+          "nebel": "Mist",
+          "regen": "Regen",
+          "gewitter": "Onweer"
+        }
+      }
+    },
+    "pl": {
+      "name": "Górska świątynia",
+      "description": "Malowany pixel art: pagoda stoi wysoko nad morzem mgły, a prowadzi do niej czerwony łukowy most. Zmieniają się pory roku, dzień i noc, wieczorem zapalają się latarnie. Mysz porusza liśćmi.",
+      "labels": {
+        "season": "Pora roku",
+        "time": "Pora dnia",
+        "weather": "Pogoda",
+        "wind": "Wiatr",
+        "cell": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Zmienny",
+          "echt": "Automatycznie (dzisiejsza data)",
+          "fruehling": "Wiosna",
+          "sommer": "Lato",
+          "herbst": "Jesień",
+          "winter": "Zima"
+        },
+        "time": {
+          "wandel": "Zmienny",
+          "uhr": "Rzeczywista godzina",
+          "morgen": "Poranek",
+          "tag": "Dzień",
+          "abend": "Wieczór",
+          "nacht": "Noc"
+        },
+        "weather": {
+          "schoen": "Bezchmurnie",
+          "nebel": "Mgła",
+          "regen": "Deszcz",
+          "gewitter": "Burza"
+        }
+      }
+    },
+    "ru": {
+      "name": "Горный храм",
+      "description": "Рисованный пиксель-арт: пагода высится над морем тумана, к ней ведёт красный арочный мост. Сменяются времена года, день и ночь, вечером загораются фонари. Мышь колышет листву.",
+      "labels": {
+        "season": "Время года",
+        "time": "Время суток",
+        "weather": "Погода",
+        "wind": "Ветер",
+        "cell": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Меняется",
+          "echt": "Автоматически (сегодняшняя дата)",
+          "fruehling": "Весна",
+          "sommer": "Лето",
+          "herbst": "Осень",
+          "winter": "Зима"
+        },
+        "time": {
+          "wandel": "Меняется",
+          "uhr": "Реальное время",
+          "morgen": "Утро",
+          "tag": "День",
+          "abend": "Вечер",
+          "nacht": "Ночь"
+        },
+        "weather": {
+          "schoen": "Ясно",
+          "nebel": "Туман",
+          "regen": "Дождь",
+          "gewitter": "Гроза"
+        }
+      }
+    },
+    "ja": {
+      "name": "山の寺",
+      "description": "描かれたピクセルアート。霧の海の上に五重塔がそびえ、赤い太鼓橋が続いています。季節と昼夜が移り変わり、夕方には灯籠が灯ります。マウスで葉が揺れます。",
+      "labels": {
+        "season": "季節",
+        "time": "時間帯",
+        "weather": "天気",
+        "wind": "風",
+        "cell": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "変化",
+          "echt": "自動(今日の日付)",
+          "fruehling": "春",
+          "sommer": "夏",
+          "herbst": "秋",
+          "winter": "冬"
+        },
+        "time": {
+          "wandel": "変化",
+          "uhr": "実際の時刻",
+          "morgen": "朝",
+          "tag": "昼",
+          "abend": "夕方",
+          "nacht": "夜"
+        },
+        "weather": {
+          "schoen": "晴れ",
+          "nebel": "霧",
+          "regen": "雨",
+          "gewitter": "雷雨"
+        }
+      }
+    },
+    "ko": {
+      "name": "산속 사원",
+      "description": "그림 같은 픽셀 아트. 안개 바다 위로 탑이 솟아 있고 붉은 아치 다리가 이어집니다. 계절과 낮밤이 바뀌고 저녁이면 등불이 켜집니다. 마우스로 잎이 흔들립니다.",
+      "labels": {
+        "season": "계절",
+        "time": "시간대",
+        "weather": "날씨",
+        "wind": "바람",
+        "cell": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "변화",
+          "echt": "자동 (오늘 날짜)",
+          "fruehling": "봄",
+          "sommer": "여름",
+          "herbst": "가을",
+          "winter": "겨울"
+        },
+        "time": {
+          "wandel": "변화",
+          "uhr": "실제 시각",
+          "morgen": "아침",
+          "tag": "낮",
+          "abend": "저녁",
+          "nacht": "밤"
+        },
+        "weather": {
+          "schoen": "맑음",
+          "nebel": "안개",
+          "regen": "비",
+          "gewitter": "뇌우"
+        }
+      }
+    },
+    "zh": {
+      "name": "山中寺塔",
+      "description": "手绘风格的像素画：宝塔矗立在云雾之上，一座红色拱桥通向那里。四季与昼夜轮流更替，傍晚灯笼亮起。鼠标拂动树叶。",
+      "labels": {
+        "season": "季节",
+        "time": "时段",
+        "weather": "天气",
+        "wind": "风",
+        "cell": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "变化",
+          "echt": "自动(今天的日期)",
+          "fruehling": "春",
+          "sommer": "夏",
+          "herbst": "秋",
+          "winter": "冬"
+        },
+        "time": {
+          "wandel": "变化",
+          "uhr": "真实时间",
+          "morgen": "清晨",
+          "tag": "白天",
+          "abend": "傍晚",
+          "nacht": "夜晚"
+        },
+        "weather": {
+          "schoen": "晴朗",
+          "nebel": "雾",
+          "regen": "雨",
+          "gewitter": "雷暴"
+        }
+      }
+    }
+  }
+}

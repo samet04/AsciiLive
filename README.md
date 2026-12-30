@@ -2,7 +2,7 @@
 
 ![ascii//live – live wallpapers for Windows, Linux and Android, made entirely of ASCII characters](docs/title.jpg)
 
-131 live wallpapers for your desktop and your phone, built entirely from animated characters –<br>
+134 live wallpapers for your desktop and your phone, built entirely from animated characters –<br>
 and you can extend everything yourself.
 
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTMgM2g4LjV2OC41SDN6TTEyLjUgM0gyMXY4LjVoLTguNXpNMyAxMi41aDguNVYyMUgzek0xMi41IDEyLjVIMjFWMjFoLTguNXoiLz48L3N2Zz4%3D)](#windows)
@@ -16,7 +16,7 @@ and you can extend everything yourself.
 [![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)](docs/LINUX.md)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)](docs/ANDROID.md)
 <br>
-[![Wallpapers](https://img.shields.io/badge/Wallpapers-131-1f6feb)](#wallpapers)
+[![Wallpapers](https://img.shields.io/badge/Wallpapers-134-1f6feb)](#wallpapers)
 [![Renderer](https://img.shields.io/badge/Renderer-WebGL-0e7490?logo=webgl&logoColor=white)](#performance)
 [![Languages](https://img.shields.io/badge/Languages-13-1f6feb)](#translations)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
@@ -67,12 +67,13 @@ and you can extend everything yourself.
 
 ## Wallpapers
 
-![Some of the 131 wallpapers](docs/wallpapers.jpg)
+![Some of the 134 wallpapers](docs/wallpapers.jpg)
 
-131 built-in ASCII live wallpapers in thirteen categories:
+134 built-in ASCII live wallpapers in fourteen categories:
 
 | Category | Wallpapers |
 |---|---|
+| **Pixel art** | Cascades · Cabin by the lake · Mountain temple (painted scenes that go through all four seasons, day and night) |
 | **Landscapes** | Northern lights · Mountain lake at sunrise · Desert at night · Lighthouse on the coast · Rice terraces in the rain · Volcano at night · Jungle waterfall · Ocean at night · Caravan at sunset · Pirate ship in a storm · Dragon over the mountains · Hot-air balloons · Windmill in the tulip fields · Icebergs |
 | **Cozy** | Rainy window · Cabin in a snowstorm · Campfire under the stars · Candle · Fireplace · Aquarium · Rainy café · Rainy day in the mountains · Lava lamp |
 | **Japan** | Cherry blossom & Fuji · Torii in the water · Bamboo forest in the wind · Koi pond · Neon alley in the rain · White weeping cherry |

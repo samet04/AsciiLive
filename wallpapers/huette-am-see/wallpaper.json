@@ -1,0 +1,602 @@
+{
+  "name": "Hütte am See",
+  "description": "Gemalte Pixel-Art: Berge, Wald und eine kleine Hütte spiegeln sich im stillen Wasser. Aus Frühling wird Sommer, Herbst und verschneiter Winter, nachts leuchten die Fenster. Ein Klick wirft Wellen ins Wasser.",
+  "category": "Pixel-Art",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "see",
+    "berge",
+    "hütte",
+    "pixel-art",
+    "jahreszeiten"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "properties": {
+    "season": {
+      "type": "select",
+      "label": "Jahreszeit",
+      "default": "wandel",
+      "options": [
+        {
+          "value": "wandel",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "echt",
+          "label": "Automatisch (heutiges Datum)"
+        },
+        {
+          "value": "fruehling",
+          "label": "Frühling"
+        },
+        {
+          "value": "sommer",
+          "label": "Sommer"
+        },
+        {
+          "value": "herbst",
+          "label": "Herbst"
+        },
+        {
+          "value": "winter",
+          "label": "Winter"
+        }
+      ]
+    },
+    "time": {
+      "type": "select",
+      "label": "Tageszeit",
+      "default": "wandel",
+      "options": [
+        {
+          "value": "wandel",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "uhr",
+          "label": "Echte Uhrzeit"
+        },
+        {
+          "value": "morgen",
+          "label": "Morgen"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "abend",
+          "label": "Abend"
+        },
+        {
+          "value": "nacht",
+          "label": "Nacht"
+        }
+      ]
+    },
+    "weather": {
+      "type": "select",
+      "label": "Wetter",
+      "default": "schoen",
+      "options": [
+        {
+          "value": "schoen",
+          "label": "Klar"
+        },
+        {
+          "value": "nebel",
+          "label": "Nebel"
+        },
+        {
+          "value": "regen",
+          "label": "Regen"
+        },
+        {
+          "value": "gewitter",
+          "label": "Gewitter"
+        }
+      ]
+    },
+    "wind": {
+      "type": "slider",
+      "label": "Wind",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    "cell": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 4,
+      "max": 14,
+      "step": 1,
+      "default": 5
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.45
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Cabin by the Lake",
+      "description": "Painted pixel art: mountains, forest and a small cabin are mirrored in still water. Spring turns into summer, autumn and snowy winter, and the windows glow at night. A click sends ripples across the lake.",
+      "labels": {
+        "season": "Season",
+        "time": "Time of day",
+        "weather": "Weather",
+        "wind": "Wind",
+        "cell": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Changing",
+          "echt": "Automatic (today's date)",
+          "fruehling": "Spring",
+          "sommer": "Summer",
+          "herbst": "Autumn",
+          "winter": "Winter"
+        },
+        "time": {
+          "wandel": "Changing",
+          "uhr": "Real time of day",
+          "morgen": "Morning",
+          "tag": "Day",
+          "abend": "Evening",
+          "nacht": "Night"
+        },
+        "weather": {
+          "schoen": "Clear",
+          "nebel": "Fog",
+          "regen": "Rain",
+          "gewitter": "Thunderstorm"
+        }
+      }
+    },
+    "tr": {
+      "name": "Göl Kenarında Kulübe",
+      "description": "Boyama piksel sanatı: dağlar, orman ve küçük bir kulübe durgun suya yansır. İlkbahar yaza, sonbahara ve karlı kışa döner, geceleri pencereler parlar. Tıklama gölde dalgalar oluşturur.",
+      "labels": {
+        "season": "Mevsim",
+        "time": "Günün saati",
+        "weather": "Hava durumu",
+        "wind": "Rüzgâr",
+        "cell": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Değişken",
+          "echt": "Otomatik (bugünün tarihi)",
+          "fruehling": "İlkbahar",
+          "sommer": "Yaz",
+          "herbst": "Sonbahar",
+          "winter": "Kış"
+        },
+        "time": {
+          "wandel": "Değişken",
+          "uhr": "Gerçek saat",
+          "morgen": "Sabah",
+          "tag": "Gündüz",
+          "abend": "Akşam",
+          "nacht": "Gece"
+        },
+        "weather": {
+          "schoen": "Açık",
+          "nebel": "Sis",
+          "regen": "Yağmur",
+          "gewitter": "Fırtına"
+        }
+      }
+    },
+    "es": {
+      "name": "Cabaña junto al lago",
+      "description": "Pixel art pintado: montañas, bosque y una pequeña cabaña se reflejan en el agua tranquila. La primavera da paso al verano, al otoño y al invierno nevado, y de noche brillan las ventanas. Un clic levanta ondas en el lago.",
+      "labels": {
+        "season": "Estación",
+        "time": "Hora del día",
+        "weather": "Tiempo",
+        "wind": "Viento",
+        "cell": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "season": {
+          "wandel": "Cambiante",
+          "echt": "Automático (fecha de hoy)",
+          "fruehling": "Primavera",
+          "sommer": "Verano",
+          "herbst": "Otoño",
+          "winter": "Invierno"
+        },
+        "time": {
+          "wandel": "Cambiante",
+          "uhr": "Hora real",
+          "morgen": "Mañana",
+          "tag": "Día",
+          "abend": "Tarde",
+          "nacht": "Noche"
+        },
+        "weather": {
+          "schoen": "Despejado",
+          "nebel": "Niebla",
+          "regen": "Lluvia",
+          "gewitter": "Tormenta"
+        }
+      }
+    },
+    "fr": {
+      "name": "Cabane au bord du lac",
+      "description": "Pixel art peint : montagnes, forêt et petite cabane se reflètent dans l'eau calme. Le printemps devient été, automne puis hiver enneigé, et la nuit les fenêtres s'illuminent. Un clic fait naître des ondes sur le lac.",
+      "labels": {
+        "season": "Saison",
+        "time": "Moment de la journée",
+        "weather": "Météo",
+        "wind": "Vent",
+        "cell": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "season": {
+          "wandel": "Changeant",
+          "echt": "Automatique (date du jour)",
+          "fruehling": "Printemps",
+          "sommer": "Été",
+          "herbst": "Automne",
+          "winter": "Hiver"
+        },
+        "time": {
+          "wandel": "Changeant",
+          "uhr": "Heure réelle",
+          "morgen": "Matin",
+          "tag": "Jour",
+          "abend": "Soir",
+          "nacht": "Nuit"
+        },
+        "weather": {
+          "schoen": "Dégagé",
+          "nebel": "Brouillard",
+          "regen": "Pluie",
+          "gewitter": "Orage"
+        }
+      }
+    },
+    "it": {
+      "name": "Baita sul lago",
+      "description": "Pixel art dipinta: montagne, bosco e una piccola baita si specchiano nell'acqua calma. La primavera diventa estate, autunno e inverno innevato, e di notte le finestre si illuminano. Un clic increspa il lago.",
+      "labels": {
+        "season": "Stagione",
+        "time": "Ora del giorno",
+        "weather": "Meteo",
+        "wind": "Vento",
+        "cell": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "season": {
+          "wandel": "Variabile",
+          "echt": "Automatico (data di oggi)",
+          "fruehling": "Primavera",
+          "sommer": "Estate",
+          "herbst": "Autunno",
+          "winter": "Inverno"
+        },
+        "time": {
+          "wandel": "Variabile",
+          "uhr": "Ora reale",
+          "morgen": "Mattina",
+          "tag": "Giorno",
+          "abend": "Sera",
+          "nacht": "Notte"
+        },
+        "weather": {
+          "schoen": "Sereno",
+          "nebel": "Nebbia",
+          "regen": "Pioggia",
+          "gewitter": "Temporale"
+        }
+      }
+    },
+    "pt": {
+      "name": "Cabana à beira do lago",
+      "description": "Pixel art pintada: montanhas, floresta e uma pequena cabana se refletem na água calma. A primavera vira verão, outono e inverno com neve, e à noite as janelas brilham. Um clique faz ondas no lago.",
+      "labels": {
+        "season": "Estação do ano",
+        "time": "Hora do dia",
+        "weather": "Clima",
+        "wind": "Vento",
+        "cell": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "season": {
+          "wandel": "Variável",
+          "echt": "Automático (data de hoje)",
+          "fruehling": "Primavera",
+          "sommer": "Verão",
+          "herbst": "Outono",
+          "winter": "Inverno"
+        },
+        "time": {
+          "wandel": "Variável",
+          "uhr": "Hora real",
+          "morgen": "Manhã",
+          "tag": "Dia",
+          "abend": "Entardecer",
+          "nacht": "Noite"
+        },
+        "weather": {
+          "schoen": "Limpo",
+          "nebel": "Neblina",
+          "regen": "Chuva",
+          "gewitter": "Tempestade"
+        }
+      }
+    },
+    "nl": {
+      "name": "Hut aan het meer",
+      "description": "Geschilderde pixelart: bergen, bos en een kleine hut spiegelen in het stille water. Lente wordt zomer, herfst en besneeuwde winter, en ’s nachts lichten de ramen op. Een klik maakt golfjes in het meer.",
+      "labels": {
+        "season": "Seizoen",
+        "time": "Tijd van de dag",
+        "weather": "Weer",
+        "wind": "Wind",
+        "cell": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Wisselend",
+          "echt": "Automatisch (datum van vandaag)",
+          "fruehling": "Lente",
+          "sommer": "Zomer",
+          "herbst": "Herfst",
+          "winter": "Winter"
+        },
+        "time": {
+          "wandel": "Wisselend",
+          "uhr": "Echte tijd",
+          "morgen": "Ochtend",
+          "tag": "Dag",
+          "abend": "Avond",
+          "nacht": "Nacht"
+        },
+        "weather": {
+          "schoen": "Helder",
+          "nebel": "Mist",
+          "regen": "Regen",
+          "gewitter": "Onweer"
+        }
+      }
+    },
+    "pl": {
+      "name": "Chata nad jeziorem",
+      "description": "Malowany pixel art: góry, las i mała chata odbijają się w spokojnej wodzie. Wiosna przechodzi w lato, jesień i śnieżną zimę, a nocą świecą okna. Kliknięcie wywołuje fale na jeziorze.",
+      "labels": {
+        "season": "Pora roku",
+        "time": "Pora dnia",
+        "weather": "Pogoda",
+        "wind": "Wiatr",
+        "cell": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Zmienny",
+          "echt": "Automatycznie (dzisiejsza data)",
+          "fruehling": "Wiosna",
+          "sommer": "Lato",
+          "herbst": "Jesień",
+          "winter": "Zima"
+        },
+        "time": {
+          "wandel": "Zmienny",
+          "uhr": "Rzeczywista godzina",
+          "morgen": "Poranek",
+          "tag": "Dzień",
+          "abend": "Wieczór",
+          "nacht": "Noc"
+        },
+        "weather": {
+          "schoen": "Bezchmurnie",
+          "nebel": "Mgła",
+          "regen": "Deszcz",
+          "gewitter": "Burza"
+        }
+      }
+    },
+    "ru": {
+      "name": "Хижина у озера",
+      "description": "Рисованный пиксель-арт: горы, лес и маленькая хижина отражаются в тихой воде. Весна сменяется летом, осенью и снежной зимой, ночью светятся окна. Щелчок пускает круги по воде.",
+      "labels": {
+        "season": "Время года",
+        "time": "Время суток",
+        "weather": "Погода",
+        "wind": "Ветер",
+        "cell": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Меняется",
+          "echt": "Автоматически (сегодняшняя дата)",
+          "fruehling": "Весна",
+          "sommer": "Лето",
+          "herbst": "Осень",
+          "winter": "Зима"
+        },
+        "time": {
+          "wandel": "Меняется",
+          "uhr": "Реальное время",
+          "morgen": "Утро",
+          "tag": "День",
+          "abend": "Вечер",
+          "nacht": "Ночь"
+        },
+        "weather": {
+          "schoen": "Ясно",
+          "nebel": "Туман",
+          "regen": "Дождь",
+          "gewitter": "Гроза"
+        }
+      }
+    },
+    "ja": {
+      "name": "湖畔の小屋",
+      "description": "描かれたピクセルアート。山と森と小さな小屋が静かな水面に映ります。春から夏、秋、そして雪の冬へと移り変わり、夜は窓が灯ります。クリックすると湖に波紋が広がります。",
+      "labels": {
+        "season": "季節",
+        "time": "時間帯",
+        "weather": "天気",
+        "wind": "風",
+        "cell": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "変化",
+          "echt": "自動(今日の日付)",
+          "fruehling": "春",
+          "sommer": "夏",
+          "herbst": "秋",
+          "winter": "冬"
+        },
+        "time": {
+          "wandel": "変化",
+          "uhr": "実際の時刻",
+          "morgen": "朝",
+          "tag": "昼",
+          "abend": "夕方",
+          "nacht": "夜"
+        },
+        "weather": {
+          "schoen": "晴れ",
+          "nebel": "霧",
+          "regen": "雨",
+          "gewitter": "雷雨"
+        }
+      }
+    },
+    "ko": {
+      "name": "호숫가 오두막",
+      "description": "그림 같은 픽셀 아트. 산과 숲, 작은 오두막이 잔잔한 물에 비칩니다. 봄이 여름, 가을, 눈 내린 겨울로 바뀌고 밤에는 창문이 빛납니다. 클릭하면 호수에 물결이 입니다.",
+      "labels": {
+        "season": "계절",
+        "time": "시간대",
+        "weather": "날씨",
+        "wind": "바람",
+        "cell": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "변화",
+          "echt": "자동 (오늘 날짜)",
+          "fruehling": "봄",
+          "sommer": "여름",
+          "herbst": "가을",
+          "winter": "겨울"
+        },
+        "time": {
+          "wandel": "변화",
+          "uhr": "실제 시각",
+          "morgen": "아침",
+          "tag": "낮",
+          "abend": "저녁",
+          "nacht": "밤"
+        },
+        "weather": {
+          "schoen": "맑음",
+          "nebel": "안개",
+          "regen": "비",
+          "gewitter": "뇌우"
+        }
+      }
+    },
+    "zh": {
+      "name": "湖畔小屋",
+      "description": "手绘风格的像素画：群山、森林和一座小屋倒映在平静的水面。春去夏来，再到秋天和雪白的冬天，夜里窗户透出灯光。点击会在湖面激起涟漪。",
+      "labels": {
+        "season": "季节",
+        "time": "时段",
+        "weather": "天气",
+        "wind": "风",
+        "cell": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "变化",
+          "echt": "自动(今天的日期)",
+          "fruehling": "春",
+          "sommer": "夏",
+          "herbst": "秋",
+          "winter": "冬"
+        },
+        "time": {
+          "wandel": "变化",
+          "uhr": "真实时间",
+          "morgen": "清晨",
+          "tag": "白天",
+          "abend": "傍晚",
+          "nacht": "夜晚"
+        },
+        "weather": {
+          "schoen": "晴朗",
+          "nebel": "雾",
+          "regen": "雨",
+          "gewitter": "雷暴"
+        }
+      }
+    }
+  }
+}

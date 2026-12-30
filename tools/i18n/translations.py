@@ -208,6 +208,7 @@ LABELS = {
 }
 
 OPTIONS = {
+ 'Echte Uhrzeit': ('Real time of day', 'Gerçek saat', 'Hora real', 'Heure réelle'),
  'Herbstlaub': ('Autumn leaves', 'Sonbahar yaprakları', 'Hojas de otoño', "Feuilles d'automne"),
  'Flieder': ('Lilac', 'Leylak', 'Lila', 'Lilas'),
  'Türkis': ('Turquoise', 'Turkuaz', 'Turquesa', 'Turquoise'),
@@ -315,6 +316,7 @@ OPTIONS = {
 }
 
 CATEGORIES = {
+ 'Pixel-Art': ('Pixel art', 'Piksel sanatı', 'Pixel art', 'Pixel art'),
  'Spiele': ('Games', 'Oyunlar', 'Juegos', 'Jeux'),
  'Zeichnungen': ('Drawings', 'Çizimler', 'Dibujos', 'Dessins'),
  'Community': ('Community', 'Topluluk', 'Comunidad', 'Communauté'),
@@ -336,6 +338,24 @@ CATEGORIES = {
 
 # slug: {lang: (name, description)}
 WALLPAPERS = {
+ 'kaskaden': {
+  'en': ('Cascades', 'Painted pixel art: a waterfall drops down three steps into the valley, a rope bridge crosses the gorge and light glows in the pavilion. Seasons, day and night take turns. The mouse moves the leaves, a click sends a gust.'),
+  'tr': ('Çağlayanlar', 'Boyama piksel sanatı: bir şelale üç basamaktan vadiye dökülür, asma köprü boğazı aşar, köşkte ışık yanar. Mevsimler, gündüz ve gece değişir. Fare yaprakları oynatır, tıklama bir rüzgâr estirir.'),
+  'es': ('Cascadas', 'Pixel art pintado: una cascada cae por tres escalones hasta el valle, un puente colgante cruza el barranco y en el pabellón hay luz. Se alternan las estaciones, el día y la noche. El ratón mueve las hojas, un clic levanta una ráfaga.'),
+  'fr': ('Cascades', "Pixel art peint : une chute d'eau dévale trois paliers jusqu'à la vallée, un pont suspendu franchit la gorge et le pavillon est éclairé. Saisons, jour et nuit se succèdent. La souris agite le feuillage, un clic lève une rafale."),
+ },
+ 'huette-am-see': {
+  'en': ('Cabin by the Lake', 'Painted pixel art: mountains, forest and a small cabin are mirrored in still water. Spring turns into summer, autumn and snowy winter, and the windows glow at night. A click sends ripples across the lake.'),
+  'tr': ('Göl Kenarında Kulübe', 'Boyama piksel sanatı: dağlar, orman ve küçük bir kulübe durgun suya yansır. İlkbahar yaza, sonbahara ve karlı kışa döner, geceleri pencereler parlar. Tıklama gölde dalgalar oluşturur.'),
+  'es': ('Cabaña junto al lago', 'Pixel art pintado: montañas, bosque y una pequeña cabaña se reflejan en el agua tranquila. La primavera da paso al verano, al otoño y al invierno nevado, y de noche brillan las ventanas. Un clic levanta ondas en el lago.'),
+  'fr': ('Cabane au bord du lac', "Pixel art peint : montagnes, forêt et petite cabane se reflètent dans l'eau calme. Le printemps devient été, automne puis hiver enneigé, et la nuit les fenêtres s'illuminent. Un clic fait naître des ondes sur le lac."),
+ },
+ 'bergtempel': {
+  'en': ('Mountain Temple', 'Painted pixel art: a pagoda stands high above a sea of mist, reached by a red arched bridge. Seasons, day and night take turns, and the lanterns light up in the evening. The mouse moves the leaves.'),
+  'tr': ('Dağ Tapınağı', 'Boyama piksel sanatı: bir pagoda sis denizinin üzerinde yükselir, ona kırmızı kemerli bir köprü uzanır. Mevsimler, gündüz ve gece değişir, akşam fenerler yanar. Fare yaprakları oynatır.'),
+  'es': ('Templo de montaña', 'Pixel art pintado: una pagoda se alza sobre un mar de niebla y un puente rojo en arco lleva hasta ella. Se alternan las estaciones, el día y la noche, y al atardecer se encienden los faroles. El ratón mueve las hojas.'),
+  'fr': ('Temple de montagne', "Pixel art peint : une pagode domine une mer de brume, un pont rouge en arc y mène. Saisons, jour et nuit se succèdent, et le soir les lanternes s'allument. La souris agite le feuillage."),
+ },
  'lilien': {
   'en': ('Night Lilies', 'Three lilies on a curved stem turn towards your mouse and open up when it comes close. Click a blossom and it closes for a moment while pollen flies up. Buds burst open.'),
   'tr': ('Gece Zambakları', 'Kıvrımlı bir sap üzerindeki üç zambak farene döner ve yaklaştığında açılır. Bir çiçeğe tıkla: kısa süre kapanır, polenler havalanır. Tomurcuklar açılır.'),

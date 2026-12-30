@@ -4698,6 +4698,7 @@
 };
   const CATEGORIES = {
  "de": {
+  "Pixel-Art": "Pixel-Art",
   "Spiele": "Spiele",
   "Zeichnungen": "Zeichnungen",
   "Community": "Community",
@@ -4717,6 +4718,7 @@
   "Maus-Interaktiv": "Maus-Interaktiv"
  },
  "en": {
+  "Pixel-Art": "Pixel art",
   "Spiele": "Games",
   "Zeichnungen": "Drawings",
   "Community": "Community",
@@ -4736,6 +4738,7 @@
   "Maus-Interaktiv": "Mouse-interactive"
  },
  "tr": {
+  "Pixel-Art": "Piksel sanatı",
   "Spiele": "Oyunlar",
   "Zeichnungen": "Çizimler",
   "Community": "Topluluk",
@@ -4755,6 +4758,7 @@
   "Maus-Interaktiv": "Fare ile etkileşimli"
  },
  "es": {
+  "Pixel-Art": "Pixel art",
   "Spiele": "Juegos",
   "Zeichnungen": "Dibujos",
   "Community": "Comunidad",
@@ -4774,6 +4778,7 @@
   "Maus-Interaktiv": "Interactivo con ratón"
  },
  "fr": {
+  "Pixel-Art": "Pixel art",
   "Spiele": "Jeux",
   "Zeichnungen": "Dessins",
   "Community": "Communauté",
@@ -4793,6 +4798,7 @@
   "Maus-Interaktiv": "Interactif à la souris"
  },
  "it": {
+  "Pixel-Art": "Pixel art",
   "Spiele": "Giochi",
   "Zeichnungen": "Disegni",
   "Community": "Community",
@@ -4812,6 +4818,7 @@
   "Maus-Interaktiv": "Interattivi col mouse"
  },
  "pt": {
+  "Pixel-Art": "Pixel art",
   "Spiele": "Jogos",
   "Zeichnungen": "Desenhos",
   "Community": "Comunidade",
@@ -4831,6 +4838,7 @@
   "Maus-Interaktiv": "Interativos com o mouse"
  },
  "nl": {
+  "Pixel-Art": "Pixelart",
   "Spiele": "Spellen",
   "Zeichnungen": "Tekeningen",
   "Community": "Community",
@@ -4850,6 +4858,7 @@
   "Maus-Interaktiv": "Interactief met muis"
  },
  "pl": {
+  "Pixel-Art": "Pixel art",
   "Spiele": "Gry",
   "Zeichnungen": "Rysunki",
   "Community": "Społeczność",
@@ -4869,6 +4878,7 @@
   "Maus-Interaktiv": "Reagujące na mysz"
  },
  "ru": {
+  "Pixel-Art": "Пиксель-арт",
   "Spiele": "Игры",
   "Zeichnungen": "Рисунки",
   "Community": "Сообщество",
@@ -4888,6 +4898,7 @@
   "Maus-Interaktiv": "Реагируют на мышь"
  },
  "ja": {
+  "Pixel-Art": "ピクセルアート",
   "Spiele": "ゲーム",
   "Zeichnungen": "お絵描き",
   "Community": "コミュニティ",
@@ -4907,6 +4918,7 @@
   "Maus-Interaktiv": "マウス連動"
  },
  "ko": {
+  "Pixel-Art": "픽셀 아트",
   "Spiele": "게임",
   "Zeichnungen": "그림",
   "Community": "커뮤니티",
@@ -4926,6 +4938,7 @@
   "Maus-Interaktiv": "마우스 반응"
  },
  "zh": {
+  "Pixel-Art": "像素画",
   "Spiele": "游戏",
   "Zeichnungen": "绘画",
   "Community": "社区",

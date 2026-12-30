@@ -350,6 +350,7 @@ FAQ = [
 
 # Kategorien in der Reihenfolge der Seite
 CATS = {
+ 'Pixel-Art': ('Pixel art', 'Pixel-Art'),
  'Aufwendig (3D)': ('Showcase (3D)', 'Aufwendig (3D)'),
  'Spiele': ('Games', 'Spiele'),
  'Zeichnungen': ('Drawings', 'Zeichnungen'),
