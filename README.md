@@ -1,3 +1,5 @@
+**Linux fork** · [Run the COSMIC Wayland gallery](linux/README.md) with 71 original scenes.
+
 <div align="center">
 
 ![ascii//live – live wallpapers for Windows, Linux and Android, made entirely of ASCII characters](docs/title.jpg)

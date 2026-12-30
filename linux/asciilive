@@ -1,0 +1,19 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$(readlink -f "$0")")"
+local_lib="$HOME/.local/share/asciilive-deps/usr/lib/$(uname -m)-linux-gnu"
+if [ -d "$local_lib" ]; then
+    export GI_TYPELIB_PATH="$local_lib/girepository-1.0${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"
+    export LD_LIBRARY_PATH="$local_lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+export GDK_BACKEND=wayland
+# Only opt into accelerated WebKit on a verified Intel render node.
+if [[ ${ASCIILIVE_RENDERER:-auto} != software && -r /dev/dri/by-path/pci-0000:00:02.0-render &&
+      -f /sys/bus/pci/devices/0000:00:02.0/vendor &&
+      $(cat /sys/bus/pci/devices/0000:00:02.0/vendor) == 0x8086 ]]; then
+    unset WEBKIT_DISABLE_DMABUF_RENDERER
+    export ASCIILIVE_RENDERER=intel GSK_RENDERER=gl DRI_PRIME=pci-0000_00_02_0 __GLX_VENDOR_LIBRARY_NAME=mesa
+else
+    export ASCIILIVE_RENDERER=software GSK_RENDERER=cairo WEBKIT_DISABLE_DMABUF_RENDERER=1
+fi
+exec /usr/bin/python3 -B host.py "$@"
