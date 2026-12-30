@@ -2,7 +2,7 @@
 
 ![ascii//live – live wallpapers for Windows, Linux and Android, made entirely of ASCII characters](docs/title.jpg)
 
-128 live wallpapers for your desktop and your phone, built entirely from animated characters –<br>
+131 live wallpapers for your desktop and your phone, built entirely from animated characters –<br>
 and you can extend everything yourself.
 
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTMgM2g4LjV2OC41SDN6TTEyLjUgM0gyMXY4LjVoLTguNXpNMyAxMi41aDguNVYyMUgzek0xMi41IDEyLjVIMjFWMjFoLTguNXoiLz48L3N2Zz4%3D)](#windows)
@@ -16,7 +16,7 @@ and you can extend everything yourself.
 [![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)](docs/LINUX.md)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)](docs/ANDROID.md)
 <br>
-[![Wallpapers](https://img.shields.io/badge/Wallpapers-128-1f6feb)](#wallpapers)
+[![Wallpapers](https://img.shields.io/badge/Wallpapers-131-1f6feb)](#wallpapers)
 [![Renderer](https://img.shields.io/badge/Renderer-WebGL-0e7490?logo=webgl&logoColor=white)](#performance)
 [![Languages](https://img.shields.io/badge/Languages-13-1f6feb)](#translations)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
@@ -67,24 +67,24 @@ and you can extend everything yourself.
 
 ## Wallpapers
 
-![Some of the 128 wallpapers](docs/wallpapers.jpg)
+![Some of the 131 wallpapers](docs/wallpapers.jpg)
 
-128 built-in ASCII live wallpapers in thirteen categories:
+131 built-in ASCII live wallpapers in thirteen categories:
 
 | Category | Wallpapers |
 |---|---|
 | **Landscapes** | Northern lights · Mountain lake at sunrise · Desert at night · Lighthouse on the coast · Rice terraces in the rain · Volcano at night · Jungle waterfall · Ocean at night · Caravan at sunset · Pirate ship in a storm · Dragon over the mountains · Hot-air balloons · Windmill in the tulip fields · Icebergs |
 | **Cozy** | Rainy window · Cabin in a snowstorm · Campfire under the stars · Candle · Fireplace · Aquarium · Rainy café · Rainy day in the mountains · Lava lamp |
-| **Japan** | Cherry blossom & Fuji · Torii in the water · Bamboo forest in the wind · Koi pond · Neon alley in the rain |
+| **Japan** | Cherry blossom & Fuji · Torii in the water · Bamboo forest in the wind · Koi pond · Neon alley in the rain · White weeping cherry |
 | **City & sci-fi** | Rainy night · Cyberpunk skyline · Night train · Ringed planet · Black hole · Synthwave · Space station · Subway ride · Rocket launch |
 | **Nature** | Firefly meadow · Underwater · Misty autumn forest · Thunderstorm over the prairie · Constellations · Waterfall · Solar eclipse |
 | **Terminal** | Terminal · Network monitor · Benchmark · Firmware setup · System startup · Bug hunt · Code editor · Process monitor · Calculator (really works, click the keys) · Workspace (four windows at once) |
-| **Showcase (3D)** | Blossom dream · Butterflies · Cherry tree through the year · Coral reef · Crystal cave · Deep-sea jellyfish · Above the clouds · Galaxy · Neon city flight · Blue planet · Liquid metal (real 3D scenes drawn with characters, need more graphics power) |
+| **Showcase (3D)** | Blossom dream · Butterflies · Cherry tree through the year · Coral reef · Crystal cave · Deep-sea jellyfish · Above the clouds · Galaxy · Neon city flight · Blue planet · Liquid metal · Night walk along a canal (real 3D scenes drawn with characters, need more graphics power) |
 | **Games** | Star Hunter (space battle) · Neon Bricks · Tower · Marble Maze · Light Snake (play with the mouse right on the desktop, otherwise they play themselves) |
 | **Drawings** | Rose, stroke by stroke · Flower field, bloom by bloom · Cherry branch in the moonlight · Peacock fanning its tail · Mandala, ring by ring · Riverside skyline · Giant butterfly · Mountain lake, painted (each one is drawn piece by piece in front of you) |
 | **Festive** | Christmas village · Snow globe · New Year's Eve (counts down to midnight, then fireworks) |
 | **Live & interactive** | My desktop (build your own with the editor) · Your text (your name or gamertag made of fire, rain, stars, snow or neon) · Time-of-day landscape · Live weather · Seasons tree · Music visualizer · Clock |
-| **Mouse-interactive** | Neon Wolf (howls, and its pack answers) · Neon Axolotl · Neon Turtle · Neon Samurai (cuts the screen where you click) · Tree of Time (grows with your clock) · Neon Hummingbird · Neon Cobra (strikes where you click) · Neon Stag · Neon Astronaut · Neon Octopus · Pond at night · Firefly swarm · Magnetic field · Cave with a flashlight · Fireworks · Cat · Gravity · Scorpion (follows the cursor, click and its stinger cracks the screen) · Butterfly of Light · Neon Dragon (breathes fire where you click) · Glowing Blossom Tree · Neon Koi · Neon Jellyfish · Neon Spider (runs to where you click) · Phoenix · Neon Owl (never takes its eyes off your cursor) · Neon Whale · Lighthouse in the Storm (click for lightning) · Neon Waterfall · Neon Galaxy · Dandelions |
+| **Mouse-interactive** | Neon Wolf (howls, and its pack answers) · Neon Axolotl · Neon Turtle · Neon Samurai (cuts the screen where you click) · Tree of Time (grows with your clock) · Neon Hummingbird · Neon Cobra (strikes where you click) · Neon Stag · Neon Astronaut · Neon Octopus · Pond at night · Firefly swarm · Magnetic field · Cave with a flashlight · Fireworks · Cat · Gravity · Scorpion (follows the cursor, click and its stinger cracks the screen) · Butterfly of Light · Neon Dragon (breathes fire where you click) · Glowing Blossom Tree · Neon Koi · Neon Jellyfish · Neon Spider (runs to where you click) · Phoenix · Neon Owl (never takes its eyes off your cursor) · Neon Whale · Lighthouse in the Storm (click for lightning) · Neon Waterfall · Neon Galaxy · Dandelions · Night Lilies |
 | **Animations** | Digital rain · Hyperspace · Torus · Game of Life · Plasma · Your text · Clockwork · Kaleidoscope · Ink in water |
 
 ## Features

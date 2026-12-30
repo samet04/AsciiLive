@@ -1,0 +1,341 @@
+{
+  "name": "Nachtlilien",
+  "description": "Drei Lilien an einem geschwungenen Stängel wenden sich deiner Maus zu und öffnen sich in ihrer Nähe. Klickst du auf eine Blüte, schließt sie sich kurz und Blütenstaub fliegt auf. Knospen springen auf.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "lilie",
+    "blume",
+    "blüte",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "mond",
+      "options": [
+        {
+          "value": "mond",
+          "label": "Mondlicht"
+        },
+        {
+          "value": "rosa",
+          "label": "Rosa"
+        },
+        {
+          "value": "feuer",
+          "label": "Feuer"
+        },
+        {
+          "value": "gold",
+          "label": "Gold"
+        }
+      ]
+    },
+    "size": {
+      "type": "slider",
+      "label": "Größe",
+      "min": 0.6,
+      "max": 1.4,
+      "step": 0.1,
+      "default": 1
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Night Lilies",
+      "description": "Three lilies on a curved stem turn towards your mouse and open up when it comes close. Click a blossom and it closes for a moment while pollen flies up. Buds burst open.",
+      "labels": {
+        "color": "Color",
+        "size": "Size",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "Moonlight",
+          "rosa": "Pink",
+          "feuer": "Fire",
+          "gold": "Gold"
+        }
+      }
+    },
+    "tr": {
+      "name": "Gece Zambakları",
+      "description": "Kıvrımlı bir sap üzerindeki üç zambak farene döner ve yaklaştığında açılır. Bir çiçeğe tıkla: kısa süre kapanır, polenler havalanır. Tomurcuklar açılır.",
+      "labels": {
+        "color": "Renk",
+        "size": "Boyut",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "Ay ışığı",
+          "rosa": "Pembe",
+          "feuer": "Ateş",
+          "gold": "Altın"
+        }
+      }
+    },
+    "es": {
+      "name": "Lirios nocturnos",
+      "description": "Tres lirios en un tallo curvo se giran hacia tu ratón y se abren cuando se acerca. Haz clic en una flor: se cierra un momento y el polen sale volando. Los capullos se abren.",
+      "labels": {
+        "color": "Color",
+        "size": "Tamaño",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "mond": "Luz de luna",
+          "rosa": "Rosa",
+          "feuer": "Fuego",
+          "gold": "Dorado"
+        }
+      }
+    },
+    "fr": {
+      "name": "Lys de nuit",
+      "description": "Trois lys sur une tige courbée se tournent vers votre souris et s'ouvrent à son approche. Cliquez sur une fleur : elle se referme un instant et le pollen s'envole. Les boutons éclosent.",
+      "labels": {
+        "color": "Couleur",
+        "size": "Taille",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "mond": "Clair de lune",
+          "rosa": "Rose",
+          "feuer": "Feu",
+          "gold": "Or"
+        }
+      }
+    },
+    "it": {
+      "name": "Gigli notturni",
+      "description": "Tre gigli su uno stelo ricurvo si voltano verso il mouse e si aprono quando si avvicina. Fai clic su un fiore: si chiude per un attimo e il polline vola via. I boccioli si schiudono.",
+      "labels": {
+        "color": "Colore",
+        "size": "Dimensione",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "mond": "Chiaro di luna",
+          "rosa": "Rosa",
+          "feuer": "Fuoco",
+          "gold": "Oro"
+        }
+      }
+    },
+    "pt": {
+      "name": "Lírios da noite",
+      "description": "Três lírios num caule curvo viram-se para o mouse e abrem-se quando ele se aproxima. Clique numa flor: ela fecha por um instante e o pólen levanta voo. Os botões desabrocham.",
+      "labels": {
+        "color": "Cor",
+        "size": "Tamanho",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "mond": "Luar",
+          "rosa": "Rosa",
+          "feuer": "Fogo",
+          "gold": "Dourado"
+        }
+      }
+    },
+    "nl": {
+      "name": "Nachtlelies",
+      "description": "Drie lelies aan een gebogen stengel draaien naar je muis en openen zich als hij dichtbij komt. Klik op een bloem: ze sluit even en het stuifmeel vliegt op. Knoppen springen open.",
+      "labels": {
+        "color": "Kleur",
+        "size": "Grootte",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "Maanlicht",
+          "rosa": "Roze",
+          "feuer": "Vuur",
+          "gold": "Goud"
+        }
+      }
+    },
+    "pl": {
+      "name": "Nocne lilie",
+      "description": "Trzy lilie na wygiętej łodydze zwracają się ku myszy i otwierają się, gdy jest blisko. Kliknij kwiat: na chwilę się zamknie, a pyłek wzbije się w powietrze. Pąki się rozchylają.",
+      "labels": {
+        "color": "Kolor",
+        "size": "Rozmiar",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "Światło księżyca",
+          "rosa": "Różowy",
+          "feuer": "Ogień",
+          "gold": "Złoty"
+        }
+      }
+    },
+    "ru": {
+      "name": "Ночные лилии",
+      "description": "Три лилии на изогнутом стебле поворачиваются к мыши и раскрываются, когда она рядом. Щёлкните по цветку: он ненадолго закроется, и взлетит пыльца. Бутоны распускаются.",
+      "labels": {
+        "color": "Цвет",
+        "size": "Размер",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "Лунный свет",
+          "rosa": "Розовый",
+          "feuer": "Огонь",
+          "gold": "Золотой"
+        }
+      }
+    },
+    "ja": {
+      "name": "夜の百合",
+      "description": "曲線を描く茎に咲く三輪の百合がマウスのほうを向き、近づくと花開きます。花をクリックすると一瞬閉じて花粉が舞い、つぼみは開きます。",
+      "labels": {
+        "color": "色",
+        "size": "サイズ",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "月明かり",
+          "rosa": "ピンク",
+          "feuer": "炎",
+          "gold": "ゴールド"
+        }
+      }
+    },
+    "ko": {
+      "name": "밤의 백합",
+      "description": "휘어진 줄기에 핀 백합 세 송이가 마우스를 향해 돌아서고, 가까이 가면 피어납니다. 꽃을 클릭하면 잠시 닫히며 꽃가루가 날리고, 꽃봉오리는 열립니다.",
+      "labels": {
+        "color": "색",
+        "size": "크기",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "달빛",
+          "rosa": "분홍",
+          "feuer": "불",
+          "gold": "금색"
+        }
+      }
+    },
+    "zh": {
+      "name": "夜百合",
+      "description": "弯曲的花茎上，三朵百合转向你的鼠标，靠近时便会绽放。点击花朵，它会短暂合拢并扬起花粉；点击花苞则会开放。",
+      "labels": {
+        "color": "颜色",
+        "size": "大小",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "月光",
+          "rosa": "粉色",
+          "feuer": "火",
+          "gold": "金色"
+        }
+      }
+    }
+  }
+}

@@ -2,6 +2,8 @@
 LANGS = ["en", "tr", "es", "fr"]
 
 LABELS = {
+ 'Gehtempo': ('Walking speed', 'Yürüme hızı', 'Velocidad al caminar', 'Vitesse de marche'),
+ 'Steinlaterne': ('Stone lantern', 'Taş fener', 'Farol de piedra', 'Lanterne de pierre'),
  'Tautropfen': ('Dewdrops', 'Çiy damlaları', 'Gotas de rocío', 'Gouttes de rosée'),
  'Code im Hintergrund': ('Code in the background', 'Arka planda kod', 'Código en el fondo', 'Code en arrière-plan'),
  'Schwierigkeit': ('Difficulty', 'Zorluk', 'Dificultad', 'Difficulté'),
@@ -206,6 +208,8 @@ LABELS = {
 }
 
 OPTIONS = {
+ 'Herbstlaub': ('Autumn leaves', 'Sonbahar yaprakları', 'Hojas de otoño', "Feuilles d'automne"),
+ 'Flieder': ('Lilac', 'Leylak', 'Lila', 'Lilas'),
  'Türkis': ('Turquoise', 'Turkuaz', 'Turquesa', 'Turquoise'),
  'Orange': ('Orange', 'Turuncu', 'Naranja', 'Orange'),
  'Blau': ('Blue', 'Mavi', 'Azul', 'Bleu'),
@@ -332,6 +336,24 @@ CATEGORIES = {
 
 # slug: {lang: (name, description)}
 WALLPAPERS = {
+ 'lilien': {
+  'en': ('Night Lilies', 'Three lilies on a curved stem turn towards your mouse and open up when it comes close. Click a blossom and it closes for a moment while pollen flies up. Buds burst open.'),
+  'tr': ('Gece Zambakları', 'Kıvrımlı bir sap üzerindeki üç zambak farene döner ve yaklaştığında açılır. Bir çiçeğe tıkla: kısa süre kapanır, polenler havalanır. Tomurcuklar açılır.'),
+  'es': ('Lirios nocturnos', 'Tres lirios en un tallo curvo se giran hacia tu ratón y se abren cuando se acerca. Haz clic en una flor: se cierra un momento y el polen sale volando. Los capullos se abren.'),
+  'fr': ('Lys de nuit', "Trois lys sur une tige courbée se tournent vers votre souris et s'ouvrent à son approche. Cliquez sur une fleur : elle se referme un instant et le pollen s'envole. Les boutons éclosent."),
+ },
+ 'nachtspaziergang': {
+  'en': ('Night Walk', 'You stroll along a canal at night: lanterns gleam on the cobblestones and the windows of old houses are mirrored in the water. The mouse turns your view, a click sends a gust of wind. With autumn leaves, snow or rain.'),
+  'tr': ('Gece Yürüyüşü', 'Gece bir kanal boyunca yürüyorsun: fenerler arnavut kaldırımında parlar, eski evlerin pencereleri suya yansır. Fare bakışını çevirir, tıklama bir rüzgâr estirir. Sonbahar yaprakları, kar veya yağmurla.'),
+  'es': ('Paseo nocturno', 'Paseas de noche junto a un canal: las farolas brillan en los adoquines y las ventanas de las casas antiguas se reflejan en el agua. El ratón gira la vista, un clic levanta una ráfaga. Con hojas de otoño, nieve o lluvia.'),
+  'fr': ('Promenade nocturne', "Vous flânez la nuit le long d'un canal : les lanternes luisent sur les pavés et les fenêtres des vieilles maisons se reflètent dans l'eau. La souris tourne le regard, un clic lève une rafale. Avec feuilles d'automne, neige ou pluie."),
+ },
+ 'haengekirsche': {
+  'en': ('White Weeping Cherry', 'Long branches full of white blossoms hang over a quiet hill, with a stone lantern glowing beside them. Your mouse is the wind, a click shakes the petals loose.'),
+  'tr': ('Beyaz Salkım Kiraz', 'Beyaz çiçeklerle dolu uzun dallar sessiz bir tepenin üzerine sarkar, yanında bir taş fener parlar. Faren rüzgârdır, tıklama yaprakları silkeler.'),
+  'es': ('Cerezo llorón blanco', 'Largas ramas llenas de flores blancas cuelgan sobre una colina tranquila, junto a un farol de piedra encendido. Tu ratón es el viento, un clic sacude los pétalos.'),
+  'fr': ('Cerisier pleureur blanc', "De longues branches couvertes de fleurs blanches retombent sur une colline paisible, près d'une lanterne de pierre allumée. Votre souris est le vent, un clic détache les pétales."),
+ },
  'neonwolf': {
   'en': ('Neon Wolf', 'A wolf looks out at you from the dark forest, its head and eyes following your mouse. Click and it howls, and all around the eyes of its pack light up.'),
   'tr': ('Neon Kurt', 'Karanlık ormandan sana bakan bir kurt, başı ve gözleriyle fareni takip eder. Tıklayınca ulur ve çevrede sürüsünün gözleri parlar.'),

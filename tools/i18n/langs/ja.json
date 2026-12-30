@@ -1037,5 +1037,14 @@
  "Open logs": "ログを開く",
  "Help with problems": "トラブル時のヘルプ",
  "Records in detail what the app does. Only turn it on when something doesn't work.": "アプリの動作を詳しく記録します。問題があるときだけオンにしてください。",
- "Debug log": "デバッグログ"
+ "Debug log": "デバッグログ",
+ "Walking speed": "歩く速さ",
+ "Stone lantern": "石灯籠",
+ "Lilac": "ライラック",
+ "Night Lilies": "夜の百合",
+ "Three lilies on a curved stem turn towards your mouse and open up when it comes close. Click a blossom and it closes for a moment while pollen flies up. Buds burst open.": "曲線を描く茎に咲く三輪の百合がマウスのほうを向き、近づくと花開きます。花をクリックすると一瞬閉じて花粉が舞い、つぼみは開きます。",
+ "Night Walk": "夜の散歩",
+ "You stroll along a canal at night: lanterns gleam on the cobblestones and the windows of old houses are mirrored in the water. The mouse turns your view, a click sends a gust of wind. With autumn leaves, snow or rain.": "夜の運河沿いを歩きます。街灯が石畳に輝き、古い家々の窓が水面に映ります。マウスで視線を動かし、クリックすると突風が吹きます。落ち葉、雪、雨を選べます。",
+ "White Weeping Cherry": "白いしだれ桜",
+ "Long branches full of white blossoms hang over a quiet hill, with a stone lantern glowing beside them. Your mouse is the wind, a click shakes the petals loose.": "白い花をまとった長い枝が静かな丘に垂れ、そばで石灯籠がほのかに光ります。マウスは風になり、クリックすると花びらが舞い散ります。"
 }

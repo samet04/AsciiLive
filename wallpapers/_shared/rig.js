@@ -21,14 +21,14 @@
   const COLS = 12, CELL = 64;
 
   const VS = `layout(location=0) in vec2 q; layout(location=1) in vec4 a; layout(location=2) in vec4 g; layout(location=3) in vec4 c; layout(location=4) in vec4 l;
-    uniform highp sampler2D uBones; uniform vec4 uView; uniform float uTime,uSolid,uScale,uMirror; uniform vec3 uSun,uWind,uLean; out vec2 vU; out vec4 vC; flat out float vCh;
+    uniform highp sampler2D uBones; uniform vec4 uView; uniform float uTime,uSolid,uScale,uMirror,uBias; uniform vec3 uSun,uWind,uLean; out vec2 vU; out vec4 vC; flat out float vCh;
     float h(float n){ return fract(sin(n*91.3458)*47453.5453); }
     void main(){ vec2 p, X=vec2(1.0,0.0); vec3 col=c.rgb; float al=c.a, dep=0.999, sz=g.y, sx=1.0, rot=g.z, ch=g.x, tw=h(g.w+floor(uTime*(1.5+3.0*h(g.w))+g.w*7.0)); if(g.w<0.0) tw=0.55; vec3 add=vec3(0.0);
       if(a.w>=0.0){ int b=int(a.w+0.5); vec4 A=texelFetch(uBones,ivec2(0,b),0), B=texelFetch(uBones,ivec2(1,b),0), K=texelFetch(uBones,ivec2(2,b),0); dep=B.z;
         if(K.w>=0.0){ vec2 d=A.zw-A.xy; float L=length(d); d=L>1e-3?d/L:vec2(1.0,0.0); vec2 n=vec2(-d.y,d.x); float r=mix(B.x,B.y,a.x), w=sqrt(max(0.0,1.0-a.z*a.z)); p=mix(A.xy,A.zw,a.x)+d*a.z*r+n*a.y*w*r; X=d;
           vec3 N=normalize(vec3(n*a.y*w+d*a.z,0.25+sqrt(max(0.0,1.0-a.y*a.y*w*w-a.z*a.z)))); float f=max(dot(N,uSun),0.0), s=pow(f,mix(5.0,16.0,K.w)), seam=smoothstep(0.0,0.16,a.x+max(0.0,-a.z))*smoothstep(1.0,0.86,a.x-max(0.0,a.z)); float rim=pow(abs(a.y),5.0)*0.55; col*=K.rgb*(0.16+1.25*f*f+rim)*(0.22+0.78*seam); add=(K.rgb*0.45+0.55)*s*seam*(0.5+2.1*K.w); al*=B.w; }
         else { X=A.zw; float len=length(X); p=A.xy+A.zw*a.x+B.xy*a.y; vec2 Yv=B.xy; sx=clamp(abs(X.x*Yv.y-X.y*Yv.x)/max(1.0,dot(Yv,Yv)),0.12,1.2); X=normalize(Yv*vec2(1.0,1.0)); X=vec2(X.y,-X.x); col*=K.rgb; al*=B.w; sz*=1.0; } }
-      else { p=a.xy; if(a.z>0.0){ float w=a.z; p.x+=(sin(uTime*0.9+p.y*0.004+g.w*0.3)*0.6+sin(uTime*2.1+p.x*0.02+g.w))*w*uWind.x+uWind.y*w*3.0; p.y+=sin(uTime*1.3+p.x*0.013)*w*0.35*uWind.x; } dep=-a.w-1.0; if(dep<=0.0) dep=0.999; if(uSolid>0.5) sz*=1.12; }
+      else { p=a.xy; if(a.z>0.0){ float w=a.z; p.x+=(sin(uTime*0.9+p.y*0.004+g.w*0.3)*0.6+sin(uTime*2.1+p.x*0.02+g.w))*w*uWind.x+uWind.y*w*3.0; p.y+=sin(uTime*1.3+p.x*0.013)*w*0.35*uWind.x; } dep=-a.w-1.0; if(dep<=0.0) dep=0.999; if(uSolid>0.5){ sz*=1.12; if(dep<0.99) dep=min(0.99,dep+uBias); } }
       if(l.y>0.0){ float age=uTime-l.x, gr=1.0-exp(-age*l.w); if(l.z>gr*1.03||age<0.0||age>l.y) al=0.0; else { al*=smoothstep(l.y,l.y*0.72,age); add+=(col*0.6+0.4)*exp(-age*1.4)*0.9; al*=0.70+0.75*exp(-age*0.45)+0.18*sin(age*4.0-l.z*18.0); } }
       if(uMirror>0.0){ p.y=uMirror+(uMirror-p.y)*0.46; float e=(p.y-uMirror); sz*=0.8; p.x+=sin(e*0.09-uTime*1.7+p.x*0.006)*(1.5+e*0.035)+sin(e*0.31+uTime*2.3)*1.2; al*=0.50*exp(-e*0.0042)*(0.55+0.45*sin(e*0.24-uTime*1.4+p.x*0.01)); if(e<1.0) al=0.0; dep=0.999; }
       if(tw>0.93&&a.w>=0.0) ch=floor(h(g.w+floor(uTime*4.0))*70.0)+3.0; vC=vec4((col+add)*al*(0.80+0.36*tw),al); vCh=ch; float cr=cos(rot), sr=sin(rot); vec2 o=q*sz*uScale*(uSolid>0.5?1.18:1.0); o=vec2(o.x*cr-o.y*sr,o.x*sr+o.y*cr); o.x*=sx; o=X*o.x+vec2(-X.y,X.x)*o.y; vU=q+0.5; if(al<=0.003) p=vec2(-9999.0);
@@ -127,7 +127,7 @@
       pick,
       end() {
         if (AW._skip) return; // Vorspulen: nur das letzte Bild wird gemalt
-        const fx = (k) => AW.clamp(+s.props[k] || 0, 0, 1), glow = max(0, +s.props.glow || 0), base = { uView: [1 / WU, 1 / 1000, 0, 0], uTime: T, uScale: opt.scale || 1, uSun: R.sun, uWind: R.wind, uBones: 1, uAtlas: 0, uBg: bg, uMirror: 0, uLean: [0, 0, 0] }, lx = view ? 0 : AW.tilt.x * 46, ly = view ? 0 : AW.tilt.y * 30, lean = (k) => [lx, ly, k], pass = (f, w, h) => { gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.viewport(0, 0, w, h); };
+        const fx = (k) => AW.clamp(+s.props[k] || 0, 0, 1), glow = max(0, +s.props.glow || 0), base = { uView: [1 / WU, 1 / 1000, 0, 0], uTime: T, uScale: opt.scale || 1, uSun: R.sun, uWind: R.wind, uBones: 1, uAtlas: 0, uBg: bg, uMirror: 0, uBias: opt.bias || 0, uLean: [0, 0, 0] }, lx = view ? 0 : AW.tilt.x * 46, ly = view ? 0 : AW.tilt.y * 30, lean = (k) => [lx, ly, k], pass = (f, w, h) => { gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.viewport(0, 0, w, h); };
         gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, C.bones); if (nb) gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 3, nb, gl.RGBA, gl.FLOAT, B.subarray(0, nb * 12));
         pass(scene.f, W, H); gl.depthMask(true); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, C.code); C.P.bg({ uCode: 0, uBg: bg, uTint: tint, uTime: T, uAsp: WU / 1000, uCodeA: R.code * (opt.codeAlpha == null ? 1 : opt.codeAlpha), uSpot: new Float32Array(R.spots.flatMap((q) => [q[0] / 1000, q[1] / 1000, q[2] / 1000, q[3]])) }); gl.bindVertexArray(C.full); gl.drawArrays(gl.TRIANGLES, 0, 3);

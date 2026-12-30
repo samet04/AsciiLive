@@ -1,0 +1,433 @@
+{
+  "name": "Nachtspaziergang",
+  "description": "Du schlenderst nachts an einer Gracht entlang: Laternen glänzen auf dem Pflaster, die Fenster alter Häuser spiegeln sich im Wasser. Die Maus dreht deinen Blick, ein Klick schickt eine Windböe. Mit Laub, Schnee oder Regen.",
+  "category": "Aufwendig (3D)",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "nacht",
+    "laterne",
+    "gracht",
+    "spaziergang",
+    "herbst"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "bernstein",
+      "options": [
+        {
+          "value": "bernstein",
+          "label": "Bernstein"
+        },
+        {
+          "value": "mond",
+          "label": "Mondlicht"
+        },
+        {
+          "value": "violett",
+          "label": "Violett"
+        },
+        {
+          "value": "gruen",
+          "label": "Grün"
+        }
+      ]
+    },
+    "weather": {
+      "type": "select",
+      "label": "Wetter",
+      "default": "laub",
+      "options": [
+        {
+          "value": "laub",
+          "label": "Herbstlaub"
+        },
+        {
+          "value": "schnee",
+          "label": "Schnee"
+        },
+        {
+          "value": "regen",
+          "label": "Regen"
+        }
+      ]
+    },
+    "pace": {
+      "type": "slider",
+      "label": "Gehtempo",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": false
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Night Walk",
+      "description": "You stroll along a canal at night: lanterns gleam on the cobblestones and the windows of old houses are mirrored in the water. The mouse turns your view, a click sends a gust of wind. With autumn leaves, snow or rain.",
+      "labels": {
+        "color": "Color",
+        "weather": "Weather",
+        "pace": "Walking speed",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "bernstein": "Amber",
+          "mond": "Moonlight",
+          "violett": "Violet",
+          "gruen": "Green"
+        },
+        "weather": {
+          "laub": "Autumn leaves",
+          "schnee": "Snow",
+          "regen": "Rain"
+        }
+      }
+    },
+    "tr": {
+      "name": "Gece Yürüyüşü",
+      "description": "Gece bir kanal boyunca yürüyorsun: fenerler arnavut kaldırımında parlar, eski evlerin pencereleri suya yansır. Fare bakışını çevirir, tıklama bir rüzgâr estirir. Sonbahar yaprakları, kar veya yağmurla.",
+      "labels": {
+        "color": "Renk",
+        "weather": "Hava durumu",
+        "pace": "Yürüme hızı",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "bernstein": "Kehribar",
+          "mond": "Ay ışığı",
+          "violett": "Mor",
+          "gruen": "Yeşil"
+        },
+        "weather": {
+          "laub": "Sonbahar yaprakları",
+          "schnee": "Kar",
+          "regen": "Yağmur"
+        }
+      }
+    },
+    "es": {
+      "name": "Paseo nocturno",
+      "description": "Paseas de noche junto a un canal: las farolas brillan en los adoquines y las ventanas de las casas antiguas se reflejan en el agua. El ratón gira la vista, un clic levanta una ráfaga. Con hojas de otoño, nieve o lluvia.",
+      "labels": {
+        "color": "Color",
+        "weather": "Tiempo",
+        "pace": "Velocidad al caminar",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "bernstein": "Ámbar",
+          "mond": "Luz de luna",
+          "violett": "Violeta",
+          "gruen": "Verde"
+        },
+        "weather": {
+          "laub": "Hojas de otoño",
+          "schnee": "Nieve",
+          "regen": "Lluvia"
+        }
+      }
+    },
+    "fr": {
+      "name": "Promenade nocturne",
+      "description": "Vous flânez la nuit le long d'un canal : les lanternes luisent sur les pavés et les fenêtres des vieilles maisons se reflètent dans l'eau. La souris tourne le regard, un clic lève une rafale. Avec feuilles d'automne, neige ou pluie.",
+      "labels": {
+        "color": "Couleur",
+        "weather": "Météo",
+        "pace": "Vitesse de marche",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "bernstein": "Ambre",
+          "mond": "Clair de lune",
+          "violett": "Violet",
+          "gruen": "Vert"
+        },
+        "weather": {
+          "laub": "Feuilles d'automne",
+          "schnee": "Neige",
+          "regen": "Pluie"
+        }
+      }
+    },
+    "it": {
+      "name": "Passeggiata notturna",
+      "description": "Passeggi di notte lungo un canale: i lampioni brillano sul selciato e le finestre delle vecchie case si specchiano nell'acqua. Il mouse gira lo sguardo, un clic solleva una folata. Con foglie d'autunno, neve o pioggia.",
+      "labels": {
+        "color": "Colore",
+        "weather": "Meteo",
+        "pace": "Velocità di camminata",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "bernstein": "Ambra",
+          "mond": "Chiaro di luna",
+          "violett": "Viola",
+          "gruen": "Verde"
+        },
+        "weather": {
+          "laub": "Foglie d'autunno",
+          "schnee": "Neve",
+          "regen": "Pioggia"
+        }
+      }
+    },
+    "pt": {
+      "name": "Passeio noturno",
+      "description": "Você passeia à noite junto a um canal: os lampiões brilham nas pedras e as janelas das casas antigas refletem-se na água. O mouse vira o olhar, um clique levanta uma rajada. Com folhas de outono, neve ou chuva.",
+      "labels": {
+        "color": "Cor",
+        "weather": "Clima",
+        "pace": "Velocidade ao caminhar",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "bernstein": "Âmbar",
+          "mond": "Luar",
+          "violett": "Violeta",
+          "gruen": "Verde"
+        },
+        "weather": {
+          "laub": "Folhas de outono",
+          "schnee": "Neve",
+          "regen": "Chuva"
+        }
+      }
+    },
+    "nl": {
+      "name": "Nachtwandeling",
+      "description": "Je slentert ’s nachts langs een gracht: lantaarns glanzen op de keien en de ramen van oude huizen spiegelen in het water. De muis draait je blik, een klik geeft een windvlaag. Met herfstbladeren, sneeuw of regen.",
+      "labels": {
+        "color": "Kleur",
+        "weather": "Weer",
+        "pace": "Wandeltempo",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "bernstein": "Barnsteen",
+          "mond": "Maanlicht",
+          "violett": "Violet",
+          "gruen": "Groen"
+        },
+        "weather": {
+          "laub": "Herfstbladeren",
+          "schnee": "Sneeuw",
+          "regen": "Regen"
+        }
+      }
+    },
+    "pl": {
+      "name": "Nocny spacer",
+      "description": "Spacerujesz nocą wzdłuż kanału: latarnie lśnią na bruku, a okna starych domów odbijają się w wodzie. Mysz obraca spojrzenie, kliknięcie wywołuje podmuch wiatru. Z jesiennymi liśćmi, śniegiem lub deszczem.",
+      "labels": {
+        "color": "Kolor",
+        "weather": "Pogoda",
+        "pace": "Tempo chodzenia",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "bernstein": "Bursztyn",
+          "mond": "Światło księżyca",
+          "violett": "Fioletowy",
+          "gruen": "Zielony"
+        },
+        "weather": {
+          "laub": "Jesienne liście",
+          "schnee": "Śnieg",
+          "regen": "Deszcz"
+        }
+      }
+    },
+    "ru": {
+      "name": "Ночная прогулка",
+      "description": "Вы гуляете ночью вдоль канала: фонари блестят на брусчатке, окна старых домов отражаются в воде. Мышь поворачивает взгляд, щелчок поднимает порыв ветра. С осенними листьями, снегом или дождём.",
+      "labels": {
+        "color": "Цвет",
+        "weather": "Погода",
+        "pace": "Скорость ходьбы",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "bernstein": "Янтарь",
+          "mond": "Лунный свет",
+          "violett": "Фиолетовый",
+          "gruen": "Зелёный"
+        },
+        "weather": {
+          "laub": "Осенние листья",
+          "schnee": "Снег",
+          "regen": "Дождь"
+        }
+      }
+    },
+    "ja": {
+      "name": "夜の散歩",
+      "description": "夜の運河沿いを歩きます。街灯が石畳に輝き、古い家々の窓が水面に映ります。マウスで視線を動かし、クリックすると突風が吹きます。落ち葉、雪、雨を選べます。",
+      "labels": {
+        "color": "色",
+        "weather": "天気",
+        "pace": "歩く速さ",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "bernstein": "アンバー",
+          "mond": "月明かり",
+          "violett": "バイオレット",
+          "gruen": "緑"
+        },
+        "weather": {
+          "laub": "紅葉",
+          "schnee": "雪",
+          "regen": "雨"
+        }
+      }
+    },
+    "ko": {
+      "name": "밤 산책",
+      "description": "밤에 운하를 따라 걷습니다. 가로등이 돌길에 빛나고 오래된 집들의 창이 물에 비칩니다. 마우스로 시선을 돌리고, 클릭하면 돌풍이 붑니다. 낙엽, 눈, 비를 고를 수 있습니다.",
+      "labels": {
+        "color": "색",
+        "weather": "날씨",
+        "pace": "걷는 속도",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "bernstein": "호박색",
+          "mond": "달빛",
+          "violett": "보라색",
+          "gruen": "녹색"
+        },
+        "weather": {
+          "laub": "가을 낙엽",
+          "schnee": "눈",
+          "regen": "비"
+        }
+      }
+    },
+    "zh": {
+      "name": "夜间漫步",
+      "description": "夜晚沿着运河散步：路灯在石板路上闪亮，老房子的窗户倒映在水中。鼠标转动视线，点击会刮起一阵风。可选落叶、雪或雨。",
+      "labels": {
+        "color": "颜色",
+        "weather": "天气",
+        "pace": "步行速度",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "bernstein": "琥珀",
+          "mond": "月光",
+          "violett": "紫罗兰",
+          "gruen": "绿色"
+        },
+        "weather": {
+          "laub": "秋叶",
+          "schnee": "雪",
+          "regen": "雨"
+        }
+      }
+    }
+  }
+}

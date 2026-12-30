@@ -1,0 +1,358 @@
+{
+  "name": "Weiße Hängekirsche",
+  "description": "Lange Zweige voller weißer Blüten hängen über einem stillen Hügel, daneben glimmt eine Steinlaterne. Deine Maus ist der Wind, ein Klick schüttelt die Blütenblätter los.",
+  "category": "Japan",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "kirschblüte",
+    "sakura",
+    "baum",
+    "laterne"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "weiss",
+      "options": [
+        {
+          "value": "weiss",
+          "label": "Weiß"
+        },
+        {
+          "value": "rosa",
+          "label": "Rosa"
+        },
+        {
+          "value": "flieder",
+          "label": "Flieder"
+        },
+        {
+          "value": "gold",
+          "label": "Gold"
+        }
+      ]
+    },
+    "petals": {
+      "type": "slider",
+      "label": "Fallende Blüten",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "lantern": {
+      "type": "bool",
+      "label": "Steinlaterne",
+      "default": true
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": false
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "White Weeping Cherry",
+      "description": "Long branches full of white blossoms hang over a quiet hill, with a stone lantern glowing beside them. Your mouse is the wind, a click shakes the petals loose.",
+      "labels": {
+        "color": "Color",
+        "petals": "Falling blossoms",
+        "lantern": "Stone lantern",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "weiss": "White",
+          "rosa": "Pink",
+          "flieder": "Lilac",
+          "gold": "Gold"
+        }
+      }
+    },
+    "tr": {
+      "name": "Beyaz Salkım Kiraz",
+      "description": "Beyaz çiçeklerle dolu uzun dallar sessiz bir tepenin üzerine sarkar, yanında bir taş fener parlar. Faren rüzgârdır, tıklama yaprakları silkeler.",
+      "labels": {
+        "color": "Renk",
+        "petals": "Düşen çiçekler",
+        "lantern": "Taş fener",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "weiss": "Beyaz",
+          "rosa": "Pembe",
+          "flieder": "Leylak",
+          "gold": "Altın"
+        }
+      }
+    },
+    "es": {
+      "name": "Cerezo llorón blanco",
+      "description": "Largas ramas llenas de flores blancas cuelgan sobre una colina tranquila, junto a un farol de piedra encendido. Tu ratón es el viento, un clic sacude los pétalos.",
+      "labels": {
+        "color": "Color",
+        "petals": "Pétalos cayendo",
+        "lantern": "Farol de piedra",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "weiss": "Blanco",
+          "rosa": "Rosa",
+          "flieder": "Lila",
+          "gold": "Dorado"
+        }
+      }
+    },
+    "fr": {
+      "name": "Cerisier pleureur blanc",
+      "description": "De longues branches couvertes de fleurs blanches retombent sur une colline paisible, près d'une lanterne de pierre allumée. Votre souris est le vent, un clic détache les pétales.",
+      "labels": {
+        "color": "Couleur",
+        "petals": "Pétales qui tombent",
+        "lantern": "Lanterne de pierre",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "weiss": "Blanc",
+          "rosa": "Rose",
+          "flieder": "Lilas",
+          "gold": "Or"
+        }
+      }
+    },
+    "it": {
+      "name": "Ciliegio piangente bianco",
+      "description": "Lunghi rami pieni di fiori bianchi pendono su una collina silenziosa, accanto a una lanterna di pietra accesa. Il mouse è il vento, un clic scuote via i petali.",
+      "labels": {
+        "color": "Colore",
+        "petals": "Petali che cadono",
+        "lantern": "Lanterna di pietra",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "weiss": "Bianco",
+          "rosa": "Rosa",
+          "flieder": "Lilla",
+          "gold": "Oro"
+        }
+      }
+    },
+    "pt": {
+      "name": "Cerejeira-chorão branca",
+      "description": "Longos ramos cheios de flores brancas pendem sobre uma colina tranquila, ao lado de uma lanterna de pedra acesa. O mouse é o vento, um clique solta as pétalas.",
+      "labels": {
+        "color": "Cor",
+        "petals": "Pétalas caindo",
+        "lantern": "Lanterna de pedra",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "weiss": "Branco",
+          "rosa": "Rosa",
+          "flieder": "Lilás",
+          "gold": "Dourado"
+        }
+      }
+    },
+    "nl": {
+      "name": "Witte treurkers",
+      "description": "Lange takken vol witte bloesem hangen boven een stille heuvel, met daarnaast een gloeiende stenen lantaarn. Je muis is de wind, een klik schudt de blaadjes los.",
+      "labels": {
+        "color": "Kleur",
+        "petals": "Vallende bloesem",
+        "lantern": "Stenen lantaarn",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "weiss": "Wit",
+          "rosa": "Roze",
+          "flieder": "Lila",
+          "gold": "Goud"
+        }
+      }
+    },
+    "pl": {
+      "name": "Biała wiśnia płacząca",
+      "description": "Długie gałęzie pełne białych kwiatów zwisają nad cichym wzgórzem, a obok żarzy się kamienna latarnia. Mysz jest wiatrem, kliknięcie strząsa płatki.",
+      "labels": {
+        "color": "Kolor",
+        "petals": "Opadające płatki",
+        "lantern": "Kamienna latarnia",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "weiss": "Biały",
+          "rosa": "Różowy",
+          "flieder": "Liliowy",
+          "gold": "Złoty"
+        }
+      }
+    },
+    "ru": {
+      "name": "Белая плакучая вишня",
+      "description": "Длинные ветви в белых цветах свисают над тихим холмом, рядом мерцает каменный фонарь. Мышь — это ветер, щелчок стряхивает лепестки.",
+      "labels": {
+        "color": "Цвет",
+        "petals": "Падающие лепестки",
+        "lantern": "Каменный фонарь",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "weiss": "Белый",
+          "rosa": "Розовый",
+          "flieder": "Сиреневый",
+          "gold": "Золотой"
+        }
+      }
+    },
+    "ja": {
+      "name": "白いしだれ桜",
+      "description": "白い花をまとった長い枝が静かな丘に垂れ、そばで石灯籠がほのかに光ります。マウスは風になり、クリックすると花びらが舞い散ります。",
+      "labels": {
+        "color": "色",
+        "petals": "舞い散る花びら",
+        "lantern": "石灯籠",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "weiss": "白",
+          "rosa": "ピンク",
+          "flieder": "ライラック",
+          "gold": "ゴールド"
+        }
+      }
+    },
+    "ko": {
+      "name": "하얀 수양벚나무",
+      "description": "흰 꽃이 가득한 긴 가지가 고요한 언덕 위로 늘어지고, 옆에서 석등이 은은히 빛납니다. 마우스는 바람이 되고, 클릭하면 꽃잎이 흩날립니다.",
+      "labels": {
+        "color": "색",
+        "petals": "떨어지는 꽃잎",
+        "lantern": "석등",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "weiss": "흰색",
+          "rosa": "분홍",
+          "flieder": "라일락",
+          "gold": "금색"
+        }
+      }
+    },
+    "zh": {
+      "name": "白色垂枝樱",
+      "description": "开满白花的长枝垂在静谧的山丘上，旁边一盏石灯笼微微发光。鼠标就是风，点击会抖落花瓣。",
+      "labels": {
+        "color": "颜色",
+        "petals": "飘落的花瓣",
+        "lantern": "石灯笼",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "weiss": "白色",
+          "rosa": "粉色",
+          "flieder": "丁香紫",
+          "gold": "金色"
+        }
+      }
+    }
+  }
+}
