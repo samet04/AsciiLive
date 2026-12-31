@@ -9,7 +9,7 @@ const DEFAULTS = () => ({
   language: "auto", theme: "system", checkUpdates: true, skippedVersion: null, performance: "ausgewogen",
   playlist: { enabled: false, items: [], interval: 30, shuffle: false, perMonitor: false, position: 0 },
   hotkeysEnabled: true, hotkeys: { ...HOTKEYS },
-  colorTheme: "", pet: "", depth: 0, weatherAll: false, weatherCity: "", focus: null, focusWork: 25, focusRest: 5, span: false, userNetwork: false, debugLog: false,
+  colorTheme: "", pet: "", depth: 0, seasonAll: false, weatherAll: false, weatherCity: "", focus: null, focusWork: 25, focusRest: 5, span: false, userNetwork: false, debugLog: false,
   dayNight: { enabled: false, day: "builtin/bergsee", night: "builtin/polarlicht", dayStart: "07:00", nightStart: "19:00" },
   values: {},
 });

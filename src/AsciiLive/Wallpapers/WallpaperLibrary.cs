@@ -49,7 +49,7 @@ public sealed class WallpaperInfo
     public static bool WantsWeather(JsonObject? values) => values?["layer"] is JsonValue l && l.TryGetValue<string>(out var s) && s == "live";
 
     /// <summary>URL inklusive der Eigenschaften als ?p={json}. theme: Farbthema, loc: "Breite,Länge".</summary>
-    public string BuildUrl(JsonObject? values, int fpsMax = 0, string? lang = null, string? theme = null, string? loc = null, string? pet = null, int petFloor = 0, double depth = 0, bool weather = false)
+    public string BuildUrl(JsonObject? values, int fpsMax = 0, string? lang = null, string? theme = null, string? loc = null, string? pet = null, int petFloor = 0, double depth = 0, bool weather = false, bool season = false)
     {
         var q = new List<string>();
         if (values != null && values.Count > 0) q.Add("p=" + Uri.EscapeDataString(values.ToJsonString()));
@@ -59,6 +59,7 @@ public sealed class WallpaperInfo
         if (!string.IsNullOrEmpty(loc) && WantsLocation(values)) q.Add("loc=" + Uri.EscapeDataString(loc));
         if (!string.IsNullOrEmpty(pet)) q.Add("pet=" + Uri.EscapeDataString(pet) + "&petFloor=" + petFloor);
         if (depth > 0) q.Add(FormattableString.Invariant($"depth={depth:0.##}"));
+        if (season) q.Add("rs=1");
         if (weather) q.Add("wx=1"); // Wettercode und Wind kommen als Nachricht, siehe WeatherService
         return q.Count == 0 ? Url : Url + "?" + string.Join("&", q);
     }

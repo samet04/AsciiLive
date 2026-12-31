@@ -265,6 +265,16 @@
     return m ? { lat: +m[1], lon: +m[2] } : null;
   })();
 
+  /** Südhalbkugel? Dort ist im Dezember Sommer. Die Zeitzone verrät es, ganz ohne Standort. */
+  AW.south = (function () {
+    let z = ""; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) { /* unbekannt */ }
+    return /^(Australia|Antarctica)\/|^Pacific\/(Auckland|Chatham|Fiji|Tongatapu|Noumea|Port_Moresby|Apia|Rarotonga|Tahiti|Easter)|^America\/(Argentina\/|Buenos_Aires|Sao_Paulo|Santiago|Punta_Arenas|Montevideo|Asuncion|La_Paz|Lima|Bahia|Campo_Grande|Cuiaba|Recife|Fortaleza|Maceio|Porto_Velho|Rio_Branco)|^Africa\/(Johannesburg|Maputo|Harare|Lusaka|Windhoek|Gaborone|Maseru|Mbabane|Luanda|Lubumbashi|Blantyre)|^Indian\/(Antananarivo|Mauritius|Reunion)|^Atlantic\/Stanley/.test(z);
+  })();
+  /** Heutige Jahreszeit nach dem Kalender: 0 Frühling (ab März), 1 Sommer, 2 Herbst, 3 Winter; die Nachkommastelle sagt, wie weit sie ist. */
+  AW.season = (d) => { d = d || new Date(); const days = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); return ((d.getMonth() + (d.getDate() - 1) / days - 2 + 12) % 12 / 3 + (AW.south ? 2 : 0)) % 4; };
+  /** „Echte Jahreszeit“ in den Einstellungen der App: Szenen im Wandel folgen dem Datum, fest gewählte Jahreszeiten bleiben. */
+  AW.realSeason = query.get("rs") === "1";
+
   // ---------------------------------------------------------------- Props
   async function loadProps(extraDefaults) {
     const props = Object.assign({ fontSize: 14, fps: 30, speed: 1, glow: 0.35, background: "#000000" }, extraDefaults || {});

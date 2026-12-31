@@ -102,6 +102,7 @@ Everything here describes the Windows app. The Linux app can do almost all of it
 - **One image across all monitors** – the dragon flies from one screen to the next
 - **Focus mode** – a timer runs inside the wallpaper: while you work, every scene turns calm and dark, in the break it comes alive
 - **Mix** – lay rain, snow, fog, a thunderstorm, fireflies, autumn leaves or shooting stars over any wallpaper, or combine two whole scenes
+- **Real season** – one switch, and every scene with seasons follows today's date: snow in winter, blossoms in spring. It also knows that December is summer south of the equator
 - **Weather in every scene** – if it rains where you are, it rains in the wallpaper
 - **Depth** – near things move more than far ones, with the mouse on the PC and with the gyroscope on the phone
 - **Connect phone and PC** – transfer favorites and settings with a QR code, without an account and without a server

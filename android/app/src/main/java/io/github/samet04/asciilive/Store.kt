@@ -45,6 +45,7 @@ class Store(private val ctx: Context) {
             .appendQueryParameter("fpsMax", fps)
         set.optString("theme").takeIf { it.isNotEmpty() }?.let { u.appendQueryParameter("theme", it) }
         depth(set).takeIf { it > 0 }?.let { u.appendQueryParameter("depth", it.toString()) }
+        if (set.optBoolean("season", false)) u.appendQueryParameter("rs", "1")
         if (set.optBoolean("wx", false)) u.appendQueryParameter("wx", "1")
         set.optString("city").trim().takeIf { it.isNotEmpty() }?.let { u.appendQueryParameter("city", it) }
         if (values != null && values.length() > 0) u.appendQueryParameter("p", values.toString())

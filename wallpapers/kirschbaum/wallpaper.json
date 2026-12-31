@@ -23,6 +23,10 @@
           "label": "Wechselnd"
         },
         {
+          "value": "echt",
+          "label": "Automatisch (heutiges Datum)"
+        },
+        {
           "value": "spring",
           "label": "Frühling"
         },
@@ -87,6 +91,7 @@
       "options": {
         "season": {
           "cycle": "Changing",
+          "echt": "Automatic (today's date)",
           "spring": "Spring",
           "summer": "Summer",
           "autumn": "Autumn",
@@ -107,6 +112,7 @@
       "options": {
         "season": {
           "cycle": "Değişken",
+          "echt": "Otomatik (bugünün tarihi)",
           "spring": "İlkbahar",
           "summer": "Yaz",
           "autumn": "Sonbahar",
@@ -127,6 +133,7 @@
       "options": {
         "season": {
           "cycle": "Cambiante",
+          "echt": "Automático (fecha de hoy)",
           "spring": "Primavera",
           "summer": "Verano",
           "autumn": "Otoño",
@@ -147,6 +154,7 @@
       "options": {
         "season": {
           "cycle": "Changeant",
+          "echt": "Automatique (date du jour)",
           "spring": "Printemps",
           "summer": "Été",
           "autumn": "Automne",
@@ -167,6 +175,7 @@
       "options": {
         "season": {
           "cycle": "Variabile",
+          "echt": "Automatico (data di oggi)",
           "spring": "Primavera",
           "summer": "Estate",
           "autumn": "Autunno",
@@ -187,6 +196,7 @@
       "options": {
         "season": {
           "cycle": "Variável",
+          "echt": "Automático (data de hoje)",
           "spring": "Primavera",
           "summer": "Verão",
           "autumn": "Outono",
@@ -207,6 +217,7 @@
       "options": {
         "season": {
           "cycle": "Wisselend",
+          "echt": "Automatisch (datum van vandaag)",
           "spring": "Lente",
           "summer": "Zomer",
           "autumn": "Herfst",
@@ -227,6 +238,7 @@
       "options": {
         "season": {
           "cycle": "Zmienny",
+          "echt": "Automatycznie (dzisiejsza data)",
           "spring": "Wiosna",
           "summer": "Lato",
           "autumn": "Jesień",
@@ -247,6 +259,7 @@
       "options": {
         "season": {
           "cycle": "Меняется",
+          "echt": "Автоматически (сегодняшняя дата)",
           "spring": "Весна",
           "summer": "Лето",
           "autumn": "Осень",
@@ -267,6 +280,7 @@
       "options": {
         "season": {
           "cycle": "変化",
+          "echt": "自動(今日の日付)",
           "spring": "春",
           "summer": "夏",
           "autumn": "秋",
@@ -287,6 +301,7 @@
       "options": {
         "season": {
           "cycle": "변화",
+          "echt": "자동 (오늘 날짜)",
           "spring": "봄",
           "summer": "여름",
           "autumn": "가을",
@@ -307,6 +322,7 @@
       "options": {
         "season": {
           "cycle": "变化",
+          "echt": "自动(今天的日期)",
           "spring": "春",
           "summer": "夏",
           "autumn": "秋",

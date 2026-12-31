@@ -295,6 +295,8 @@ UI = {
  "dpSoft": ("Leicht", "Subtle", "Hafif", "Suave", "Légère"),
  "dpNormal": ("Mittel", "Medium", "Orta", "Media", "Moyenne"),
  "dpStrong": ("Stark", "Strong", "Güçlü", "Fuerte", "Forte"),
+ "seasonAll": ("Echte Jahreszeit", "Real season", "Gerçek mevsim", "Estación real", "Saison réelle"),
+ "seasonAllSub": ("Szenen mit wechselnden Jahreszeiten richten sich nach dem heutigen Datum. Fest gewählte Jahreszeiten bleiben.", "Scenes with changing seasons follow today's date. Seasons you picked yourself stay.", "Mevsimleri değişen sahneler bugünün tarihine uyar. Kendi seçtiğin mevsimler kalır.", "Las escenas con estaciones cambiantes siguen la fecha de hoy. Las estaciones que hayas elegido se mantienen.", "Les scènes aux saisons changeantes suivent la date du jour. Les saisons que vous avez choisies restent."),
  "wxAll": ("Wetter in jeder Szene", "Weather in every scene", "Her sahnede hava durumu", "El tiempo en cada escena", "La météo dans chaque scène"),
  "wxAllSub": ("Regnet es bei dir, regnet es auch im Wallpaper. Schnee, Nebel und Gewitter ebenso. Die Daten kommen von Open-Meteo.", "If it rains where you are, it rains in the wallpaper. So do snow, fog and thunderstorms. Data from Open-Meteo.", "Bulunduğun yerde yağmur yağıyorsa duvar kâğıdında da yağar. Kar, sis ve fırtına da öyle. Veriler Open-Meteo'dan.", "Si llueve donde estás, llueve en el fondo. También nieve, niebla y tormentas. Datos de Open-Meteo.", "S'il pleut chez vous, il pleut dans le fond d'écran. La neige, le brouillard et l'orage aussi. Données d'Open-Meteo."),
  "wxPlace": ("Dein Ort", "Your place", "Bulunduğun yer", "Tu ciudad", "Votre ville"),

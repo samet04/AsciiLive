@@ -85,7 +85,7 @@
     frame(s, t, dt) {
       const p = s.props, C = s.cols, R = s.rows, P = S, n = P.n;
       const now = new Date();
-      let day = p.season && p.season !== "auto" ? SEASON_DAY[p.season] : Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
+      let day = p.season && p.season !== "auto" ? SEASON_DAY[p.season] : (Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5) + (AW.south ? 182 : 0)) % 366;
       const st = stateFor(day);
       const key = day + "|" + p.season;
       if (key !== P.cacheKey) {

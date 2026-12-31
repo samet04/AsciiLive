@@ -47,7 +47,7 @@
     },
     frame(s, t0) {
       if (!D.ok) return D.begin();
-      const t = AsciiDeep.still ? t0 + 5 : t0, P = S, fix = { spring: 0, summer: 1, autumn: 2, winter: 3 }[s.props.season];
+      const t = AsciiDeep.still ? t0 + 5 : t0, P = S, set = { spring: 0, summer: 1, autumn: 2, winter: 3 }[s.props.season], fix = set != null ? set : s.props.season === "echt" || AW.realSeason ? Math.floor(AW.season()) : null;
       // ein Jahr dauert zwei Minuten: jede Jahreszeit steht eine Weile, dann geht sie weich über
       const y = t / 30, i = fix != null ? fix : Math.floor(y) % 4, q = fix != null ? 0 : AW.clamp((y - Math.floor(y) - 0.62) / 0.38, 0, 1), f = q * q * (3 - 2 * q), a = P.Y[i], b = P.Y[(i + 1) % 4];
       const v = a.map((c, k) => (typeof c === "number" ? c + (b[k] - c) * f : c.map((w, j) => w + (b[k][j] - w) * f)));

@@ -9,12 +9,12 @@
     load: () => JSON.stringify({ current: localStorage.cur || "skorpion", active: !!localStorage.cur, data: JSON.parse(localStorage.data || "{}"), lang: new URLSearchParams(location.search).get("lang") || "de", version: "dev", webview: "" }),
     save: (d) => { localStorage.data = d; }, apply: (i) => { localStorage.cur = i; return "ok"; }, picker: () => "none", open: (u) => window.open(u), portrait() {},
     ready() { setTimeout(() => App.enter(), 60); }, canBack() {}, tilt() {}, checkUpdate(m) { if (m) setTimeout(() => App.update({ state: "new", version: "2.0.0", page: "" }), 400); }, installUpdate() {}, under() { setTimeout(() => App.under(true), 100); }, skipUpdate() {}, copy: (x) => navigator.clipboard && navigator.clipboard.writeText(x), share: (x) => console.log(x),
-    url: (i) => { const d = JSON.parse(localStorage.data || "{}"); return "/wallpapers/" + i + "/index.html?mobile=1&dpr=2&fpsMax=30&lang=" + app.lang + "&depth=" + set("depth") + (set("wx") ? "&wx=1" : "") + (set("city") ? "&city=" + encodeURIComponent(set("city")) : "") + "&p=" + encodeURIComponent(JSON.stringify((d.values || {})[i] || {})); },
+    url: (i) => { const d = JSON.parse(localStorage.data || "{}"); return "/wallpapers/" + i + "/index.html?mobile=1&dpr=2&fpsMax=30&lang=" + app.lang + "&depth=" + set("depth") + (set("season") ? "&rs=1" : "") + (set("wx") ? "&wx=1" : "") + (set("city") ? "&city=" + encodeURIComponent(set("city")) : "") + "&p=" + encodeURIComponent(JSON.stringify((d.values || {})[i] || {})); },
   };
 
   const app = { lang: "en", list: [], byId: {}, cat: "all", current: "", active: false, version: "", open: null };
   let data = { values: {}, favs: [], settings: {} };
-  const SET = { quality: "balanced", touch: true, saverStop: true, auto: "off", autoFrom: "all", lang: "auto", theme: "", depth: 0.9, wx: false, city: "", updates: true, work: 25, rest: 5, focus: null };
+  const SET = { quality: "balanced", touch: true, saverStop: true, auto: "off", autoFrom: "all", lang: "auto", theme: "", depth: 0.9, season: false, wx: false, city: "", updates: true, work: 25, rest: 5, focus: null };
   const set = (k) => (k in data.settings ? data.settings[k] : SET[k]);
   const save = () => Native.save(JSON.stringify(data));
 
@@ -260,7 +260,7 @@
       else if (d.type === "bool") out.push(toggle(label, v, (x) => setVal(w, k, x)));
       else if (d.type === "text") out.push(textField(label, v, (x) => setVal(w, k, x)));
       else if (d.type === "color") { const [r] = row(label, true), i = el("input"); i.type = "color"; i.value = v; i.setAttribute("aria-label", label); i.oninput = () => setVal(w, k, i.value); r.append(i); out.push(r); }
-      else if (d.type === "select") out.push(options(label, d.options.map((o) => [o.value, (L.options && L.options[k] && L.options[k][o.value]) || o.label || o.value]), v, (x) => { setVal(w, k, x); if (Object.values(P).some((q) => q.when && k in q.when)) props(); }));
+      else if (d.type === "select") out.push(options(label, d.options.map((o) => [o.value, k === "season" && set("season") && ["wandel", "cycle"].includes(o.value) ? t("seasonAll") : (L.options && L.options[k] && L.options[k][o.value]) || o.label || o.value]), v, (x) => { setVal(w, k, x); if (Object.values(P).some((q) => q.when && k in q.when)) props(); }));
       else if (d.type === "layout") out.push(...layoutRows(w, k));
     }
     const fx = el("div"), more = el("button", "more", t("fxTitle"));
@@ -316,6 +316,7 @@
       sec(sub(options(t("auto"), [["off", t("off").replace(/^./, (c) => c.toLocaleUpperCase(app.lang))], ["unlock", t("acUnlock")], ["hour", t("plHour")], ["day", t("plDay")]], set("auto"), (v) => { put("auto")(v); reveal(from, v !== "off"); }), t("autoSub")), from),
       sec(sub(options(t("colors"), COLORS.map(([v, k, d]) => [v, t(k), d === null ? "conic-gradient(#ff5a5a, #ffd24a, #5ae08a, #5ab8ff, #b07aff, #ff5a5a)" : v]), set("theme"), put("theme")), t("colorsSub"))),
       sec(sub(options(t("depth"), [[0, t("dpOff")], [0.5, t("dpSoft")], [0.9, t("dpNormal")], [1.4, t("dpStrong")]], set("depth"), put("depth")), t("depthSubPhone"))),
+      sec(toggle(t("seasonAll"), set("season"), put("season"), t("seasonAllSub"))),
       sec(toggle(t("wxAll"), set("wx"), (v) => { put("wx")(v); reveal(city, v); if (v && !set("city")) setTimeout(() => city.querySelector("input").focus(), 300); }, t("wxAllSub")), city),
       sec(go(t("focus"), t("focusSub"), focusDialog), go(t("link"), t("linkSub"), linkDialog)),
       sec(options(t("language"), [["auto", t("langAuto")], ...LANGS], set("lang"), (v) => { put("lang")(v); start(); settings(); })),
@@ -442,8 +443,9 @@
     read();
     for (const w of app.list) w.find = norm([nameOf(w), w.m.name, (w.m.i18n.en || {}).name, tr(w.m).description, (w.m.tags || []).join(" "), catName(w.m.category)].join(" "));
     app.list.sort((a, b) => nameOf(a).localeCompare(nameOf(b), app.lang));
-    // Auf der ersten Seite stehen die Szenen vorn, die auf dem Handy am meisten können
-    app.list.sort((a, b) => (b.m.free && !b.m.game ? 1 : 0) - (a.m.free && !a.m.game ? 1 : 0));
+    // Auf der ersten Seite stehen die Neon-Szenen vorn, direkt danach die Pixel-Art
+    const first = (w) => (w.m.category === "Neon" ? 0 : w.m.category === "Pixel-Art" ? 1 : 2);
+    app.list.sort((a, b) => first(a) - first(b));
     $("q").placeholder = t("search"); $("q").setAttribute("aria-label", t("search"));
     $("openSettings").setAttribute("aria-label", t("settings")); $("openFocus").setAttribute("aria-label", t("focus")); chipFocus(); $("adjust").textContent = t("veAdjust"); $("reset").textContent = t("reset");
     for (const id of ["back", "setBack", "sheetClose"]) $(id).setAttribute("aria-label", t("back"));

@@ -65,6 +65,9 @@ public sealed class AppSettings
     /// <summary>Räumliche Tiefe: Die Szene folgt der Maus. 0 = aus, bis 1.5.</summary>
     public double Depth { get; set; }
 
+    /// <summary>„Echte Jahreszeit“: Szenen mit wechselnden Jahreszeiten folgen dem heutigen Datum.</summary>
+    public bool SeasonAll { get; set; }
+
     /// <summary>„Wetter in jeder Szene“: Ort als Name oder, mit WeatherAuto, der Standort von Windows.</summary>
     public bool WeatherAll { get; set; }
     public bool WeatherAuto { get; set; }

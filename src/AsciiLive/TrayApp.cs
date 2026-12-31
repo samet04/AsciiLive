@@ -763,7 +763,7 @@ public sealed class TrayApp : ApplicationContext
     {
         bool pet = Settings.Pet != "" && screen.Primary;
         int floor = pet ? Math.Max(0, area.Bottom - screen.WorkingArea.Bottom) : 0;
-        return w.BuildUrl(values, Settings.FpsMax, Loc.Lang, ResolveTheme(), w.Source == "community" ? null : LocationParam(), pet ? Settings.Pet : null, floor, Settings.Depth, Settings.WeatherAll);
+        return w.BuildUrl(values, Settings.FpsMax, Loc.Lang, ResolveTheme(), w.Source == "community" ? null : LocationParam(), pet ? Settings.Pet : null, floor, Settings.Depth, Settings.WeatherAll, Settings.SeasonAll);
     }
 
     public void StopWallpaper(string? monitor)
@@ -863,6 +863,11 @@ public sealed class TrayApp : ApplicationContext
                 Settings.Save();
                 Sync(); // Adresse ändert sich
                 UpdateMouse();
+                return;
+            case "seasonAll":
+                Settings.SeasonAll = value?.GetValue<bool>() ?? false;
+                Settings.Save();
+                Sync(); // Adresse ändert sich
                 return;
             case "weatherAll":
             case "weatherAuto":
@@ -1440,6 +1445,7 @@ public sealed class TrayApp : ApplicationContext
                 ["colorTheme"] = Settings.ColorTheme,
                 ["pet"] = Settings.Pet,
                 ["depth"] = Settings.Depth.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture),
+                ["seasonAll"] = Settings.SeasonAll,
                 ["weatherAll"] = Settings.WeatherAll,
                 ["weatherAuto"] = Settings.WeatherAuto,
                 ["weatherCity"] = Settings.WeatherCity,
