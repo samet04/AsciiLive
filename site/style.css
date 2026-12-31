@@ -235,6 +235,17 @@ html[lang="de"] .hero h1 { max-width: 16ch; hyphens: manual; }
 .lib-bar .chips { margin-bottom: 0; }
 html { scrollbar-color: #34343a var(--bg); }
 
+/* Ab 960px stehen die Menüpunkte direkt in der Leiste, darunter bleibt der Menüknopf */
+@media (min-width: 960px) {
+  .menu-btn { display: none; }
+  .menu, .menu[hidden] { position: static; display: flex; align-items: center; gap: 2px; width: auto; margin-left: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; animation: none; }
+  .menu a { padding: 8px 12px; border-radius: 8px; font-size: 14px; white-space: nowrap; transition: color .15s; }
+  .menu a:hover { background: none; color: var(--text); }
+  .menu small { display: none; }
+  .menu .ext { margin: 0; border: 0; border-radius: 8px; color: var(--soft); }
+  .nav { gap: 20px; } .nav-right { margin-left: 0; }
+}
+
 .for-touch, .menu-lang { display: none !important; }
 .viewer-touch { display: none; }
 @media (hover: none), (pointer: coarse), (max-width: 640px) {
