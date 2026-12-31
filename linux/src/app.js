@@ -43,6 +43,7 @@ function urlFor(w, slot) {
   if (pet) q.push("pet=" + encodeURIComponent(s.pet), "petFloor=" + Math.max(0, slot.area.y + slot.area.height - slot.work.y - slot.work.height));
   if (s.depth > 0) q.push("depth=" + s.depth);
   if (s.seasonAll) q.push("rs=1");
+  if (s.trueBlack) q.push("bk=1");
   if (s.weatherAll) q.push("wx=1");
   return w.url + "?" + q.join("&");
 }
@@ -259,6 +260,7 @@ function setting(key, v) {
     case "language": s.language = str("auto"); setLang(); save(); state(); sync(); menu(); return;
     case "hotkeysEnabled": s.hotkeysEnabled = bool(true); save(); hotkeys(); postHotkeys(); return;
     case "depth": s.depth = Math.max(0, Math.min(1.5, parseFloat(v) || 0)); save(); sync(); return;
+    case "trueBlack": s.trueBlack = bool(false); save(); sync(); return;
     case "seasonAll": s.seasonAll = bool(false); save(); sync(); return;
     case "weatherAll": s.weatherAll = bool(false); save(); sync(); updateWeather(true); return;
     case "weatherCity": s.weatherCity = str("").trim().slice(0, 80); save(); updateWeather(true); return;
@@ -373,7 +375,7 @@ function state(select) {
     type: "state", platform: "linux", select: select || null, version: app.getVersion(), lang, paused: s.paused, span: s.span, monitors: monitorList(), store: false, accent: accent(), loc: null,
     linux: { hotkeys: !env.wayland, span: mode === "x11" },
     wallpapers: lib.all().map((w) => ({ id: w.id, source: w.source, url: w.url, manifest: w.manifest, values: s.values[w.id] || {} })),
-    settings: { autostart: fs.existsSync(startFile), ...Object.fromEntries(["pauseOnFullscreen", "pauseWhenCovered", "pauseOnBattery", "performance", "language", "theme", "checkUpdates", "hotkeysEnabled", "colorTheme", "pet", "seasonAll", "weatherAll", "weatherCity", "focus", "focusWork", "focusRest", "userNetwork", "debugLog"].map((k) => [k, s[k]])), depth: String(s.depth) },
+    settings: { autostart: fs.existsSync(startFile), ...Object.fromEntries(["pauseOnFullscreen", "pauseWhenCovered", "pauseOnBattery", "performance", "language", "theme", "checkUpdates", "hotkeysEnabled", "colorTheme", "pet", "trueBlack", "seasonAll", "weatherAll", "weatherCity", "focus", "focusWork", "focusRest", "userNetwork", "debugLog"].map((k) => [k, s[k]])), depth: String(s.depth) },
     dayNight: { ...s.dayNight, bySun: false }, hotkeys: s.hotkeys, hotkeyStatus: hkStatus, playlist: { ...s.playlist, items: items() },
   });
 }

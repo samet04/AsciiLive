@@ -173,6 +173,7 @@
       if (state.settings.pet) q.set("pet", state.settings.pet);
       if (state.settings.depth > 0) q.set("depth", state.settings.depth);
       if (w.source === "builtin" && state.settings.seasonAll) q.set("rs", "1");
+      if (w.source === "builtin" && state.settings.trueBlack) q.set("bk", "1");
       if (w.source === "builtin") { if (state.settings.weatherAll) q.set("wx", "1"); if (state.settings.weatherCity && !state.settings.weatherAuto) q.set("city", state.settings.weatherCity); }
     }
     const vals = diffValues(w);
@@ -1046,7 +1047,7 @@
       state.settings[el.dataset.setting] = v;
       if (el.dataset.setting === "theme") applyTheme();
       if (el.dataset.setting === "seasonAll" && state.selected && state.view === "library") renderDetail();
-      if (["pet", "depth", "seasonAll", "weatherAll", "weatherCity", "weatherAuto"].includes(el.dataset.setting)) refreshPreview();
+      if (["pet", "depth", "trueBlack", "seasonAll", "weatherAll", "weatherCity", "weatherAuto"].includes(el.dataset.setting)) refreshPreview();
       if (/^weather/.test(el.dataset.setting)) { for (const w of state.wallpapers) if (w.manifest && w.manifest.properties) mixProps(w, w.manifest.properties); renderSettings(); if (state.selected && state.view === "library") renderDetail(); }
       if (el.dataset.setting === "hotkeysEnabled") renderHotkeys();
       send("setting", { key: el.dataset.setting, value: v });
@@ -1060,7 +1061,7 @@
     hotkeys: { next: "Ctrl+Alt+Right", prev: "Ctrl+Alt+Left", pause: "Ctrl+Alt+P", gallery: "Ctrl+Alt+G", lockscreen: "", pomodoro: "Ctrl+Alt+T" },
     dayNight: { enabled: false, day: "builtin/bergsee", night: "builtin/polarlicht", bySun: false, dayStart: "07:00", nightStart: "19:00" },
     perfTimer: 0, perfCpu: 3,
-    settings: { depth: "0", seasonAll: false, weatherAll: false, weatherCity: "", weatherAuto: false, focus: null, focusWork: 25, focusRest: 5, hotkeysEnabled: true, lockScreenAuto: false, checkUpdates: true, language: "auto", theme: (new URLSearchParams(location.search).get("theme")) || "system", pauseOnFullscreen: true, pauseWhenCovered: true, pauseOnBattery: true, performance: "ausgewogen", embedMode: "auto", colorTheme: (new URLSearchParams(location.search).get("colors")) || "", pet: "", saverOn: false, saverMinutes: "10", saverWallpaper: "" },
+    settings: { depth: "0", trueBlack: false, seasonAll: false, weatherAll: false, weatherCity: "", weatherAuto: false, focus: null, focusWork: 25, focusRest: 5, hotkeysEnabled: true, lockScreenAuto: false, checkUpdates: true, language: "auto", theme: (new URLSearchParams(location.search).get("theme")) || "system", pauseOnFullscreen: true, pauseWhenCovered: true, pauseOnBattery: true, performance: "ausgewogen", embedMode: "auto", colorTheme: (new URLSearchParams(location.search).get("colors")) || "", pet: "", saverOn: false, saverMinutes: "10", saverWallpaper: "" },
     monitors: [
       { id: "\\\\.\\DISPLAY1", label: "Monitor 1", primary: true, x: 0, y: 0, w: 2560, h: 1440, wallpaper: null },
       { id: "\\\\.\\DISPLAY2", label: "Monitor 2", primary: false, x: 2560, y: 200, w: 1920, h: 1080, wallpaper: null },

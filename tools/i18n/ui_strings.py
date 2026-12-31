@@ -295,6 +295,8 @@ UI = {
  "dpSoft": ("Leicht", "Subtle", "Hafif", "Suave", "Légère"),
  "dpNormal": ("Mittel", "Medium", "Orta", "Media", "Moyenne"),
  "dpStrong": ("Stark", "Strong", "Güçlü", "Fuerte", "Forte"),
+ "black": ("Echtes Schwarz (AMOLED)", "True black (AMOLED)", "Gerçek siyah (AMOLED)", "Negro puro (AMOLED)", "Noir absolu (AMOLED)"),
+ "blackSub": ("Neon-Wallpaper bekommen einen ganz schwarzen Hintergrund. Der Code dahinter leuchtet nur auf, wo du klickst oder tippst.", "Neon wallpapers get a completely black background. The code behind them only lights up where you click or tap.", "Neon duvar kağıtları tamamen siyah bir arka plan alır. Arkadaki kod yalnızca tıkladığın veya dokunduğun yerde parlar.", "Los fondos de neón tienen un fondo completamente negro. El código de detrás solo se ilumina donde haces clic o tocas.", "Les fonds néon ont un arrière-plan entièrement noir. Le code derrière ne s'illumine que là où vous cliquez ou touchez."),
  "seasonAll": ("Echte Jahreszeit", "Real season", "Gerçek mevsim", "Estación real", "Saison réelle"),
  "seasonAllSub": ("Szenen mit wechselnden Jahreszeiten richten sich nach dem heutigen Datum. Fest gewählte Jahreszeiten bleiben.", "Scenes with changing seasons follow today's date. Seasons you picked yourself stay.", "Mevsimleri değişen sahneler bugünün tarihine uyar. Kendi seçtiğin mevsimler kalır.", "Las escenas con estaciones cambiantes siguen la fecha de hoy. Las estaciones que hayas elegido se mantienen.", "Les scènes aux saisons changeantes suivent la date du jour. Les saisons que vous avez choisies restent."),
  "wxAll": ("Wetter in jeder Szene", "Weather in every scene", "Her sahnede hava durumu", "El tiempo en cada escena", "La météo dans chaque scène"),

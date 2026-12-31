@@ -274,6 +274,8 @@
   AW.season = (d) => { d = d || new Date(); const days = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); return ((d.getMonth() + (d.getDate() - 1) / days - 2 + 12) % 12 / 3 + (AW.south ? 2 : 0)) % 4; };
   /** „Echte Jahreszeit“ in den Einstellungen der App: Szenen im Wandel folgen dem Datum, fest gewählte Jahreszeiten bleiben. */
   AW.realSeason = query.get("rs") === "1";
+  /** „Echtes Schwarz (AMOLED)“: Neon-Szenen lassen alles Dunkle ganz aus, der Code dahinter leuchtet nur beim Klicken. */
+  AW.black = query.get("bk") === "1";
 
   // ---------------------------------------------------------------- Props
   async function loadProps(extraDefaults) {

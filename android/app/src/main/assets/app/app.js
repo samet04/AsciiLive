@@ -9,12 +9,12 @@
     load: () => JSON.stringify({ current: localStorage.cur || "skorpion", active: !!localStorage.cur, data: JSON.parse(localStorage.data || "{}"), lang: new URLSearchParams(location.search).get("lang") || "de", version: "dev", webview: "" }),
     save: (d) => { localStorage.data = d; }, apply: (i) => { localStorage.cur = i; return "ok"; }, picker: () => "none", open: (u) => window.open(u), portrait() {},
     ready() { setTimeout(() => App.enter(), 60); }, canBack() {}, tilt() {}, checkUpdate(m) { if (m) setTimeout(() => App.update({ state: "new", version: "2.0.0", page: "" }), 400); }, installUpdate() {}, under() { setTimeout(() => App.under(true), 100); }, skipUpdate() {}, copy: (x) => navigator.clipboard && navigator.clipboard.writeText(x), share: (x) => console.log(x),
-    url: (i) => { const d = JSON.parse(localStorage.data || "{}"); return "/wallpapers/" + i + "/index.html?mobile=1&dpr=2&fpsMax=30&lang=" + app.lang + "&depth=" + set("depth") + (set("season") ? "&rs=1" : "") + (set("wx") ? "&wx=1" : "") + (set("city") ? "&city=" + encodeURIComponent(set("city")) : "") + "&p=" + encodeURIComponent(JSON.stringify((d.values || {})[i] || {})); },
+    url: (i) => { const d = JSON.parse(localStorage.data || "{}"); return "/wallpapers/" + i + "/index.html?mobile=1&dpr=2&fpsMax=30&lang=" + app.lang + "&depth=" + set("depth") + (set("black") ? "&bk=1" : "") + (set("season") ? "&rs=1" : "") + (set("wx") ? "&wx=1" : "") + (set("city") ? "&city=" + encodeURIComponent(set("city")) : "") + "&p=" + encodeURIComponent(JSON.stringify((d.values || {})[i] || {})); },
   };
 
   const app = { lang: "en", list: [], byId: {}, cat: "all", current: "", active: false, version: "", open: null };
   let data = { values: {}, favs: [], settings: {} };
-  const SET = { quality: "balanced", touch: true, saverStop: true, auto: "off", autoFrom: "all", lang: "auto", theme: "", depth: 0.9, season: false, wx: false, city: "", updates: true, work: 25, rest: 5, focus: null };
+  const SET = { quality: "balanced", touch: true, saverStop: true, auto: "off", autoFrom: "all", lang: "auto", theme: "", depth: 0.9, black: false, season: false, wx: false, city: "", updates: true, work: 25, rest: 5, focus: null };
   const set = (k) => (k in data.settings ? data.settings[k] : SET[k]);
   const save = () => Native.save(JSON.stringify(data));
 
@@ -316,6 +316,7 @@
       sec(sub(options(t("auto"), [["off", t("off").replace(/^./, (c) => c.toLocaleUpperCase(app.lang))], ["unlock", t("acUnlock")], ["hour", t("plHour")], ["day", t("plDay")]], set("auto"), (v) => { put("auto")(v); reveal(from, v !== "off"); }), t("autoSub")), from),
       sec(sub(options(t("colors"), COLORS.map(([v, k, d]) => [v, t(k), d === null ? "conic-gradient(#ff5a5a, #ffd24a, #5ae08a, #5ab8ff, #b07aff, #ff5a5a)" : v]), set("theme"), put("theme")), t("colorsSub"))),
       sec(sub(options(t("depth"), [[0, t("dpOff")], [0.5, t("dpSoft")], [0.9, t("dpNormal")], [1.4, t("dpStrong")]], set("depth"), put("depth")), t("depthSubPhone"))),
+      sec(toggle(t("black"), set("black"), put("black"), t("blackSub"))),
       sec(toggle(t("seasonAll"), set("season"), put("season"), t("seasonAllSub"))),
       sec(toggle(t("wxAll"), set("wx"), (v) => { put("wx")(v); reveal(city, v); if (v && !set("city")) setTimeout(() => city.querySelector("input").focus(), 300); }, t("wxAllSub")), city),
       sec(go(t("focus"), t("focusSub"), focusDialog), go(t("link"), t("linkSub"), linkDialog)),

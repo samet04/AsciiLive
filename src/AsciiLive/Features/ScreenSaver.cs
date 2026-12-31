@@ -125,7 +125,7 @@ public static class ScreenSaver
         {
             var w = Pick(a.Monitor);
             var theme = settings.ColorTheme == "accent" ? TrayApp.AccentColor() : settings.ColorTheme;
-            return new SaverForm(a.Area, w.BuildUrl(settings.GetValues(w.Id), settings.FpsMax, Loc.Lang, theme, season: settings.SeasonAll));
+            return new SaverForm(a.Area, w.BuildUrl(settings.GetValues(w.Id), settings.FpsMax, Loc.Lang, theme, season: settings.SeasonAll, black: settings.TrueBlack));
         }).ToList();
         foreach (var f in forms) f.Show();
         Cursor.Hide();

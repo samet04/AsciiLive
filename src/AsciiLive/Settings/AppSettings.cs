@@ -65,6 +65,9 @@ public sealed class AppSettings
     /// <summary>Räumliche Tiefe: Die Szene folgt der Maus. 0 = aus, bis 1.5.</summary>
     public double Depth { get; set; }
 
+    /// <summary>„Echtes Schwarz (AMOLED)“: Neon-Szenen bekommen einen ganz schwarzen Hintergrund.</summary>
+    public bool TrueBlack { get; set; }
+
     /// <summary>„Echte Jahreszeit“: Szenen mit wechselnden Jahreszeiten folgen dem heutigen Datum.</summary>
     public bool SeasonAll { get; set; }
 
