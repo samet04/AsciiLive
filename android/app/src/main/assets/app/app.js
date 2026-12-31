@@ -19,7 +19,7 @@
   const save = () => Native.save(JSON.stringify(data));
 
   const t = (k, ...a) => (APP_LANG[app.lang] && APP_LANG[app.lang][k]) || I18N.t(k, ...a);
-  const ORDER = ["Aufwendig (3D)", "Spiele", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv"];
+  const ORDER = ["Neon", "Pixel-Art", "Aufwendig (3D)", "Spiele", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv"];
   const TOUCH = "Maus-Interaktiv";
   const catName = (c) => (c === TOUCH ? t("touch") : I18N.category(c));
 

@@ -4698,6 +4698,7 @@
 };
   const CATEGORIES = {
  "de": {
+  "Neon": "Neon",
   "Pixel-Art": "Pixel-Art",
   "Spiele": "Spiele",
   "Zeichnungen": "Zeichnungen",
@@ -4718,6 +4719,7 @@
   "Maus-Interaktiv": "Maus-Interaktiv"
  },
  "en": {
+  "Neon": "Neon",
   "Pixel-Art": "Pixel art",
   "Spiele": "Games",
   "Zeichnungen": "Drawings",
@@ -4738,6 +4740,7 @@
   "Maus-Interaktiv": "Mouse-interactive"
  },
  "tr": {
+  "Neon": "Neon",
   "Pixel-Art": "Piksel sanatı",
   "Spiele": "Oyunlar",
   "Zeichnungen": "Çizimler",
@@ -4758,6 +4761,7 @@
   "Maus-Interaktiv": "Fare ile etkileşimli"
  },
  "es": {
+  "Neon": "Neón",
   "Pixel-Art": "Pixel art",
   "Spiele": "Juegos",
   "Zeichnungen": "Dibujos",
@@ -4778,6 +4782,7 @@
   "Maus-Interaktiv": "Interactivo con ratón"
  },
  "fr": {
+  "Neon": "Néon",
   "Pixel-Art": "Pixel art",
   "Spiele": "Jeux",
   "Zeichnungen": "Dessins",
@@ -4798,6 +4803,7 @@
   "Maus-Interaktiv": "Interactif à la souris"
  },
  "it": {
+  "Neon": "Neon",
   "Pixel-Art": "Pixel art",
   "Spiele": "Giochi",
   "Zeichnungen": "Disegni",
@@ -4818,6 +4824,7 @@
   "Maus-Interaktiv": "Interattivi col mouse"
  },
  "pt": {
+  "Neon": "Neon",
   "Pixel-Art": "Pixel art",
   "Spiele": "Jogos",
   "Zeichnungen": "Desenhos",
@@ -4838,6 +4845,7 @@
   "Maus-Interaktiv": "Interativos com o mouse"
  },
  "nl": {
+  "Neon": "Neon",
   "Pixel-Art": "Pixelart",
   "Spiele": "Spellen",
   "Zeichnungen": "Tekeningen",
@@ -4858,6 +4866,7 @@
   "Maus-Interaktiv": "Interactief met muis"
  },
  "pl": {
+  "Neon": "Neon",
   "Pixel-Art": "Pixel art",
   "Spiele": "Gry",
   "Zeichnungen": "Rysunki",
@@ -4878,6 +4887,7 @@
   "Maus-Interaktiv": "Reagujące na mysz"
  },
  "ru": {
+  "Neon": "Неон",
   "Pixel-Art": "Пиксель-арт",
   "Spiele": "Игры",
   "Zeichnungen": "Рисунки",
@@ -4898,6 +4908,7 @@
   "Maus-Interaktiv": "Реагируют на мышь"
  },
  "ja": {
+  "Neon": "ネオン",
   "Pixel-Art": "ピクセルアート",
   "Spiele": "ゲーム",
   "Zeichnungen": "お絵描き",
@@ -4918,6 +4929,7 @@
   "Maus-Interaktiv": "マウス連動"
  },
  "ko": {
+  "Neon": "네온",
   "Pixel-Art": "픽셀 아트",
   "Spiele": "게임",
   "Zeichnungen": "그림",
@@ -4938,6 +4950,7 @@
   "Maus-Interaktiv": "마우스 반응"
  },
  "zh": {
+  "Neon": "霓虹",
   "Pixel-Art": "像素画",
   "Spiele": "游戏",
   "Zeichnungen": "绘画",

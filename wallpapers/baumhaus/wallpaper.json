@@ -1,0 +1,602 @@
+{
+  "name": "Baumhaus",
+  "description": "Gemalte Pixel-Art: Lichtstrahlen fallen durch das Laub eines alten Waldes. Oben in den Ästen liegt ein Baumhaus, eine Seilbrücke führt zum Ausguck, unten fließt ein Bach. Jahreszeiten, Tag und Nacht wechseln sich ab, im Dunkeln leuchten Laternen.",
+  "category": "Pixel-Art",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "baumhaus",
+    "wald",
+    "bach",
+    "pixel-art",
+    "jahreszeiten"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "properties": {
+    "season": {
+      "type": "select",
+      "label": "Jahreszeit",
+      "default": "wandel",
+      "options": [
+        {
+          "value": "wandel",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "echt",
+          "label": "Automatisch (heutiges Datum)"
+        },
+        {
+          "value": "fruehling",
+          "label": "Frühling"
+        },
+        {
+          "value": "sommer",
+          "label": "Sommer"
+        },
+        {
+          "value": "herbst",
+          "label": "Herbst"
+        },
+        {
+          "value": "winter",
+          "label": "Winter"
+        }
+      ]
+    },
+    "time": {
+      "type": "select",
+      "label": "Tageszeit",
+      "default": "wandel",
+      "options": [
+        {
+          "value": "wandel",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "uhr",
+          "label": "Echte Uhrzeit"
+        },
+        {
+          "value": "morgen",
+          "label": "Morgen"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "abend",
+          "label": "Abend"
+        },
+        {
+          "value": "nacht",
+          "label": "Nacht"
+        }
+      ]
+    },
+    "weather": {
+      "type": "select",
+      "label": "Wetter",
+      "default": "schoen",
+      "options": [
+        {
+          "value": "schoen",
+          "label": "Klar"
+        },
+        {
+          "value": "nebel",
+          "label": "Nebel"
+        },
+        {
+          "value": "regen",
+          "label": "Regen"
+        },
+        {
+          "value": "gewitter",
+          "label": "Gewitter"
+        }
+      ]
+    },
+    "wind": {
+      "type": "slider",
+      "label": "Wind",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    "cell": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 4,
+      "max": 14,
+      "step": 1,
+      "default": 5
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.45
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Treehouse",
+      "description": "Painted pixel art: beams of light fall through the leaves of an old forest. A treehouse sits high in the branches, a rope bridge leads to the lookout and a brook runs below. Seasons, day and night take turns, and lanterns glow after dark.",
+      "labels": {
+        "season": "Season",
+        "time": "Time of day",
+        "weather": "Weather",
+        "wind": "Wind",
+        "cell": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Changing",
+          "echt": "Automatic (today's date)",
+          "fruehling": "Spring",
+          "sommer": "Summer",
+          "herbst": "Autumn",
+          "winter": "Winter"
+        },
+        "time": {
+          "wandel": "Changing",
+          "uhr": "Real time of day",
+          "morgen": "Morning",
+          "tag": "Day",
+          "abend": "Evening",
+          "nacht": "Night"
+        },
+        "weather": {
+          "schoen": "Clear",
+          "nebel": "Fog",
+          "regen": "Rain",
+          "gewitter": "Thunderstorm"
+        }
+      }
+    },
+    "tr": {
+      "name": "Ağaç Ev",
+      "description": "Boyama piksel sanatı: yaşlı bir ormanın yaprakları arasından ışık huzmeleri süzülür. Dalların arasında bir ağaç ev durur, ip köprü gözcü kulesine uzanır, aşağıda bir dere akar. Mevsimler, gündüz ve gece değişir, karanlıkta fenerler yanar.",
+      "labels": {
+        "season": "Mevsim",
+        "time": "Günün saati",
+        "weather": "Hava durumu",
+        "wind": "Rüzgâr",
+        "cell": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Değişken",
+          "echt": "Otomatik (bugünün tarihi)",
+          "fruehling": "İlkbahar",
+          "sommer": "Yaz",
+          "herbst": "Sonbahar",
+          "winter": "Kış"
+        },
+        "time": {
+          "wandel": "Değişken",
+          "uhr": "Gerçek saat",
+          "morgen": "Sabah",
+          "tag": "Gündüz",
+          "abend": "Akşam",
+          "nacht": "Gece"
+        },
+        "weather": {
+          "schoen": "Açık",
+          "nebel": "Sis",
+          "regen": "Yağmur",
+          "gewitter": "Fırtına"
+        }
+      }
+    },
+    "es": {
+      "name": "Casa del árbol",
+      "description": "Pixel art pintado: rayos de luz atraviesan las hojas de un viejo bosque. Entre las ramas hay una casa del árbol, un puente de cuerda lleva al mirador y abajo corre un arroyo. Se alternan las estaciones, el día y la noche, y al oscurecer brillan los faroles.",
+      "labels": {
+        "season": "Estación",
+        "time": "Hora del día",
+        "weather": "Tiempo",
+        "wind": "Viento",
+        "cell": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "season": {
+          "wandel": "Cambiante",
+          "echt": "Automático (fecha de hoy)",
+          "fruehling": "Primavera",
+          "sommer": "Verano",
+          "herbst": "Otoño",
+          "winter": "Invierno"
+        },
+        "time": {
+          "wandel": "Cambiante",
+          "uhr": "Hora real",
+          "morgen": "Mañana",
+          "tag": "Día",
+          "abend": "Tarde",
+          "nacht": "Noche"
+        },
+        "weather": {
+          "schoen": "Despejado",
+          "nebel": "Niebla",
+          "regen": "Lluvia",
+          "gewitter": "Tormenta"
+        }
+      }
+    },
+    "fr": {
+      "name": "Cabane dans les arbres",
+      "description": "Pixel art peint : des rayons de lumière traversent le feuillage d'une vieille forêt. Une cabane est perchée dans les branches, un pont de corde mène au poste de guet et un ruisseau coule en contrebas. Saisons, jour et nuit se succèdent, et les lanternes brillent dans le noir.",
+      "labels": {
+        "season": "Saison",
+        "time": "Moment de la journée",
+        "weather": "Météo",
+        "wind": "Vent",
+        "cell": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "season": {
+          "wandel": "Changeant",
+          "echt": "Automatique (date du jour)",
+          "fruehling": "Printemps",
+          "sommer": "Été",
+          "herbst": "Automne",
+          "winter": "Hiver"
+        },
+        "time": {
+          "wandel": "Changeant",
+          "uhr": "Heure réelle",
+          "morgen": "Matin",
+          "tag": "Jour",
+          "abend": "Soir",
+          "nacht": "Nuit"
+        },
+        "weather": {
+          "schoen": "Dégagé",
+          "nebel": "Brouillard",
+          "regen": "Pluie",
+          "gewitter": "Orage"
+        }
+      }
+    },
+    "it": {
+      "name": "Casa sull'albero",
+      "description": "Pixel art dipinta: raggi di luce filtrano tra le foglie di un vecchio bosco. Tra i rami c'è una casa sull'albero, un ponte di corda porta alla vedetta e sotto scorre un ruscello. Si alternano stagioni, giorno e notte, e col buio brillano le lanterne.",
+      "labels": {
+        "season": "Stagione",
+        "time": "Ora del giorno",
+        "weather": "Meteo",
+        "wind": "Vento",
+        "cell": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "season": {
+          "wandel": "Variabile",
+          "echt": "Automatico (data di oggi)",
+          "fruehling": "Primavera",
+          "sommer": "Estate",
+          "herbst": "Autunno",
+          "winter": "Inverno"
+        },
+        "time": {
+          "wandel": "Variabile",
+          "uhr": "Ora reale",
+          "morgen": "Mattina",
+          "tag": "Giorno",
+          "abend": "Sera",
+          "nacht": "Notte"
+        },
+        "weather": {
+          "schoen": "Sereno",
+          "nebel": "Nebbia",
+          "regen": "Pioggia",
+          "gewitter": "Temporale"
+        }
+      }
+    },
+    "pt": {
+      "name": "Casa na árvore",
+      "description": "Pixel art pintada: raios de luz atravessam as folhas de uma velha floresta. Entre os galhos há uma casa na árvore, uma ponte de corda leva ao mirante e embaixo corre um riacho. Estações, dia e noite se alternam, e no escuro as lanternas brilham.",
+      "labels": {
+        "season": "Estação do ano",
+        "time": "Hora do dia",
+        "weather": "Clima",
+        "wind": "Vento",
+        "cell": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "season": {
+          "wandel": "Variável",
+          "echt": "Automático (data de hoje)",
+          "fruehling": "Primavera",
+          "sommer": "Verão",
+          "herbst": "Outono",
+          "winter": "Inverno"
+        },
+        "time": {
+          "wandel": "Variável",
+          "uhr": "Hora real",
+          "morgen": "Manhã",
+          "tag": "Dia",
+          "abend": "Entardecer",
+          "nacht": "Noite"
+        },
+        "weather": {
+          "schoen": "Limpo",
+          "nebel": "Neblina",
+          "regen": "Chuva",
+          "gewitter": "Tempestade"
+        }
+      }
+    },
+    "nl": {
+      "name": "Boomhut",
+      "description": "Geschilderde pixelart: lichtstralen vallen door het gebladerte van een oud bos. Hoog in de takken zit een boomhut, een touwbrug leidt naar de uitkijkpost en beneden stroomt een beek. Seizoenen, dag en nacht wisselen elkaar af en in het donker gloeien lantaarns.",
+      "labels": {
+        "season": "Seizoen",
+        "time": "Tijd van de dag",
+        "weather": "Weer",
+        "wind": "Wind",
+        "cell": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Wisselend",
+          "echt": "Automatisch (datum van vandaag)",
+          "fruehling": "Lente",
+          "sommer": "Zomer",
+          "herbst": "Herfst",
+          "winter": "Winter"
+        },
+        "time": {
+          "wandel": "Wisselend",
+          "uhr": "Echte tijd",
+          "morgen": "Ochtend",
+          "tag": "Dag",
+          "abend": "Avond",
+          "nacht": "Nacht"
+        },
+        "weather": {
+          "schoen": "Helder",
+          "nebel": "Mist",
+          "regen": "Regen",
+          "gewitter": "Onweer"
+        }
+      }
+    },
+    "pl": {
+      "name": "Domek na drzewie",
+      "description": "Malowany pixel art: smugi światła wpadają przez liście starego lasu. Wśród gałęzi stoi domek na drzewie, most linowy prowadzi do czatowni, a w dole płynie strumień. Zmieniają się pory roku, dzień i noc, a po zmroku świecą latarnie.",
+      "labels": {
+        "season": "Pora roku",
+        "time": "Pora dnia",
+        "weather": "Pogoda",
+        "wind": "Wiatr",
+        "cell": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Zmienny",
+          "echt": "Automatycznie (dzisiejsza data)",
+          "fruehling": "Wiosna",
+          "sommer": "Lato",
+          "herbst": "Jesień",
+          "winter": "Zima"
+        },
+        "time": {
+          "wandel": "Zmienny",
+          "uhr": "Rzeczywista godzina",
+          "morgen": "Poranek",
+          "tag": "Dzień",
+          "abend": "Wieczór",
+          "nacht": "Noc"
+        },
+        "weather": {
+          "schoen": "Bezchmurnie",
+          "nebel": "Mgła",
+          "regen": "Deszcz",
+          "gewitter": "Burza"
+        }
+      }
+    },
+    "ru": {
+      "name": "Дом на дереве",
+      "description": "Рисованный пиксель-арт: сквозь листву старого леса падают лучи света. В ветвях стоит дом на дереве, верёвочный мост ведёт к смотровой площадке, внизу бежит ручей. Сменяются времена года, день и ночь, в темноте светятся фонари.",
+      "labels": {
+        "season": "Время года",
+        "time": "Время суток",
+        "weather": "Погода",
+        "wind": "Ветер",
+        "cell": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Меняется",
+          "echt": "Автоматически (сегодняшняя дата)",
+          "fruehling": "Весна",
+          "sommer": "Лето",
+          "herbst": "Осень",
+          "winter": "Зима"
+        },
+        "time": {
+          "wandel": "Меняется",
+          "uhr": "Реальное время",
+          "morgen": "Утро",
+          "tag": "День",
+          "abend": "Вечер",
+          "nacht": "Ночь"
+        },
+        "weather": {
+          "schoen": "Ясно",
+          "nebel": "Туман",
+          "regen": "Дождь",
+          "gewitter": "Гроза"
+        }
+      }
+    },
+    "ja": {
+      "name": "ツリーハウス",
+      "description": "描かれたピクセルアート。古い森の葉の間から光の筋が差し込みます。枝の上にはツリーハウスがあり、吊り橋が見張り台へ続き、下には小川が流れます。季節と昼夜が移り変わり、暗くなるとランタンが灯ります。",
+      "labels": {
+        "season": "季節",
+        "time": "時間帯",
+        "weather": "天気",
+        "wind": "風",
+        "cell": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "変化",
+          "echt": "自動(今日の日付)",
+          "fruehling": "春",
+          "sommer": "夏",
+          "herbst": "秋",
+          "winter": "冬"
+        },
+        "time": {
+          "wandel": "変化",
+          "uhr": "実際の時刻",
+          "morgen": "朝",
+          "tag": "昼",
+          "abend": "夕方",
+          "nacht": "夜"
+        },
+        "weather": {
+          "schoen": "晴れ",
+          "nebel": "霧",
+          "regen": "雨",
+          "gewitter": "雷雨"
+        }
+      }
+    },
+    "ko": {
+      "name": "나무 위의 집",
+      "description": "그림 같은 픽셀 아트. 오래된 숲의 잎 사이로 빛줄기가 쏟아집니다. 나뭇가지 위에 집이 있고 밧줄 다리가 망루로 이어지며 아래에는 개울이 흐릅니다. 계절과 낮밤이 바뀌고 어두워지면 등불이 빛납니다.",
+      "labels": {
+        "season": "계절",
+        "time": "시간대",
+        "weather": "날씨",
+        "wind": "바람",
+        "cell": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "변화",
+          "echt": "자동 (오늘 날짜)",
+          "fruehling": "봄",
+          "sommer": "여름",
+          "herbst": "가을",
+          "winter": "겨울"
+        },
+        "time": {
+          "wandel": "변화",
+          "uhr": "실제 시각",
+          "morgen": "아침",
+          "tag": "낮",
+          "abend": "저녁",
+          "nacht": "밤"
+        },
+        "weather": {
+          "schoen": "맑음",
+          "nebel": "안개",
+          "regen": "비",
+          "gewitter": "뇌우"
+        }
+      }
+    },
+    "zh": {
+      "name": "树屋",
+      "description": "手绘风格的像素画：光束穿过古老森林的树叶。枝头上有一座树屋，绳桥通向瞭望台，下方溪水流淌。四季与昼夜轮流更替，天黑后灯笼亮起。",
+      "labels": {
+        "season": "季节",
+        "time": "时段",
+        "weather": "天气",
+        "wind": "风",
+        "cell": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "变化",
+          "echt": "自动(今天的日期)",
+          "fruehling": "春",
+          "sommer": "夏",
+          "herbst": "秋",
+          "winter": "冬"
+        },
+        "time": {
+          "wandel": "变化",
+          "uhr": "真实时间",
+          "morgen": "清晨",
+          "tag": "白天",
+          "abend": "傍晚",
+          "nacht": "夜晚"
+        },
+        "weather": {
+          "schoen": "晴朗",
+          "nebel": "雾",
+          "regen": "雨",
+          "gewitter": "雷暴"
+        }
+      }
+    }
+  }
+}

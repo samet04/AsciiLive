@@ -316,6 +316,7 @@ OPTIONS = {
 }
 
 CATEGORIES = {
+ 'Neon': ('Neon', 'Neon', 'Neón', 'Néon'),
  'Pixel-Art': ('Pixel art', 'Piksel sanatı', 'Pixel art', 'Pixel art'),
  'Spiele': ('Games', 'Oyunlar', 'Juegos', 'Jeux'),
  'Zeichnungen': ('Drawings', 'Çizimler', 'Dibujos', 'Dessins'),
@@ -338,6 +339,12 @@ CATEGORIES = {
 
 # slug: {lang: (name, description)}
 WALLPAPERS = {
+ 'baumhaus': {
+  'en': ('Treehouse', 'Painted pixel art: beams of light fall through the leaves of an old forest. A treehouse sits high in the branches, a rope bridge leads to the lookout and a brook runs below. Seasons, day and night take turns, and lanterns glow after dark.'),
+  'tr': ('Ağaç Ev', 'Boyama piksel sanatı: yaşlı bir ormanın yaprakları arasından ışık huzmeleri süzülür. Dalların arasında bir ağaç ev durur, ip köprü gözcü kulesine uzanır, aşağıda bir dere akar. Mevsimler, gündüz ve gece değişir, karanlıkta fenerler yanar.'),
+  'es': ('Casa del árbol', 'Pixel art pintado: rayos de luz atraviesan las hojas de un viejo bosque. Entre las ramas hay una casa del árbol, un puente de cuerda lleva al mirador y abajo corre un arroyo. Se alternan las estaciones, el día y la noche, y al oscurecer brillan los faroles.'),
+  'fr': ('Cabane dans les arbres', "Pixel art peint : des rayons de lumière traversent le feuillage d'une vieille forêt. Une cabane est perchée dans les branches, un pont de corde mène au poste de guet et un ruisseau coule en contrebas. Saisons, jour et nuit se succèdent, et les lanternes brillent dans le noir."),
+ },
  'kaskaden': {
   'en': ('Cascades', 'Painted pixel art: a waterfall drops down three steps into the valley, a rope bridge crosses the gorge and light glows in the pavilion. Seasons, day and night take turns. The mouse moves the leaves, a click sends a gust.'),
   'tr': ('Çağlayanlar', 'Boyama piksel sanatı: bir şelale üç basamaktan vadiye dökülür, asma köprü boğazı aşar, köşkte ışık yanar. Mevsimler, gündüz ve gece değişir. Fare yaprakları oynatır, tıklama bir rüzgâr estirir.'),

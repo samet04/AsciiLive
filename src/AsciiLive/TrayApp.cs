@@ -1119,7 +1119,7 @@ public sealed class TrayApp : ApplicationContext
 
     // ================================================================== Playlist
 
-    private static readonly string[] CategoryOrder = { "Aufwendig (3D)", "Spiele", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Community", "Eigene Videos", "Eigene Fotos", "Eigene" };
+    private static readonly string[] CategoryOrder = { "Neon", "Pixel-Art", "Aufwendig (3D)", "Spiele", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Community", "Eigene Videos", "Eigene Fotos", "Eigene" };
 
     /// <summary>Gültige Einträge der Playlist (gelöschte Wallpaper fallen heraus).</summary>
     private List<string> PlaylistItems() =>

@@ -5,7 +5,7 @@ const fs = require("fs"), path = require("path"), os = require("os"), { execFile
 const { app, BrowserWindow, Menu, Notification, Tray, dialog, globalShortcut, ipcMain, nativeImage, nativeTheme, powerMonitor, screen, session, shell, systemPreferences } = require("electron");
 const env = require("./env"), store = require("./settings"), lib = require("./library"), server = require("./server"), desktop = require("./desktop"), sensors = require("./sensors"), { WindowHost, LayerHost, Layer, PREFS, guard } = require("./hosts");
 const { weather, community, latest } = require("./web"), importer = require("./importer"), { dirs, log, info, debug, support } = env;
-const TEXTS = require("./texts.json"), ORDER = ["Aufwendig (3D)", "Spiele", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Community", "Eigene Videos", "Eigene Fotos", "Eigene"];
+const TEXTS = require("./texts.json"), ORDER = ["Neon", "Pixel-Art", "Aufwendig (3D)", "Spiele", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Community", "Eigene Videos", "Eigene Fotos", "Eigene"];
 const REPO = "https://github.com/samet04/AsciiLive", SPAN = "*", icon = path.join(__dirname, "..", "icons", "icon.png");
 
 const mode = env.mode(), { s, first } = store.load();
