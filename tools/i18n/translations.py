@@ -339,6 +339,36 @@ CATEGORIES = {
 
 # slug: {lang: (name, description)}
 WALLPAPERS = {
+ 'wassermuehle': {
+  'en': ('Watermill', 'Painted pixel art: an old half-timbered mill stands by a pond. Water runs along a wooden flume onto the wheel, which turns and is mirrored in the pond. Smoke rises from the chimney, windows and lanterns glow after dark. Seasons, day and night take turns.'),
+  'tr': ('Su Değirmeni', 'Boyama piksel sanatı: göletin kenarında eski bir ahşap karkas değirmen durur. Su, ahşap oluktan çarka akar; çark döner ve gölete yansır. Bacadan duman yükselir, karanlıkta pencereler ve fenerler ışıldar. Mevsimler, gündüz ve gece değişir.'),
+  'es': ('Molino de agua', 'Pixel art pintado: un viejo molino de entramado se alza junto a un estanque. El agua corre por un canal de madera hasta la rueda, que gira y se refleja en el estanque. Sale humo de la chimenea y al oscurecer brillan ventanas y faroles. Se alternan las estaciones, el día y la noche.'),
+  'fr': ('Moulin à eau', "Pixel art peint : un vieux moulin à colombages se dresse au bord d'un étang. L'eau coule par une rigole en bois sur la roue, qui tourne et se reflète dans l'étang. La cheminée fume, fenêtres et lanternes brillent dans le noir. Saisons, jour et nuit se succèdent."),
+ },
+ 'viadukt': {
+  'en': ('Viaduct', 'Painted pixel art: a little steam train with glowing windows crosses a tall stone bridge. Below lie a village with smoking chimneys and a sailboat on the river, with mountains behind. Seasons, day and night take turns.'),
+  'tr': ('Viyadük', 'Boyama piksel sanatı: pencereleri ışıldayan küçük bir buharlı tren yüksek taş köprüden geçer. Aşağıda bacaları tüten bir köy ve nehirde bir yelkenli, arkada dağlar vardır. Mevsimler, gündüz ve gece değişir.'),
+  'es': ('Viaducto', 'Pixel art pintado: un pequeño tren de vapor con las ventanas iluminadas cruza un alto puente de piedra. Abajo hay un pueblo con chimeneas humeantes y un velero en el río, con montañas al fondo. Se alternan las estaciones, el día y la noche.'),
+  'fr': ('Viaduc', 'Pixel art peint : un petit train à vapeur aux fenêtres éclairées franchit un haut pont de pierre. En bas, un village aux cheminées fumantes et un voilier sur la rivière, avec des montagnes derrière. Saisons, jour et nuit se succèdent.'),
+ },
+ 'pilzdorf': {
+  'en': ('Mushroom village', 'Painted pixel art: someone lives in the giant mushrooms of this enchanted forest, with doors, round windows and chimneys. Beams of light fall through the leaves, a wooden bridge crosses the brook, and lanterns and little mushrooms glow at night. Seasons, day and night take turns.'),
+  'tr': ('Mantar Köyü', 'Boyama piksel sanatı: bu büyülü ormanda birileri kapılı, yuvarlak pencereli ve bacalı dev mantarlarda yaşar. Yaprakların arasından ışık huzmeleri süzülür, ahşap köprü dereyi geçer, geceleri fenerler ve küçük mantarlar parlar. Mevsimler, gündüz ve gece değişir.'),
+  'es': ('Aldea de setas', 'Pixel art pintado: en este bosque encantado alguien vive en setas gigantes con puertas, ventanas redondas y chimeneas. Rayos de luz atraviesan las hojas, un puente de madera cruza el arroyo y de noche brillan los faroles y las setas pequeñas. Se alternan las estaciones, el día y la noche.'),
+  'fr': ('Village des champignons', 'Pixel art peint : dans cette forêt enchantée, on habite des champignons géants avec portes, fenêtres rondes et cheminées. Des rayons de lumière traversent le feuillage, un pont de bois enjambe le ruisseau, et la nuit brillent lanternes et petits champignons. Saisons, jour et nuit se succèdent.'),
+ },
+ 'waldruine': {
+  'en': ('Forest ruin', 'Painted pixel art: a forgotten temple stands overgrown in the jungle. A waterfall drops through its great gate into a quiet pool, beams of light fall through the leaves, and runes and stone lanterns glow at night. Seasons, day and night take turns.'),
+  'tr': ('Orman Harabesi', 'Boyama piksel sanatı: unutulmuş bir tapınak ormanın içinde sarmaşıklarla kaplı durur. Büyük kapısından bir şelale sakin bir havuza dökülür, yaprakların arasından ışık huzmeleri süzülür, geceleri rünler ve taş fenerler parlar. Mevsimler, gündüz ve gece değişir.'),
+  'es': ('Ruina del bosque', 'Pixel art pintado: un templo olvidado se alza cubierto de plantas en la selva. Por su gran puerta cae una cascada a un estanque tranquilo, rayos de luz atraviesan las hojas y de noche brillan runas y faroles de piedra. Se alternan las estaciones, el día y la noche.'),
+  'fr': ('Ruine de la forêt', 'Pixel art peint : un temple oublié se dresse, envahi par la végétation, dans la jungle. Une cascade tombe par sa grande porte dans un bassin paisible, des rayons de lumière traversent le feuillage, et la nuit brillent runes et lanternes de pierre. Saisons, jour et nuit se succèdent.'),
+ },
+ 'fischerdorf': {
+  'en': ('Fishing village', 'Painted pixel art: colorful wooden houses stand on stilts in a bay while sailboats drift past. On the cliff the lighthouse sweeps its beam at night, and lanterns and a string of lights glow along the pier. Seasons, day and night take turns.'),
+  'tr': ('Balıkçı Köyü', 'Boyama piksel sanatı: bir koyda renkli ahşap evler kazıkların üzerinde durur, yelkenliler geçer. Uçurumdaki deniz feneri geceleri ışığını döndürür, iskelede fenerler ve bir ışık dizisi parlar. Mevsimler, gündüz ve gece değişir.'),
+  'es': ('Pueblo pesquero', 'Pixel art pintado: casas de madera de colores se alzan sobre pilotes en una bahía mientras pasan los veleros. En el acantilado el faro gira su haz de noche, y en el muelle brillan faroles y una guirnalda de luces. Se alternan las estaciones, el día y la noche.'),
+  'fr': ('Village de pêcheurs', 'Pixel art peint : des maisons de bois colorées se dressent sur pilotis dans une baie, des voiliers passent. Sur la falaise, le phare balaie la nuit de son faisceau, et sur le ponton brillent lanternes et guirlande lumineuse. Saisons, jour et nuit se succèdent.'),
+ },
  'baumhaus': {
   'en': ('Treehouse', 'Painted pixel art: beams of light fall through the leaves of an old forest. A treehouse sits high in the branches, a rope bridge leads to the lookout and a brook runs below. Seasons, day and night take turns, and lanterns glow after dark.'),
   'tr': ('Ağaç Ev', 'Boyama piksel sanatı: yaşlı bir ormanın yaprakları arasından ışık huzmeleri süzülür. Dalların arasında bir ağaç ev durur, ip köprü gözcü kulesine uzanır, aşağıda bir dere akar. Mevsimler, gündüz ve gece değişir, karanlıkta fenerler yanar.'),

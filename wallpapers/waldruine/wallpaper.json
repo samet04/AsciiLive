@@ -1,0 +1,602 @@
+{
+  "name": "Waldruine",
+  "description": "Gemalte Pixel-Art: Ein vergessener Tempel steht überwuchert im Urwald. Durch das große Tor stürzt ein Wasserfall in ein stilles Becken, Lichtstrahlen fallen durch das Laub, nachts glimmen Runen und Steinlaternen. Jahreszeiten, Tag und Nacht wechseln sich ab.",
+  "category": "Pixel-Art",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "ruine",
+    "tempel",
+    "wasserfall",
+    "pixel-art",
+    "jahreszeiten"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "properties": {
+    "season": {
+      "type": "select",
+      "label": "Jahreszeit",
+      "default": "wandel",
+      "options": [
+        {
+          "value": "wandel",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "echt",
+          "label": "Automatisch (heutiges Datum)"
+        },
+        {
+          "value": "fruehling",
+          "label": "Frühling"
+        },
+        {
+          "value": "sommer",
+          "label": "Sommer"
+        },
+        {
+          "value": "herbst",
+          "label": "Herbst"
+        },
+        {
+          "value": "winter",
+          "label": "Winter"
+        }
+      ]
+    },
+    "time": {
+      "type": "select",
+      "label": "Tageszeit",
+      "default": "wandel",
+      "options": [
+        {
+          "value": "wandel",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "uhr",
+          "label": "Echte Uhrzeit"
+        },
+        {
+          "value": "morgen",
+          "label": "Morgen"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "abend",
+          "label": "Abend"
+        },
+        {
+          "value": "nacht",
+          "label": "Nacht"
+        }
+      ]
+    },
+    "weather": {
+      "type": "select",
+      "label": "Wetter",
+      "default": "schoen",
+      "options": [
+        {
+          "value": "schoen",
+          "label": "Klar"
+        },
+        {
+          "value": "nebel",
+          "label": "Nebel"
+        },
+        {
+          "value": "regen",
+          "label": "Regen"
+        },
+        {
+          "value": "gewitter",
+          "label": "Gewitter"
+        }
+      ]
+    },
+    "wind": {
+      "type": "slider",
+      "label": "Wind",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    "cell": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 4,
+      "max": 14,
+      "step": 1,
+      "default": 5
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.45
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Forest ruin",
+      "description": "Painted pixel art: a forgotten temple stands overgrown in the jungle. A waterfall drops through its great gate into a quiet pool, beams of light fall through the leaves, and runes and stone lanterns glow at night. Seasons, day and night take turns.",
+      "labels": {
+        "season": "Season",
+        "time": "Time of day",
+        "weather": "Weather",
+        "wind": "Wind",
+        "cell": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Changing",
+          "echt": "Automatic (today's date)",
+          "fruehling": "Spring",
+          "sommer": "Summer",
+          "herbst": "Autumn",
+          "winter": "Winter"
+        },
+        "time": {
+          "wandel": "Changing",
+          "uhr": "Real time of day",
+          "morgen": "Morning",
+          "tag": "Day",
+          "abend": "Evening",
+          "nacht": "Night"
+        },
+        "weather": {
+          "schoen": "Clear",
+          "nebel": "Fog",
+          "regen": "Rain",
+          "gewitter": "Thunderstorm"
+        }
+      }
+    },
+    "tr": {
+      "name": "Orman Harabesi",
+      "description": "Boyama piksel sanatı: unutulmuş bir tapınak ormanın içinde sarmaşıklarla kaplı durur. Büyük kapısından bir şelale sakin bir havuza dökülür, yaprakların arasından ışık huzmeleri süzülür, geceleri rünler ve taş fenerler parlar. Mevsimler, gündüz ve gece değişir.",
+      "labels": {
+        "season": "Mevsim",
+        "time": "Günün saati",
+        "weather": "Hava durumu",
+        "wind": "Rüzgâr",
+        "cell": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Değişken",
+          "echt": "Otomatik (bugünün tarihi)",
+          "fruehling": "İlkbahar",
+          "sommer": "Yaz",
+          "herbst": "Sonbahar",
+          "winter": "Kış"
+        },
+        "time": {
+          "wandel": "Değişken",
+          "uhr": "Gerçek saat",
+          "morgen": "Sabah",
+          "tag": "Gündüz",
+          "abend": "Akşam",
+          "nacht": "Gece"
+        },
+        "weather": {
+          "schoen": "Açık",
+          "nebel": "Sis",
+          "regen": "Yağmur",
+          "gewitter": "Fırtına"
+        }
+      }
+    },
+    "es": {
+      "name": "Ruina del bosque",
+      "description": "Pixel art pintado: un templo olvidado se alza cubierto de plantas en la selva. Por su gran puerta cae una cascada a un estanque tranquilo, rayos de luz atraviesan las hojas y de noche brillan runas y faroles de piedra. Se alternan las estaciones, el día y la noche.",
+      "labels": {
+        "season": "Estación",
+        "time": "Hora del día",
+        "weather": "Tiempo",
+        "wind": "Viento",
+        "cell": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "season": {
+          "wandel": "Cambiante",
+          "echt": "Automático (fecha de hoy)",
+          "fruehling": "Primavera",
+          "sommer": "Verano",
+          "herbst": "Otoño",
+          "winter": "Invierno"
+        },
+        "time": {
+          "wandel": "Cambiante",
+          "uhr": "Hora real",
+          "morgen": "Mañana",
+          "tag": "Día",
+          "abend": "Tarde",
+          "nacht": "Noche"
+        },
+        "weather": {
+          "schoen": "Despejado",
+          "nebel": "Niebla",
+          "regen": "Lluvia",
+          "gewitter": "Tormenta"
+        }
+      }
+    },
+    "fr": {
+      "name": "Ruine de la forêt",
+      "description": "Pixel art peint : un temple oublié se dresse, envahi par la végétation, dans la jungle. Une cascade tombe par sa grande porte dans un bassin paisible, des rayons de lumière traversent le feuillage, et la nuit brillent runes et lanternes de pierre. Saisons, jour et nuit se succèdent.",
+      "labels": {
+        "season": "Saison",
+        "time": "Moment de la journée",
+        "weather": "Météo",
+        "wind": "Vent",
+        "cell": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "season": {
+          "wandel": "Changeant",
+          "echt": "Automatique (date du jour)",
+          "fruehling": "Printemps",
+          "sommer": "Été",
+          "herbst": "Automne",
+          "winter": "Hiver"
+        },
+        "time": {
+          "wandel": "Changeant",
+          "uhr": "Heure réelle",
+          "morgen": "Matin",
+          "tag": "Jour",
+          "abend": "Soir",
+          "nacht": "Nuit"
+        },
+        "weather": {
+          "schoen": "Dégagé",
+          "nebel": "Brouillard",
+          "regen": "Pluie",
+          "gewitter": "Orage"
+        }
+      }
+    },
+    "it": {
+      "name": "Rovina nel bosco",
+      "description": "Pixel art dipinta: un tempio dimenticato sorge coperto di piante nella giungla. Dalla grande porta una cascata cade in una vasca tranquilla, raggi di luce filtrano tra le foglie e di notte brillano rune e lanterne di pietra. Si alternano stagioni, giorno e notte.",
+      "labels": {
+        "season": "Stagione",
+        "time": "Ora del giorno",
+        "weather": "Meteo",
+        "wind": "Vento",
+        "cell": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "season": {
+          "wandel": "Variabile",
+          "echt": "Automatico (data di oggi)",
+          "fruehling": "Primavera",
+          "sommer": "Estate",
+          "herbst": "Autunno",
+          "winter": "Inverno"
+        },
+        "time": {
+          "wandel": "Variabile",
+          "uhr": "Ora reale",
+          "morgen": "Mattina",
+          "tag": "Giorno",
+          "abend": "Sera",
+          "nacht": "Notte"
+        },
+        "weather": {
+          "schoen": "Sereno",
+          "nebel": "Nebbia",
+          "regen": "Pioggia",
+          "gewitter": "Temporale"
+        }
+      }
+    },
+    "pt": {
+      "name": "Ruína na floresta",
+      "description": "Pixel art pintada: um templo esquecido ergue-se coberto de plantas na selva. Pelo grande portal cai uma cachoeira em um lago tranquilo, raios de luz atravessam as folhas e à noite brilham runas e lanternas de pedra. Estações, dia e noite se alternam.",
+      "labels": {
+        "season": "Estação do ano",
+        "time": "Hora do dia",
+        "weather": "Clima",
+        "wind": "Vento",
+        "cell": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "season": {
+          "wandel": "Variável",
+          "echt": "Automático (data de hoje)",
+          "fruehling": "Primavera",
+          "sommer": "Verão",
+          "herbst": "Outono",
+          "winter": "Inverno"
+        },
+        "time": {
+          "wandel": "Variável",
+          "uhr": "Hora real",
+          "morgen": "Manhã",
+          "tag": "Dia",
+          "abend": "Entardecer",
+          "nacht": "Noite"
+        },
+        "weather": {
+          "schoen": "Limpo",
+          "nebel": "Neblina",
+          "regen": "Chuva",
+          "gewitter": "Tempestade"
+        }
+      }
+    },
+    "nl": {
+      "name": "Bosruïne",
+      "description": "Geschilderde pixelart: een vergeten tempel staat overwoekerd in het oerwoud. Door de grote poort stort een waterval in een stil bekken, lichtstralen vallen door het gebladerte en ’s nachts gloeien runen en stenen lantaarns. Seizoenen, dag en nacht wisselen elkaar af.",
+      "labels": {
+        "season": "Seizoen",
+        "time": "Tijd van de dag",
+        "weather": "Weer",
+        "wind": "Wind",
+        "cell": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Wisselend",
+          "echt": "Automatisch (datum van vandaag)",
+          "fruehling": "Lente",
+          "sommer": "Zomer",
+          "herbst": "Herfst",
+          "winter": "Winter"
+        },
+        "time": {
+          "wandel": "Wisselend",
+          "uhr": "Echte tijd",
+          "morgen": "Ochtend",
+          "tag": "Dag",
+          "abend": "Avond",
+          "nacht": "Nacht"
+        },
+        "weather": {
+          "schoen": "Helder",
+          "nebel": "Mist",
+          "regen": "Regen",
+          "gewitter": "Onweer"
+        }
+      }
+    },
+    "pl": {
+      "name": "Leśna ruina",
+      "description": "Malowany pixel art: zapomniana, zarośnięta świątynia stoi w dżungli. Przez wielką bramę wodospad spada do spokojnego basenu, smugi światła wpadają przez liście, a nocą żarzą się runy i kamienne latarnie. Zmieniają się pory roku, dzień i noc.",
+      "labels": {
+        "season": "Pora roku",
+        "time": "Pora dnia",
+        "weather": "Pogoda",
+        "wind": "Wiatr",
+        "cell": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Zmienny",
+          "echt": "Automatycznie (dzisiejsza data)",
+          "fruehling": "Wiosna",
+          "sommer": "Lato",
+          "herbst": "Jesień",
+          "winter": "Zima"
+        },
+        "time": {
+          "wandel": "Zmienny",
+          "uhr": "Rzeczywista godzina",
+          "morgen": "Poranek",
+          "tag": "Dzień",
+          "abend": "Wieczór",
+          "nacht": "Noc"
+        },
+        "weather": {
+          "schoen": "Bezchmurnie",
+          "nebel": "Mgła",
+          "regen": "Deszcz",
+          "gewitter": "Burza"
+        }
+      }
+    },
+    "ru": {
+      "name": "Лесные руины",
+      "description": "Рисованный пиксель-арт: забытый храм стоит в джунглях, увитый зеленью. Через большие ворота водопад падает в тихий бассейн, сквозь листву льются лучи света, ночью мерцают руны и каменные фонари. Сменяются времена года, день и ночь.",
+      "labels": {
+        "season": "Время года",
+        "time": "Время суток",
+        "weather": "Погода",
+        "wind": "Ветер",
+        "cell": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Меняется",
+          "echt": "Автоматически (сегодняшняя дата)",
+          "fruehling": "Весна",
+          "sommer": "Лето",
+          "herbst": "Осень",
+          "winter": "Зима"
+        },
+        "time": {
+          "wandel": "Меняется",
+          "uhr": "Реальное время",
+          "morgen": "Утро",
+          "tag": "День",
+          "abend": "Вечер",
+          "nacht": "Ночь"
+        },
+        "weather": {
+          "schoen": "Ясно",
+          "nebel": "Туман",
+          "regen": "Дождь",
+          "gewitter": "Гроза"
+        }
+      }
+    },
+    "ja": {
+      "name": "森の遺跡",
+      "description": "描かれたピクセルアート。忘れられた神殿が、草木に覆われて密林に立っています。大きな門から滝が静かな池へ流れ落ち、葉の間から光が差し込み、夜にはルーンと石灯籠が光ります。季節と昼夜が移り変わります。",
+      "labels": {
+        "season": "季節",
+        "time": "時間帯",
+        "weather": "天気",
+        "wind": "風",
+        "cell": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "変化",
+          "echt": "自動(今日の日付)",
+          "fruehling": "春",
+          "sommer": "夏",
+          "herbst": "秋",
+          "winter": "冬"
+        },
+        "time": {
+          "wandel": "変化",
+          "uhr": "実際の時刻",
+          "morgen": "朝",
+          "tag": "昼",
+          "abend": "夕方",
+          "nacht": "夜"
+        },
+        "weather": {
+          "schoen": "晴れ",
+          "nebel": "霧",
+          "regen": "雨",
+          "gewitter": "雷雨"
+        }
+      }
+    },
+    "ko": {
+      "name": "숲속 유적",
+      "description": "그림 같은 픽셀 아트. 잊힌 신전이 밀림 속에 덩굴로 뒤덮여 서 있습니다. 큰 문을 지나 폭포가 고요한 못으로 떨어지고 잎 사이로 빛줄기가 쏟아지며 밤에는 룬 문자와 석등이 빛납니다. 계절과 낮밤이 바뀝니다.",
+      "labels": {
+        "season": "계절",
+        "time": "시간대",
+        "weather": "날씨",
+        "wind": "바람",
+        "cell": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "변화",
+          "echt": "자동 (오늘 날짜)",
+          "fruehling": "봄",
+          "sommer": "여름",
+          "herbst": "가을",
+          "winter": "겨울"
+        },
+        "time": {
+          "wandel": "변화",
+          "uhr": "실제 시각",
+          "morgen": "아침",
+          "tag": "낮",
+          "abend": "저녁",
+          "nacht": "밤"
+        },
+        "weather": {
+          "schoen": "맑음",
+          "nebel": "안개",
+          "regen": "비",
+          "gewitter": "뇌우"
+        }
+      }
+    },
+    "zh": {
+      "name": "林中遗迹",
+      "description": "手绘风格的像素画：被遗忘的神殿矗立在丛林中，爬满植物。瀑布穿过大门落入宁静的水池，光束穿过树叶，夜晚符文和石灯笼发出微光。四季与昼夜轮流更替。",
+      "labels": {
+        "season": "季节",
+        "time": "时段",
+        "weather": "天气",
+        "wind": "风",
+        "cell": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "变化",
+          "echt": "自动(今天的日期)",
+          "fruehling": "春",
+          "sommer": "夏",
+          "herbst": "秋",
+          "winter": "冬"
+        },
+        "time": {
+          "wandel": "变化",
+          "uhr": "真实时间",
+          "morgen": "清晨",
+          "tag": "白天",
+          "abend": "傍晚",
+          "nacht": "夜晚"
+        },
+        "weather": {
+          "schoen": "晴朗",
+          "nebel": "雾",
+          "regen": "雨",
+          "gewitter": "雷暴"
+        }
+      }
+    }
+  }
+}
