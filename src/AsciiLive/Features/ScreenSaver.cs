@@ -76,7 +76,7 @@ public static class ScreenSaver
             using var k = Registry.CurrentUser.CreateSubKey(DesktopKey, writable: true);
             k.SetValue("SCRNSAVE.EXE", ScrPath);
         }
-        catch (Exception ex) { WebViewSetup.Log("Bildschirmschoner: " + ex.Message); }
+        catch (Exception ex) { WebViewSetup.Log("Screen saver: " + ex.Message); }
     }
 
     private static void EnsureScr()
@@ -193,7 +193,7 @@ internal sealed class SaverForm : Form
             await _web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='*{cursor:none!important}';document.head.appendChild(s)})");
             _web.CoreWebView2.Navigate(_url);
         }
-        catch (Exception ex) { WebViewSetup.Log("Bildschirmschoner: " + ex.Message); } // dann bleibt der Bildschirm eben schwarz
+        catch (Exception ex) { WebViewSetup.Log("Screen saver: " + ex.Message); } // dann bleibt der Bildschirm eben schwarz
     }
 
     protected override void Dispose(bool disposing)

@@ -85,14 +85,21 @@ async def main():
     async with async_playwright() as p:
         exe = os.environ.get("CHROME", "")
         kw = {"executable_path": exe} if exe else {"channel": "chrome"}
-        browser = await p.chromium.launch(args=["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"], **kw)
+        gl = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+        browser = await p.chromium.launch(args=["--no-sandbox", *gl], **kw)
+        # Community-Wallpaper sind fremder Code: eigener Browser ohne Internet und, wo der Rechner es erlaubt, mit Sandbox
+        lock = [*gl, "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1", "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"]
+        try:
+            foreign = await p.chromium.launch(args=lock, chromium_sandbox=True, **kw)
+        except Exception:
+            foreign = await p.chromium.launch(args=["--no-sandbox", *lock], **kw)
         gate = asyncio.Semaphore(3)
 
         async def run(job):
             wid, name, w, h, s, q, qual = job
             async with gate:
                 try:
-                    await shoot(browser, base, wid, os.path.join(DEST, name), w, h, s, q, qual)
+                    await shoot(foreign if wid.startswith("community/") else browser, base, wid, os.path.join(DEST, name), w, h, s, q, qual)
                 except Exception as e:  # ein fehlendes Bild ist kein Drama: die Seite lädt dann das Wallpaper selbst
                     failed.append(name)
                     print("FEHLT", name, str(e)[:120])
@@ -104,6 +111,7 @@ async def main():
             print("Vorschaubild:", str(e)[:120])
             for lang in ("en", "de"):
                 shutil.copy(os.path.join(OUT, "img", "title.jpg"), os.path.join(OUT, "img", f"social-{lang}.jpg"))
+        await foreign.close()
         await browser.close()
     size = sum(os.path.getsize(os.path.join(DEST, f)) for f in os.listdir(DEST))
     print(f"{len(jobs) - len(failed)}/{len(jobs)} Bilder, {size / 1e6:.1f} MB")

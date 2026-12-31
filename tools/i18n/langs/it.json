@@ -441,7 +441,7 @@
  "AsciiLive – test window": "AsciiLive – finestra di prova",
  "AsciiLive needs the Microsoft Edge WebView2 Runtime.\n\nIt is usually already installed on Windows 11 and up-to-date Windows 10.\nOpen the download page?": "AsciiLive richiede Microsoft Edge WebView2 Runtime.\n\nDi solito è già presente in Windows 11 e in Windows 10 aggiornato.\nAprire la pagina di download?",
  "Unexpected error:": "Errore imprevisto:",
- "Details are in %APPDATA%\\AsciiLive\\error.log": "Dettagli in %APPDATA%\\AsciiLive\\error.log",
+ "Details are in %APPDATA%\\AsciiLive\\logs": "Dettagli in %APPDATA%\\AsciiLive\\logs",
  "Choose photos for AsciiLive": "Scegli foto per AsciiLive",
  "Choose videos for AsciiLive": "Scegli video per AsciiLive",
  "Videos and GIFs": "Video e GIF",
@@ -1052,5 +1052,13 @@
  "Same as system": "Come il sistema",
  "Start when I log in": "Avvia all'accesso",
  "Work everywhere on the desktop, even when the gallery is closed.": "Funzionano ovunque sul desktop, anche a galleria chiusa.",
- "System accent": "Colore del sistema"
+ "System accent": "Colore del sistema",
+ "Create support file": "Crea file di supporto",
+ "The support file is on your desktop.": "Il file di supporto è sul desktop.",
+ "A text file on your desktop that you can send us. Without your location, notes, own texts or user name.": "Un file di testo sul desktop da inviarci. Senza posizione, note, testi personali o nome utente.",
+ "Create": "Crea",
+ "Open logs": "Apri i registri",
+ "Help with problems": "Aiuto in caso di problemi",
+ "Records in detail what the app does. Only turn it on when something doesn't work.": "Registra nel dettaglio cosa fa l'app. Attivalo solo se qualcosa non funziona.",
+ "Debug log": "Registro di debug"
 }

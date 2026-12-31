@@ -72,7 +72,7 @@ async function local(network) {
       if (!u.pathname.startsWith(pre + "/") || !["GET", "HEAD"].includes(req.method) || !/^127\.0\.0\.1:/.test(req.headers.host || "")) { res.writeHead(404); res.end(); return; }
       const r = serve(src, u.pathname.slice(pre.length), req.headers.range, { base: base[src], network: src === "user" && network });
       res.writeHead(r.status, r.headers);
-      if (r.file && req.method !== "HEAD") stream(r).on("error", (e) => { log("Datei: " + e.message); res.destroy(); }).pipe(res); else res.end();
+      if (r.file && req.method !== "HEAD") stream(r).on("error", (e) => { log("File: " + e.message); res.destroy(); }).pipe(res); else res.end();
     });
     await new Promise((ok, no) => { s.once("error", no); s.listen(0, "127.0.0.1", ok); });
     base[src] = "http://127.0.0.1:" + s.address().port + "/" + token; servers.push(s);

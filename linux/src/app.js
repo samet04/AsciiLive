@@ -4,7 +4,7 @@
 const fs = require("fs"), path = require("path"), os = require("os"), { execFile } = require("child_process");
 const { app, BrowserWindow, Menu, Notification, Tray, dialog, globalShortcut, ipcMain, nativeImage, nativeTheme, powerMonitor, screen, session, shell, systemPreferences } = require("electron");
 const env = require("./env"), store = require("./settings"), lib = require("./library"), server = require("./server"), desktop = require("./desktop"), sensors = require("./sensors"), { WindowHost, LayerHost, Layer, PREFS, guard } = require("./hosts");
-const { weather, community, latest } = require("./web"), importer = require("./importer"), { dirs, log } = env;
+const { weather, community, latest } = require("./web"), importer = require("./importer"), { dirs, log, info, debug, support } = env;
 const TEXTS = require("./texts.json"), ORDER = ["Aufwendig (3D)", "Spiele", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Community", "Eigene Videos", "Eigene Fotos", "Eigene"];
 const REPO = "https://github.com/samet04/AsciiLive", SPAN = "*", icon = path.join(__dirname, "..", "icons", "icon.png");
 
@@ -56,9 +56,10 @@ function sync(rebuild) {
   for (const { slot, w } of want) {
     if (!w) continue;
     const url = urlFor(w, slot); let h = hosts.get(slot.key);
-    if (h) { h.id = w.id; h.slot = slot; if (h.url !== url) h.navigate(url); continue; }
+    if (h) { if (h.id !== w.id) debug(() => slot.key + ": " + h.id + " -> " + w.id); h.id = w.id; h.slot = slot; if (h.url !== url) h.navigate(url); continue; }
     const on = { onLoad: loaded, onMenu: (x) => popup(x) };
     h = mode === "layer" ? new LayerHost(slot, w.id, { ...on, layer, map: web.url }) : new WindowHost(slot, w.id, { ...on, test: mode === "window", below: hasIcons });
+    info(slot.key + ": new " + (mode === "layer" ? "layer" : "window") + " with " + w.id + ", " + slot.area.width + "x" + slot.area.height + " at " + slot.area.x + "," + slot.area.y);
     hosts.set(slot.key, h); h.navigate(url);
   }
   if (old.length) Promise.race([Promise.all([...hosts.values()].map((h) => h.shown)), new Promise((ok) => setTimeout(ok, 8000))]).then(() => setTimeout(() => old.forEach((h) => h.close()), 700)); // die alten laufen weiter, bis die neuen stehen
@@ -88,13 +89,14 @@ const watch = every(1000, async () => {
       const rects = await desktop.windows(own);
       if (rects) hid = desktop.hidden(all.map((m) => ({ key: m.key, bounds: m.area, work: m.work })), rects, { fullscreen: s.pauseOnFullscreen, covered: s.pauseWhenCovered });
     }
-    if (hid.size !== hiddenOn.size || [...hid].some((k) => !hiddenOn.has(k))) { hiddenOn = hid; updatePause(); status(); }
+    if (hid.size !== hiddenOn.size || [...hid].some((k) => !hiddenOn.has(k))) { hiddenOn = hid; debug(() => "Covered or on battery: " + ([...hid].join(", ") || "none")); updatePause(); status(); }
   } finally { looking = false; }
 });
 
 // ================================================================== Datenquellen, nur solange sie jemand braucht
-const needs = (h, key) => { const w = lib.find(h.id); return !!w && lib.hasTile(w, key, s.values[w.id]); };
-const wantsAudio = (h) => { const w = lib.find(h.id); return !!w && (w.manifest.audio === true || needs(h, "audioTile")); };
+const own = (w) => !!w && w.source !== "community"; // Ton, Systemdaten und laufende Titel bekommen Community-Wallpaper nie, egal was in ihrem Manifest steht
+const needs = (h, key) => { const w = lib.find(h.id); return own(w) && lib.hasTile(w, key, s.values[w.id]); };
+const wantsAudio = (h) => { const w = lib.find(h.id); return own(w) && (w.manifest.audio === true || needs(h, "audioTile")); };
 const audioTimer = every(33, () => { sensors.audioStart(); const msg = { type: "audio", bands: sensors.audioBands() }; for (const h of shown()) if (wantsAudio(h)) h.post(msg); });
 const systemTimer = every(2000, () => { const o = sensors.system(); for (const h of shown()) if (needs(h, "systemTile")) h.post(o); });
 let mediaKey = null, mediaBusy = false;
@@ -161,7 +163,7 @@ async function updateWeather(force) {
   if (!wantsWeather()) { wx.last = null; wx.at = 0; return; }
   if (wx.busy || exiting || (!force && (Date.now() - wx.at < 900000 || !shown().length))) return;
   wx.busy = true; wx.at = Date.now();
-  try { const o = await weather(s.weatherCity, lang); if (o && !exiting) { wx.last = o; for (const h of hosts.values()) h.post(o); } } catch (e) { log("Wetter: " + e.message); } finally { wx.busy = false; }
+  try { const o = await weather(s.weatherCity, lang); if (o && !exiting) { wx.last = o; for (const h of hosts.values()) h.post(o); } } catch (e) { log("Weather: " + e.message); } finally { wx.busy = false; }
 }
 let dayNow = null;
 function dayNight(force) {
@@ -237,14 +239,16 @@ const postHotkeys = () => post({ type: "hotkeys", hotkeys: s.hotkeys, hotkeyStat
 
 // ------------------------------------------------------------------ Autostart (freedesktop.org: ~/.config/autostart)
 const startFile = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"), "autostart", "asciilive.desktop");
+const target = () => process.env.APPIMAGE || process.execPath; // TryExec: Ist das Programm gelöscht, übergeht der Desktop den Eintrag
 const program = () => { const q = (x) => '"' + x.replace(/(["\\$`])/g, "\\$1") + '"'; return process.env.APPIMAGE ? q(process.env.APPIMAGE) : q(process.execPath) + (app.isPackaged ? "" : " " + q(app.getAppPath())); };
 function autostart(on) {
   if (!on) { fs.rmSync(startFile, { force: true }); return; }
   fs.mkdirSync(path.dirname(startFile), { recursive: true });
-  fs.writeFileSync(startFile, "[Desktop Entry]\nType=Application\nName=AsciiLive\nComment=ASCII live wallpapers\nExec=" + program().replace(/%/g, "%%") + " --hidden\nIcon=asciilive\nTerminal=false\nX-GNOME-Autostart-enabled=true\nX-GNOME-Autostart-Delay=3\n");
+  fs.writeFileSync(startFile, "[Desktop Entry]\nType=Application\nName=AsciiLive\nComment=ASCII live wallpapers\nExec=" + program().replace(/%/g, "%%") + " --hidden\nIcon=asciilive" + (/["\\]/.test(target()) ? "" : "\nTryExec=" + target()) + "\nTerminal=false\nX-GNOME-Autostart-enabled=true\nX-GNOME-Autostart-Delay=3\n");
 }
 
 function setting(key, v) {
+  debug(() => "Setting " + key + " = " + JSON.stringify(support.clean(key, v)));
   const bool = (d) => (typeof v === "boolean" ? v : d), str = (d) => (typeof v === "string" ? v : d);
   switch (key) {
     case "autostart": try { autostart(v === true); } catch (e) { toast(text("autostartFailed") + e.message); } return;
@@ -256,6 +260,7 @@ function setting(key, v) {
     case "depth": s.depth = Math.max(0, Math.min(1.5, parseFloat(v) || 0)); save(); sync(); return;
     case "weatherAll": s.weatherAll = bool(false); save(); sync(); updateWeather(true); return;
     case "weatherCity": s.weatherCity = str("").trim().slice(0, 80); save(); updateWeather(true); return;
+    case "debugLog": s.debugLog = support.detail = bool(false); if (s.debugLog) sampleTimer.start(); else sampleTimer.stop(); break;
     case "focus": setFocus(v); break;
     case "focusWork": case "focusRest": s[key] = Math.max(1, Math.min(180, Math.floor(+v) || 25)); break;
     case "userNetwork": s.userNetwork = bool(false); save(); app.once("quit", () => env.restart(process.argv.slice(app.isPackaged ? 1 : 2).filter((a) => a !== "--hidden"))); quit(); return; // die Netzsperre ist eine Startoption
@@ -331,9 +336,20 @@ const seen = new Map();
 const ticks = (pid) => { try { const f = fs.readFileSync("/proc/" + pid + "/stat", "utf8").split(") ")[1].split(" "), t = (+f[11] + +f[12]) / 100, now = Date.now() / 1000, l = seen.get(pid); seen.set(pid, [t, now]); return l ? Math.max(0, ((t - l[0]) / (now - l[1])) * 100 / os.cpus().length) : 0; } catch { return 0; } };
 const tree = (pid) => { const out = [pid]; try { for (const t of fs.readdirSync("/proc/" + pid + "/task")) for (const c of fs.readFileSync("/proc/" + pid + "/task/" + t + "/children", "utf8").trim().split(/\s+/)) if (c) out.push(...tree(+c)); } catch { /* beendet */ } return out; };
 
+// ------------------------------------------------------------------ Debug-Protokoll und Support-Datei
+const memory = () => { const list = app.getAppMetrics(); return Math.round(list.reduce((n, p) => n + (pss(p.pid) || p.memory.workingSetSize / 1024), 0)) + " MB in " + list.length + " processes"; };
+/** Einmal pro Minute, nur mit Debug-Protokoll. Die CPU-Werte von Electron gelten seit der letzten Abfrage; mit offener Leistungsanzeige also nur kurz. */
+const sampleTimer = every(60000, () => debug(() => "CPU " + app.getAppMetrics().reduce((n, p) => n + p.cpu.percentCPUUsage, 0).toFixed(1) + " %, memory " + memory() + ", " + shown().length + " of " + hosts.size + " wallpapers running"));
+async function supportFile() {
+  const live = ["Mode: " + mode + (hasIcons ? ", below the icon window" : ""), "Paused by hand: " + s.paused + ", hidden monitors: " + ([...hiddenOn].join(", ") || "none"), "Hotkeys taken by other programs: " + (Object.keys(hkStatus).filter((k) => !hkStatus[k]).join(", ") || "none"), "Tray icon: " + (tray ? "yes" : "no")];
+  for (const [key, h] of hosts) live.push(key + ": " + h.id + ", " + (!h.alive ? "closed" : !h.ready ? "starting" : h.paused ? "paused" : "running") + ", " + h.slot.area.width + "x" + h.slot.area.height + " at " + h.slot.area.x + "," + h.slot.area.y);
+  live.push("Memory: " + memory());
+  const f = await support.file(s, live); shell.showItemInFolder(f); if (path.dirname(f) !== support.folder) notify(text("supportDone"));
+}
+
 async function checkUpdates(manual) {
   if (checking || updating || exiting) return; checking = true; let rel;
-  try { rel = await latest(app.getVersion()); } catch (e) { log("Update-Prüfung: " + e.message); if (manual) notify(text("updateFailed")); return; } finally { checking = false; }
+  try { rel = await latest(app.getVersion()); } catch (e) { log("Update check: " + e.message); if (manual) notify(text("updateFailed")); return; } finally { checking = false; }
   if (!rel) { if (manual) notify(text("upToDate", app.getVersion())); return; }
   if (!manual && (rel.tag === s.skippedVersion || rel.tag === snoozed)) return;
   updating = true;
@@ -355,7 +371,7 @@ function state(select) {
     type: "state", platform: "linux", select: select || null, version: app.getVersion(), lang, paused: s.paused, span: s.span, monitors: monitorList(), store: false, accent: accent(), loc: null,
     linux: { hotkeys: !env.wayland, span: mode === "x11" },
     wallpapers: lib.all().map((w) => ({ id: w.id, source: w.source, url: w.url, manifest: w.manifest, values: s.values[w.id] || {} })),
-    settings: { autostart: fs.existsSync(startFile), ...Object.fromEntries(["pauseOnFullscreen", "pauseWhenCovered", "pauseOnBattery", "performance", "language", "theme", "checkUpdates", "hotkeysEnabled", "colorTheme", "pet", "weatherAll", "weatherCity", "focus", "focusWork", "focusRest", "userNetwork"].map((k) => [k, s[k]])), depth: String(s.depth) },
+    settings: { autostart: fs.existsSync(startFile), ...Object.fromEntries(["pauseOnFullscreen", "pauseWhenCovered", "pauseOnBattery", "performance", "language", "theme", "checkUpdates", "hotkeysEnabled", "colorTheme", "pet", "weatherAll", "weatherCity", "focus", "focusWork", "focusRest", "userNetwork", "debugLog"].map((k) => [k, s[k]])), depth: String(s.depth) },
     dayNight: { ...s.dayNight, bySun: false }, hotkeys: s.hotkeys, hotkeyStatus: hkStatus, playlist: { ...s.playlist, items: items() },
   });
 }
@@ -365,6 +381,7 @@ const CMD = {
   importFiles: (m, files) => importFiles(files.filter((f) => { try { return fs.statSync(f).isFile(); } catch { return false; } })), delete: (m) => remove(m.id), rescan: () => rescan(), checkUpdates: () => checkUpdates(true),
   openFolder: (m) => { const p = m.target === "user" ? dirs.user : m.target === "clips" ? path.join(app.getPath("videos"), "AsciiLive") : (lib.find(m.target) || {}).folder; if (p && fs.existsSync(p)) shell.openPath(p); },
   playlist: (m) => store.isObj(m.playlist) && setPlaylist(m.playlist), playlistStep: (m) => step(m.dir === -1 ? -1 : 1), dayNight: (m) => store.isObj(m.dayNight) && setDayNight(m.dayNight), pomodoro: (m) => pomodoro(m.action),
+  supportFile, openLogs: () => { fs.mkdirSync(support.folder, { recursive: true }); shell.openPath(support.folder); },
   hotkey: (m) => { if (m.action in DO) { s.hotkeys[m.action] = String(m.combo || "").trim(); save(); hotkeys(); postHotkeys(); } }, hotkeyRecord: (m) => { hotkeys(!!m.on); if (!m.on) postHotkeys(); }, hotkeysReset: () => { s.hotkeys = { ...store.HOTKEYS }; save(); hotkeys(); postHotkeys(); },
   perf: (m) => { if (m.on) perfTimer.start(); else perfTimer.stop(); }, clip: clipData, community: () => shell.openExternal("https://samet04.github.io/AsciiLive/" + (lang === "de" ? "de/" : "") + "community/"), communityInstall: (m) => install(String(m.id), String(m.name || m.id)),
   exportLayout: async (m) => { if (await saveAs(text("exportTitle"), path.join(app.getPath("documents"), String(m.name || "layout")), "asciilive", text("layoutFiles"), (f) => fs.writeFileSync(f, String(m.json)))) toast(text("exported")); },
@@ -372,16 +389,17 @@ const CMD = {
 ipcMain.on("cmd", (e, json, files) => {
   const f = e.senderFrame; if (!parent() || e.sender !== gallery.webContents || !f || f.parent || !f.url.startsWith("https://" + lib.HOST.ui + "/")) return; // Befehle nimmt die App nur von der Galerie an
   let m; try { m = JSON.parse(json); } catch { return; }
-  const run = m && Object.prototype.hasOwnProperty.call(CMD, m.cmd) && CMD[m.cmd]; if (run) Promise.resolve().then(() => run(m, files || [])).catch((x) => log(m.cmd + ": " + (x.stack || x)));
+  const run = m && Object.prototype.hasOwnProperty.call(CMD, m.cmd) && CMD[m.cmd]; if (run && !["clip", "perf", "values"].includes(m.cmd)) debug(() => ["Gallery:", m.cmd, m.id, m.monitor].filter((x) => typeof x === "string").join(" ")); // nie den Inhalt der Nachricht
+  if (run) Promise.resolve().then(() => run(m, files || [])).catch((x) => log(m.cmd + ": " + (x.stack || x)));
 });
 function showGallery() {
   if (parent()) { if (gallery.isMinimized()) gallery.restore(); gallery.show(); gallery.focus(); return; }
   const wa = screen.getPrimaryDisplay().workArea;
   gallery = new BrowserWindow({ width: Math.min(1320, wa.width), height: Math.min(840, wa.height), minWidth: 720, minHeight: 480, title: "ascii live", icon, backgroundColor: nativeTheme.shouldUseDarkColors ? "#0f0f10" : "#f7f7f8", autoHideMenuBar: true, webPreferences: PREFS(["--asciilive-gallery"]) });
-  gallery.setMenu(null); gallery.on("page-title-updated", (e) => e.preventDefault()); guard(gallery.webContents, lib.HOST.ui, "Galerie");
+  gallery.setMenu(null); gallery.on("page-title-updated", (e) => e.preventDefault()); guard(gallery.webContents, lib.HOST.ui, "Gallery");
   const quiet = (p) => () => gallery.webContents.executeJavaScript(`document.documentElement.toggleAttribute("data-away",${p})`).catch(() => {});
   gallery.on("minimize", quiet(true)); gallery.on("restore", quiet(false)); gallery.on("closed", () => { gallery = null; perfTimer.stop(); hotkeys(); });
-  gallery.loadURL("https://" + lib.HOST.ui + "/gallery.html").catch((e) => log("Galerie: " + e.message));
+  gallery.loadURL("https://" + lib.HOST.ui + "/gallery.html").catch((e) => log("Gallery: " + e.message));
 }
 
 // ================================================================== Menü: am Symbol in der Leiste und per Rechtsklick auf das Wallpaper
@@ -395,7 +413,7 @@ function entries(full) {
   if (full) {
     if (all.length < 2) list.push({ label: text("wallpaper"), submenu: choose("all") });
     else { list.push({ label: text("allMonitors"), submenu: choose("all") }); if (mode === "x11") list.push({ label: text("spanMonitors"), submenu: choose("span") }); for (const m of all) list.push({ label: m.label + (m.primary ? " (" + text("primary") + ")" : ""), submenu: choose(m.key) }); }
-    list.push({ label: text("reembed"), click: () => sync(true) }, { label: text("checkUpdates"), click: () => checkUpdates(true) });
+    list.push({ label: text("reembed"), click: () => sync(true) }, { label: text("checkUpdates"), click: () => checkUpdates(true) }, { label: text("supportFile"), click: () => supportFile().catch((e) => log("Support file: " + e.message)) }); // auch hier, falls sich die Galerie nicht öffnet
   }
   return list.concat([sep, { label: text("exit"), click: quit }]);
 }
@@ -413,6 +431,7 @@ async function missingLayer() {
 }
 function quit() {
   if (exiting) return; exiting = true; save(); globalShortcut.unregisterAll(); sensors.audioStop();
+  support.end(); sampleTimer.stop();
   for (const t of [mouseTimer, watch, minute, audioTimer, systemTimer, mediaTimer, pomoTimer, focusTimer, perfTimer]) t.stop(); clearInterval(plTimer);
   for (const h of hosts.values()) h.close(); hosts.clear(); if (layer) layer.stop(); if (web) web.close(); app.quit(); setTimeout(() => app.exit(0), 1500).unref();
 }
@@ -422,7 +441,8 @@ async function start(args) {
   const ses = session.defaultSession;
   server.install(ses, s.userNetwork);
   ses.setPermissionRequestHandler((_, p, done) => done(false)); ses.setPermissionCheckHandler(() => false); ses.on("will-download", (e) => e.preventDefault()); ses.setSpellCheckerEnabled(false);
-  lib.scan();
+  lib.scan(); if (s.debugLog) sampleTimer.start();
+  info(lib.all().length + " wallpapers, mode " + mode + (mode === "layer" ? "" : ", " + monitors().length + " monitor(s): " + monitors().map((m) => m.key + " " + m.area.width + "x" + m.area.height + " " + Math.round((m.area.width / m.dip.width) * 100) + " %").join("; ")));
   if (mode === "layer") {
     web = await server.local(s.userNetwork); let fails = 0;
     layer = new Layer({
@@ -431,7 +451,7 @@ async function start(args) {
     });
     layer.start();
   } else {
-    let t = 0; const change = () => { clearTimeout(t); t = setTimeout(() => { sync(true); status(); menu(); }, 1200); };
+    let t = 0; const change = () => { info("Monitors changed"); clearTimeout(t); t = setTimeout(() => { sync(true); status(); menu(); }, 1200); };
     screen.on("display-added", change); screen.on("display-removed", change); screen.on("display-metrics-changed", (_, d, what) => { if (what.some((x) => x !== "workArea")) change(); });
     if (mode === "x11") await desktop.connect();
   }
@@ -439,7 +459,7 @@ async function start(args) {
   if (s.playlist.enabled && s.playlist.interval <= 0 && items().length > 1) step(1, true);
   dayNight(); sync(); playlistTimer(); setFocus(s.focus); hotkeys(); watch.start(); minute.start(); updateWeather();
   powerMonitor.on("resume", () => { updateWeather(true); dayNight(); });
-  try { tray = new Tray(nativeImage.createFromPath(path.join(path.dirname(icon), "tray.png"))); tray.setToolTip("ascii live"); tray.on("click", showGallery); menu(); } catch (e) { log("Leistensymbol: " + e.message); }
+  try { tray = new Tray(nativeImage.createFromPath(path.join(path.dirname(icon), "tray.png"))); tray.setToolTip("ascii live"); tray.on("click", showGallery); menu(); } catch (e) { log("Tray icon: " + e.message); }
   setTimeout(() => { if (s.checkUpdates) checkUpdates(false); setInterval(() => { if (s.checkUpdates) checkUpdates(false); }, 6 * 3600000); }, 15000);
   if (first || !args.includes("--hidden")) showGallery();
   if (first) save();

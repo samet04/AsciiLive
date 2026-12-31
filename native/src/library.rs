@@ -23,8 +23,9 @@ pub fn encode(s: &str) -> String { s.bytes().map(|b| if b.is_ascii_alphanumeric(
 impl Wallpaper {
     pub fn name(&self, lang: &str) -> String { let m = &self.manifest; let own = m["name"].as_str().unwrap_or_else(|| self.folder.file_name().and_then(|n| n.to_str()).unwrap_or("")); if lang == "de" { return own.into(); } m["i18n"][lang]["name"].as_str().or(m["i18n"]["en"]["name"].as_str()).filter(|s| !s.is_empty()).unwrap_or(own).into() }
     pub fn flag(&self, k: &str) -> bool { self.manifest[k].as_bool().unwrap_or(false) }
-    /// Steckt eine Kachel (z. B. "audioTile") im Layout von „Mein Desktop“?
-    pub fn tile(&self, k: &str, v: &Map<String, Value>) -> bool { let (Some(t), Some(l)) = (self.manifest[k].as_str(), v.get("layout").and_then(|l| l.as_str())) else { return false }; !t.is_empty() && l.contains(&format!("\"type\":\"{t}\"")) }
+    /// Steckt eine Kachel (z. B. "audioTile") im Layout von „Mein Desktop“? Ein boolesches
+    /// `true` im Manifest abonniert den Feed auch ohne Layout (Szenen wie BeoSound).
+    pub fn tile(&self, k: &str, v: &Map<String, Value>) -> bool { if self.manifest[k] == true { return true; } let (Some(t), Some(l)) = (self.manifest[k].as_str(), v.get("layout").and_then(|l| l.as_str())) else { return false }; !t.is_empty() && l.contains(&format!("\"type\":\"{t}\"")) }
     /// Läuft es im eigenen Motor? Eingebaute immer, dazu importierte Fotos, deren Skript noch das von uns erzeugte ist. Alles andere bleibt in der Sandbox von WebView2.
     pub fn native(&self) -> bool {
         if self.source == "builtin" { return true; } if self.source != "user" { return false; }

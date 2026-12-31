@@ -72,6 +72,14 @@ namespace AsciiLiveSetup
         private static string DataDir =>
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), AppName);
 
+        /// <summary>Zwischenspeicher des Browser-Teils (WebView2). Liegt getrennt von den Einstellungen und enthält nichts Eigenes.</summary>
+        private static string CacheDir =>
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), AppName);
+
+        /// <summary>Eigene und Community-Wallpaper.</summary>
+        private static string DocumentsDir =>
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), AppName);
+
         /// <summary>Ordner einer vorhandenen Installation (eigene oder alte Inno-Setup-Version).</summary>
         public static string ReadInstalledDir()
         {
@@ -247,26 +255,117 @@ namespace AsciiLiveSetup
                     try { Directory.Delete(d, true); } catch { }
             }
             Report(0.8, "");
-            if (removeData && Directory.Exists(DataDir))
-                try { Directory.Delete(DataDir, true); } catch { }
+            RemoveLeftovers(removeData);
             Report(1, "");
         }
+
+        /// <summary>
+        /// Was AsciiLive außerhalb seines Ordners angelegt hat. Zwischenspeicher und Protokolle verschwinden immer. Einstellungen und eigene
+        /// Wallpaper bleiben für eine spätere Installation, außer der Nutzer möchte auch sie loswerden.
+        /// </summary>
+        private static void RemoveLeftovers(bool removeData)
+        {
+            // Die Browser-Prozesse beenden sich erst kurz nach der App und halten so lange Dateien offen
+            DeletePatiently(CacheDir);
+            DeletePatiently(Path.Combine(Path.GetTempPath(), "AsciiLive-Update"));
+            TryDelete(Path.Combine(Path.GetTempPath(), "AsciiLiveSetup.log"));
+
+            if (removeData) DeletePatiently(DataDir);
+            else
+            {
+                DeletePatiently(Path.Combine(DataDir, "logs"));
+                foreach (var f in new[] { "error.log", "settings.json.tmp" }) TryDelete(Path.Combine(DataDir, f));
+            }
+
+            // In den Dokumenten liegen auch eine Kopie der Engine und eine Anleitung, die AsciiLive selbst angelegt hat
+            var user = Path.Combine(DocumentsDir, "wallpapers");
+            var community = Path.Combine(DocumentsDir, "community");
+            if (removeData)
+                foreach (var root in new[] { user, community })
+                    foreach (var d in Subfolders(root))
+                        if (!IsOurs(d)) Recycle(d); // Selbstgemachtes in den Papierkorb, nicht unwiderruflich weg
+            if (!Subfolders(user).Any(d => !IsOurs(d)))
+            {
+                foreach (var d in Subfolders(user)) DeletePatiently(d);
+                TryDelete(Path.Combine(user, "README.txt"));
+            }
+            foreach (var d in Subfolders(community)) if (IsOurs(d)) DeletePatiently(d); // abgebrochene Downloads
+            foreach (var d in new[] { user, community, DocumentsDir, DataDir }) RemoveIfEmpty(d);
+        }
+
+        /// <summary>"_shared" und "_name-…" (halbe Downloads) stammen von AsciiLive, alle anderen Ordner sind Wallpaper.</summary>
+        private static bool IsOurs(string dir) => Path.GetFileName(dir).StartsWith("_", StringComparison.Ordinal);
+
+        private static string[] Subfolders(string dir)
+        {
+            try { return Directory.Exists(dir) ? Directory.GetDirectories(dir) : new string[0]; } catch { return new string[0]; }
+        }
+
+        private static void RemoveIfEmpty(string dir)
+        {
+            try { if (Directory.Exists(dir) && !Directory.EnumerateFileSystemEntries(dir).Any()) Directory.Delete(dir); } catch { }
+        }
+
+        /// <summary>Bis zu zehn Sekunden lang versuchen. Was dann noch offen ist, bleibt liegen, die Deinstallation geht trotzdem weiter.</summary>
+        private static void DeletePatiently(string dir)
+        {
+            for (int i = 0; i < 40 && Directory.Exists(dir); i++)
+            {
+                if (IsLink(dir)) return; // auf einen anderen Ordner umgeleitet: dort nichts anfassen
+                try { Directory.Delete(dir, true); return; }
+                catch (DirectoryNotFoundException) { return; }
+                catch { Thread.Sleep(250); }
+            }
+        }
+
+        private static bool IsLink(string dir)
+        {
+            try { return (File.GetAttributes(dir) & FileAttributes.ReparsePoint) != 0; } catch { return true; }
+        }
+
+        private static void Recycle(string dir)
+        {
+            var op = new SHFILEOPSTRUCT { wFunc = 3 /* FO_DELETE */, pFrom = dir + "\0\0", fFlags = 0x0040 | 0x0010 | 0x0004 | 0x0400 /* ALLOWUNDO, NOCONFIRMATION, SILENT, NOERRORUI */ };
+            try { SHFileOperation(ref op); } catch { }
+        }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct SHFILEOPSTRUCT
+        {
+            public IntPtr hwnd;
+            public uint wFunc;
+            public string pFrom, pTo;
+            public ushort fFlags;
+            [MarshalAs(UnmanagedType.Bool)] public bool fAnyOperationsAborted;
+            public IntPtr hNameMappings;
+            public string lpszProgressTitle;
+        }
+
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+        private static extern int SHFileOperation(ref SHFILEOPSTRUCT op);
 
         /// <summary>Nach dem Schließen den Ordner samt Deinstaller entfernen (eine laufende .exe kann sich nicht selbst löschen).</summary>
         public void ScheduleSelfDelete()
         {
             var dir = Path.GetDirectoryName(ExePath);
             if (!LooksLikeAppDir(dir)) return;
-            var cmd = "/d /c ping 127.0.0.1 -n 3 > nul & del /f /q \"" + ExePath + "\" & rmdir /s /q \"" + dir + "\"";
+            // Die Pfade kommen als Umgebungsvariablen: So deutet cmd nichts darin um, auch kein % in einem Ordnernamen.
+            // Mehrere Anläufe, weil der Deinstaller und der Browser-Teil erst einen Moment später ganz beendet sind.
+            // Ist der Ordner weg, ist Schluss: Eine gleich danach neu gestartete Installation bleibt unangetastet.
+            const string again = "if exist \"%AL_DIR%\" (ping 127.0.0.1 -n 2 > nul & rmdir /s /q \"%AL_CACHE%\" 2> nul & del /f /q \"%AL_EXE%\" 2> nul & rmdir /s /q \"%AL_DIR%\" 2> nul)";
             try
             {
-                Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "cmd.exe"), cmd)
+                var info = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "cmd.exe"), "/d /v:off /c " + string.Join(" & ", Enumerable.Repeat(again, 5)))
                 {
                     CreateNoWindow = true,
                     UseShellExecute = false,
                     WindowStyle = ProcessWindowStyle.Hidden,
                     WorkingDirectory = Path.GetTempPath(),
-                });
+                };
+                info.EnvironmentVariables["AL_EXE"] = ExePath;
+                info.EnvironmentVariables["AL_DIR"] = dir;
+                info.EnvironmentVariables["AL_CACHE"] = CacheDir;
+                Process.Start(info);
             }
             catch { }
         }

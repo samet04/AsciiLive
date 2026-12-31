@@ -62,10 +62,15 @@ pub fn attach(h: HWND, p: &Place, a: &Area) -> bool { unsafe {
     let st = GetWindowLongPtrW(h, GWL_STYLE) as u32; let st = (st & !(WS_POPUP | WS_CAPTION | WS_THICKFRAME | WS_SYSMENU).0) | (WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN).0; SetWindowLongPtrW(h, GWL_STYLE, st as isize);
     let ex = GetWindowLongPtrW(h, GWL_EXSTYLE) as u32; let mut ex = (ex & !WS_EX_APPWINDOW.0) | (WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE).0; if p.layered { ex |= WS_EX_LAYERED.0; } SetWindowLongPtrW(h, GWL_EXSTYLE, ex as isize);
     if p.layered { let _ = SetLayeredWindowAttributes(h, COLORREF(0), 255, LWA_ALPHA); }
+    restore_parent(p);
     let _ = SetParent(h, Some(p.parent)); reposition(h, p, a); GetParent(h).is_ok_and(|q| q == p.parent)
 } }
 pub fn reposition(h: HWND, p: &Place, a: &Area) { unsafe { let mut pt = [POINT { x: a.x, y: a.y }]; MapWindowPoints(None, Some(p.parent), &mut pt); let _ = SetWindowPos(h, Some(p.after), pt[0].x, pt[0].y, a.w, a.h, SWP_NOACTIVATE | SWP_SHOWWINDOW | SWP_FRAMECHANGED); } }
 pub fn attached(h: HWND, p: &Place) -> bool { alive(p.parent) && alive(h) && unsafe { GetParent(h) }.is_ok_and(|q| q == p.parent) }
+/// Die Wallpaper-Ebene kann von außen minimiert werden (Minimize-All-Skripte, Win+D);
+/// Kinder werden dann auf den 160x28-Platzhalter zugeschnitten. Aufheben beim Anheften
+/// und laufend in watch(), damit die Ebene sich selbst heilt.
+pub fn restore_parent(p: &Place) { unsafe { if IsIconic(p.parent).as_bool() { let _ = ShowWindow(p.parent, SW_RESTORE); } } }
 /// Das normale Hintergrundbild neu zeichnen lassen, damit nichts von uns stehen bleibt
 pub fn refresh_wallpaper() { unsafe { let mut b = [0u16; 1024]; let p = Some(b.as_mut_ptr() as *mut _); if SystemParametersInfoW(SPI_GETDESKWALLPAPER, 1024, p, SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS(0)).is_ok() { let _ = SystemParametersInfoW(SPI_SETDESKWALLPAPER, 0, p, SPIF_SENDCHANGE); } } }
 

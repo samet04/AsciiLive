@@ -177,7 +177,7 @@
     if (still) q.set("still", "1");
     for (const k in w.query || {}) q.set(k, w.query[k]);
     if (themeValue()) q.set("theme", themeValue());
-    if (state.loc) q.set("loc", state.loc);
+    if (state.loc && w.source !== "community") q.set("loc", state.loc); // wie auf dem Desktop: Fremde erfahren den Standort nicht
     if (!still) { // nur wo es läuft: Haustier, räumliche Tiefe, Wetter
       if (state.settings.pet) q.set("pet", state.settings.pet);
       if (state.settings.depth > 0) q.set("depth", state.settings.depth);
@@ -420,6 +420,8 @@
     return [wName(w), wDesc(w), m.name, m.author, (m.tags || []).join(" "), I18N.category(cat(w))].join(" ").toLowerCase().includes(q);
   }
 
+  document.addEventListener("submit", (e) => e.preventDefault()); // Eingabetaste in einem Feld
+
   // ------------------------------------------------------------------ Vorschaubilder
   // Kacheln zeigen fertige Bilder (ui/thumbs). Eine eigene Seite pro Kachel wären bei 80 Hintergründen über 20 WebGL-Flächen;
   // der Browser erlaubt etwa 16 und lässt dann Vorschauen verschwinden. Live läuft nur die Kachel unter der Maus.
@@ -452,12 +454,14 @@
       queue.shift(); shooting++; shoot(job);
     }
   }
+  /** Das Bild kommt aus dem Wallpaper, also vielleicht von Fremden: nur eingebettete Bilddaten, nie eine Adresse. */
+  const isShot = (s) => typeof s === "string" && s.length < 8e6 && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
   function shoot(job) {
     const f = document.createElement("iframe"); let timer = 0, tries = 0, got = false;
     f.className = "shot"; f.dataset.id = job.id; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.setAttribute("sandbox", "allow-scripts allow-same-origin");
     const ask = () => { tries++; try { f.contentWindow.postMessage({ asciilive: "shot" }, "*"); } catch (e) { /* noch leer */ } timer = setTimeout(() => (tries < (job.late ? 6 : 8) ? ask() : done()), job.late ? 700 : 400); };
     const answer = (e) => {
-      if (e.source !== f.contentWindow || !e.data || e.data.asciilive !== "shot" || !e.data.image) return;
+      if (e.source !== f.contentWindow || !e.data || e.data.asciilive !== "shot" || !isShot(e.data.image)) return;
       got = true; shots.set(job.url, { image: e.data.image, at: Date.now() });
       if (shots.size > 300) shots.delete(shots.keys().next().value);
       const tile = tileOf(job.id); if (tile) updateThumb(tile);
@@ -1021,6 +1025,8 @@
   $("btnSettings").addEventListener("click", () => { state.view = state.view === "settings" ? "library" : "settings"; renderNav(); renderView(); });
   $("btnUserFolder").addEventListener("click", () => send("openFolder", { target: "user" }));
   $("btnRescan").addEventListener("click", () => send("rescan"));
+  $("btnLogs").addEventListener("click", () => send("openLogs"));
+  $("btnSupport").addEventListener("click", () => send("supportFile"));
   $("btnCheckNow").addEventListener("click", () => send("checkUpdates"));
   $("btnPlaylist").addEventListener("click", () => { if (state.selected) togglePlaylist(state.selected); });
   $("plOn").addEventListener("change", () => { state.playlist.enabled = $("plOn").checked; sendPlaylist(); renderPlaylistBar(); });

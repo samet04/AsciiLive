@@ -146,6 +146,8 @@ Always call `cap` and `patch` in the same order and number, frame by frame. More
 
 Put the folder into `community/wallpapers/<name>/` in a pull request, or [send it as a ZIP](https://github.com/samet04/AsciiLive/issues/new?template=wallpaper.yml). Accepted wallpapers appear on the website and on the **Community** page of the app. Rules:
 
+Community wallpapers run without internet access and never get system sound (`"audio": true` is ignored), system data or the location. Allowed file types: `.html`, `.js`, `.json`, `.css`, `.png`, `.jpg`, `.webp`, `.gif`, `.svg` (without scripts), `.txt`, `.md`, `.woff2`, `.mp4`, `.webm`.
+
 - folder name: lowercase letters, digits and `-`
 - load only your own files and `../_shared/…`; community wallpapers have no internet access in the app
 - raise `version` in `wallpaper.json` when you change something, so that others see the update

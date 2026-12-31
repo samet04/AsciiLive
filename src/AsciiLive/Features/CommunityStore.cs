@@ -91,7 +91,7 @@ public static partial class CommunityStore
         if (JsonNode.Parse(File.ReadAllText(file), documentOptions: new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }) is not JsonObject m) throw new InvalidDataException("wallpaper.json");
         var entry = m["entry"]?.GetValue<string>() ?? "index.html";
         if (!FilePath().IsMatch(entry) || !File.Exists(Path.Combine(dir, entry.Replace('/', Path.DirectorySeparatorChar)))) throw new InvalidDataException("entry");
-        foreach (var key in new[] { "systemTile", "mediaTile", "pomodoroTile", "audioTile", "editor", "editorType", "hidden" }) m.Remove(key);
+        foreach (var key in new[] { "systemTile", "mediaTile", "pomodoroTile", "audioTile", "audio", "editor", "editorType", "hidden" }) m.Remove(key);
         (m["properties"] as JsonObject)?.Remove("autoPlace");
         File.WriteAllText(file, m.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
     }

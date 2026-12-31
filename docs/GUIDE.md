@@ -124,11 +124,23 @@ AsciiLive checks for a new version at startup and every 6 hours, with a single r
 - **Settings → Pet** puts a cat or goldfish on your main monitor.
 - **Across all** at the top of the gallery shows one image across all monitors.
 
+## Something doesn't work?
+
+**Settings → Help with problems → Create support file** puts `AsciiLive-Support.txt` on your desktop. It holds your version of Windows or Linux, graphics card, monitors, settings and the app's logs. Attach it to an [issue](https://github.com/samet04/AsciiLive/issues/new?template=bug.yml).
+
+- Your location, weather place, notes, own texts, media titles and user name are left out, and the names of your own wallpapers are replaced by a code. It is a plain text file, so you can check it before you send it. Nothing is ever sent automatically.
+- **Debug log** in the same place records in detail what the app does. Turn it on, repeat what goes wrong, then create the support file. Turn it off again afterwards.
+- If the gallery doesn't open, use **Create support file** in the menu of the tray icon. If the app doesn't start at all, run `AsciiLive.exe --support` on Windows or `asciilive --support` on Linux.
+
+## Uninstalling on Windows
+
+Uninstall AsciiLive in the Windows settings under **Apps**. The app, its shortcuts, the browser cache and the logs are removed. Your settings and your own wallpapers stay for a later installation. To get rid of them too, turn on *Also delete settings and custom wallpapers*; your own wallpapers then go to the Recycle Bin. Clips in `Videos\AsciiLive` are never deleted.
+
 ## Files and folders
 
 | What | Where |
 |---|---|
 | Settings | `%APPDATA%\AsciiLive\settings.json` |
-| Error log | `%APPDATA%\AsciiLive\error.log` |
+| Logs | `%APPDATA%\AsciiLive\logs\` |
 | Your own wallpapers | `Documents\AsciiLive\wallpapers\` |
 | WebView2 cache | `%LOCALAPPDATA%\AsciiLive\WebView2\` |

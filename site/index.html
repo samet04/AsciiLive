@@ -7,16 +7,35 @@
   <meta name="theme-color" content="#0f0f10">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f10'/%3E%3Ctext x='8' y='44' font-family='monospace' font-weight='700' font-size='30' fill='%23ececee'%3Ea%3Ctspan fill='%23e9be43'%3E//%3C/tspan%3E%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="{{ROOT}}style.css">
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
 </head>
 <body>
   <!--NAV-->
 
-  <!-- Hero: ein echtes Wallpaper läuft im Hintergrund -->
-  <section class="hero" id="top">
-    <img class="hero-bg" id="heroPoster" alt="" aria-hidden="true">
-    <iframe class="hero-bg" id="heroBg" tabindex="-1" title="" aria-hidden="true"></iframe>
-    <div class="hero-shade"></div>
-    <div class="hero-inner">
+  <!-- Hero: ein echtes Wallpaper läuft im Hintergrund. Beim Scrollen wird daraus der Desktop auf einem Monitor (am Handy: der Startbildschirm). -->
+  <section class="hero" id="top"><div class="hero-pin">
+    <div class="screen" id="screen">
+      <img class="hero-bg" id="heroPoster" alt="" aria-hidden="true">
+      <iframe class="hero-bg" id="heroBg" tabindex="-1" title="" aria-hidden="true"></iframe>
+      <div class="desk" aria-hidden="true">
+        <div class="desk-icons">
+          <div><svg viewBox="0 0 48 48"><path d="M5 12a4 4 0 0 1 4-4h10l5 6h15a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="#e9be43"/></svg><span data-t="dkProjects"></span></div>
+          <div><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="30" rx="4" fill="#d9dbe3"/><path d="m10 34 10-12 7 8 4-4 7 8z" fill="#5d6b8a"/><circle cx="32" cy="18" r="3.4" fill="#e9be43"/></svg><span data-t="dkPhotos"></span></div>
+          <div><svg viewBox="0 0 48 48"><path d="M11 9a4 4 0 0 1 4-4h13l9 9v25a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4z" fill="#ececee"/><path d="M17 22h14M17 28h14M17 34h9" stroke="#8c8c94" stroke-width="2.4" stroke-linecap="round"/></svg><span data-t="dkNotes"></span></div>
+          <div><svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="9" fill="#2f3b57"/><path d="M20 32V17l12-3v15" fill="none" stroke="#ececee" stroke-width="2.8" stroke-linejoin="round"/><circle cx="17" cy="32" r="3.6" fill="#ececee"/><circle cx="29" cy="29" r="3.6" fill="#ececee"/></svg><span data-t="dkMusic"></span></div>
+        </div>
+        <div class="desk-bar"><i></i><i></i><i></i><i></i><i></i><b>10:24</b></div>
+        <div class="desk-phone"><b>10:24</b><div><i></i><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
+    <div class="stand" id="stand" aria-hidden="true"></div>
+    <div class="hero-after" id="heroAfter">
+      <h2 data-t="haTitle"></h2>
+      <p class="sub for-mouse" data-t="haSub"></p>
+      <p class="sub for-touch" data-t="haSubTouch"></p>
+    </div>
+    <div class="hero-shade" id="heroShade"></div>
+    <div class="hero-inner" id="heroInner">
       <p class="kicker" data-t="heroKicker"></p>
       <h1 data-t="heroTitle"></h1>
       <p class="lead" data-t="heroLead"></p>
@@ -37,16 +56,29 @@
       <p class="fine"><span class="ver" data-ver></span> <span data-t="heroFine"></span></p>
     </div>
     <div class="hero-caption" id="heroCaption"></div>
-  </section>
+  </div></section>
+
+  <!-- Vom einzelnen Zeichen bis zum ganzen Planeten (scroll.js, Daten in planet.webp) -->
+  <section class="zoom" id="text"><div class="zoom-pin">
+    <canvas id="zoomCanvas" aria-hidden="true"></canvas>
+    <img class="zoom-still" src="{{ROOT}}thumbs/blauer-planet.webp" width="640" height="360" alt="" loading="lazy">
+    <div class="zoom-shade"></div>
+    <div class="zoom-text"><div class="zoom-caps">
+      <h2 class="zoom-cap" data-t="zmOne"></h2>
+      <h2 class="zoom-cap" data-t="zmTwo"></h2>
+      <div class="zoom-cap last"><h2 data-t="wpTitle"></h2><p class="sub" data-t="zmSub"></p></div>
+    </div>
+    <p class="zoom-count" aria-hidden="true"><span data-t="zmCount"></span> <b id="zoomCount">1</b></p></div>
+  </div></section>
 
   <!-- Video (build_site.py blendet den Abschnitt ein, sobald promo.mp4 existiert) -->
   <section class="section video-sec" id="video" hidden>
     <div class="wrap">
-      <div class="head center">
+      <div class="head center reveal">
         <p class="kicker" data-t="vdKicker"></p>
         <h2 data-t="vdTitle"></h2>
       </div>
-      <div class="player" id="player">
+      <div class="player" id="player" data-grow>
         <video id="promo" preload="none" playsinline poster="{{ROOT}}img/title.jpg" src="{{ROOT}}promo.mp4"></video>
         <button class="play" id="promoPlay" aria-label="{{T:vdPlay}}"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
       </div>
@@ -56,9 +88,9 @@
   <!-- Auswahl, alle gibt es in der Bibliothek -->
   <section class="section" id="wallpapers">
     <div class="wrap">
-      <div class="head">
+      <div class="head reveal">
         <p class="kicker" data-t="wpKicker"></p>
-        <h2 data-t="wpTitle"></h2>
+        <h2 data-t="glTitle"></h2>
         <p class="sub for-mouse" data-t="wpSub"></p>
         <p class="sub for-touch" data-t="wpSubTouch"></p>
       </div>
@@ -67,10 +99,12 @@
     </div>
   </section>
 
+  <section class="section say-sec"><div class="wrap"><p class="say" id="say" data-t="say"></p></div></section>
+
   <!-- Android: ein echtes Wallpaper im Handy-Rahmen -->
-  <section class="section alt" id="android">
+  <section class="section alt" id="android"><div class="android-pin">
     <div class="wrap split phone-split">
-      <div>
+      <div class="android-text">
         <p class="kicker" data-t="anKicker"></p>
         <h2 data-t="anTitle"></h2>
         <p class="sub" data-t="anSub"></p>
@@ -83,12 +117,12 @@
         <div class="phone-ui" aria-hidden="true"><b>10:24</b></div>
       </div>
     </div>
-  </section>
+  </div></section>
 
   <!-- Linux: echte Bildschirmfotos von GNOME, KDE Plasma und i3 -->
   <section class="section" id="linux">
     <div class="wrap">
-      <div class="linux-head">
+      <div class="linux-head reveal">
         <div>
           <p class="kicker" data-t="lxKicker"></p>
           <h2 data-t="lxTitle"></h2>
@@ -99,7 +133,7 @@
           <div class="cta"><a class="btn primary" href="https://github.com/samet04/AsciiLive/releases/latest/download/AsciiLive-linux-amd64.deb"><svg viewBox="0 0 16 16"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="dlDeb"></span></a><a class="btn ghost" href="https://github.com/samet04/AsciiLive/releases/latest/download/AsciiLive-linux-x86_64.AppImage"><svg viewBox="0 0 16 16"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="dlAppImage"></span></a></div>
         </div>
       </div>
-      <img class="linux-shot reveal" src="{{ROOT}}img/linux.webp" width="1600" height="680" alt="{{T:lxAlt}}" loading="lazy">
+      <div class="tilt" data-tilt><img class="linux-shot" src="{{ROOT}}img/linux.webp" width="1600" height="680" alt="{{T:lxAlt}}" loading="lazy"></div>
       <p class="fine"><span data-t="lxFine"></span> <a class="link" href="https://github.com/samet04/AsciiLive/blob/main/docs/LINUX.md" data-t="lxGuide"></a></p>
     </div>
   </section>
@@ -107,18 +141,18 @@
   <!-- Kurzer Blick auf die Funktionen -->
   <section class="section" id="more">
     <div class="wrap">
-      <div class="head">
+      <div class="head reveal">
         <p class="kicker" data-t="ftKicker"></p>
         <h2 data-t="ftTitle"></h2>
       </div>
-      <div class="features three reveal"><!--FEATURES--></div>
+      <div class="features three" data-stagger><!--FEATURES--></div>
       <p class="more"><a class="link" href="{{FEATURES}}" data-t="allFeatures"></a></p>
     </div>
   </section>
 
   <!-- Zahlen -->
   <section class="section stats-wrap">
-    <div class="wrap stats" id="stats"><!--STATS--></div>
+    <div class="wrap stats" id="stats" data-stagger><!--STATS--></div>
   </section>
 
   <!-- Download -->
@@ -127,7 +161,7 @@
       <p class="kicker" data-t="dlKicker"></p>
       <h2 data-t="dlTitle"></h2>
       <p class="sub" data-t="dlSub"></p>
-      <div class="platforms">
+      <div class="platforms" data-stagger>
         <div class="platform" data-os="windows">
           <h3>Windows</h3>
           <p data-t="dlWinText"></p>
@@ -162,5 +196,6 @@
 
   <!--DATA-->
   <script src="{{ROOT}}site.js"></script>
+  <script src="{{ROOT}}scroll.js"></script>
 </body>
 </html>

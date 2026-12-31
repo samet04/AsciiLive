@@ -88,6 +88,12 @@ impl Fonts {
         self.fallback.insert((c, f.bold), hit);
         hit.map(|i| (i, self.faces[i].font().charmap().map(c))).or_else(|| f.faces.first().map(|&i| (i, 0)))
     }
+    /// true, wenn irgendeine Schriftdatei das Zeichen kennt (ohne .notdef-Fallback)
+    pub fn knows(&mut self, f: &Font, c: char) -> bool {
+        for &i in &f.faces { if self.faces[i].font().charmap().map(c) != 0 { return true; } }
+        for n in LAST { if let Some(i) = self.face(n, f.bold) { if self.faces[i].font().charmap().map(c) != 0 { return true; } } }
+        false
+    }
     fn coords(face: &Face) -> Vec<i16> { match face.weight { Some(w) => face.font().variations().map(|v| v.normalize(if v.tag() == tag_from_bytes(b"wght") { w } else { v.default_value() })).collect(), None => vec![] } }
 
     /// Geviert über und unter der Grundlinie, so wie Chrome es für textBaseline rechnet

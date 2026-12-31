@@ -99,6 +99,7 @@ public sealed class WallpaperLibrary
         list.AddRange(ScanDir(UserDir, "user", UserHost));
         list.AddRange(ScanDir(CommunityDir, "community", CommunityHost));
         Items = list;
+        Features.Support.SetOwnNames(list.Where(w => w.Source == "user").Select(w => Path.GetFileName(w.Folder)));
     }
 
     /// <summary>
@@ -131,7 +132,7 @@ public sealed class WallpaperLibrary
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine("Benutzerordner: " + ex.Message);
+            Features.Support.Error("Folder for own wallpapers: " + ex.Message);
         }
     }
 
@@ -156,7 +157,7 @@ public sealed class WallpaperLibrary
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"{manifestPath}: {ex.Message}");
+                Features.Support.Error($"{(source == "user" ? "own wallpaper" : manifestPath)}: wallpaper.json: {ex.Message}");
             }
             if (manifest == null) continue;
             // "hidden": true → bleibt im Code, erscheint aber nicht in der App

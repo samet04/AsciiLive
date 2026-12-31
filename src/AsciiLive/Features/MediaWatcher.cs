@@ -65,7 +65,7 @@ internal sealed class MediaWatcher
         catch (Exception ex)
         {
             // z. B. wenn der Player gerade beendet wurde: beim nächsten Mal neu verbinden
-            WebViewSetup.Log("Medien: " + ex.Message);
+            WebViewSetup.Log("Media: " + ex.Message);
             _manager = null;
             return new JsonObject { ["type"] = "media", ["title"] = "" };
         }

@@ -1,10 +1,10 @@
 // Ein Wallpaper auf einem Monitor. Zwei Bauarten mit denselben Methoden: ein Electron-Fenster (X11, XWayland) oder eine Ebene
 // in layer.py (Sway, Hyprland, COSMIC …).
 "use strict";
-const fs = require("fs"), path = require("path"), { spawn, execFileSync } = require("child_process"), { BrowserWindow } = require("electron"), desktop = require("./desktop"), { log, clean } = require("./env"), { HOST } = require("./library");
+const fs = require("fs"), path = require("path"), { spawn, execFileSync } = require("child_process"), { BrowserWindow } = require("electron"), desktop = require("./desktop"), { log, debug, clean, support } = require("./env"), { HOST } = require("./library");
 
 const PREFS = (extra = []) => ({ preload: path.join(__dirname, "preload.js"), contextIsolation: true, sandbox: true, nodeIntegration: false, webviewTag: false, spellcheck: false, backgroundThrottling: false, additionalArguments: extra, devTools: !!process.env.ASCIILIVE_DEV });
-const isPage = (url, only) => { try { const u = new URL(url); if (["about:", "blob:", "data:"].includes(u.protocol)) return !only || u.protocol === "about:"; return u.protocol === "https:" && (only ? u.hostname === only : Object.values(HOST).includes(u.hostname) && u.hostname !== HOST.media); } catch { return false; } };
+const isPage = (url, only) => { try { const u = new URL(url); if (u.protocol === "about:") return true; return u.protocol === "https:" && (only ? u.hostname === only : Object.values(HOST).includes(u.hostname) && u.hostname !== HOST.media); } catch { return false; } };
 
 /** Keine Seite kommt aus AsciiLive heraus: keine fremden Adressen, neuen Fenster, Downloads oder Rechte. */
 function guard(wc, only, who) {
@@ -12,6 +12,8 @@ function guard(wc, only, who) {
   wc.on("will-frame-navigate", (e) => { if (!isPage(e.url, e.isMainFrame ? only : null)) e.preventDefault(); });
   wc.on("will-attach-webview", (e) => e.preventDefault());
   wc.setWebRTCIPHandlingPolicy("disable_non_proxied_udp");
+  // Skriptfehler und blockierte Anfragen aus der Seite, nur mit Debug-Protokoll. Ohne ?…, denn dort stehen eigene Werte
+  wc.on("console-message", (e) => { if (support.detail && (e.level === "error" || e.level === "warning") && !String(e.message).includes("escape its sandboxing")) debug(who + ", page: " + support.plain(String(e.message)).slice(0, 500) + " (" + support.plain(String(e.sourceId || "")) + ":" + e.lineNumber + ")"); });
   wc.on("render-process-gone", (_, d) => { if (d.reason === "clean-exit") return; log(who + ": " + d.reason + " (" + d.exitCode + ")"); setTimeout(() => { if (!wc.isDestroyed()) wc.reload(); }, 1500); });
 }
 
@@ -27,7 +29,7 @@ class WindowHost {
     w.on("page-title-updated", (e) => e.preventDefault());
     this.xid = desktop.windowId(w);
     guard(w.webContents, null, "Wallpaper " + slot.label);
-    w.webContents.on("did-finish-load", () => { this.ready = true; this.settled(); onLoad(this); });
+    w.webContents.on("did-finish-load", () => { debug(() => slot.key + ": " + this.id + " loaded after " + (Date.now() - this.at) + " ms"); this.ready = true; this.settled(); onLoad(this); });
     w.webContents.on("context-menu", () => onMenu(this));
     this.shown = this.show(b, below);
   }
@@ -40,7 +42,7 @@ class WindowHost {
     setTimeout(() => { if (!w.isDestroyed()) desktop.settle(this.xid, area, below); }, 1200);
   }
   get alive() { return !this.win.isDestroyed(); }
-  navigate(url) { this.url = url; this.ready = false; this.win.loadURL(url).catch((e) => { if (e.errno !== -3) log("Laden: " + e.message); }); }
+  navigate(url) { this.at = Date.now(); this.url = url; this.ready = false; this.win.loadURL(url).catch((e) => { if (e.errno !== -3) log("Loading: " + (e.code || "") + " " + support.plain(e.message)); }); }
   reload() { if (this.alive) this.win.webContents.reload(); }
   post(o) { if (this.alive && this.ready && !this.paused) this.win.webContents.send("msg", o); }
   pause(p) { if (this.paused === p) return; this.paused = p; if (this.ready) this.applyPause(); }

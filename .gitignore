@@ -10,3 +10,10 @@ node_modules/
 .vscode/
 __pycache__/
 _site/
+
+# Operator brain — private partition stays local
+.operator/
+
+# Local Rust dev artifacts
+native/av_libglesv2.dll
+native/build.log

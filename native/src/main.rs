@@ -16,6 +16,59 @@ use std::sync::mpsc::channel;
 
 fn arg(name: &str) -> Option<String> { let a: Vec<String> = std::env::args().collect(); a.iter().position(|x| x == name).and_then(|i| a.get(i + 1).cloned()) }
 
+/// Native Wallpaper ohne Fenster: `--native video --video PATH [--size 1600x900] [--seconds 3] [--png datei]`
+fn native_render(id: String) {
+    let size = arg("--size").and_then(|s| s.split_once('x').map(|(a, b)| (a.parse().unwrap_or(1600), b.parse().unwrap_or(900)))).unwrap_or((1600, 900));
+    let video = arg("--video");
+    engine::init();
+    if let Err(e) = engine::egl() { println!("FEHLER {e}"); return; }
+    let mut wall = match engine::native::wallpaper::spawn(&id, video.as_deref(), size) { Ok(w) => w, Err(e) => { println!("FEHLER {e}"); return; } };
+    let chars: Vec<char> = engine::native::GLYPH_RAMP.chars().collect();
+    let atlas = engine::native::atlas::build(8, &chars, &["cascadia mono", "consolas", "ms gothic"]);
+    let e = engine::egl().unwrap();
+    let mut renderer = match engine::native::render::Renderer::new(&e.gl, &atlas, None) { Ok(r) => r, Err(e) => { println!("FEHLER {e}"); return; } };
+    if arg("--dbg").is_some() { println!("gl nach new: {:x}", unsafe { (e.gl.GetError)() }); }
+    renderer.resize(&e.gl, size.0 as u32, size.1 as u32, 8);
+    if arg("--dbg").is_some() { println!("gl nach resize: {:x}", unsafe { (e.gl.GetError)() }); }
+    if arg("--gridfill").is_some() {
+        let g = wall.grid_mut();
+        for i in 0..g.chars.len() {
+            g.chars[i] = (i % engine::native::GLYPH_RAMP.len()) as u16;
+            g.rgba[i] = 0xffc0c0c0u32;
+        }
+        let d = engine::native::render::instance_data(wall.grid(), &atlas);
+        if arg("--dbg").is_some() { println!("inst[0..4]: {:08x} {:08x}", d[0], d[1]); }
+        renderer.draw(&e.gl, wall.grid(), &atlas);
+        if arg("--dbg").is_some() { println!("gl nach draw: {:x}", unsafe { (e.gl.GetError)() }); }
+        let (w, h, d) = renderer.shot(&e.gl);
+        if arg("--dbg").is_some() {
+            let nz = d.iter().step_by(4).filter(|&&a| a > 8).count();
+            println!("alpha>8: {nz} von {}", (w as usize) * (h as usize));
+        }
+        if let Some(f) = arg("--png") {
+            image::save_buffer(&f, &d, w, h, image::ColorType::Rgba8).unwrap();
+        }
+        println!("{id}: gridfill");
+        return;
+    }
+    let secs: f64 = arg("--seconds").and_then(|s| s.parse().ok()).unwrap_or(3.0);
+    let mut n = 0u32;
+    let t0 = std::time::Instant::now();
+    let mut last = t0;
+    while t0.elapsed().as_secs_f64() < secs {
+        let now = std::time::Instant::now();
+        wall.tick(now.duration_since(last).as_secs_f64(), false);
+        last = now;
+        renderer.draw(&e.gl, wall.grid(), &atlas);
+        n += 1;
+    }
+    println!("{id}: {n} Bilder/s, {}/{} Frames", wall.frames(), n);
+    if let Some(f) = arg("--png") {
+        let (w, h, d) = renderer.shot(&e.gl);
+        image::save_buffer(&f, &d, w, h, image::ColorType::Rgba8).unwrap();
+    }
+}
+
 /// Szene ohne Fenster laufen lassen: `--render <id> [--size 1600x900] [--dpr 1] [--query "…"] [--seconds 3] [--sim 8] [--png datei]`
 fn render(id: String) {
     let size = arg("--size").and_then(|s| s.split_once('x').map(|(a, b)| (a.parse().unwrap(), b.parse().unwrap()))).unwrap_or((1600, 900));
@@ -55,6 +108,7 @@ fn mem() -> String { std::fs::read_to_string("/proc/self/status").unwrap_or_defa
 
 fn main() {
     if let Some(id) = arg("--render") { render(id); return; }
+    if let Some(id) = arg("--native") { native_render(id); return; }
     #[cfg(windows)]
     win::run();
 }

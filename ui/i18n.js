@@ -3,6 +3,13 @@
   "use strict";
   const STRINGS = {
  "de": {
+  "support": "Hilfe bei Problemen",
+  "debugLog": "Debug-Protokoll",
+  "debugLogSub": "Schreibt genau mit, was die App tut. Nur einschalten, wenn etwas nicht klappt.",
+  "supportFile": "Support-Datei erstellen",
+  "supportFileSub": "Textdatei auf dem Desktop, die du uns schicken kannst. Ohne Standort, Notizen, eigene Texte und Benutzernamen.",
+  "supportMake": "Erstellen",
+  "openLogs": "Protokolle öffnen",
   "userNet": "Eigene Wallpaper: Internet erlauben",
   "userNetSub": "Gilt für Wallpaper in deinem Ordner. Nur einschalten, wenn du allen dort vertraust: Sie könnten Daten senden, auch deine importierten Fotos.",
   "community": "Community",
@@ -357,6 +364,13 @@
   "ctAccentLinux": "Akzentfarbe des Systems"
  },
  "en": {
+  "support": "Help with problems",
+  "debugLog": "Debug log",
+  "debugLogSub": "Records in detail what the app does. Only turn it on when something doesn't work.",
+  "supportFile": "Create support file",
+  "supportFileSub": "A text file on your desktop that you can send us. Without your location, notes, own texts or user name.",
+  "supportMake": "Create",
+  "openLogs": "Open logs",
   "userNet": "Your own wallpapers: allow internet",
   "userNetSub": "Applies to wallpapers in your folder. Only turn this on if you trust all of them: they could send data, including your imported photos.",
   "community": "Community",
@@ -711,6 +725,13 @@
   "ctAccentLinux": "System accent"
  },
  "tr": {
+  "support": "Sorunlarda yardım",
+  "debugLog": "Hata ayıklama günlüğü",
+  "debugLogSub": "Uygulamanın yaptıklarını ayrıntılı kaydeder. Yalnızca bir sorun olduğunda aç.",
+  "supportFile": "Destek dosyası oluştur",
+  "supportFileSub": "Masaüstünde bize gönderebileceğin bir metin dosyası. Konum, notlar, kendi metinlerin ve kullanıcı adın olmadan.",
+  "supportMake": "Oluştur",
+  "openLogs": "Günlükleri aç",
   "userNet": "Kendi duvar kâğıtların: internete izin ver",
   "userNetSub": "Klasöründeki duvar kâğıtları için geçerlidir. Yalnızca hepsine güveniyorsan aç: içe aktardığın fotoğraflar dahil veri gönderebilirler.",
   "community": "Topluluk",
@@ -1065,6 +1086,13 @@
   "ctAccentLinux": "Sistem vurgu rengi"
  },
  "es": {
+  "support": "Ayuda con problemas",
+  "debugLog": "Registro de depuración",
+  "debugLogSub": "Registra en detalle lo que hace la app. Actívalo solo si algo no funciona.",
+  "supportFile": "Crear archivo de soporte",
+  "supportFileSub": "Un archivo de texto en el escritorio que puedes enviarnos. Sin tu ubicación, notas, textos ni nombre de usuario.",
+  "supportMake": "Crear",
+  "openLogs": "Abrir registros",
   "userNet": "Tus propios fondos: permitir internet",
   "userNetSub": "Se aplica a los fondos de tu carpeta. Actívalo solo si confías en todos: podrían enviar datos, incluidas tus fotos importadas.",
   "community": "Comunidad",
@@ -1419,6 +1447,13 @@
   "ctAccentLinux": "Acento del sistema"
  },
  "fr": {
+  "support": "Aide en cas de problème",
+  "debugLog": "Journal de débogage",
+  "debugLogSub": "Note en détail ce que fait l'app. À activer seulement en cas de problème.",
+  "supportFile": "Créer un fichier d'assistance",
+  "supportFileSub": "Un fichier texte sur le bureau à nous envoyer. Sans position, notes, textes personnels ni nom d'utilisateur.",
+  "supportMake": "Créer",
+  "openLogs": "Ouvrir les journaux",
   "userNet": "Vos propres fonds : autoriser Internet",
   "userNetSub": "S'applique aux fonds de votre dossier. À activer seulement si vous leur faites tous confiance : ils pourraient envoyer des données, y compris vos photos importées.",
   "community": "Communauté",
@@ -1773,6 +1808,13 @@
   "ctAccentLinux": "Accent du système"
  },
  "it": {
+  "support": "Aiuto in caso di problemi",
+  "debugLog": "Registro di debug",
+  "debugLogSub": "Registra nel dettaglio cosa fa l'app. Attivalo solo se qualcosa non funziona.",
+  "supportFile": "Crea file di supporto",
+  "supportFileSub": "Un file di testo sul desktop da inviarci. Senza posizione, note, testi personali o nome utente.",
+  "supportMake": "Crea",
+  "openLogs": "Apri i registri",
   "userNet": "I tuoi sfondi: consenti Internet",
   "userNetSub": "Vale per gli sfondi nella tua cartella. Attivalo solo se ti fidi di tutti: potrebbero inviare dati, comprese le foto importate.",
   "community": "Community",
@@ -2127,6 +2169,13 @@
   "ctAccentLinux": "Colore del sistema"
  },
  "pt": {
+  "support": "Ajuda com problemas",
+  "debugLog": "Registro de depuração",
+  "debugLogSub": "Regista em detalhe o que a app faz. Ative apenas se algo não funcionar.",
+  "supportFile": "Criar ficheiro de suporte",
+  "supportFileSub": "Um ficheiro de texto no ambiente de trabalho para nos enviar. Sem localização, notas, textos próprios ou nome de utilizador.",
+  "supportMake": "Criar",
+  "openLogs": "Abrir registos",
   "userNet": "Seus papéis de parede: permitir internet",
   "userNetSub": "Vale para os papéis de parede da sua pasta. Ative só se confiar em todos: eles poderiam enviar dados, inclusive suas fotos importadas.",
   "community": "Comunidade",
@@ -2481,6 +2530,13 @@
   "ctAccentLinux": "Cor de destaque do sistema"
  },
  "nl": {
+  "support": "Hulp bij problemen",
+  "debugLog": "Debuglogboek",
+  "debugLogSub": "Houdt precies bij wat de app doet. Alleen inschakelen als iets niet werkt.",
+  "supportFile": "Supportbestand maken",
+  "supportFileSub": "Een tekstbestand op je bureaublad dat je ons kunt sturen. Zonder locatie, notities, eigen teksten of gebruikersnaam.",
+  "supportMake": "Maken",
+  "openLogs": "Logboeken openen",
   "userNet": "Eigen achtergronden: internet toestaan",
   "userNetSub": "Geldt voor achtergronden in je map. Zet dit alleen aan als je ze allemaal vertrouwt: ze kunnen gegevens versturen, ook je geïmporteerde foto's.",
   "community": "Community",
@@ -2835,6 +2891,13 @@
   "ctAccentLinux": "Accentkleur van het systeem"
  },
  "pl": {
+  "support": "Pomoc w razie problemów",
+  "debugLog": "Dziennik debugowania",
+  "debugLogSub": "Zapisuje szczegółowo, co robi aplikacja. Włącz tylko, gdy coś nie działa.",
+  "supportFile": "Utwórz plik pomocy",
+  "supportFileSub": "Plik tekstowy na pulpicie, który możesz nam wysłać. Bez lokalizacji, notatek, własnych tekstów i nazwy użytkownika.",
+  "supportMake": "Utwórz",
+  "openLogs": "Otwórz dzienniki",
   "userNet": "Własne tapety: zezwól na internet",
   "userNetSub": "Dotyczy tapet w Twoim folderze. Włącz tylko, jeśli ufasz wszystkim: mogą wysyłać dane, także zaimportowane zdjęcia.",
   "community": "Społeczność",
@@ -3189,6 +3252,13 @@
   "ctAccentLinux": "Kolor akcentu systemu"
  },
  "ru": {
+  "support": "Помощь при проблемах",
+  "debugLog": "Журнал отладки",
+  "debugLogSub": "Подробно записывает действия приложения. Включайте, только если что-то не работает.",
+  "supportFile": "Создать файл для поддержки",
+  "supportFileSub": "Текстовый файл на рабочем столе, который можно нам отправить. Без местоположения, заметок, ваших текстов и имени пользователя.",
+  "supportMake": "Создать",
+  "openLogs": "Открыть журналы",
   "userNet": "Собственные обои: разрешить интернет",
   "userNetSub": "Относится к обоям в вашей папке. Включайте, только если доверяете им всем: они могут отправлять данные, включая импортированные фото.",
   "community": "Сообщество",
@@ -3543,6 +3613,13 @@
   "ctAccentLinux": "Акцентный цвет системы"
  },
  "ja": {
+  "support": "トラブル時のヘルプ",
+  "debugLog": "デバッグログ",
+  "debugLogSub": "アプリの動作を詳しく記録します。問題があるときだけオンにしてください。",
+  "supportFile": "サポートファイルを作成",
+  "supportFileSub": "デスクトップに作成されるテキストファイルです。位置情報、メモ、自分のテキスト、ユーザー名は含まれません。",
+  "supportMake": "作成",
+  "openLogs": "ログを開く",
   "userNet": "自分の壁紙:インターネットを許可",
   "userNetSub": "自分のフォルダー内の壁紙に適用されます。すべて信頼できる場合のみオンにしてください。取り込んだ写真を含むデータを送信する可能性があります。",
   "community": "コミュニティ",
@@ -3897,6 +3974,13 @@
   "ctAccentLinux": "システムのアクセント"
  },
  "ko": {
+  "support": "문제 해결 도움",
+  "debugLog": "디버그 로그",
+  "debugLogSub": "앱의 동작을 자세히 기록합니다. 문제가 있을 때만 켜세요.",
+  "supportFile": "지원 파일 만들기",
+  "supportFileSub": "바탕 화면에 만들어지는 텍스트 파일로, 보내 주시면 됩니다. 위치, 메모, 직접 쓴 텍스트, 사용자 이름은 포함되지 않습니다.",
+  "supportMake": "만들기",
+  "openLogs": "로그 열기",
   "userNet": "내 배경화면: 인터넷 허용",
   "userNetSub": "내 폴더의 배경화면에 적용됩니다. 모두 신뢰할 때만 켜세요. 가져온 사진을 포함한 데이터를 전송할 수 있습니다.",
   "community": "커뮤니티",
@@ -4251,6 +4335,13 @@
   "ctAccentLinux": "시스템 강조 색"
  },
  "zh": {
+  "support": "问题帮助",
+  "debugLog": "调试日志",
+  "debugLogSub": "详细记录应用的运行情况。仅在出现问题时开启。",
+  "supportFile": "创建支持文件",
+  "supportFileSub": "保存在桌面上的文本文件，可发送给我们。不含位置、笔记、自定义文本和用户名。",
+  "supportMake": "创建",
+  "openLogs": "打开日志",
   "userNet": "自己的壁纸:允许访问互联网",
   "userNetSub": "适用于你文件夹中的壁纸。请仅在全部信任时开启:它们可能发送数据,包括你导入的照片。",
   "community": "社区",

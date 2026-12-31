@@ -126,7 +126,7 @@ public static class VideoImporter
         catch (OperationCanceledException) { throw; }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine("Video umwandeln: " + ex.Message);
+            Features.Support.Error("Converting a video: " + ex.Message);
         }
         Drop(dst);
         return false;

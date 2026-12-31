@@ -277,9 +277,9 @@ AsciiLive checks for a new version at startup and every 6 hours, with a single r
 <details>
 <summary>Publishing a new version</summary>
 
-After adding or changing a wallpaper, run `python tools/build_ui_thumbs.py` once to refresh the gallery previews in `ui/thumbs`. Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.9.0`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies update themselves with the installer (`installer/Setup/Updater.cs`), portable copies download the ZIP. The updater looks for an asset named `AsciiLive-Setup….exe`, so keep that name.
+After adding or changing a wallpaper, run `python tools/build_ui_thumbs.py` once to refresh the gallery previews in `ui/thumbs`. Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.9.1`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies update themselves with the installer (`installer/Setup/Updater.cs`), portable copies download the ZIP. The updater looks for an asset named `AsciiLive-Setup….exe`, so keep that name.
 
-**winget:** after publishing, `python tools/make_winget.py 1.9.0 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
+**winget:** after publishing, `python tools/make_winget.py 1.9.1 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
 
 </details>
 
@@ -327,8 +327,8 @@ dotnet publish src/AsciiLive/AsciiLive.csproj -c Release -r win-x64 --self-conta
 
 ```powershell
 dotnet build installer/Setup/AsciiLiveSetup.csproj -c Release -o dist/setup-stub
-pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.9.0 -Out dist/AsciiLive-Setup-win-x64.exe
-# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.9.0 dist/AsciiLive-Setup-win-x64.exe
+pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.9.1 -Out dist/AsciiLive-Setup-win-x64.exe
+# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.9.1 dist/AsciiLive-Setup-win-x64.exe
 ```
 
 It installs into `%LOCALAPPDATA%\Programs\AsciiLive` (no admin rights), adds a Start menu entry, optionally a desktop shortcut and autostart, registers itself under *Settings → Apps* and asks a running AsciiLive to close before updating. `/S` installs or uninstalls silently. `--preview <folder>` renders all pages as PNG files (also works with Mono on Linux).
@@ -400,7 +400,7 @@ Windows has no official API for animated wallpapers. AsciiLive uses the same app
 | Icons (`SHELLDLL_DefView`) live in | their own top-level `WorkerW` | `Progman` |
 | AsciiLive attaches to | the next `WorkerW` behind it | `Progman`, directly **below** `SHELLDLL_DefView` |
 
-This is detected automatically. If the desktop doesn't look right on a particular build, the mode can be switched in the settings (Classic / 24H2+ / 24H2+ Layered / Test window). When Explorer restarts, AsciiLive re-embeds itself after a few seconds. On exit, the normal Windows wallpaper is restored.
+This is detected automatically. If the desktop doesn't look right on a particular build, the mode can be switched in the settings (Classic / 24H2+ / 24H2+ Layered / Test window). When Explorer restarts, AsciiLive re-embeds itself after a few seconds. When you switch virtual desktops, Explorer can put its own picture over the wallpaper or hide the layer; AsciiLive notices that right away and moves its windows back without reloading them. On exit, the normal Windows wallpaper is restored.
 
 </details>
 
@@ -410,7 +410,7 @@ This is detected automatically. If the desktop doesn't look right on a particula
 | What | Where |
 |---|---|
 | Settings | `%APPDATA%\AsciiLive\settings.json` |
-| Error log | `%APPDATA%\AsciiLive\error.log` |
+| Logs | `%APPDATA%\AsciiLive\logs\` |
 | Custom wallpapers | `Documents\AsciiLive\wallpapers\` |
 | Community wallpapers | `Documents\AsciiLive\community\` |
 | Saved clips | `Videos\AsciiLive\` |

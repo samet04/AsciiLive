@@ -7,7 +7,7 @@ pub struct Settings { v: Map<String, Value>, file: PathBuf, pub first: bool }
 pub fn default_hotkeys() -> Value { json!({ "next": "Ctrl+Alt+Right", "prev": "Ctrl+Alt+Left", "pause": "Ctrl+Alt+P", "gallery": "Ctrl+Alt+G", "lockscreen": "", "pomodoro": "Ctrl+Alt+T" }) }
 fn defaults() -> Value { json!({
     "defaultWallpaper": "builtin/kirschbluete", "monitorWallpapers": {}, "paused": false, "pauseOnFullscreen": true, "pauseWhenCovered": true, "pauseOnBattery": true,
-    "language": "auto", "theme": "system", "checkUpdates": true, "skippedVersion": null, "performance": "ausgewogen",
+    "language": "auto", "theme": "system", "checkUpdates": true, "skippedVersion": null, "performance": "ausgewogen", "nativeEngine": "auto",
     "playlist": { "enabled": false, "items": [], "interval": 30, "shuffle": false, "perMonitor": false, "position": 0 }, "hotkeysEnabled": true, "hotkeys": default_hotkeys(),
     "lockScreenAuto": false, "colorTheme": "", "pet": "", "depth": 0, "weatherAll": false, "weatherAuto": false, "weatherCity": "", "focus": null, "focusWork": 25, "focusRest": 5, "span": false, "saverWallpaper": "", "userNetwork": false,
     "dayNight": { "enabled": false, "day": "builtin/bergsee", "night": "builtin/polarlicht", "bySun": false, "dayStart": "07:00", "nightStart": "19:00" }, "locationLat": null, "locationLon": null, "embedMode": "Auto", "debugLog": false, "values": {} }) }
@@ -50,5 +50,9 @@ mod tests {
         std::fs::write(&f, r#"{"paused":true,"neu":{"x":1},"playlist":{"interval":5,"extra":2},"performance":3,"defaultWallpaper":null,"monitorWallpapers":{"A":"","B":"builtin/x"}}"#).unwrap();
         let s = Settings::load(f.clone()); assert!(s.b("paused") && !s.first); assert_eq!(s.s("performance"), "ausgewogen"); assert_eq!(s.get("playlist")["interval"], 5); assert_eq!(s.get("playlist")["shuffle"], false); assert_eq!((s.wallpaper("A"), s.wallpaper("B").as_deref(), s.wallpaper("C")), (None, Some("builtin/x"), None));
         s.save(); let v: Value = serde_json::from_str(&std::fs::read_to_string(&f).unwrap()).unwrap(); assert_eq!(v["neu"]["x"], 1); assert_eq!(v["playlist"]["extra"], 2); std::fs::remove_dir_all(d).unwrap();
+    }
+    #[test] fn nativ_standard() {
+        let d = std::env::temp_dir().join(format!("aln-{}", std::process::id())); std::fs::create_dir_all(&d).unwrap(); let f = d.join("settings.json");
+        let s = Settings::load(f.clone()); assert_eq!(s.s("nativeEngine"), "auto"); assert!(s.first); std::fs::remove_dir_all(d).unwrap();
     }
 }

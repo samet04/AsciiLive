@@ -1,6 +1,7 @@
 //! Herz der Windows-App: Infobereich, ein Wallpaper pro Monitor, Galerie, Einstellungen. Spricht mit der Galerie dieselben Nachrichten wie die .NET-App.
 pub mod desktop;
 mod importer;
+mod rust;
 mod saver;
 mod selftest;
 pub mod sys;
@@ -16,6 +17,7 @@ use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
+use rust::RustHost;
 use web::{Kind, Web};
 use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Dwm::*;
@@ -31,7 +33,12 @@ use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::{PCWSTR, PWSTR, w};
 
 pub fn wide(s: &str) -> Vec<u16> { s.encode_utf16().chain([0]).collect() }
-const REPO: &str = "https://github.com/samet04/AsciiLive";
+/// Laeuft das Wallpaper im nativen Rust-Motor? „off“ nie, „on“ immer wenn vorhanden,
+/// „auto“ (und alles Unbekannte) nur fuer ausdruecklich native Kennungen (rust/...).
+pub fn choose_native(id: &str, mode: &str, available: bool) -> bool {
+    match mode { "off" => false, "on" => available, _ => available && id.starts_with("rust/") }
+}
+const REPO: &str = "https://github.com/Tonttis/AsciiLive";
 const SPAN: &str = "*";
 const ORDER: &[&str] = &["Aufwendig (3D)", "Spiele", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Community", "Eigene Videos", "Eigene Fotos", "Eigene"];
 const WM_TRAY: u32 = WM_APP + 1; const WM_CALL: u32 = WM_APP + 2;
@@ -48,7 +55,7 @@ pub fn post(f: impl FnOnce(&mut App) + Send + 'static) { let p = Box::into_raw(B
 use crate::support::{self, debug, error, log};
 fn now_ms() -> i64 { SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_millis() as i64) }
 
-enum View { Native(Scene), Web(Web) }
+enum View { Native(Scene), Rust(RustHost), Web(Web) }
 struct Host { hwnd: HWND, area: Area, primary: bool, dpi: f32, id: String, url: String, view: Option<View>, paused: bool, loaded: bool, place: Option<Place>, last_mouse: String, tries: u32 }
 #[derive(Clone)]
 struct Slot { key: String, area: Area, work: Area, primary: bool, dpi: f32 }
@@ -81,7 +88,7 @@ unsafe extern "system" fn main_proc(h: HWND, m: u32, wp: WPARAM, lp: LPARAM) -> 
 } }
 unsafe extern "system" fn view_proc(h: HWND, m: u32, wp: WPARAM, lp: LPARAM) -> LRESULT { unsafe {
     match m { WM_ERASEBKGND => return LRESULT(1), WM_PAINT => { let _ = ValidateRect(Some(h), None); return LRESULT(0); } WM_CLOSE => { post(|a| a.exit()); return LRESULT(0); }
-        WM_SIZE => { if !APP.with(|a| a.get()).is_null() { let (w, he) = ((lp.0 & 0xffff) as i32, (lp.0 >> 16 & 0xffff) as i32); if w > 0 && he > 0 { if let Some(x) = app().hosts.values().find(|x| x.hwnd == h) { match &x.view { Some(View::Native(s)) => s.send(Msg::Size(w, he, x.dpi)), Some(View::Web(v)) => v.resize(w, he), None => {} } } } } } _ => {} }
+        WM_SIZE => { if !APP.with(|a| a.get()).is_null() { let (w, he) = ((lp.0 & 0xffff) as i32, (lp.0 >> 16 & 0xffff) as i32); if w > 0 && he > 0 { if let Some(x) = app().hosts.values().find(|x| x.hwnd == h) { match &x.view { Some(View::Native(s)) => s.send(Msg::Size(w, he, x.dpi)), Some(View::Rust(r)) => r.resize(w, he, x.dpi), Some(View::Web(v)) => v.resize(w, he), None => {} } } } } } _ => {} }
     DefWindowProcW(h, m, wp, lp)
 } }
 unsafe extern "system" fn gallery_proc(h: HWND, m: u32, wp: WPARAM, lp: LPARAM) -> LRESULT { unsafe {
@@ -128,6 +135,8 @@ pub fn run() { unsafe {
 impl App {
     fn start(&mut self) {
         match engine::egl() { Ok(e) => log(&format!("ascii live {} | {}", env!("CARGO_PKG_VERSION"), e.info)), Err(e) => { error(&e); message(&(t("noGraphics") + &e), MB_ICONERROR); } }
+        sys::queue_server(self.dirs.builtin.clone());
+        if self.s.get("values")["builtin/beosound"]["queue"] == true { let dir = std::env::current_exe().ok().and_then(|p| p.parent().map(std::path::PathBuf::from)).unwrap_or_default(); std::thread::spawn(move || { let r = sys::spicetify_setup(&dir, false); if r == "installing" { post(move |a| a.toast(&t("bridgeInstall"))); } }); }
         for l in self.facts().lines() { log(l); }
         if !self.test { saver::refresh(); } self.tray(NIM_ADD); self.apply_hotkeys(false); self.timer(T::Watch, 1000); self.timer(T::Minute, 20000);
         let p = self.s.get("playlist").clone(); if p["enabled"] == true && p["interval"].as_i64().unwrap_or(0) <= 0 && self.items().len() > 1 { self.step(1, true); }
@@ -150,7 +159,11 @@ impl App {
     }
 
     // ================================================================== Wallpaper-Fenster
-    fn find(&self, id: &str) -> Option<&Wallpaper> { self.lib.iter().find(|w| w.id == id) }
+    fn find(&self, id: &str) -> Option<Wallpaper> {
+        if let Some(w) = self.lib.iter().find(|w| w.id == id) { return Some(w.clone()); }
+        // native Kennungen ohne Ordner: nur was der Motor kennt
+        (id == "rust/video").then(|| Wallpaper { id: id.into(), source: "builtin", folder: PathBuf::new(), manifest: json!({ "name": "video" }), url: "https://builtin.asciilive.example/video".into() })
+    }
     fn slots(&self) -> Vec<Slot> {
         let all = desktop::monitors(); let one = |m: &Monitor| Slot { key: m.key.clone(), area: m.area, work: m.work, primary: m.primary, dpi: m.dpi };
         if self.s.b("span") && all.len() > 1 && !self.windowed() { let p = all.iter().find(|m| m.primary).unwrap_or(&all[0]); return vec![Slot { key: SPAN.into(), area: desktop::whole(&all), ..one(p) }]; } all.iter().map(one).collect()
@@ -168,14 +181,14 @@ impl App {
 
     /// Bringt die Fenster in Einklang mit den Einstellungen. `rebuild`: alles neu einbetten.
     pub fn sync(&mut self, rebuild: bool) {
-        if self.exiting { return; } let test = self.windowed(); let want: Vec<(Slot, Option<Wallpaper>)> = self.slots().into_iter().map(|s| { let w = self.wanted(&s.key).and_then(|i| self.find(&i).cloned()); (s, w) }).collect();
+        if self.exiting { return; } let test = self.windowed(); let want: Vec<(Slot, Option<Wallpaper>)> = self.slots().into_iter().map(|s| { let w = self.wanted(&s.key).and_then(|i| self.find(&i)); (s, w) }).collect();
         let full = !test && !want.is_empty() && want.iter().all(|w| w.1.is_some()); let mut gone = false;
         // überflüssige und verwaiste Fenster; die alten laufen weiter, bis die neuen stehen
-        for k in self.hosts.keys().cloned().collect::<Vec<_>>() { let h = &self.hosts[&k]; let e = want.iter().find(|w| w.0.key == k); let ok = !rebuild && e.is_some_and(|e| e.1.as_ref().is_some_and(|w| w.native() == matches!(h.view, Some(View::Native(_)))) && e.0.area == h.area) && (test || h.place.as_ref().is_some_and(|p| desktop::attached(h.hwnd, p))); if !ok { let h = self.hosts.remove(&k).unwrap(); if full && desktop::alive(h.hwnd) { self.retired.push(h); } else { Self::close(h); gone = true; } } }
+        for k in self.hosts.keys().cloned().collect::<Vec<_>>() { let h = &self.hosts[&k]; let e = want.iter().find(|w| w.0.key == k); let ok = !rebuild && e.is_some_and(|e| { let kind = if e.1.as_ref().is_some_and(|w| choose_native(&w.id, self.s.s("nativeEngine"), w.id.starts_with("rust/"))) { 2 } else if e.1.as_ref().is_some_and(|w| w.native()) { 1 } else { 0 }; let have = match &h.view { Some(View::Rust(_)) => 2, Some(View::Native(_)) => 1, _ => 0 }; kind == have && e.0.area == h.area }) && (test || h.place.as_ref().is_some_and(|p| desktop::attached(h.hwnd, p))); if !ok { let h = self.hosts.remove(&k).unwrap(); if full && desktop::alive(h.hwnd) { self.retired.push(h); } else { Self::close(h); gone = true; } } }
         let any = want.iter().any(|w| w.1.is_some()); let place = if test || !any { None } else { desktop::find_place(self.s.s("embedMode")) };
         if any && !test && place.is_none() { if !self.warned { self.warned = true; self.balloon(&t("noDesktop")); } self.status(); return; } self.warned = false; if gone && !full { desktop::refresh_wallpaper(); }
         for (slot, w) in want { let Some(w) = w else { continue }; let url = self.url(&w, &slot);
-            if let Some(h) = self.hosts.get_mut(&slot.key) { h.id = w.id.clone(); h.primary = slot.primary; if h.url != url { h.url = url.clone(); h.loaded = false; match &h.view { Some(View::Native(s)) => s.send(Msg::Go(native(&url))), Some(View::Web(v)) => v.navigate(&url), None => {} } } continue; }
+            if let Some(h) = self.hosts.get_mut(&slot.key) { h.id = w.id.clone(); h.primary = slot.primary; if h.url != url { h.url = url.clone(); h.loaded = false; match &h.view { Some(View::Native(s)) => s.send(Msg::Go(native(&url))), Some(View::Rust(_)) => {}, Some(View::Web(v)) => v.navigate(&url), None => {} } } continue; }
             self.create(slot, &w, url, place);
         }
         if !self.retired.is_empty() { self.timer(T::Retire, 4000); } self.update_pause(); self.status();
@@ -184,13 +197,18 @@ impl App {
         let a = slot.area; let hwnd = if place.is_some() { CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, w!("AsciiLive.View"), w!("ascii live"), WS_POPUP, -32000, -32000, a.w, a.h, None, None, None, None) } else { CreateWindowExW(WINDOW_EX_STYLE(0), w!("AsciiLive.View"), w!("ascii live"), WS_OVERLAPPEDWINDOW | WS_VISIBLE, slot.work.x + slot.work.w / 8, slot.work.y + slot.work.h / 8, slot.work.w * 3 / 4, slot.work.h * 3 / 4, None, None, None, None) };
         let Ok(hwnd) = hwnd else { return }; if let Some(p) = &place { let ok = desktop::attach(hwnd, p, &a); log(&format!("{} {:?}: {} {}", slot.key, a, p.kind, if ok { "eingebettet" } else { "nicht eingebettet" })); }
         let mut r = RECT::default(); let _ = GetClientRect(hwnd, &mut r); let key = slot.key.clone();
-        let view = if w.native() {
+        let view = if choose_native(&w.id, self.s.s("nativeEngine"), w.id.starts_with("rust/")) {
+            match RustHost::start(hwnd, w.id.trim_start_matches("rust/"), args("--video").as_deref().or_else(|| self.s.get("videoPath").as_str().filter(|p| std::path::Path::new(p).exists())), (r.right.max(1), r.bottom.max(1)), slot.dpi as f64) {
+                Ok(v) => View::Rust(v),
+                Err(e) => { error(&format!("{}: {e}", w.id)); let _ = DestroyWindow(hwnd); return; }
+            }
+        } else if w.native() {
             let root = if w.source == "builtin" { self.dirs.builtin.clone() } else { self.dirs.user.clone() }; let id = hwnd.0 as isize;
             View::Native(Scene::start(Options { root, url: native(&url), size: (r.right.max(1), r.bottom.max(1)), dpr: slot.dpi, window: Some(id), store: self.dirs.data.join("bestwerte.json"), direct: true, composed: place.is_some_and(|p| p.composed) }, move |e| post(move |a| a.event(id, e))))
         } else { let id = hwnd.0 as isize; View::Web(Web::open(hwnd, Kind::Wallpaper, &url, |_, _| {}, move || post(move |a| a.event(id, Event::Loaded)))) };
         self.hosts.insert(key, Host { hwnd, area: a, primary: slot.primary, dpi: slot.dpi, id: w.id.clone(), url, view: Some(view), paused: false, loaded: false, place, last_mouse: String::new(), tries: 0 });
     } }
-    fn close(mut h: Host) { match h.view.take() { Some(View::Native(s)) => s.stop(), v => drop(v) } unsafe { let _ = DestroyWindow(h.hwnd); } }
+    fn close(mut h: Host) { match h.view.take() { Some(View::Native(s)) => s.stop(), Some(View::Rust(mut r)) => r.stop(), v => drop(v) } unsafe { let _ = DestroyWindow(h.hwnd); } }
     fn event(&mut self, hwnd: isize, e: Event) {
         let Some((key, h)) = self.hosts.iter_mut().find(|h| h.1.hwnd.0 as isize == hwnd).map(|(k, h)| (k.clone(), h)) else { return };
         match e {
@@ -203,12 +221,13 @@ impl App {
     fn restart(&mut self) { if self.begun.elapsed().as_secs() < 90 { error("Grafik fällt immer wieder aus, kein weiterer Versuch"); return; } log("Neustart wegen der Grafik"); if let Ok(e) = std::env::current_exe() { let _ = std::process::Command::new(e).args(["--tray", "--neustart"]).spawn(); } self.exit(); }
     /// Was ein frisch geladenes Wallpaper wissen muss
     fn greet(&mut self, key: &str) { let f = self.s.get("focus").clone(); if !f.is_null() { self.tell(key, &json!({ "type": "focus", "focus": f }).to_string()); } if let Some(w) = self.weather.clone().filter(|_| self.wants_weather()) { self.tell(key, &w); } self.media_key.clear(); self.push_pomodoro(); }
-    fn tell(&self, key: &str, m: &str) { if let Some(h) = self.hosts.get(key).filter(|h| !h.paused) { match &h.view { Some(View::Native(s)) => s.send(Msg::Host(m.into())), Some(View::Web(v)) => v.post(m), None => {} } } }
+    fn tell(&self, key: &str, m: &str) { if let Some(h) = self.hosts.get(key).filter(|h| !h.paused) { match &h.view { Some(View::Native(s)) => s.send(Msg::Host(m.into())), Some(View::Rust(_)) => {}, Some(View::Web(v)) => v.post(m), None => {} } } }
     fn send(&self, m: &str, ok: impl Fn(&App, &Host) -> bool) { for (k, h) in &self.hosts { if !h.paused && ok(self, h) { self.tell(k, m); } } }
-    fn pause_view(&mut self, key: &str, p: bool, force: bool) { if let Some(h) = self.hosts.get_mut(key) { if h.paused == p && !force { return; } h.paused = p; match &h.view { Some(View::Native(s)) => s.send(Msg::Pause(p)), Some(View::Web(v)) => v.run(&format!("window.AsciiLive&&AsciiLive.setPaused&&AsciiLive.setPaused({p})")), None => {} } } }
+    fn pause_view(&mut self, key: &str, p: bool, force: bool) { if let Some(h) = self.hosts.get_mut(key) { if h.paused == p && !force { return; } h.paused = p; match &h.view { Some(View::Native(s)) => s.send(Msg::Pause(p)), Some(View::Rust(r)) => r.pause(p), Some(View::Web(v)) => v.run(&format!("window.AsciiLive&&AsciiLive.setPaused&&AsciiLive.setPaused({p})")), None => {} } } }
     fn update_pause(&mut self) { let all = desktop::monitors(); for k in self.hosts.keys().cloned().collect::<Vec<_>>() { let hid = if k == SPAN { all.iter().all(|m| self.hidden.contains(&m.key)) } else { self.hidden.contains(&k) }; let p = self.s.b("paused") || hid; self.pause_view(&k, p, false); } self.feeds(); }
     fn watch(&mut self) {
         let hid = desktop::hidden(&desktop::monitors(), self.s.b("pauseOnFullscreen"), self.s.b("pauseWhenCovered"), self.s.b("pauseOnBattery")); if hid != self.hidden { debug(|| format!("verdeckt: {hid:?}")); self.hidden = hid; self.update_pause(); self.status(); }
+        for h in self.hosts.values() { if let Some(p) = h.place.as_ref() { desktop::restore_parent(p); } }
         if !self.windowed() && !self.busy && (self.hosts.values().any(|h| h.place.as_ref().is_some_and(|p| !desktop::attached(h.hwnd, p))) || (self.warned && self.hosts.is_empty())) { self.busy = true; self.sync(false); self.busy = false; }
     }
     pub fn browser_gone(&mut self) { if let Some((h, _)) = self.gallery.take() { unsafe { let _ = DestroyWindow(h); } } for k in self.hosts.iter().filter(|h| matches!(h.1.view, Some(View::Web(_)))).map(|h| h.0.clone()).collect::<Vec<_>>() { if let Some(h) = self.hosts.remove(&k) { Self::close(h); } } self.timer(T::Display, 1500); }
@@ -278,7 +297,7 @@ impl App {
         for (k, h) in &mut self.hosts { if h.id == id && (all || k == monitor) { h.url.clear(); } } // auch bei gleicher Adresse frisch anfangen
         self.sync(false); self.restart_playlist(); self.update_weather(false); self.locate(false); self.schedule_lock();
     }
-    fn set_values(&mut self, id: &str, v: Value) { if !v.is_object() { return; } self.s.group("values").insert(id.into(), v); self.s.save(); if self.hosts.values().any(|h| h.id == id) { self.sync(false); } self.update_weather(false); self.locate(false); self.feeds(); }
+    fn set_values(&mut self, id: &str, v: Value) { if !v.is_object() { return; } let beosound_queue = id == "builtin/beosound" && v["queue"] == true; self.s.group("values").insert(id.into(), v); self.s.save(); if beosound_queue { let dir = std::env::current_exe().ok().and_then(|p| p.parent().map(PathBuf::from)).unwrap_or_default(); std::thread::spawn(move || { let r = sys::spicetify_setup(&dir, true); post(move |a| a.toast(&if r == "ok" { t("bridgeReady") } else { t("bridgeInstall") })); }); } if self.hosts.values().any(|h| h.id == id) { self.sync(false); } self.update_weather(false); self.locate(false); self.feeds(); }
     fn stop_wall(&mut self, m: &str) { if matches!(m, "" | "all" | "span") { self.s.set("defaultWallpaper", Value::Null); self.s.set("monitorWallpapers", json!({})); } else { self.s.group("monitorWallpapers").insert(m.into(), "".into()); } self.s.save(); self.sync(false); }
     fn set_paused(&mut self, p: bool) { self.s.set("paused", p); self.s.save(); self.update_pause(); self.status(); }
     fn items(&self) -> Vec<String> { let mut o: Vec<String> = vec![]; for i in self.s.get("playlist")["items"].as_array().into_iter().flatten().filter_map(|i| i.as_str()) { if self.find(i).is_some() && !o.iter().any(|x| x == i) { o.push(i.into()); } } o }
@@ -325,7 +344,8 @@ impl App {
     fn monitor_list(&self) -> Value { desktop::monitors().iter().enumerate().map(|(i, m)| json!({ "id": m.key, "label": t1("monitor", &(i + 1).to_string()), "primary": m.primary, "x": m.area.x, "y": m.area.y, "w": m.area.w, "h": m.area.h, "wallpaper": self.s.wallpaper(&m.key).filter(|w| self.find(w).is_some()), "paused": self.s.b("paused") || self.hidden.contains(&m.key) })).collect() }
     fn status(&self) { self.post_gallery(json!({ "type": "status", "monitors": self.monitor_list(), "paused": self.s.b("paused"), "span": self.s.b("span") })); }
     fn state(&self, select: Option<&str>) {
-        if self.gallery.is_none() { return; } let list: Vec<Value> = self.lib.iter().map(|w| json!({ "id": w.id, "source": w.source, "url": w.url, "manifest": w.manifest, "values": self.s.values(&w.id) })).collect(); let mut st = Map::new();
+        if self.gallery.is_none() { return; } let mut list: Vec<Value> = vec![json!({ "id": "rust/video", "source": "builtin", "url": "https://builtin.asciilive.example/video", "manifest": { "name": t("videoRust"), "description": t("videoDesc"), "category": "Eigene Videos" }, "values": self.s.values("rust/video") })];
+        list.extend(self.lib.iter().map(|w| json!({ "id": w.id, "source": w.source, "url": w.url, "manifest": w.manifest, "values": self.s.values(&w.id) }))); let mut st = Map::new();
         for k in ["pauseOnFullscreen", "pauseWhenCovered", "pauseOnBattery", "performance", "language", "theme", "checkUpdates", "hotkeysEnabled", "lockScreenAuto", "colorTheme", "pet", "weatherAll", "weatherAuto", "weatherCity", "focus", "focusWork", "focusRest", "userNetwork", "saverWallpaper"] { st.insert(k.into(), self.s.get(k).clone()); }
         let e = self.s.s("embedMode"); st.insert("embedMode".into(), (e[..e.len().min(1)].to_lowercase() + e.get(1..).unwrap_or("")).into()); st.insert("depth".into(), format!("{}", self.s.n("depth")).into()); st.insert("autostart".into(), sys::autostart().into()); st.insert("saverOn".into(), saver::enabled().into()); st.insert("saverMinutes".into(), saver::minutes().to_string().into());
         let mut pl = self.s.get("playlist").clone(); pl["items"] = self.items().into(); self.post_gallery(json!({ "type": "state", "wallpapers": list, "monitors": self.monitor_list(), "paused": self.s.b("paused"), "span": self.s.b("span"), "select": select, "version": env!("CARGO_PKG_VERSION"), "lang": texts::lang(), "settings": st, "store": false, "accent": sys::accent(), "loc": self.location(), "dayNight": self.s.get("dayNight"), "hotkeys": self.s.get("hotkeys"), "hotkeyStatus": self.hotkey_ok, "playlist": pl, "support": { "on": support::detail(), "title": t("support"), "log": t("debugLog"), "logSub": t("debugLogSub"), "file": t("supportFile"), "fileSub": t("supportFileSub"), "open": t("show"), "make": t("make") } }));
@@ -342,19 +362,20 @@ impl App {
             "init" => self.state(None), "apply" => self.apply(&id, Some(m["values"].clone()), &mon), "values" => self.set_values(&id, m["values"].clone()), "stop" => self.stop_wall(&mon), "titlebar" => { if let Some((h, _)) = &self.gallery { titlebar(*h, m["dark"].as_bool().unwrap_or(true)); } }
             "pause" => self.set_paused(m["value"] == true), "setting" => self.setting(&s("key"), &m["value"]), "rescan" => self.rescan(None), "checkUpdates" => self.check_updates(true), "playlist" => self.set_playlist(&m["playlist"]), "playlistStep" => self.step(m["dir"].as_i64().unwrap_or(1), false), "dayNight" => self.set_day_night(&m["dayNight"]), "pomodoro" => self.pomodoro(m["action"] == "reset"),
             "openFolder" => { let p = match s("target").as_str() { "user" => Some(self.dirs.user.clone()), "clips" => Some(folder(&FOLDERID_Videos).join("AsciiLive")), t => self.find(t).map(|w| w.folder.clone()) }; if let Some(p) = p.filter(|p| p.exists()) { open(&p.to_string_lossy()); } }
+            "importVideo" => { let f = pick(&t("videos"), &format!("{}\0*.mp4;*.webm;*.mov;*.m4v;*.gif\0{}\0*.*\0\0", t("videos"), t("allFiles"))); if let Some(p) = f.first() { let dir = folder(&FOLDERID_Videos).join("AsciiLive"); let _ = std::fs::create_dir_all(&dir); let to = dir.join(p.rsplit(['\\', '/']).next().unwrap_or("clip.mp4")); let _ = std::fs::copy(p, &to); self.s.set("videoPath", to.to_string_lossy().to_string()); self.s.save(); self.toast(&t("videoSaved")); } } "importCancel" => {}
             "hotkey" => { self.s.group("hotkeys").insert(s("action"), s("combo").into()); self.s.save(); self.apply_hotkeys(false); self.post_hotkeys(); } "hotkeyRecord" => { let on = m["on"] == true; self.apply_hotkeys(on); if !on { self.post_hotkeys(); } } "hotkeysReset" => { self.s.set("hotkeys", settings::default_hotkeys()); self.s.save(); self.apply_hotkeys(false); self.post_hotkeys(); }
-            "perf" => { if m["on"] == true { self.perf.read(); self.timer(T::Perf, 1000); } else { self.stop_timer(T::Perf); } } "community" => open(&format!("https://samet04.github.io/AsciiLive/{}community/", if texts::lang() == "de" { "de/" } else { "" })), "communityInstall" => self.install(id, s("name")), "lockscreen" => self.lock_screen(true), "saverTest" => saver::test(), "importVideo" => self.toast(&t("notYet")), "importCancel" => {}
+            "perf" => { if m["on"] == true { self.perf.read(); self.timer(T::Perf, 1000); } else { self.stop_timer(T::Perf); } } "community" => open(&format!("https://samet04.github.io/AsciiLive/{}community/", if texts::lang() == "de" { "de/" } else { "" })), "communityInstall" => self.install(id, s("name")), "lockscreen" => self.lock_screen(true), "saverTest" => saver::test(),
             "importPhoto" => { let f = pick(&t("pickPhotos"), &format!("{}\0*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp\0{}\0*.*\0\0", t("images"), t("allFiles"))); self.import(f); } "importFiles" => self.import(files), "delete" => self.delete(&id),
             "supportFile" => self.support_file(), "openLogs" => open(&self.dirs.data.join("logs").to_string_lossy()), "exportLayout" => { if let Some(p) = save_as(&t("exportTitle"), &s("name"), "asciilive", &t("layoutFiles")) { match std::fs::write(p, s("json")) { Ok(()) => self.toast(&t("exported")), Err(e) => self.toast(&(t("exportFailed") + &e.to_string())) } } } "clip" => self.clip(&m), _ => {}
         }
     }
     fn rescan(&mut self, select: Option<&str>) { self.lib = library::scan(&self.dirs); self.state(select); self.sync(false); }
     fn import(&mut self, files: Vec<String>) {
-        if files.is_empty() { return; } let user = self.dirs.user.clone(); let builtin = self.dirs.builtin.clone(); std::thread::spawn(move || { let (mut ok, mut bad, mut video) = (vec![], vec![], false); for f in files { let n = f.rsplit(['\\', '/']).next().unwrap_or("").to_string(); if importer::is_video(&n) { video = true; continue; } match importer::photo(&f, &user, &builtin) { Ok(i) => ok.push(i), Err(e) => bad.push(format!("{n}: {e}")) } }
-            post(move |a| { if let Some(i) = ok.first() { a.rescan(Some(i)); a.toast(&if ok.len() == 1 { t("imported1") } else { t1("importedN", &ok.len().to_string()) }); } if video { a.toast(&t("notYet")); } if !bad.is_empty() { message(&format!("{}\n\n{}", t("importErrors"), bad.join("\n")), MB_ICONWARNING); } }); });
+        if files.is_empty() { return; } let user = self.dirs.user.clone(); let builtin = self.dirs.builtin.clone(); std::thread::spawn(move || { let (mut ok, mut bad, mut video, mut vpath) = (vec![], vec![], false, None); for f in files { let n = f.rsplit(['\\', '/']).next().unwrap_or("").to_string(); if importer::is_video(&n) { video = true; if vpath.is_none() { vpath = Some(f.clone()); } continue; } match importer::photo(&f, &user, &builtin) { Ok(i) => ok.push(i), Err(e) => bad.push(format!("{n}: {e}")) } }
+            post(move |a| { if let Some(i) = ok.first() { a.rescan(Some(i)); a.toast(&if ok.len() == 1 { t("imported1") } else { t1("importedN", &ok.len().to_string()) }); } if video { if let Some(p) = vpath { let dir = folder(&FOLDERID_Videos).join("AsciiLive"); let _ = std::fs::create_dir_all(&dir); let to = dir.join(p.rsplit(['\\', '/']).next().unwrap_or("clip.mp4")); let _ = std::fs::copy(&p, &to); a.s.set("videoPath", to.to_string_lossy().to_string()); a.s.save(); a.toast(&t("videoSaved")); } } if !bad.is_empty() { message(&format!("{}\n\n{}", t("importErrors"), bad.join("\n")), MB_ICONWARNING); } }); });
     }
     fn delete(&mut self, id: &str) {
-        let Some(w) = self.find(id).cloned() else { return }; if w.source == "builtin" { return; } if message(&t1("confirmTrash", &w.name(&texts::lang())), MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES { return; } if self.s.get("defaultWallpaper") == id { self.s.set("defaultWallpaper", Value::Null); } for (_, v) in self.s.group("monitorWallpapers").iter_mut() { if v == id { *v = "".into(); } } self.s.group("values").remove(id); self.s.save(); self.post_gallery(json!({ "type": "release", "id": id })); self.sync(false);
+        let Some(w) = self.find(id) else { return }; if w.source == "builtin" { return; } if message(&t1("confirmTrash", &w.name(&texts::lang())), MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES { return; } if self.s.get("defaultWallpaper") == id { self.s.set("defaultWallpaper", Value::Null); } for (_, v) in self.s.group("monitorWallpapers").iter_mut() { if v == id { *v = "".into(); } } self.s.group("values").remove(id); self.s.save(); self.post_gallery(json!({ "type": "release", "id": id })); self.sync(false);
         let mut p = wide(&w.folder.to_string_lossy()); p.push(0); let mut o = SHFILEOPSTRUCTW { wFunc: FO_DELETE, pFrom: PCWSTR(p.as_ptr()), fFlags: (FOF_ALLOWUNDO | FOF_NOCONFIRMATION | FOF_SILENT).0 as u16, ..Default::default() }; if unsafe { SHFileOperationW(&mut o) } != 0 { self.toast(&t("deleteFailed")); } self.rescan(None);
     }
     fn clip(&mut self, m: &Value) {
@@ -363,7 +384,7 @@ impl App {
     }
     fn install(&mut self, slug: String, name: String) { if self.busy { return; } self.busy = true; let dir = self.dirs.community.clone(); self.post_gallery(json!({ "type": "import", "name": name, "percent": 0, "done": false })); std::thread::spawn(move || { let n = name.clone(); let r = importer::community(&slug, &dir, move |p| { let n = n.clone(); post(move |a| a.post_gallery(json!({ "type": "import", "name": n, "percent": p, "done": false }))); }); post(move |a| { a.busy = false; a.post_gallery(json!({ "type": "import", "name": "", "percent": 100, "done": true })); match r { Ok(id) => { for h in a.hosts.values() { if let (true, Some(View::Web(v))) = (h.id == id, &h.view) { v.reload(); } } a.rescan(Some(&id)); a.toast(&t("communityDone")); } Err(e) => { log(&format!("Community: {e}")); a.toast(&t("communityFailed")); } } }); }); }
     fn check_updates(&mut self, manual: bool) {
-        if self.checking { return; } self.checking = true; std::thread::spawn(move || { let r = sys::json_get("https://api.github.com/repos/samet04/AsciiLive/releases/latest"); post(move |a| { a.checking = false; let own = env!("CARGO_PKG_VERSION"); let num = |v: &str| v.trim_start_matches('v').split(['-', '+']).next().unwrap_or("").split('.').map(|n| n.parse::<u32>().unwrap_or(0)).collect::<Vec<_>>(); match r { Err(e) => { log(&format!("Update: {e}")); if manual { a.notify(&t("updateFailed")); } } Ok(j) => { let tag = j["tag_name"].as_str().unwrap_or(""); if num(tag) <= num(own) { if manual { a.notify(&t1("upToDate", own)); } return; } if !manual && a.s.get("skippedVersion") == tag { return; } if message(&t("updateText").replace("{0}", tag.trim_start_matches('v')).replace("{1}", own), MB_YESNO | MB_ICONINFORMATION) == IDYES { open(&format!("{REPO}/releases/latest")); } else { a.s.set("skippedVersion", tag); a.s.save(); } } } }); });
+        if self.checking { return; } self.checking = true; std::thread::spawn(move || { let r = sys::json_get("https://api.github.com/repos/Tonttis/AsciiLive/releases/latest"); post(move |a| { a.checking = false; let own = env!("CARGO_PKG_VERSION"); let num = |v: &str| v.trim_start_matches('v').split(['-', '+']).next().unwrap_or("").split('.').map(|n| n.parse::<u32>().unwrap_or(0)).collect::<Vec<_>>(); match r { Err(e) => { log(&format!("Update: {e}")); if manual { a.notify(&t("updateFailed")); } } Ok(j) => { let tag = j["tag_name"].as_str().unwrap_or(""); if num(tag) <= num(own) { if manual { a.notify(&t1("upToDate", own)); } return; } if !manual && a.s.get("skippedVersion") == tag { return; } if message(&t("updateText").replace("{0}", tag.trim_start_matches('v')).replace("{1}", own), MB_YESNO | MB_ICONINFORMATION) == IDYES { open(&format!("{REPO}/releases/latest")); } else { a.s.set("skippedVersion", tag); a.s.save(); } } } }); });
     }
 
     // ================================================================== Hilfe bei Problemen
@@ -426,3 +447,19 @@ fn save_as(title: &str, name: &str, ext: &str, label: &str) -> Option<PathBuf> {
     let name: String = name.chars().map(|c| if "\\/:*?\"<>|".contains(c) || c < ' ' { '-' } else { c }).collect(); let mut b = vec![0u16; 1024]; for (a, c) in b.iter_mut().zip(wide(&format!("{name}.{ext}"))) { *a = c; } let (ti, fi, ex) = (wide(title), format!("{label} (*.{ext})\0*.{ext}\0\0").encode_utf16().collect::<Vec<_>>(), wide(ext));
     let mut o = OPENFILENAMEW { lStructSize: size_of::<OPENFILENAMEW>() as u32, hwndOwner: owner(), lpstrFilter: PCWSTR(fi.as_ptr()), lpstrFile: PWSTR(b.as_mut_ptr()), nMaxFile: b.len() as u32, lpstrTitle: PCWSTR(ti.as_ptr()), lpstrDefExt: PCWSTR(ex.as_ptr()), Flags: OFN_OVERWRITEPROMPT | OFN_EXPLORER | OFN_NOCHANGEDIR, ..Default::default() }; if !GetSaveFileNameW(&mut o).as_bool() { return None; } let n = b.iter().position(|c| *c == 0)?; Some(PathBuf::from(String::from_utf16_lossy(&b[..n])))
 } }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn native_wahl() {
+        assert!(choose_native("rust/video", "auto", true));
+        assert!(!choose_native("builtin/matrix", "auto", true));
+        assert!(!choose_native("builtin/matrix", "auto", false));
+        assert!(!choose_native("rust/video", "off", true));
+        assert!(!choose_native("builtin/matrix", "off", false));
+        assert!(choose_native("builtin/matrix", "on", true));
+        assert!(choose_native("rust/video", "on", true));
+        assert!(!choose_native("rust/video", "on", false));
+    }
+}

@@ -9,5 +9,6 @@ mod natives;
 mod page;
 mod text;
 mod webgl;
+pub mod native;
 pub use egl::egl;
 pub use page::{Event, Msg, Options, Scene, Stats, init};

@@ -63,7 +63,7 @@ public sealed class DesktopVisibilityWatcher : IDisposable
             }
             catch (Exception ex)
             {
-                Debug.WriteLine("DesktopVisibilityWatcher: " + ex.Message);
+                Features.Support.Error("Visibility check: " + ex.Message);
             }
         }
 

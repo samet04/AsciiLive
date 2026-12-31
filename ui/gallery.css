@@ -413,4 +413,4 @@ iframe.shot { position: fixed; left: 0; top: 0; width: 320px; height: 180px; bor
 .qr { display: block; width: 280px; height: 280px; margin: 4px auto 14px; border-radius: 12px; image-rendering: pixelated; } .modal-card p.center { text-align: center; font-size: 13px; margin-bottom: 16px; }
 .link-line { display: flex; gap: 8px; } .link-in { flex: 1; width: auto; } .modal-card .link-bad { color: #e0604a; margin: 8px 0 0; font-size: 13px; }
 .link-list { list-style: none; margin: 0; padding: 0; } .link-list li { padding: 11px 0; border-bottom: 1px solid var(--line); }
-.row > .btn { white-space: nowrap; flex: none; } #focusBtn:not(.on) #focusTime { display: none; } #focusBtn:not(.on) { padding: 0 9px; }
+.row > .btn, .row-actions > .btn { white-space: nowrap; flex: none; } #focusBtn:not(.on) #focusTime { display: none; } #focusBtn:not(.on) { padding: 0 9px; }

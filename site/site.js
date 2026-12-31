@@ -108,6 +108,12 @@
       tile.addEventListener("click", () => openViewer(shown.indexOf(w)));
       grid.appendChild(tile);
     });
+    // Startseite: drei Reihen, die beim Scrollen gegeneinander gleiten (scroll.js)
+    if (SITE.page === "" && document.documentElement.classList.contains("motion")) {
+      const tiles = [...grid.children], n = Math.ceil(tiles.length / 3);
+      grid.className = "drift";
+      for (let i = 0; i < 3; i++) { const row = document.createElement("div"); row.className = "drift-row"; row.append(...tiles.slice(i * n, (i + 1) * n)); grid.append(row); }
+    }
   }
 
   // ------------------------------------------------------------------ Vollbild
@@ -249,7 +255,10 @@
       }
       say({ asciilive: "pause", paused: !e.isIntersecting });
     }, { rootMargin: "120px" }).observe(phone);
-    const at = (e, down, inside) => { const r = phone.getBoundingClientRect(); say({ asciilive: "mouse", inside, down, fx: (e.clientX - r.left) / r.width, fy: (e.clientY - r.top) / r.height }); };
+    let touched = -1e9;
+    const at = (e, down, inside) => { touched = performance.now(); const r = phone.getBoundingClientRect(); say({ asciilive: "mouse", inside, down, fx: (e.clientX - r.left) / r.width, fy: (e.clientY - r.top) / r.height }); };
+    // scroll.js führt den Finger, solange niemand selbst tippt
+    window.phoneFinger = (fx, fy, down) => { if (performance.now() - touched > 2500) say({ asciilive: "mouse", inside: true, down, fx, fy }); };
     phone.addEventListener("pointerdown", (e) => at(e, true, true));
     phone.addEventListener("pointermove", (e) => at(e, e.buttons > 0, true));
     phone.addEventListener("pointerup", (e) => at(e, false, true));

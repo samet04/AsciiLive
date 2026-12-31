@@ -52,7 +52,7 @@ public sealed class AudioSpectrum : IDisposable
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine("Audio-Mitschnitt nicht möglich: " + ex.Message);
+            Features.Support.Error("System sound can't be read: " + ex.Message);
             _capture?.Dispose();
             _capture = null;
         }

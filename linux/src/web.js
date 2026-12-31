@@ -41,7 +41,7 @@ async function community(slug, progress) {
     }
     const file = path.join(tmp, "wallpaper.json"), m = parse(fs.readFileSync(file, "utf8")), entry = m.entry || "index.html";
     if (typeof entry !== "string" || !FILE.test(entry) || !fs.existsSync(path.join(tmp, entry))) throw new Error("entry");
-    for (const k of ["systemTile", "mediaTile", "pomodoroTile", "audioTile", "editor", "editorType", "hidden"]) delete m[k]; // Systemdaten bekommen fremde Wallpaper nicht
+    for (const k of ["systemTile", "mediaTile", "pomodoroTile", "audioTile", "audio", "editor", "editorType", "hidden"]) delete m[k]; // Systemdaten bekommen fremde Wallpaper nicht
     if (m.properties) delete m.properties.autoPlace;
     fs.writeFileSync(file, JSON.stringify(m, null, 2));
     const to = path.join(dirs.community, slug); fs.rmSync(to, { recursive: true, force: true }); fs.renameSync(tmp, to); return "community/" + slug;

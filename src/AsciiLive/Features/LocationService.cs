@@ -23,7 +23,7 @@ internal static class LocationService
         catch (UnauthorizedAccessException) { return (Result.Denied, 0, 0); }
         catch (Exception ex)
         {
-            Host.WebViewSetup.Log("Standort: " + ex.Message);
+            Host.WebViewSetup.Log("Location: " + ex.Message);
             return (Result.Failed, 0, 0);
         }
     }

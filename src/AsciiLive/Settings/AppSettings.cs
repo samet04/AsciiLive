@@ -84,6 +84,9 @@ public sealed class AppSettings
     /// <summary>Wallpaper aus dem eigenen Ordner dürfen ins Internet. Standard: aus.</summary>
     public bool UserNetwork { get; set; }
 
+    /// <summary>Debug-Protokoll: schreibt genau mit, was die App tut.</summary>
+    public bool DebugLog { get; set; }
+
     /// <summary>Tag/Nacht-Wechsel.</summary>
     public DayNightSettings DayNight { get; set; } = new();
 
@@ -110,7 +113,7 @@ public sealed class AppSettings
         : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AsciiLive");
     private static string FilePath => Path.Combine(AppDataDir, "settings.json");
 
-    private static readonly JsonSerializerOptions Options = new()
+    internal static readonly JsonSerializerOptions Options = new()
     {
         WriteIndented = true,
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
@@ -134,7 +137,7 @@ public sealed class AppSettings
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine("Einstellungen konnten nicht gelesen werden: " + ex.Message);
+            Features.Support.Error("Settings could not be read, using defaults: " + ex.Message);
         }
         return new AppSettings();
     }
@@ -150,7 +153,7 @@ public sealed class AppSettings
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine("Einstellungen konnten nicht gespeichert werden: " + ex.Message);
+            Features.Support.Error("Settings could not be saved: " + ex.Message);
         }
     }
 

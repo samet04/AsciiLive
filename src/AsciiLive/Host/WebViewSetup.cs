@@ -40,21 +40,36 @@ public static class WebViewSetup
                 case CoreWebView2ProcessFailedKind.FrameRenderProcessExited:
                     // kurz warten, bis Chromium den Prozess neu gestartet hat, dann neu laden
                     await Task.Delay(1500);
-                    try { reload(); } catch (Exception ex) { Log(who + ": Neu laden fehlgeschlagen: " + ex.Message); }
+                    try { reload(); } catch (Exception ex) { Log(who + ": reload failed: " + ex.Message); }
                     break;
             }
         };
     }
 
-    /// <summary>Schreibt eine Zeile nach %APPDATA%\AsciiLive\error.log.</summary>
-    public static void Log(string line)
+    /// <summary>Fehler ins Protokoll (siehe Support).</summary>
+    public static void Log(string line) => Features.Support.Error(line);
+
+    /// <summary>
+    /// Nur mit Debug-Protokoll: Fehler aus den Seiten mitschreiben (Skriptfehler, blockierte Anfragen). Ohne das Protokoll bleibt der Kanal zu,
+    /// denn er kostet etwas Leistung.
+    /// </summary>
+    public static async void WatchErrors(CoreWebView2 core, string who)
     {
+        if (!Features.Support.Detail) return;
         try
         {
-            Directory.CreateDirectory(Settings.AppSettings.AppDataDir);
-            File.AppendAllText(Path.Combine(Settings.AppSettings.AppDataDir, "error.log"), $"[{DateTime.Now:O}] {line}\r\n");
+            void On(string name, Func<System.Text.Json.Nodes.JsonNode, string?> read) => core.GetDevToolsProtocolEventReceiver(name).DevToolsProtocolEventReceived += (_, e) => Features.Support.Debug(() =>
+            {
+                if (read(System.Text.Json.Nodes.JsonNode.Parse(e.ParameterObjectAsJson)!) is not { } t || t.Contains("escape its sandboxing")) return ""; // Hinweis des Browsers zu jeder Vorschau, ohne Belang: eigene Adresse
+                return $"{who}, page: {(t.Length > 500 ? t[..500] + " …" : t)}";
+            });
+            static string Path(System.Text.Json.Nodes.JsonNode? url) => Uri.TryCreate(url?.ToString(), UriKind.Absolute, out var u) ? u.Host + u.AbsolutePath : ""; // ohne ?…, dort stehen eigene Werte
+            On("Runtime.exceptionThrown", n => n["exceptionDetails"] is { } d ? $"{Features.Support.WithoutQueries((d["exception"]?["description"] ?? d["text"])?.ToString() ?? "")} ({Path(d["url"])}:{d["lineNumber"]})" : null);
+            On("Log.entryAdded", n => n["entry"] is { } d && d["level"]?.ToString() is "error" or "warning" ? $"{d["level"]}: {Features.Support.WithoutQueries(d["text"]?.ToString() ?? "")} ({Path(d["url"])})" : null);
+            await core.CallDevToolsProtocolMethodAsync("Runtime.enable", "{}");
+            await core.CallDevToolsProtocolMethodAsync("Log.enable", "{}");
         }
-        catch { /* ignorieren */ }
+        catch (Exception ex) { Features.Support.Debug(() => who + ": page errors can't be watched: " + ex.Message); }
     }
 
     /// <summary>Der Bildschirmschoner ist ein eigener Prozess (oft auf einem eigenen Desktop) und braucht deshalb einen eigenen Browser-Ordner.</summary>
@@ -101,6 +116,7 @@ public static class WebViewSetup
     private static async Task<CoreWebView2Environment> CreateEnvironmentAsync()
     {
         bool locked = await LockNetworkAsync();
+        Features.Support.Info($"WebView2 {CoreWebView2Environment.GetAvailableBrowserVersionString()}, network lock {(locked ? "on" : UserNetwork ? "off (allowed by the user)" : "off (proxy)")}");
         return await CoreWebView2Environment.CreateAsync(
             browserExecutableFolder: null,
             userDataFolder: Features.StoreApp.IsPackaged
@@ -156,7 +172,7 @@ public static class WebViewSetup
     private static bool IsPage(string uri, string? only)
     {
         if (!Uri.TryCreate(uri, UriKind.Absolute, out var u)) return false;
-        if (u.Scheme is "about" or "blob" or "data") return only == null || u.Scheme == "about";
+        if (u.Scheme == "about") return true; // leere Rahmen; data: und blob: braucht keine Seite von AsciiLive
         if (u.Scheme != "https") return false;
         if (only != null) return u.Host.Equals(only, StringComparison.OrdinalIgnoreCase);
         return u.Host.EndsWith(".asciilive.example", StringComparison.OrdinalIgnoreCase) && !u.Host.Equals(WallpaperLibrary.MediaHost, StringComparison.OrdinalIgnoreCase);
@@ -191,7 +207,7 @@ public static class WebViewSetup
             }
             catch (Exception ex)
             {
-                Log("Wallpaper-Datei: " + ex.Message);
+                Log("Wallpaper file: " + ex.Message);
                 r = new ServedFile(null, 500, "Error", "");
             }
             e.Response = core.Environment.CreateWebResourceResponse(r.Body, r.Status, r.Reason, r.Headers);

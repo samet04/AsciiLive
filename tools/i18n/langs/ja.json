@@ -455,7 +455,7 @@
  "AsciiLive – test window": "AsciiLive – テストウィンドウ",
  "AsciiLive needs the Microsoft Edge WebView2 Runtime.\n\nIt is usually already installed on Windows 11 and up-to-date Windows 10.\nOpen the download page?": "AsciiLiveにはMicrosoft Edge WebView2 Runtimeが必要です。\n\nWindows 11と最新のWindows 10には通常インストール済みです。\nダウンロードページを開きますか?",
  "Unexpected error:": "予期しないエラー:",
- "Details are in %APPDATA%\\AsciiLive\\error.log": "詳細は %APPDATA%\\AsciiLive\\error.log をご覧ください",
+ "Details are in %APPDATA%\\AsciiLive\\logs": "詳細は %APPDATA%\\AsciiLive\\logs をご覧ください",
  "Choose photos for AsciiLive": "AsciiLiveの写真を選択",
  "Choose videos for AsciiLive": "AsciiLiveの動画を選択",
  "Videos and GIFs": "動画とGIF",
@@ -1029,5 +1029,13 @@
  "Same as system": "システムと同じ",
  "Start when I log in": "ログイン時に起動",
  "Work everywhere on the desktop, even when the gallery is closed.": "ギャラリーを閉じていても、デスクトップのどこでも使えます。",
- "System accent": "システムのアクセント"
+ "System accent": "システムのアクセント",
+ "Create support file": "サポートファイルを作成",
+ "The support file is on your desktop.": "サポートファイルをデスクトップに保存しました。",
+ "A text file on your desktop that you can send us. Without your location, notes, own texts or user name.": "デスクトップに作成されるテキストファイルです。位置情報、メモ、自分のテキスト、ユーザー名は含まれません。",
+ "Create": "作成",
+ "Open logs": "ログを開く",
+ "Help with problems": "トラブル時のヘルプ",
+ "Records in detail what the app does. Only turn it on when something doesn't work.": "アプリの動作を詳しく記録します。問題があるときだけオンにしてください。",
+ "Debug log": "デバッグログ"
 }

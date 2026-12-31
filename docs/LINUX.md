@@ -119,12 +119,19 @@ AsciiLive runs without them, but uses them if they are there:
 
 | What | Where |
 |---|---|
-| Settings, error log | `~/.config/AsciiLive/` |
+| Settings, logs | `~/.config/AsciiLive/` |
 | Your own wallpapers | `Documents/AsciiLive/wallpapers/` |
 | Community wallpapers | `Documents/AsciiLive/community/` |
 | Saved clips | `Videos/AsciiLive/` |
 
-Uninstall with `sudo apt remove asciilive`, or delete the AppImage. The files above stay until you delete them.
+Uninstall with `sudo apt remove asciilive`, or delete the AppImage. The files above stay until you delete them. To remove the settings, logs, browser cache and the autostart entry as well:
+
+```bash
+rm -r ~/.config/AsciiLive
+rm -f ~/.config/autostart/asciilive.desktop
+```
+
+Something doesn't work? **Settings → Help with problems → Create support file** collects everything needed for an [issue](https://github.com/samet04/AsciiLive/issues/new?template=bug.yml), without personal data. If the app doesn't start, run `asciilive --support`.
 
 ## Build
 

@@ -1,0 +1,238 @@
+{
+  "name": "BeoSound 9000",
+  "description": "ASCII-Nachbau des sechs-CD-Wechslers von Bang & Olufsen: sechs CDs hinter schwarzem Glas, schlanker Laufwagen auf der Führung, gebürstetes Aluminium. Reagiert auf Musik, die gerade auf deinem PC läuft – Cover erscheinen auf den Scheiben.",
+  "category": "Live & Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "musik",
+    "cd",
+    "design"
+  ],
+  "entry": "index.html",
+  "audio": true,
+  "mediaTile": true,
+  "audio": true,
+  "properties": {
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 5,
+      "max": 24,
+      "step": 1,
+      "default": 8,
+      "default": 10
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.15
+    },
+    "accent": {
+      "type": "color",
+      "label": "Akzentfarbe",
+      "default": "#d9a441"
+    },
+    "eq": {
+      "type": "bool",
+      "label": "Equalizer",
+      "default": true
+    },
+    "queue": {
+      "type": "bool",
+      "label": "Spotify-Warteschlange (queue.json)",
+      "default": false
+    },
+    "demo": {
+      "type": "bool",
+      "label": "Demo (ohne Wiedergabe)",
+      "default": false
+    },
+    "background": {
+      "type": "color",
+      "label": "Hintergrund",
+      "default": "#04060a"
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 5,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "BeoSound 9000",
+      "description": "ASCII replica of the Bang & Olufsen six-CD changer: six discs behind black glass, a slim carriage on its rail, brushed aluminium. Reacts to whatever is playing on your PC – album covers appear on the discs.",
+      "labels": {
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "accent": "Accent color",
+        "eq": "Equalizer",
+        "queue": "Spotify queue (queue.json)",
+        "demo": "Demo (when nothing plays)",
+        "background": "Background",
+        "fps": "Max. FPS"
+      }
+    },
+    "tr": {
+      "name": "BeoSound 9000",
+      "description": "Bang & Olufsen altı-CD çalarının ASCII kopyası: siyah cam arkasında altı disk, rayda ince bir araba, fırçalanmış alüminyum. Bilgisayarında çalan müziğe tepki verir – albüm kapakları disklerde görünür.",
+      "labels": {
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "accent": "Vurgu rengi",
+        "eq": "Ekolayzır",
+        "queue": "Spotify sırası (queue.json)",
+        "demo": "Demo (çalarken değil)",
+        "background": "Arka plan",
+        "fps": "Maks. FPS"
+      }
+    },
+    "es": {
+      "name": "BeoSound 9000",
+      "description": "Réplica ASCII del cargador de seis CD de Bang & Olufsen: seis discos tras un cristal negro, un carro fino sobre su raíl, aluminio cepillado. Reacciona a la música que suena en tu PC: las portadas aparecen en los discos.",
+      "labels": {
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "accent": "Color de acento",
+        "eq": "Ecualizador",
+        "queue": "Cola de Spotify (queue.json)",
+        "demo": "Demo (sin reproducción)",
+        "background": "Fondo",
+        "fps": "FPS máx."
+      }
+    },
+    "fr": {
+      "name": "BeoSound 9000",
+      "description": "Réplique ASCII du changeur six CD de Bang & Olufsen : six disques derrière une vitre noire, un chariot fin sur son rail, de l'aluminium brossé. Réagit à la musique jouée sur votre PC – les pochettes apparaissent sur les disques.",
+      "labels": {
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "accent": "Couleur d'accent",
+        "eq": "Égaliseur",
+        "queue": "File Spotify (queue.json)",
+        "demo": "Démo (sans lecture)",
+        "background": "Arrière-plan",
+        "fps": "IPS max."
+      }
+    },
+    "it": {
+      "name": "BeoSound 9000",
+      "description": "Replica ASCII del lettore sei CD di Bang & Olufsen: sei dischi dietro vetro nero, un carrello snello sulla guida, alluminio spazzolato. Reagisce alla musica in riproduzione sul PC: le copertine appaiono sui dischi.",
+      "labels": {
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "accent": "Colore d'accento",
+        "eq": "Equalizzatore",
+        "queue": "Coda Spotify (queue.json)",
+        "demo": "Demo (senza riproduzione)",
+        "background": "Sfondo",
+        "fps": "FPS max"
+      }
+    },
+    "pt": {
+      "name": "BeoSound 9000",
+      "description": "Réplica ASCII do leitor de seis CDs da Bang & Olufsen: seis discos atrás de vidro preto, um carro slim sobre o trilho, alumínio escovado. Reage à música que toca no PC – as capas aparecem nos discos.",
+      "labels": {
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "accent": "Cor de destaque",
+        "eq": "Equalizador",
+        "queue": "Fila do Spotify (queue.json)",
+        "demo": "Demo (sem reprodução)",
+        "background": "Fundo",
+        "fps": "FPS máx."
+      }
+    },
+    "nl": {
+      "name": "BeoSound 9000",
+      "description": "ASCII-navolating van de zes-CD-wisselaar van Bang & Olufsen: zes schijven achter zwart glas, een slanke wagen op zijn rail, geborsteld aluminium. Reageert op de muziek die op je pc speelt – albumhoeves verschijnen op de schijven.",
+      "labels": {
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "accent": "Accentkleur",
+        "eq": "Equalizer",
+        "queue": "Spotify-wachtrij (queue.json)",
+        "demo": "Demo (zonder weergave)",
+        "background": "Achtergrond",
+        "fps": "Max. FPS"
+      }
+    },
+    "pl": {
+      "name": "BeoSound 9000",
+      "description": "ASCII-odwzorowanie sześciopłyowego changer Bang & Olufsen: sześć płyt za czarnym szkłem, smukły wózek na szynie, szczotkowane aluminium. Reaguje na muzykę odtwarzaną na komputerze – okładki pojawiają się na płytach.",
+      "labels": {
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "accent": "Kolor akcentu",
+        "eq": "Korektor",
+        "queue": "Kolejka Spotify (queue.json)",
+        "demo": "Demo (bez odtwarzania)",
+        "background": "Tło",
+        "fps": "Maks. FPS"
+      }
+    },
+    "ru": {
+      "name": "BeoSound 9000",
+      "description": "ASCII-копия шестидискового плеера Bang & Olufsen: шесть дисков за чёрным стеклом, тонкая каретка на направляющей, брашированный алюминий. Реагирует на музыку, которая играет на ПК, — обложки появляются на дисках.",
+      "labels": {
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "accent": "Акцентный цвет",
+        "eq": "Эквалайзер",
+        "queue": "Очередь Spotify (queue.json)",
+        "demo": "Демо (без воспроизведения)",
+        "background": "Фон",
+        "fps": "Макс. FPS"
+      }
+    },
+    "ja": {
+      "name": "BeoSound 9000",
+      "description": "Bang & Olufsen の6連CDチェンジャーをASCIIで再現:黒いガラスの奥に6枚のディスク、レール上のスリムなヘッド、ブラッシュドアルミ。PCで再生中の音楽に反応し、ジャケットがディスクに浮かびます。",
+      "labels": {
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "accent": "アクセントカラー",
+        "eq": "イコライザー",
+        "queue": "Spotifyキュー(queue.json)",
+        "demo": "デモ(再生なし)",
+        "background": "背景",
+        "fps": "最大FPS"
+      }
+    },
+    "ko": {
+      "name": "BeoSound 9000",
+      "description": "Bang & Olufsen 6장 CD 체인저를 ASCII로 재현: 검은 유리 뒤 여섯 장의 디스크, 레일 위 슬림한 헤드, 브러시드 알루미늄. PC에서 재생 중인 음악에 반응하며 앨범 커버가 디스크에 나타납니다.",
+      "labels": {
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "accent": "강조 색",
+        "eq": "이퀄라이저",
+        "queue": "Spotify 대기열(queue.json)",
+        "demo": "데모(재생 없음)",
+        "background": "배경",
+        "fps": "최대 FPS"
+      }
+    },
+    "zh": {
+      "name": "BeoSound 9000",
+      "description": "用 ASCII 重现 Bang & Olufsen 六碟 CD 机:黑色玻璃后的六张碟片、导轨上的纤薄播放头、拉丝铝机身。随电脑正在播放的音乐而动,专辑封面会显现在碟片上。",
+      "labels": {
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "accent": "强调色",
+        "eq": "均衡器",
+        "queue": "Spotify 队列 (queue.json)",
+        "demo": "演示(无播放时)",
+        "background": "背景",
+        "fps": "最大 FPS"
+      }
+    }
+  }
+}

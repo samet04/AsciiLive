@@ -37,7 +37,7 @@ checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
 
 [[package]]
 name = "asciilive"
-version = "2.0.0-preview.2"
+version = "2.1.6"
 dependencies = [
  "image",
  "libloading",

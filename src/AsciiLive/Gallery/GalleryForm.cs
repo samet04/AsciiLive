@@ -51,8 +51,10 @@ public sealed class GalleryForm : Form
         {
             await WebViewSetup.InitAsync(_web);
             WebViewSetup.Configure(_web.CoreWebView2, isWallpaper: false);
-            WebViewSetup.WatchCrashes(_web.CoreWebView2, "Galerie", () => { if (!IsDisposed) _web.CoreWebView2.Reload(); });
+            WebViewSetup.WatchCrashes(_web.CoreWebView2, "Gallery", () => { if (!IsDisposed) _web.CoreWebView2.Reload(); });
             _web.CoreWebView2.WebMessageReceived += OnWebMessage;
+            _web.CoreWebView2.NavigationCompleted += (_, e) => { if (!e.IsSuccess) Features.Support.Error($"Gallery did not load: {e.WebErrorStatus}"); else Features.Support.Debug(() => "Gallery loaded"); };
+            WebViewSetup.WatchErrors(_web.CoreWebView2, "Gallery");
             _web.CoreWebView2.Navigate($"https://{WallpaperLibrary.UiHost}/gallery.html");
             _ready = true;
         }
@@ -86,6 +88,7 @@ public sealed class GalleryForm : Form
         var id = Str(msg, "id");
         var monitor = Str(msg, "monitor");
         var values = msg["values"] as JsonObject;
+        if (cmd is not ("clip" or "perf" or "values")) Features.Support.Debug(() => $"Gallery: {cmd} {id} {monitor}".TrimEnd()); // nie den Inhalt der Nachricht
 
         switch (cmd)
         {
@@ -164,6 +167,12 @@ public sealed class GalleryForm : Form
                 break;
             case "communityInstall" when id != null:
                 _app.InstallCommunity(id, Str(msg, "name") ?? id);
+                break;
+            case "supportFile":
+                BeginInvoke(new Action(_app.CreateSupportFile));
+                break;
+            case "openLogs":
+                _app.OpenFolder("logs");
                 break;
             case "saverTest":
                 Features.ScreenSaver.Test();

@@ -2,6 +2,8 @@
 <html lang="de" class="wait">
 <head>
   <meta charset="utf-8">
+  <!-- Die Galerie darf die App steuern: Sie lädt nur eigene Dateien, Wallpaper laufen in Rahmen, aus dem Netz kommt nur die Community-Liste -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://samet04.github.io; media-src 'self' blob:; connect-src 'self' https://samet04.github.io; frame-src 'self' https://builtin.asciilive.example https://user.asciilive.example https://community.asciilive.example; form-action 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AsciiLive</title>
   <link rel="stylesheet" href="gallery.css">
@@ -211,6 +213,14 @@
             <label class="row"><div><div class="row-title" data-i18n="userNet"></div><div class="row-sub" data-i18n="userNetSub"></div></div><input type="checkbox" class="switch" data-setting="userNetwork"></label>
             </div>
           </section>
+          <section>
+            <h2 data-i18n="support"></h2>
+            <div class="group">
+            <div class="row"><div><div class="row-title" data-i18n="debugLog"></div><div class="row-sub" data-i18n="debugLogSub"></div></div>
+              <div class="row-actions"><button class="btn" id="btnLogs" data-i18n="openLogs"></button><input type="checkbox" class="switch" data-setting="debugLog" data-i18n-title="debugLog"></div></div>
+            <div class="row"><div><div class="row-title" data-i18n="supportFile"></div><div class="row-sub" data-i18n="supportFileSub"></div></div><button class="btn" id="btnSupport" data-i18n="supportMake"></button></div>
+            </div>
+          </section>
           <p class="about" id="about"></p>
         </div>
       </div>
@@ -233,7 +243,7 @@
           <ul class="ed-layers" id="edLayers"></ul>
           <p class="ed-muted" id="edEmpty" data-i18n="edEmpty" hidden></p>
           <h3 data-i18n="edBackground"></h3>
-          <form class="props" id="edBg" onsubmit="return false"></form>
+          <form class="props" id="edBg"></form>
           <button class="link" id="edResetLayout" data-i18n="edResetLayout"></button>
           <h3 data-i18n="edShare"></h3>
           <div class="ed-share">
@@ -253,7 +263,7 @@
         <aside class="ed-side right">
           <p class="ed-muted" id="edNoSel" data-i18n="edNoSel"></p>
           <div class="ed-prop-head" id="edPropHead" hidden><h3 id="edPropTitle"></h3></div>
-          <form class="props" id="edProps" onsubmit="return false"></form>
+          <form class="props" id="edProps"></form>
           <p class="ed-muted" id="edTileHint" hidden></p>
           <button class="link danger" id="edDeleteTile" data-i18n="edDelete" hidden></button>
         </aside>
@@ -299,7 +309,7 @@
           <div class="ve-styles" id="veStyles"></div>
           <div class="ve-code"><button class="btn" type="button" id="veCopy" data-i18n="veCopy"></button><input type="text" id="veCode" data-i18n-placeholder="vePaste" spellcheck="false" autocomplete="off"></div>
           <h3 data-i18n="veAdjust"></h3>
-          <form class="props" id="veProps" onsubmit="return false"></form>
+          <form class="props" id="veProps"></form>
           <button class="link" id="veReset" data-i18n="reset"></button>
         </aside>
       </div>
@@ -315,7 +325,7 @@
         </div>
         <p class="meta" id="dMeta"></p>
         <p class="desc" id="dDesc"></p>
-        <form class="props" id="props" onsubmit="return false"></form>
+        <form class="props" id="props"></form>
       </div>
       <div class="detail-foot">
         <button class="btn primary" id="btnApply"></button>

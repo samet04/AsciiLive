@@ -2,6 +2,7 @@
 use super::wide;
 use crate::support::error as log;
 use serde_json::{Value, json};
+use std::io::{Read, Write};
 use std::sync::{Arc, Mutex, atomic::{AtomicBool, Ordering}};
 use windows::Win32::Foundation::*;
 use windows::Win32::Media::Audio::*;
@@ -31,7 +32,115 @@ pub fn http(url: &str, max: usize, follow: bool) -> Result<(i32, Vec<u8>), Strin
     Ok((code as i32, out))
 } }
 pub fn json_get(url: &str) -> Result<Value, String> { let (c, b) = http(url, 4 << 20, true)?; if c != 200 { return Err(format!("HTTP {c}")); } serde_json::from_slice(&b).map_err(|e| e.to_string()) }
+
+// ------------------------------------------------------------------ Spotify-Warteschlange (Loopback)
+/// Kleiner Loopback-Server: die Spicetify-Extension postet die Warteschlange als JSON
+/// (der neue Spotify-Client hat kein Node, also kann sie nichts selbst schreiben),
+/// wir legen sie als queue.json in den BeoSound-Ordner; das Wallpaper liest sie per fetch.
+pub fn queue_server(builtin: std::path::PathBuf) {
+    std::thread::spawn(move || {
+        // Port kann von einer anderen Instanz belegt sein: erneut versuchen, bis wir ihn haben,
+        // damit eine Instanz die Bruecke nicht verliert und sie uebernimmt, sobald der Halter endet.
+        let l = loop {
+            match std::net::TcpListener::bind(("127.0.0.1", 32123)) {
+                Ok(l) => break l,
+                Err(_) => std::thread::sleep(std::time::Duration::from_secs(5)),
+            }
+        };
+        for stream in l.incoming() {
+            let Ok(mut s) = stream else { continue };
+            let _ = s.set_read_timeout(Some(std::time::Duration::from_secs(5)));
+            let mut buf: Vec<u8> = vec![];
+            let mut tmp = [0u8; 2048];
+            let head_end = loop {
+                let n = match s.read(&mut tmp) { Ok(0) => break usize::MAX, Ok(n) => n, Err(_) => break usize::MAX };
+                buf.extend_from_slice(&tmp[..n]);
+                if let Some(p) = buf.windows(4).position(|w| w == b"\r\n\r\n") { break p + 4; }
+                if buf.len() > 65536 { break usize::MAX; }
+            };
+            if head_end == usize::MAX { continue; }
+            let head = String::from_utf8_lossy(&buf[..head_end]).into_owned();
+            let mut lines = head.lines();
+            let req = lines.next().unwrap_or("").to_string();
+            let len = lines.find_map(|l| l.to_ascii_lowercase().strip_prefix("content-length:").and_then(|v| v.trim().parse::<usize>().ok())).unwrap_or(0);
+            while buf.len() < head_end + len {
+                let n = match s.read(&mut tmp) { Ok(0) => break, Ok(n) => n, Err(_) => break };
+                buf.extend_from_slice(&tmp[..n]);
+            }
+            let cors = "Access-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: POST, OPTIONS\r\nAccess-Control-Allow-Headers: *\r\n";
+            if req.starts_with("OPTIONS") { let _ = s.write_all(format!("HTTP/1.1 204 No Content\r\n{cors}Content-Length: 0\r\n\r\n").as_bytes()); continue; }
+            if req.starts_with("POST") && req.contains("/beosound-queue") {
+                let body = &buf[head_end..head_end + len.min(buf.len().saturating_sub(head_end))];
+                let dir = builtin.join("beosound");
+                if std::fs::create_dir_all(&dir).is_ok() { let _ = std::fs::write(dir.join("queue.json"), body); }
+                let _ = s.write_all(format!("HTTP/1.1 200 OK\r\n{cors}Content-Length: 2\r\n\r\nok").as_bytes());
+            } else { let _ = s.write_all(format!("HTTP/1.1 404 Not Found\r\n{cors}Content-Length: 0\r\n\r\n").as_bytes()); }
+            let _ = s.flush();
+        }
+    });
+}
 pub fn has_proxy() -> bool { unsafe { let mut c = WINHTTP_CURRENT_USER_IE_PROXY_CONFIG::default(); if WinHttpGetIEProxyConfigForCurrentUser(&mut c).is_err() { return false; } let y = !c.lpszProxy.is_null() || !c.lpszAutoConfigUrl.is_null(); for p in [c.lpszProxy, c.lpszProxyBypass, c.lpszAutoConfigUrl] { if !p.is_null() { let _ = GlobalFree(Some(HGLOBAL(p.0 as *mut _))); } } y } }
+
+// ------------------------------------------------------------------ Spicetify-Bruecke (BeoSound)
+/// `beosound-queue.js` in die extensions-Zeile von config-xpui.ini bringen: vorhandene Werte
+/// behalten und unter [AdditionalOptions] einsetzen (ans Dateiende laende die Zeile unter
+/// [Backup], und spicetify ignoriert sie). Rein, damit sie testbar ist.
+fn merge_extensions(t: &str) -> String {
+    let mut out: Vec<String> = vec![];
+    let mut placed = false;
+    let mut in_add = false;
+    for l in t.lines() {
+        let t0 = l.trim_end();
+        if !placed && t0.starts_with('[') && t0.ends_with(']') {
+            in_add = t0 == "[AdditionalOptions]";
+            if in_add { out.push(l.to_string()); continue; }
+        }
+        if !placed && in_add && l.trim_start().starts_with("extensions") {
+            let cur = l.split_once('=').map(|x| x.1.trim()).unwrap_or("");
+            let v = if cur.is_empty() { "beosound-queue.js".to_string() } else { format!("{cur}, beosound-queue.js") };
+            out.push(format!("extensions            = {v}"));
+            placed = true;
+            continue;
+        }
+        if !placed && in_add && t0.is_empty() {
+            out.push("extensions            = beosound-queue.js".to_string());
+            placed = true;
+        }
+        out.push(l.to_string());
+    }
+    if !placed {
+        if let Some(i) = out.iter().position(|l| l == "[AdditionalOptions]") { out.insert(i + 1, "extensions            = beosound-queue.js".into()); } else { out.push("extensions = beosound-queue.js".into()); }
+    }
+    out.join("\n")
+}
+
+/// Richtet die Spicetify-Bruecke fuer normale User ein: Extension aus dem Installationsordner
+/// nach Spicetify kopieren, Extensions-Liste patchen, apply ausfuehren; fehlt Spicetify selbst,
+/// startet der offizielle Installer. Rueckgabe als Status-Schluessel fuer Toasts.
+/// force = true bei User-Toggle; false beim Start: dann genuegt es, wenn schon alles registriert ist.
+pub fn spicetify_setup(exe_dir: &std::path::Path, force: bool) -> &'static str {
+    let app = match std::env::var_os("APPDATA") { Some(a) => std::path::PathBuf::from(a), None => return "n/a" };
+    let root = app.join("spicetify");
+    let ext_dir = root.join("Extensions");
+    let cli = std::path::Path::new(&std::env::var_os("LOCALAPPDATA").unwrap_or_default()).join("spicetify").join("spicetify.exe");
+    if !root.exists() {
+        std::process::Command::new("powershell")
+            .args(["-NoProfile", "-Command", "iwr -useb https://raw.githubusercontent.com/spicetify/cli/main/install.ps1 | iex"])
+            .spawn().ok();
+        return "installing";
+    }
+    std::fs::create_dir_all(&ext_dir).ok();
+    let ini = root.join("config-xpui.ini");
+    let has = std::fs::read_to_string(&ini).map(|t| t.lines().any(|l| l.trim_start().starts_with("extensions") && l.contains("beosound-queue.js"))).unwrap_or(false);
+    if has && ext_dir.join("beosound-queue.js").exists() && !force { return "ok"; }
+    let src = exe_dir.join("spicetify").join("beosound-queue.js");
+    if src.exists() { let _ = std::fs::copy(&src, ext_dir.join("beosound-queue.js")); }
+    if let Ok(t) = std::fs::read_to_string(&ini) {
+        if !has { let _ = std::fs::write(&ini, merge_extensions(&t)); }
+    }
+    if cli.exists() { let _ = std::process::Command::new(&cli).arg("apply").spawn(); }
+    "ok"
+}
 
 // ------------------------------------------------------------------ Ton: 48 Frequenzbänder von dem, was gerade läuft
 const N: usize = 2048;
@@ -114,10 +223,10 @@ fn read_media(m: &mut Media) -> Option<Value> {
     let key = format!("{title}|{artist}|{album}"); let mut o = json!({ "type": "media", "title": title, "artist": artist, "album": album, "playing": playing, "pos": (pos * 10.0).round() / 10.0, "dur": (dur * 10.0).round() / 10.0 });
     if key != m.key { m.art = p.Thumbnail().ok().and_then(|t| art(&t)); m.key = key; o["art"] = m.art.clone().into(); } Some(o)
 }
-/// Albumbild auf 24 x 24 Punkte verkleinert, rohe RGB-Werte in Base64
+/// Albumbild auf 64 x 64 Punkte verkleinert, rohe RGB-Werte in Base64
 fn art(t: &windows::Storage::Streams::IRandomAccessStreamReference) -> Option<String> {
     let s = t.OpenReadAsync().ok()?.join().ok()?; let n = s.Size().ok()?.min(8 << 20) as u32; let r = windows::Storage::Streams::DataReader::CreateDataReader(&s).ok()?; r.LoadAsync(n).ok()?.join().ok()?; let mut b = vec![0u8; n as usize]; r.ReadBytes(&mut b).ok()?;
-    let i = image::load_from_memory(&b).ok()?.into_rgb8(); let q = i.width().min(i.height()); let i = image::imageops::crop_imm(&i, (i.width() - q) / 2, (i.height() - q) / 2, q, q).to_image(); Some(base64(&image::imageops::resize(&i, 24, 24, image::imageops::FilterType::CatmullRom)))
+    let i = image::load_from_memory(&b).ok()?.into_rgb8(); let q = i.width().min(i.height()); let i = image::imageops::crop_imm(&i, (i.width() - q) / 2, (i.height() - q) / 2, q, q).to_image(); Some(base64(&image::imageops::resize(&i, 64, 64, image::imageops::FilterType::CatmullRom)))
 }
 fn base64(d: &[u8]) -> String { const T: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"; d.chunks(3).flat_map(|c| { let v = (c[0] as u32) << 16 | (*c.get(1).unwrap_or(&0) as u32) << 8 | *c.get(2).unwrap_or(&0) as u32; (0..4).map(move |i| if i <= c.len() { T[(v >> (18 - 6 * i) & 63) as usize] as char } else { '=' }) }).collect() }
 pub fn unbase64(t: &str) -> Vec<u8> { let (mut o, mut a, mut n) = (vec![], 0u32, 0); for b in t.bytes() { let v = match b { b'A'..=b'Z' => b - 65, b'a'..=b'z' => b - 71, b'0'..=b'9' => b + 4, b'+' => 62, b'/' => 63, _ => continue }; a = a << 6 | v as u32; n += 6; if n >= 8 { n -= 8; o.push((a >> n) as u8); } } o }
@@ -140,3 +249,24 @@ pub fn describe() -> String { unsafe {
 pub fn watch_crashes() { use windows::Win32::System::Diagnostics::Debug::*; use windows::Win32::System::LibraryLoader::*;
     unsafe extern "system" fn dying(p: *const EXCEPTION_POINTERS) -> i32 { unsafe { if let Some(r) = p.as_ref().and_then(|p| p.ExceptionRecord.as_ref()) { let mut m = HMODULE::default(); let mut name = String::from("?"); let mut off = r.ExceptionAddress as usize; if GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, PCWSTR(r.ExceptionAddress as *const u16), &mut m).is_ok() { let mut b = [0u16; 260]; let n = GetModuleFileNameW(Some(m), &mut b); name = String::from_utf16_lossy(&b[..n as usize]).rsplit('\\').next().unwrap_or("?").into(); off -= m.0 as usize; } log(&format!("ABSTURZ {:#x} in {name}+{off:#x}, Thread {}", r.ExceptionCode.0, GetCurrentThreadId())); } } 0 }
     unsafe { SetUnhandledExceptionFilter(Some(dying)); } }
+
+#[cfg(test)]
+mod tests {
+    use super::merge_extensions;
+    #[test] fn vorhandene_extensions_bleiben() {
+        let t = "[AdditionalOptions]\nfoo = 1\nextensions            = marketplace.js\n[Patch]\n";
+        let o = merge_extensions(t);
+        assert!(o.contains("extensions            = marketplace.js, beosound-queue.js"), "{o}");
+        assert!(o.lines().position(|l| l == "[Patch]").unwrap() > o.lines().position(|l| l.contains("beosound-queue.js")).unwrap());
+    }
+    #[test] fn leere_zeile_wird_ergaenzt() {
+        let t = "[AdditionalOptions]\nfoo = 1\n\n[Patch]\n";
+        let o = merge_extensions(t);
+        let i = o.lines().position(|l| l == "extensions            = beosound-queue.js").expect("zeile fehlt");
+        assert!(i < o.lines().position(|l| l == "[Patch]").unwrap());
+    }
+    #[test] fn ohne_abschnitt_angebotene_loesung() {
+        let o = merge_extensions("foo = 1\n");
+        assert!(o.ends_with("extensions = beosound-queue.js"), "{o}");
+    }
+}

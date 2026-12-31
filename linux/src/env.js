@@ -37,11 +37,6 @@ function proxy() {
   return false;
 }
 
-function log(line) {
-  try { fs.mkdirSync(dirs.data, { recursive: true }); fs.appendFileSync(path.join(dirs.data, "error.log"), "[" + new Date().toISOString() + "] " + line + "\n"); } catch { /* egal */ }
-  if (!app.isPackaged || process.env.ASCIILIVE_DEBUG) console.error(line);
-}
-
 /** Das AppImage stellt seine eigenen Bibliotheken voran. Programme des Systems (python3, ffmpeg, parec …) sollen die nicht bekommen. */
 function clean() {
   const e = { ...process.env }, dir = process.env.APPDIR; if (!dir) return e;
@@ -56,4 +51,4 @@ function restart(args) {
   spawn(image || process.execPath, app.isPackaged ? args : [app.getAppPath(), ...args], { detached: true, stdio: app.isPackaged ? "ignore" : "inherit", env }).unref();
 }
 
-module.exports = { clean, restart, root, dirs, wayland, desktop, mode, proxy, log };
+module.exports = { clean, restart, root, dirs, wayland, desktop, mode, proxy, ...require("./support")(dirs, documents) };
