@@ -39,8 +39,11 @@
     const cover = document.createElement("img"); cover.className = "hero"; cover.alt = ""; cover.src = img.src; box.append(cover);
     move(cover, [{ opacity: 0, transform: "scale(1.035)" }, { opacity: 1, transform: "none" }], 280, EASE).then(() => {
       old.forEach((e) => e.remove()); if (box._turn !== n) return; let gone = false;
-      const leave = () => { if (gone || box._turn !== n) return; gone = true; setTimeout(() => { if (box._turn === n) move(cover, [{ opacity: 1 }, { opacity: 0 }], 320, "linear").then(() => { if (box._turn === n) cover.remove(); }); }, 240); };
-      frame.addEventListener("load", leave, { once: true }); setTimeout(leave, 2600); go();
+      const leave = () => { if (gone || box._turn !== n) return; gone = true; setTimeout(() => { if (box._turn === n) move(cover, [{ opacity: 1 }, { opacity: 0 }], 320, "linear").then(() => { if (box._turn === n) cover.remove(); }); }, 60); };
+      // „drawn" meldet ein Wallpaper, sobald sein erstes Bild steht; eigene und ältere melden nichts, da zählt das Laden
+      const drawn = (e) => { if (e.data && e.data.asciilive === "drawn" && e.source === frame.contentWindow) leave(); };
+      addEventListener("message", drawn); setTimeout(() => { removeEventListener("message", drawn); leave(); }, 2600);
+      frame.addEventListener("load", () => setTimeout(leave, 900), { once: true }); go();
     });
   }
   /** Gruppen in den Reglern auf- und zuklappen */

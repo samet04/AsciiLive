@@ -57,6 +57,7 @@ UI = {
  'clipRunning': ('Clip wird erstellt … {0} %', 'Creating clip … {0} %', 'Klip oluşturuluyor … %{0}', 'Creando el clip… {0} %', 'Création du clip… {0} %'),
  'clipNo': ('Dieses Wallpaper lässt sich nicht aufnehmen.', "This wallpaper can't be recorded.", 'Bu duvar kâğıdı kaydedilemiyor.', 'Este fondo no se puede grabar.', 'Ce fond ne peut pas être enregistré.'),
  'clipNoMp4': ('Auf diesem PC lässt sich kein MP4 erstellen. Bitte GIF wählen.', "This PC can't create MP4 videos. Please choose GIF.", 'Bu bilgisayar MP4 oluşturamıyor. Lütfen GIF seç.', 'Este PC no puede crear vídeos MP4. Elige GIF.', 'Ce PC ne peut pas créer de vidéos MP4. Choisissez GIF.'),
+ 'cellHint': ('Größere Zeichen zeigen weniger Details. Der Pixel-Art-Look kann dabei verloren gehen.', 'Larger characters show less detail. The pixel art look may get lost.', 'Büyük karakterler daha az ayrıntı gösterir. Piksel sanatı görünümü kaybolabilir.', 'Los caracteres más grandes muestran menos detalles. El aspecto de pixel art puede perderse.', 'Des caractères plus grands montrent moins de détails. Le style pixel art peut se perdre.'),
  'look': ('Zeichen-Look', 'Character look', 'Karakter görünümü', 'Estilo de caracteres', 'Style de caractères'),
  'lkoriginal': ('Original', 'Original', 'Orijinal', 'Original', 'Original'),
  'lkascii': ('Klassisches ASCII', 'Classic ASCII', 'Klasik ASCII', 'ASCII clásico', 'ASCII classique'),

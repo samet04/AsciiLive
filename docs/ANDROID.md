@@ -30,7 +30,7 @@ Once a day, when you open the app, it asks GitHub for the latest release. If the
 ## What is different on the phone
 
 - Wallpapers run in portrait with smaller characters. The large creatures are scaled down so that they fit.
-- Taps and swipes on the home screen take the place of the mouse. This can be turned off in the settings.
+- A short tap on the home screen is a click, holding and swiping move the pointer. This can be turned off in the settings.
 - **Depth:** tilt the phone and the scene moves in space, near things more than far ones. Four levels, on by default. The app reads the gyroscope (or gravity, if there is none) only while the wallpaper is visible.
 - **Focus mode, mixing, weather in every scene** and **Connect phone and PC** work as in the Windows app, see the [README](../README.md#focus-mode).
 - **Performance** has three levels that limit resolution and frame rate. When the home screen is not visible, the wallpaper stops completely. In battery saver mode it stays as a still image, if you want.

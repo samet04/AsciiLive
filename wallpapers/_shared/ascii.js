@@ -141,11 +141,19 @@
   });
   const domPos = (e) => () => { const r = PREVIEW ? 1 : (window.devicePixelRatio || 1); M.useF = false; M.px = e.clientX * r; M.py = e.clientY * r; };
   window.addEventListener("pointermove", (e) => mouseInput(true, M.down, domPos(e)));
-  window.addEventListener("pointerdown", (e) => { if (e.button > 0) return; clearTimeout(lift); mouseInput(true, true, domPos(e)); });
+  // Mit dem Finger zählt erst kurzes Antippen als Klick; Halten und Ziehen bewegen nur den Zeiger
+  let tap = null;
+  window.addEventListener("pointerdown", (e) => {
+    if (e.button > 0) return; clearTimeout(lift); const touch = e.pointerType === "touch"; tap = touch && e.isPrimary ? { x: e.clientX, y: e.clientY, at: e.timeStamp } : null;
+    mouseInput(true, !touch, domPos(e));
+  });
   // Ein Finger hat keinen Schwebezustand: kurz nach dem Loslassen ist er "weg"
   let lift = 0;
   const lifted = (e) => { clearTimeout(lift); if (e.pointerType === "touch") lift = setTimeout(() => mouseInput(false, false), 2500); };
-  window.addEventListener("pointerup", (e) => { mouseInput(true, false, domPos(e)); lifted(e); });
+  window.addEventListener("pointerup", (e) => {
+    if (tap && e.timeStamp - tap.at < 300 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 12) mouseInput(true, true, domPos(e));
+    tap = null; mouseInput(true, false, domPos(e)); lifted(e);
+  });
   window.addEventListener("wheel", (e) => mouseInput(true, M.down, domPos(e), -e.deltaY * (e.deltaMode ? 40 : 1.2)), { passive: true });
   window.addEventListener("pointercancel", (e) => { M.down = false; lifted(e); });
   document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) mouseInput(false, false); });
@@ -940,6 +948,8 @@ void main(){
     });
     if (STILL) { AW.paused = true; if (def.stillAt) AW._step(1, def.stillAt); else AW._step(60, 0.05); }
     raf = requestAnimationFrame(tick);
+    // Der Galerie sagen, dass das erste Bild steht, damit sie ihr Standbild weich ausblenden kann
+    if (PREVIEW && parent !== window) { let n = 0; const seen = () => { if (n++ < 3) requestAnimationFrame(seen); else parent.postMessage({ asciilive: "drawn" }, "*"); }; seen(); }
 
     document.addEventListener("visibilitychange", () => { if (!document.hidden) AW._wake(); });
   };

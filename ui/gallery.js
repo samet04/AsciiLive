@@ -294,7 +294,7 @@
     renderNav();
     renderMonitors();
     renderGrid();
-    renderDetail();
+    renderDetail(false, true);
     renderNow();
     renderSettings();
     renderView();
@@ -313,7 +313,7 @@
     if (state.view === "video" && window.AsciiVideoEditor) requestAnimationFrame(window.AsciiVideoEditor.relayout);
     if (state.view === "editor" && window.AsciiEditor) requestAnimationFrame(window.AsciiEditor.relayout);
     $("detail").hidden = state.view !== "library";
-    document.querySelector(".app").style.gridTemplateColumns = state.view === "library" ? "" : "232px 1fr";
+    document.querySelector(".app").dataset.view = state.view;
     $("btnSettings").classList.toggle("active", state.view === "settings");
     watchPerf(state.view === "settings");
     if (from && from !== state.view) { // tiefer hinein von rechts, zurück von links
@@ -638,7 +638,8 @@
     if (was && before !== $("btnApply").textContent) { M.pop($("btnApply")); if (!pill.hidden) M.move(pill, [{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "none" }], 300, M.SOFT); }
   }
 
-  function renderDetail(hold) {
+  /** hold: Die Vorschau kommt später weich nach; fresh: neu laden, auch wenn sich nichts geändert hat */
+  function renderDetail(hold, fresh) {
     const w = byId(state.selected);
     $("btnApply").disabled = !w;
     if (!w) { $("dName").textContent = ""; $("props").textContent = ""; return; }
@@ -648,7 +649,7 @@
     $("dDesc").textContent = wDesc(w);
     $("btnDelete").hidden = !removable(w);
     $("btnPlaylist").textContent = inPlaylist(w.id) ? t("plRemove") : t("plAdd");
-    if (!hold) $("bigPreview").src = previewUrl(w);
+    const url = previewUrl(w); if (!hold && (fresh || $("bigPreview").getAttribute("src") !== url)) $("bigPreview").src = url; // gleiche Adresse: weiterlaufen lassen, sonst blitzt es schwarz
     renderProps(w);
     renderDetailState();
   }
@@ -674,6 +675,21 @@
   function setFill(input) {
     const p = (input.value - input.min) / ((input.max - input.min) || 1) * 100;
     input.style.setProperty("--fill", p + "%");
+  }
+
+  /**
+   * Pixel-Art mit anderem Zeichen-Look: Nur mit den kleinsten Zeichen bleibt das Gemälde gut zu erkennen.
+   * Ein Look stellt die Zeichengröße deshalb auf das Minimum; wer sie selbst erhöht, liest darunter einen Hinweis.
+   */
+  const styled = (v) => !!v.look && v.look !== "original";
+  function cellHint(w) {
+    const def = w.manifest.properties.cell, n = $("cellHint"), v = state.values[w.id] || {}; if (!def || !n) return;
+    n.classList.toggle("on", styled(v) && ("cell" in v ? v.cell : def.default) > def.min);
+  }
+  function lookChanged(w, was) {
+    const def = w.manifest.properties.cell, vals = state.values[w.id], input = $("prop_cell"); if (!def || was === styled(vals)) return;
+    vals.cell = styled(vals) ? def.min : def.default;
+    if (input) { input.value = vals.cell; setFill(input); input.parentElement.querySelector(".val").textContent = fmt(vals.cell, def.step); }
   }
 
   /** o: { form, skip: [Schlüssel], onSet(key, wert) } – der Video-Editor nutzt dieselben Regler */
@@ -721,7 +737,8 @@
       label.appendChild(name);
       let input;
       const set = (v) => {
-        vals[key] = v;
+        const was = styled(vals); vals[key] = v;
+        if (!o.form && defs.cell) { if (key === "look") lookChanged(w, was); if (key === "look" || key === "cell") cellHint(w); }
         if (o.onSet) o.onSet(key, v); else { refreshPreview(); pushValues(); }
         if (def.type === "select" && Object.values(defs).some((x) => x.when && key in x.when)) { renderProps(w, o); const again = document.getElementById(id); if (again) again.focus(); }
       };
@@ -763,7 +780,9 @@
         row.append(label, input);
       }
       input.id = id;
+      if (key === "cell" && !o.form) { const h = document.createElement("div"), p = document.createElement("p"); h.id = "cellHint"; h.className = "fold-hint"; h.setAttribute("role", "status"); p.textContent = t("cellHint"); h.appendChild(p); row.appendChild(h); }
       (def.grp ? mix : def.fx ? box : form).appendChild(row);
+      if (key === "cell" && !o.form) cellHint(w);
       if (def.note) { const n = document.createElement("p"); n.className = "prop-note"; n.textContent = t(def.note); mix.appendChild(n); }
     }
   }

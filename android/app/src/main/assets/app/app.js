@@ -232,7 +232,7 @@
     const [r, c] = row(label), out = el("output"), i = el("input"); i.type = "range"; i.min = def.min; i.max = def.max; i.step = def.step || 1; i.value = value; i.setAttribute("aria-label", label);
     const dec = (String(def.step || 1).split(".")[1] || "").length;
     const show = () => { out.textContent = (+i.value).toFixed(dec); i.style.setProperty("--f", ((i.value - i.min) / (i.max - i.min)) * 100 + "%"); };
-    i.oninput = () => { show(); on(+i.value); }; show(); c.append(out); r.append(i); return r;
+    i.oninput = () => { show(); on(+i.value); }; i.show = show; show(); c.append(out); r.append(i); return r;
   }
   function toggle(label, value, on, sub) {
     const [r, c] = row(label, true), b = el("button", "switch"); if (sub) c.append(el("small", "", sub));
@@ -253,10 +253,16 @@
 
   function props() {
     const w = app.open, P = w.m.properties || {}, L = tr(w.m), box = $("props"), out = [];
+    // Pixel-Art mit anderem Zeichen-Look: Nur die kleinsten Zeichen lassen das Gemälde gut erkennen. Ein Look stellt sie ein, wer sie vergrößert, liest einen Hinweis.
+    const styled = () => (valOf(w, "look") || "original") !== "original", big = () => styled() && valOf(w, "cell") > P.cell.min, note = el("small", "", t("cellHint")), hint = () => reveal(note, big()); let size = null;
+    const setLook = (x) => {
+      const was = styled(); setVal(w, "look", x === "original" ? undefined : x); if (!P.cell || was === styled()) { if (P.cell) hint(); return; }
+      setVal(w, "cell", styled() ? P.cell.min : defOf(w, "cell")); const i = size && size.querySelector("input"); if (i) { i.value = valOf(w, "cell"); i.show(); } hint();
+    };
     for (const k in P) {
       const d = P[k], label = (L.labels && L.labels[k]) || d.label || k, v = valOf(w, k);
       if (d.when && Object.keys(d.when).some((q) => { const x = valOf(w, q), want = d.when[q]; return typeof want === "string" && want[0] === "!" ? x === want.slice(1) : x !== want; })) continue;
-      if (d.type === "slider") out.push(slider(label, d, v, (x) => setVal(w, k, x)));
+      if (d.type === "slider") { const r = slider(label, d, v, (x) => { setVal(w, k, x); if (k === "cell") hint(); }); out.push(r); if (k === "cell") { size = r; note.hidden = !big(); r.append(note); } }
       else if (d.type === "bool") out.push(toggle(label, v, (x) => setVal(w, k, x)));
       else if (d.type === "text") out.push(textField(label, v, (x) => setVal(w, k, x)));
       else if (d.type === "color") { const [r] = row(label, true), i = el("input"); i.type = "color"; i.value = v; i.setAttribute("aria-label", label); i.oninput = () => setVal(w, k, i.value); r.append(i); out.push(r); }
@@ -266,7 +272,7 @@
     const fx = el("div"), more = el("button", "more", t("fxTitle"));
     const used = EFFECTS.some((k) => +valOf(w, k) > 0) || (valOf(w, "look") || "original") !== "original";
     fx.hidden = !(props.fx || used); more.onclick = () => { props.fx = fx.hidden; reveal(fx, fx.hidden); if (props.fx) setTimeout(() => show(more), 60); };
-    if (!P.charset && !P.look && !w.m.free && !NO_LOOK.includes(w.id)) fx.append(options(t("look"), LOOKS.map((v) => [v, t("lk" + v)]), valOf(w, "look") || "original", (x) => setVal(w, "look", x === "original" ? undefined : x)));
+    if (!P.charset && !P.look && !w.m.free && !NO_LOOK.includes(w.id)) fx.append(options(t("look"), LOOKS.map((v) => [v, t("lk" + v)]), valOf(w, "look") || "original", setLook));
     for (const k of EFFECTS) if (!P[k]) fx.append(slider(t(k), { min: 0, max: 1, step: 0.05 }, valOf(w, k) || 0, (x) => setVal(w, k, x || undefined)));
     const show = (e) => box.scrollTo({ top: e.offsetTop - box.offsetTop, behavior: calm.matches ? "auto" : "smooth" }); // nicht scrollIntoView: das verschiebt auch die Karte dahinter
     const mixed = MIX.some((k) => valOf(w, k)), blend = el("div"), open2 = el("button", "more", t("mixTitle")); blend.hidden = !(props.mix || mixed);

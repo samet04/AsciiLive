@@ -27,12 +27,14 @@ import android.util.Log
 import android.view.MotionEvent
 import android.view.Surface
 import android.view.SurfaceHolder
+import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.webkit.WebView
 import android.widget.FrameLayout
 import android.widget.ImageView
 import org.json.JSONObject
+import kotlin.math.hypot
 
 /**
  * Der eigentliche Live-Hintergrund. Android gibt einem Wallpaper nur eine Zeichenfläche und kein Fenster.
@@ -57,6 +59,10 @@ class WallService : WallpaperService() {
         private var crashes = 0
         private var lastCrash = 0L
         private var lastMove = 0L
+        private var tap = false
+        private var downX = 0f
+        private var downY = 0f
+        private val slop by lazy { ViewConfiguration.get(this@WallService).scaledTouchSlop * 1.5f }
 
         private val power = object : BroadcastReceiver() {
             override fun onReceive(c: Context?, i: Intent?) = updateRunning()
@@ -198,14 +204,23 @@ class WallService : WallpaperService() {
         }
 
         // ------------------------------------------------------------ Berührungen
+        /** Kurz antippen ist ein Klick. Halten, Ziehen und das Wischen zwischen den Startbildschirmen bewegen nur den Zeiger. */
         override fun onTouchEvent(e: MotionEvent) {
             when (e.actionMasked) {
-                MotionEvent.ACTION_DOWN -> { ui.removeCallbacks(lifted); mouse(e.x, e.y, inside = true, down = true) }
+                MotionEvent.ACTION_DOWN -> { ui.removeCallbacks(lifted); tap = true; downX = e.x; downY = e.y; mouse(e.x, e.y, inside = true, down = false) }
+                MotionEvent.ACTION_POINTER_DOWN -> tap = false
                 MotionEvent.ACTION_MOVE -> {
+                    if (hypot(e.x - downX, e.y - downY) > slop) tap = false
                     val now = SystemClock.uptimeMillis()
-                    if (now - lastMove >= 16) { lastMove = now; mouse(e.x, e.y, inside = true, down = true) }
+                    if (now - lastMove >= 16) { lastMove = now; mouse(e.x, e.y, inside = true, down = false) }
                 }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> { mouse(e.x, e.y, inside = true, down = false); ui.removeCallbacks(lifted); ui.postDelayed(lifted, 2500) }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    if (tap && e.actionMasked == MotionEvent.ACTION_UP && e.eventTime - e.downTime < TAP) {
+                        val x = e.x; val y = e.y
+                        mouse(x, y, inside = true, down = true); ui.postDelayed({ mouse(x, y, inside = true, down = false) }, 70)
+                    }
+                    tap = false; ui.removeCallbacks(lifted); ui.postDelayed(lifted, 2500)
+                }
             }
         }
 
@@ -243,5 +258,5 @@ class WallService : WallpaperService() {
         private fun thumb(name: String) = try { assets.open("thumbs/$name.webp").use { BitmapFactory.decodeStream(it) } } catch (_: Exception) { null }
     }
 
-    private companion object { const val TAG = "AsciiLive" }
+    private companion object { const val TAG = "AsciiLive"; const val TAP = 300 }
 }
