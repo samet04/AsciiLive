@@ -1,0 +1,339 @@
+{
+  "name": "Neon Seahorse",
+  "description": "A seahorse floats upright through the seagrass to your mouse, its back fin whirring and its tail curling. Click and little seahorses hatch in a cloud of bubbles and swim along.",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "seahorse",
+    "animal",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Color",
+      "default": "koralle",
+      "options": [
+        {
+          "value": "koralle",
+          "label": "Orange"
+        },
+        {
+          "value": "ozean",
+          "label": "Ocean"
+        },
+        {
+          "value": "violett",
+          "label": "Violet"
+        },
+        {
+          "value": "limette",
+          "label": "Green"
+        }
+      ]
+    },
+    "size": {
+      "type": "slider",
+      "label": "Size",
+      "min": 0.6,
+      "max": 1.4,
+      "step": 0.1,
+      "default": 1
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code in the background",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Character size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Glow",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Speed",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "i18n": {
+    "de": {
+      "name": "Neon-Seepferdchen",
+      "description": "Ein Seepferdchen schwebt aufrecht durchs Seegras zu deiner Maus, seine Rückenflosse schwirrt, der Schwanz rollt sich ein. Bei einem Klick schlüpfen kleine Seepferdchen in einer Wolke aus Luftblasen und schwimmen mit.",
+      "labels": {
+        "color": "Farbe",
+        "size": "Größe",
+        "code": "Code im Hintergrund",
+        "fontSize": "Zeichengröße (px)",
+        "glow": "Leuchten",
+        "speed": "Geschwindigkeit",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "koralle": "Orange",
+          "ozean": "Ozean",
+          "violett": "Violett",
+          "limette": "Grün"
+        }
+      }
+    },
+    "tr": {
+      "name": "Neon Denizatı",
+      "description": "Bir denizatı deniz çayırlarının arasından dik durarak farene süzülür; sırt yüzgeci titreşir, kuyruğu kıvrılır. Tıklayınca hava kabarcıkları içinde yavrular ortaya çıkar ve onunla yüzer.",
+      "labels": {
+        "color": "Renk",
+        "size": "Boyut",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "koralle": "Turuncu",
+          "ozean": "Okyanus",
+          "violett": "Mor",
+          "limette": "Yeşil"
+        }
+      }
+    },
+    "es": {
+      "name": "Caballito de neón",
+      "description": "Un caballito de mar flota erguido entre la hierba marina hacia tu ratón, con la aleta vibrando y la cola enroscada. Con un clic nacen pequeños caballitos en una nube de burbujas y nadan con él.",
+      "labels": {
+        "color": "Color",
+        "size": "Tamaño",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "koralle": "Naranja",
+          "ozean": "Océano",
+          "violett": "Violeta",
+          "limette": "Verde"
+        }
+      }
+    },
+    "fr": {
+      "name": "Hippocampe néon",
+      "description": "Un hippocampe flotte debout entre les herbes marines vers votre souris, la nageoire frémissante et la queue enroulée. Un clic, et de petits hippocampes naissent dans un nuage de bulles et l'accompagnent.",
+      "labels": {
+        "color": "Couleur",
+        "size": "Taille",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "koralle": "Orange",
+          "ozean": "Océan",
+          "violett": "Violet",
+          "limette": "Vert"
+        }
+      }
+    },
+    "it": {
+      "name": "Cavalluccio al neon",
+      "description": "Un cavalluccio marino fluttua dritto tra le alghe verso il mouse, con la pinna che vibra e la coda arrotolata. Con un clic nascono piccoli cavallucci in una nuvola di bolle e nuotano con lui.",
+      "labels": {
+        "color": "Colore",
+        "size": "Dimensione",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "koralle": "Arancione",
+          "ozean": "Oceano",
+          "violett": "Viola",
+          "limette": "Verde"
+        }
+      }
+    },
+    "pt": {
+      "name": "Cavalo-marinho neon",
+      "description": "Um cavalo-marinho flutua ereto entre as algas até o mouse, com a nadadeira vibrando e a cauda enrolada. Com um clique nascem filhotes em uma nuvem de bolhas e nadam junto.",
+      "labels": {
+        "color": "Cor",
+        "size": "Tamanho",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "koralle": "Laranja",
+          "ozean": "Oceano",
+          "violett": "Violeta",
+          "limette": "Verde"
+        }
+      }
+    },
+    "nl": {
+      "name": "Neonzeepaardje",
+      "description": "Een zeepaardje zweeft rechtop door het zeegras naar je muis, zijn rugvin trilt en zijn staart krult op. Klik en kleine zeepaardjes komen tevoorschijn in een wolk van luchtbellen en zwemmen mee.",
+      "labels": {
+        "color": "Kleur",
+        "size": "Grootte",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "koralle": "Oranje",
+          "ozean": "Oceaan",
+          "violett": "Violet",
+          "limette": "Groen"
+        }
+      }
+    },
+    "pl": {
+      "name": "Neonowy konik morski",
+      "description": "Konik morski unosi się pionowo wśród trawy morskiej w stronę myszy, płetwa grzbietowa drży, ogon się zwija. Kliknij, a w chmurze bąbelków wyklują się małe koniki i popłyną razem z nim.",
+      "labels": {
+        "color": "Kolor",
+        "size": "Rozmiar",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "koralle": "Pomarańczowy",
+          "ozean": "Ocean",
+          "violett": "Fioletowy",
+          "limette": "Zielony"
+        }
+      }
+    },
+    "ru": {
+      "name": "Неоновый морской конёк",
+      "description": "Морской конёк плывёт стоя сквозь водоросли к вашей мыши, его плавник трепещет, а хвост закручивается. Щёлкните, и в облаке пузырьков появятся маленькие коньки, которые поплывут рядом.",
+      "labels": {
+        "color": "Цвет",
+        "size": "Размер",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "koralle": "Оранжевый",
+          "ozean": "Океан",
+          "violett": "Фиолетовый",
+          "limette": "Зелёный"
+        }
+      }
+    },
+    "ja": {
+      "name": "ネオンタツノオトシゴ",
+      "description": "タツノオトシゴが海草の間を直立したままマウスへ漂います。背びれが細かく震え、しっぽが丸まります。クリックすると泡の中から子どもたちが生まれ、一緒に泳ぎます。",
+      "labels": {
+        "color": "色",
+        "size": "サイズ",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "koralle": "オレンジ",
+          "ozean": "海",
+          "violett": "バイオレット",
+          "limette": "緑"
+        }
+      }
+    },
+    "ko": {
+      "name": "네온 해마",
+      "description": "해마가 해초 사이를 똑바로 선 채 마우스로 떠갑니다. 등지느러미가 파르르 떨리고 꼬리가 말립니다. 클릭하면 거품 구름 속에서 새끼 해마들이 태어나 함께 헤엄칩니다.",
+      "labels": {
+        "color": "색",
+        "size": "크기",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "koralle": "주황",
+          "ozean": "바다",
+          "violett": "보라색",
+          "limette": "녹색"
+        }
+      }
+    },
+    "zh": {
+      "name": "霓虹海马",
+      "description": "一只海马直立着穿过海草,漂向你的鼠标,背鳍飞快颤动,尾巴卷起。点击后,小海马会在一团气泡中诞生并一同游动。",
+      "labels": {
+        "color": "颜色",
+        "size": "大小",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "koralle": "橙色",
+          "ozean": "海洋",
+          "violett": "紫罗兰",
+          "limette": "绿色"
+        }
+      }
+    }
+  }
+}

@@ -1,13 +1,13 @@
 {
-  "name": "Neon-Manta",
-  "description": "Ein Mantarochen segelt mit weichen Flügelschlägen hinter deiner Maus her. Bei einem Klick schlägt er einen Salto, Licht läuft bis in die Flügelspitzen, und das Plankton leuchtet auf.",
+  "name": "Neon-Sanduhr",
+  "description": "Statt Sand rinnt eine Galaxie aus Sternen durch das Glas. Deine Maus neigt die Uhr und lässt Sterne aufleuchten, ein Klick dreht sie um.",
   "category": "Neon",
   "author": "AsciiLive",
   "version": "1.0.0",
   "tags": [
-    "manta",
-    "rochen",
-    "meer",
+    "sanduhr",
+    "zeit",
+    "galaxie",
     "neon"
   ],
   "entry": "index.html",
@@ -18,23 +18,23 @@
     "color": {
       "type": "select",
       "label": "Farbe",
-      "default": "tiefsee",
+      "default": "ozean",
       "options": [
         {
-          "value": "tiefsee",
+          "value": "ozean",
           "label": "Ozean"
+        },
+        {
+          "value": "feuer",
+          "label": "Feuer"
         },
         {
           "value": "violett",
           "label": "Violett"
         },
         {
-          "value": "lagune",
-          "label": "Türkis"
-        },
-        {
-          "value": "magenta",
-          "label": "Rosa"
+          "value": "smaragd",
+          "label": "Smaragd"
         }
       ]
     },
@@ -86,8 +86,8 @@
   },
   "i18n": {
     "en": {
-      "name": "Neon Manta",
-      "description": "A manta ray sails after your mouse with soft wing beats. Click and it turns a somersault, light runs out to its wing tips and the plankton lights up.",
+      "name": "Neon Hourglass",
+      "description": "Instead of sand, a galaxy of stars trickles through the glass. Your mouse tilts it and makes stars light up, and a click turns it over.",
       "labels": {
         "color": "Color",
         "size": "Size",
@@ -99,16 +99,16 @@
       },
       "options": {
         "color": {
-          "tiefsee": "Ocean",
+          "ozean": "Ocean",
+          "feuer": "Fire",
           "violett": "Violet",
-          "lagune": "Turquoise",
-          "magenta": "Pink"
+          "smaragd": "Emerald"
         }
       }
     },
     "tr": {
-      "name": "Neon Manta",
-      "description": "Bir manta vatozu yumuşak kanat vuruşlarıyla farenin peşinden süzülür. Tıklayınca takla atar, ışık kanat uçlarına kadar yayılır ve planktonlar parlar.",
+      "name": "Neon Kum Saati",
+      "description": "Camın içinden kum yerine yıldızlardan bir galaksi akar. Fare saati eğer ve yıldızları parlatır, tıklama onu ters çevirir.",
       "labels": {
         "color": "Renk",
         "size": "Boyut",
@@ -120,16 +120,16 @@
       },
       "options": {
         "color": {
-          "tiefsee": "Okyanus",
+          "ozean": "Okyanus",
+          "feuer": "Ateş",
           "violett": "Mor",
-          "lagune": "Turkuaz",
-          "magenta": "Pembe"
+          "smaragd": "Zümrüt"
         }
       }
     },
     "es": {
-      "name": "Manta de neón",
-      "description": "Una manta raya planea tras tu ratón con suaves aleteos. Con un clic da una voltereta, la luz corre hasta la punta de sus alas y el plancton se ilumina.",
+      "name": "Reloj de arena de neón",
+      "description": "En lugar de arena, una galaxia de estrellas cae por el cristal. El ratón lo inclina y enciende las estrellas, y un clic le da la vuelta.",
       "labels": {
         "color": "Color",
         "size": "Tamaño",
@@ -141,16 +141,16 @@
       },
       "options": {
         "color": {
-          "tiefsee": "Océano",
+          "ozean": "Océano",
+          "feuer": "Fuego",
           "violett": "Violeta",
-          "lagune": "Turquesa",
-          "magenta": "Rosa"
+          "smaragd": "Esmeralda"
         }
       }
     },
     "fr": {
-      "name": "Raie manta néon",
-      "description": "Une raie manta plane derrière votre souris à doux battements d'ailes. Un clic, et elle fait une pirouette, la lumière court jusqu'au bout de ses ailes et le plancton s'illumine.",
+      "name": "Sablier néon",
+      "description": "À la place du sable, une galaxie d'étoiles s'écoule dans le verre. La souris l'incline et fait briller les étoiles, un clic le retourne.",
       "labels": {
         "color": "Couleur",
         "size": "Taille",
@@ -162,16 +162,16 @@
       },
       "options": {
         "color": {
-          "tiefsee": "Océan",
+          "ozean": "Océan",
+          "feuer": "Feu",
           "violett": "Violet",
-          "lagune": "Turquoise",
-          "magenta": "Rose"
+          "smaragd": "Émeraude"
         }
       }
     },
     "it": {
-      "name": "Manta al neon",
-      "description": "Una manta plana dietro al mouse con morbidi battiti d'ali. Con un clic fa una capriola, la luce corre fino alla punta delle ali e il plancton si illumina.",
+      "name": "Clessidra al neon",
+      "description": "Al posto della sabbia, nel vetro scorre una galassia di stelle. Il mouse la inclina e accende le stelle, un clic la capovolge.",
       "labels": {
         "color": "Colore",
         "size": "Dimensione",
@@ -183,16 +183,16 @@
       },
       "options": {
         "color": {
-          "tiefsee": "Oceano",
+          "ozean": "Oceano",
+          "feuer": "Fuoco",
           "violett": "Viola",
-          "lagune": "Turchese",
-          "magenta": "Rosa"
+          "smaragd": "Smeraldo"
         }
       }
     },
     "pt": {
-      "name": "Manta neon",
-      "description": "Uma arraia-manta plana atrás do mouse com batidas suaves das asas. Com um clique ela dá uma cambalhota, a luz corre até a ponta das asas e o plâncton se ilumina.",
+      "name": "Ampulheta neon",
+      "description": "Em vez de areia, uma galáxia de estrelas escorre pelo vidro. O mouse a inclina e acende as estrelas, e um clique a vira.",
       "labels": {
         "color": "Cor",
         "size": "Tamanho",
@@ -204,16 +204,16 @@
       },
       "options": {
         "color": {
-          "tiefsee": "Oceano",
+          "ozean": "Oceano",
+          "feuer": "Fogo",
           "violett": "Violeta",
-          "lagune": "Turquesa",
-          "magenta": "Rosa"
+          "smaragd": "Esmeralda"
         }
       }
     },
     "nl": {
-      "name": "Neonmanta",
-      "description": "Een mantarog zweeft met zachte vleugelslagen achter je muis aan. Klik en hij maakt een salto, licht loopt tot in zijn vleugelpunten en het plankton licht op.",
+      "name": "Neonzandloper",
+      "description": "In plaats van zand sijpelt er een sterrenstelsel door het glas. Je muis kantelt de zandloper en laat sterren oplichten, een klik draait hem om.",
       "labels": {
         "color": "Kleur",
         "size": "Grootte",
@@ -225,16 +225,16 @@
       },
       "options": {
         "color": {
-          "tiefsee": "Oceaan",
+          "ozean": "Oceaan",
+          "feuer": "Vuur",
           "violett": "Violet",
-          "lagune": "Turquoise",
-          "magenta": "Roze"
+          "smaragd": "Smaragd"
         }
       }
     },
     "pl": {
-      "name": "Neonowa manta",
-      "description": "Manta sunie za myszą miękkimi ruchami płetw. Kliknij, a zrobi salto, światło pobiegnie aż po końce płetw, a plankton rozbłyśnie.",
+      "name": "Neonowa klepsydra",
+      "description": "Zamiast piasku przez szkło przesypuje się galaktyka gwiazd. Mysz przechyla klepsydrę i rozświetla gwiazdy, a kliknięcie ją odwraca.",
       "labels": {
         "color": "Kolor",
         "size": "Rozmiar",
@@ -246,16 +246,16 @@
       },
       "options": {
         "color": {
-          "tiefsee": "Ocean",
+          "ozean": "Ocean",
+          "feuer": "Ogień",
           "violett": "Fioletowy",
-          "lagune": "Turkus",
-          "magenta": "Różowy"
+          "smaragd": "Szmaragd"
         }
       }
     },
     "ru": {
-      "name": "Неоновая манта",
-      "description": "Скат манта парит за мышью, мягко взмахивая крыльями. Щёлкните, и он сделает сальто, свет пробежит до кончиков крыльев, а планктон засияет.",
+      "name": "Неоновые песочные часы",
+      "description": "Вместо песка сквозь стекло струится галактика звёзд. Мышь наклоняет часы и зажигает звёзды, а щелчок переворачивает их.",
       "labels": {
         "color": "Цвет",
         "size": "Размер",
@@ -267,16 +267,16 @@
       },
       "options": {
         "color": {
-          "tiefsee": "Океан",
+          "ozean": "Океан",
+          "feuer": "Огонь",
           "violett": "Фиолетовый",
-          "lagune": "Бирюзовый",
-          "magenta": "Розовый"
+          "smaragd": "Изумруд"
         }
       }
     },
     "ja": {
-      "name": "ネオンマンタ",
-      "description": "マンタがやわらかく羽ばたきながらマウスを追って泳ぎます。クリックすると宙返りし、光が翼の先まで走り、プランクトンが輝きます。",
+      "name": "ネオン砂時計",
+      "description": "砂の代わりに星々の銀河がガラスの中を流れ落ちます。マウスで傾けると星が輝き、クリックするとひっくり返ります。",
       "labels": {
         "color": "色",
         "size": "サイズ",
@@ -288,16 +288,16 @@
       },
       "options": {
         "color": {
-          "tiefsee": "海",
+          "ozean": "海",
+          "feuer": "炎",
           "violett": "バイオレット",
-          "lagune": "ターコイズ",
-          "magenta": "ピンク"
+          "smaragd": "エメラルド"
         }
       }
     },
     "ko": {
-      "name": "네온 만타",
-      "description": "만타가오리가 부드럽게 날갯짓하며 마우스를 따라 미끄러집니다. 클릭하면 공중제비를 돌고 빛이 날개 끝까지 퍼지며 플랑크톤이 빛납니다.",
+      "name": "네온 모래시계",
+      "description": "모래 대신 별들의 은하가 유리 속을 흘러내립니다. 마우스로 기울이면 별이 빛나고, 클릭하면 뒤집힙니다.",
       "labels": {
         "color": "색",
         "size": "크기",
@@ -309,16 +309,16 @@
       },
       "options": {
         "color": {
-          "tiefsee": "바다",
+          "ozean": "바다",
+          "feuer": "불",
           "violett": "보라색",
-          "lagune": "청록",
-          "magenta": "분홍"
+          "smaragd": "에메랄드"
         }
       }
     },
     "zh": {
-      "name": "霓虹蝠鲼",
-      "description": "一只蝠鲼轻柔地扇动双翼,跟随鼠标滑翔。点击后它会翻一个筋斗,光芒流向翼尖,浮游生物随之亮起。",
+      "name": "霓虹沙漏",
+      "description": "玻璃中流淌的不是沙,而是一片星系。鼠标让沙漏倾斜并点亮星星,点击则将它翻转。",
       "labels": {
         "color": "颜色",
         "size": "大小",
@@ -330,10 +330,10 @@
       },
       "options": {
         "color": {
-          "tiefsee": "海洋",
+          "ozean": "海洋",
+          "feuer": "火",
           "violett": "紫罗兰",
-          "lagune": "青绿",
-          "magenta": "粉色"
+          "smaragd": "祖母绿"
         }
       }
     }

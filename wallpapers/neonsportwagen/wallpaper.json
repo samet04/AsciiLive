@@ -1,0 +1,341 @@
+{
+  "name": "Neon-Sportwagen",
+  "description": "Ein Sportwagen gleitet nachts über die nasse Stadtautobahn, Skyline und Laternen ziehen vorbei und spiegeln sich im Asphalt. Die Maus gibt Gas, ein Klick zündet den Boost.",
+  "category": "Neon",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "auto",
+    "stadt",
+    "nacht",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "magenta",
+      "options": [
+        {
+          "value": "magenta",
+          "label": "Rosa"
+        },
+        {
+          "value": "tuerkis",
+          "label": "Türkis"
+        },
+        {
+          "value": "feuer",
+          "label": "Feuer"
+        },
+        {
+          "value": "violett",
+          "label": "Violett"
+        }
+      ]
+    },
+    "size": {
+      "type": "slider",
+      "label": "Größe",
+      "min": 0.6,
+      "max": 1.4,
+      "step": 0.1,
+      "default": 1
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Neon Sports Car",
+      "description": "A sports car glides along the wet city highway at night while the skyline and street lamps pass by and are mirrored in the asphalt. The mouse is the gas pedal, a click fires the boost.",
+      "labels": {
+        "color": "Color",
+        "size": "Size",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "magenta": "Pink",
+          "tuerkis": "Turquoise",
+          "feuer": "Fire",
+          "violett": "Violet"
+        }
+      }
+    },
+    "tr": {
+      "name": "Neon Spor Araba",
+      "description": "Bir spor araba gece ıslak şehir otoyolunda süzülür; gökdelenler ve sokak lambaları akıp gider, asfalta yansır. Fare gaz verir, tıklama turboyu ateşler.",
+      "labels": {
+        "color": "Renk",
+        "size": "Boyut",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "magenta": "Pembe",
+          "tuerkis": "Turkuaz",
+          "feuer": "Ateş",
+          "violett": "Mor"
+        }
+      }
+    },
+    "es": {
+      "name": "Deportivo de neón",
+      "description": "Un deportivo se desliza de noche por la autopista mojada mientras los rascacielos y las farolas pasan y se reflejan en el asfalto. El ratón acelera y un clic enciende el turbo.",
+      "labels": {
+        "color": "Color",
+        "size": "Tamaño",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "magenta": "Rosa",
+          "tuerkis": "Turquesa",
+          "feuer": "Fuego",
+          "violett": "Violeta"
+        }
+      }
+    },
+    "fr": {
+      "name": "Voiture de sport néon",
+      "description": "Une voiture de sport file la nuit sur l'autoroute mouillée, la ville et les réverbères défilent et se reflètent sur l'asphalte. La souris accélère, un clic déclenche le boost.",
+      "labels": {
+        "color": "Couleur",
+        "size": "Taille",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "magenta": "Rose",
+          "tuerkis": "Turquoise",
+          "feuer": "Feu",
+          "violett": "Violet"
+        }
+      }
+    },
+    "it": {
+      "name": "Auto sportiva al neon",
+      "description": "Un'auto sportiva scivola di notte sull'autostrada bagnata, mentre grattacieli e lampioni scorrono e si riflettono sull'asfalto. Il mouse accelera, un clic accende il turbo.",
+      "labels": {
+        "color": "Colore",
+        "size": "Dimensione",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "magenta": "Rosa",
+          "tuerkis": "Turchese",
+          "feuer": "Fuoco",
+          "violett": "Viola"
+        }
+      }
+    },
+    "pt": {
+      "name": "Carro esportivo neon",
+      "description": "Um carro esportivo desliza à noite pela rodovia molhada enquanto os prédios e os postes passam e se refletem no asfalto. O mouse acelera e um clique aciona o turbo.",
+      "labels": {
+        "color": "Cor",
+        "size": "Tamanho",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "magenta": "Rosa",
+          "tuerkis": "Turquesa",
+          "feuer": "Fogo",
+          "violett": "Violeta"
+        }
+      }
+    },
+    "nl": {
+      "name": "Neonsportwagen",
+      "description": "Een sportwagen glijdt 's nachts over de natte stadssnelweg, de skyline en lantaarns trekken voorbij en spiegelen in het asfalt. De muis geeft gas, een klik ontsteekt de boost.",
+      "labels": {
+        "color": "Kleur",
+        "size": "Grootte",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "magenta": "Roze",
+          "tuerkis": "Turquoise",
+          "feuer": "Vuur",
+          "violett": "Violet"
+        }
+      }
+    },
+    "pl": {
+      "name": "Neonowe auto sportowe",
+      "description": "Sportowe auto sunie nocą po mokrej miejskiej autostradzie, a wieżowce i latarnie przesuwają się obok i odbijają w asfalcie. Mysz dodaje gazu, kliknięcie odpala turbo.",
+      "labels": {
+        "color": "Kolor",
+        "size": "Rozmiar",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "magenta": "Różowy",
+          "tuerkis": "Turkus",
+          "feuer": "Ogień",
+          "violett": "Fioletowy"
+        }
+      }
+    },
+    "ru": {
+      "name": "Неоновый спорткар",
+      "description": "Спорткар скользит ночью по мокрому городскому шоссе, мимо проносятся небоскрёбы и фонари, отражаясь в асфальте. Мышь прибавляет газ, щелчок включает ускорение.",
+      "labels": {
+        "color": "Цвет",
+        "size": "Размер",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "magenta": "Розовый",
+          "tuerkis": "Бирюзовый",
+          "feuer": "Огонь",
+          "violett": "Фиолетовый"
+        }
+      }
+    },
+    "ja": {
+      "name": "ネオンスポーツカー",
+      "description": "スポーツカーが夜の濡れた都市高速を滑るように走り、流れていく高層ビルと街灯がアスファルトに映ります。マウスで加速し、クリックするとブーストが点火します。",
+      "labels": {
+        "color": "色",
+        "size": "サイズ",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "magenta": "ピンク",
+          "tuerkis": "ターコイズ",
+          "feuer": "炎",
+          "violett": "バイオレット"
+        }
+      }
+    },
+    "ko": {
+      "name": "네온 스포츠카",
+      "description": "스포츠카가 밤의 젖은 도시 고속도로를 미끄러지듯 달리고, 스쳐 가는 스카이라인과 가로등이 아스팔트에 비칩니다. 마우스로 가속하고 클릭하면 부스트가 터집니다.",
+      "labels": {
+        "color": "색",
+        "size": "크기",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "magenta": "분홍",
+          "tuerkis": "청록",
+          "feuer": "불",
+          "violett": "보라색"
+        }
+      }
+    },
+    "zh": {
+      "name": "霓虹跑车",
+      "description": "一辆跑车在夜晚潮湿的城市高速上滑行,天际线和路灯从旁掠过,倒映在柏油路面上。移动鼠标加速,点击点燃氮气加速。",
+      "labels": {
+        "color": "颜色",
+        "size": "大小",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "magenta": "粉色",
+          "tuerkis": "青绿",
+          "feuer": "火",
+          "violett": "紫罗兰"
+        }
+      }
+    }
+  }
+}

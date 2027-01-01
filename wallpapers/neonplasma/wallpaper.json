@@ -1,13 +1,13 @@
 {
-  "name": "Neon-Seepferdchen",
-  "description": "Ein Seepferdchen schwebt aufrecht durchs Seegras zu deiner Maus, seine Rückenflosse schwirrt, der Schwanz rollt sich ein. Bei einem Klick schlüpfen kleine Seepferdchen in einer Wolke aus Luftblasen und schwimmen mit.",
+  "name": "Neon-Plasmakugel",
+  "description": "In einer Glaskugel tasten sich Blitze vom Kern nach außen und sammeln sich dort, wo deine Maus das Glas berührt. Bei einem Klick entlädt sich die Kugel, und ein Blitz schlägt bis zum Mauszeiger durch.",
   "category": "Neon",
   "author": "AsciiLive",
   "version": "1.0.0",
   "tags": [
-    "seepferdchen",
-    "meer",
-    "tier",
+    "plasma",
+    "blitz",
+    "kugel",
     "neon"
   ],
   "entry": "index.html",
@@ -18,23 +18,23 @@
     "color": {
       "type": "select",
       "label": "Farbe",
-      "default": "koralle",
+      "default": "violett",
       "options": [
         {
-          "value": "koralle",
-          "label": "Orange"
+          "value": "violett",
+          "label": "Violett"
         },
         {
           "value": "ozean",
           "label": "Ozean"
         },
         {
-          "value": "violett",
-          "label": "Violett"
+          "value": "feuer",
+          "label": "Feuer"
         },
         {
-          "value": "limette",
-          "label": "Grün"
+          "value": "smaragd",
+          "label": "Smaragd"
         }
       ]
     },
@@ -86,8 +86,8 @@
   },
   "i18n": {
     "en": {
-      "name": "Neon Seahorse",
-      "description": "A seahorse floats upright through the seagrass to your mouse, its back fin whirring and its tail curling. Click and little seahorses hatch in a cloud of bubbles and swim along.",
+      "name": "Neon Plasma Globe",
+      "description": "Inside a glass globe, lightning reaches out from the core and gathers where your mouse touches the glass. Click and the globe discharges, sending a bolt right to the pointer.",
       "labels": {
         "color": "Color",
         "size": "Size",
@@ -99,16 +99,16 @@
       },
       "options": {
         "color": {
-          "koralle": "Orange",
-          "ozean": "Ocean",
           "violett": "Violet",
-          "limette": "Green"
+          "ozean": "Ocean",
+          "feuer": "Fire",
+          "smaragd": "Emerald"
         }
       }
     },
     "tr": {
-      "name": "Neon Denizatı",
-      "description": "Bir denizatı deniz çayırlarının arasından dik durarak farene süzülür; sırt yüzgeci titreşir, kuyruğu kıvrılır. Tıklayınca hava kabarcıkları içinde yavrular ortaya çıkar ve onunla yüzer.",
+      "name": "Neon Plazma Küresi",
+      "description": "Cam bir kürenin içinde şimşekler çekirdekten dışarı uzanır ve farenin cama dokunduğu yerde toplanır. Tıklayınca küre boşalır ve bir şimşek imlece kadar çakar.",
       "labels": {
         "color": "Renk",
         "size": "Boyut",
@@ -120,16 +120,16 @@
       },
       "options": {
         "color": {
-          "koralle": "Turuncu",
-          "ozean": "Okyanus",
           "violett": "Mor",
-          "limette": "Yeşil"
+          "ozean": "Okyanus",
+          "feuer": "Ateş",
+          "smaragd": "Zümrüt"
         }
       }
     },
     "es": {
-      "name": "Caballito de neón",
-      "description": "Un caballito de mar flota erguido entre la hierba marina hacia tu ratón, con la aleta vibrando y la cola enroscada. Con un clic nacen pequeños caballitos en una nube de burbujas y nadan con él.",
+      "name": "Esfera de plasma de neón",
+      "description": "En una esfera de cristal, los rayos salen del núcleo y se reúnen donde el ratón toca el vidrio. Con un clic la esfera se descarga y un rayo salta hasta el puntero.",
       "labels": {
         "color": "Color",
         "size": "Tamaño",
@@ -141,16 +141,16 @@
       },
       "options": {
         "color": {
-          "koralle": "Naranja",
-          "ozean": "Océano",
           "violett": "Violeta",
-          "limette": "Verde"
+          "ozean": "Océano",
+          "feuer": "Fuego",
+          "smaragd": "Esmeralda"
         }
       }
     },
     "fr": {
-      "name": "Hippocampe néon",
-      "description": "Un hippocampe flotte debout entre les herbes marines vers votre souris, la nageoire frémissante et la queue enroulée. Un clic, et de petits hippocampes naissent dans un nuage de bulles et l'accompagnent.",
+      "name": "Boule à plasma néon",
+      "description": "Dans une boule de verre, des éclairs partent du cœur et se rassemblent là où la souris touche le verre. Un clic, et la boule se décharge : un éclair jaillit jusqu'au pointeur.",
       "labels": {
         "color": "Couleur",
         "size": "Taille",
@@ -162,16 +162,16 @@
       },
       "options": {
         "color": {
-          "koralle": "Orange",
-          "ozean": "Océan",
           "violett": "Violet",
-          "limette": "Vert"
+          "ozean": "Océan",
+          "feuer": "Feu",
+          "smaragd": "Émeraude"
         }
       }
     },
     "it": {
-      "name": "Cavalluccio al neon",
-      "description": "Un cavalluccio marino fluttua dritto tra le alghe verso il mouse, con la pinna che vibra e la coda arrotolata. Con un clic nascono piccoli cavallucci in una nuvola di bolle e nuotano con lui.",
+      "name": "Sfera al plasma neon",
+      "description": "In una sfera di vetro i fulmini partono dal nucleo e si raccolgono dove il mouse tocca il vetro. Con un clic la sfera si scarica e un fulmine arriva fino al puntatore.",
       "labels": {
         "color": "Colore",
         "size": "Dimensione",
@@ -183,16 +183,16 @@
       },
       "options": {
         "color": {
-          "koralle": "Arancione",
-          "ozean": "Oceano",
           "violett": "Viola",
-          "limette": "Verde"
+          "ozean": "Oceano",
+          "feuer": "Fuoco",
+          "smaragd": "Smeraldo"
         }
       }
     },
     "pt": {
-      "name": "Cavalo-marinho neon",
-      "description": "Um cavalo-marinho flutua ereto entre as algas até o mouse, com a nadadeira vibrando e a cauda enrolada. Com um clique nascem filhotes em uma nuvem de bolhas e nadam junto.",
+      "name": "Globo de plasma neon",
+      "description": "Em um globo de vidro, raios saem do núcleo e se juntam onde o mouse toca o vidro. Com um clique o globo descarrega e um raio salta até o ponteiro.",
       "labels": {
         "color": "Cor",
         "size": "Tamanho",
@@ -204,16 +204,16 @@
       },
       "options": {
         "color": {
-          "koralle": "Laranja",
-          "ozean": "Oceano",
           "violett": "Violeta",
-          "limette": "Verde"
+          "ozean": "Oceano",
+          "feuer": "Fogo",
+          "smaragd": "Esmeralda"
         }
       }
     },
     "nl": {
-      "name": "Neonzeepaardje",
-      "description": "Een zeepaardje zweeft rechtop door het zeegras naar je muis, zijn rugvin trilt en zijn staart krult op. Klik en kleine zeepaardjes komen tevoorschijn in een wolk van luchtbellen en zwemmen mee.",
+      "name": "Neonplasmabol",
+      "description": "In een glazen bol tasten bliksems vanuit de kern naar buiten en komen samen waar je muis het glas raakt. Klik en de bol ontlaadt zich, met een flits tot aan de muisaanwijzer.",
       "labels": {
         "color": "Kleur",
         "size": "Grootte",
@@ -225,16 +225,16 @@
       },
       "options": {
         "color": {
-          "koralle": "Oranje",
-          "ozean": "Oceaan",
           "violett": "Violet",
-          "limette": "Groen"
+          "ozean": "Oceaan",
+          "feuer": "Vuur",
+          "smaragd": "Smaragd"
         }
       }
     },
     "pl": {
-      "name": "Neonowy konik morski",
-      "description": "Konik morski unosi się pionowo wśród trawy morskiej w stronę myszy, płetwa grzbietowa drży, ogon się zwija. Kliknij, a w chmurze bąbelków wyklują się małe koniki i popłyną razem z nim.",
+      "name": "Neonowa kula plazmowa",
+      "description": "W szklanej kuli błyskawice wyciągają się z rdzenia i zbierają tam, gdzie mysz dotyka szkła. Kliknij, a kula się rozładuje i piorun strzeli aż do kursora.",
       "labels": {
         "color": "Kolor",
         "size": "Rozmiar",
@@ -246,16 +246,16 @@
       },
       "options": {
         "color": {
-          "koralle": "Pomarańczowy",
-          "ozean": "Ocean",
           "violett": "Fioletowy",
-          "limette": "Zielony"
+          "ozean": "Ocean",
+          "feuer": "Ogień",
+          "smaragd": "Szmaragd"
         }
       }
     },
     "ru": {
-      "name": "Неоновый морской конёк",
-      "description": "Морской конёк плывёт стоя сквозь водоросли к вашей мыши, его плавник трепещет, а хвост закручивается. Щёлкните, и в облаке пузырьков появятся маленькие коньки, которые поплывут рядом.",
+      "name": "Неоновый плазменный шар",
+      "description": "В стеклянном шаре молнии тянутся из ядра и собираются там, где мышь касается стекла. Щёлкните, и шар разрядится, а молния ударит прямо в указатель.",
       "labels": {
         "color": "Цвет",
         "size": "Размер",
@@ -267,16 +267,16 @@
       },
       "options": {
         "color": {
-          "koralle": "Оранжевый",
-          "ozean": "Океан",
           "violett": "Фиолетовый",
-          "limette": "Зелёный"
+          "ozean": "Океан",
+          "feuer": "Огонь",
+          "smaragd": "Изумруд"
         }
       }
     },
     "ja": {
-      "name": "ネオンタツノオトシゴ",
-      "description": "タツノオトシゴが海草の間を直立したままマウスへ漂います。背びれが細かく震え、しっぽが丸まります。クリックすると泡の中から子どもたちが生まれ、一緒に泳ぎます。",
+      "name": "ネオンプラズマボール",
+      "description": "ガラス球の中で稲妻が中心から伸び、マウスがガラスに触れた場所に集まります。クリックすると球が放電し、稲妻がポインターまで走ります。",
       "labels": {
         "color": "色",
         "size": "サイズ",
@@ -288,16 +288,16 @@
       },
       "options": {
         "color": {
-          "koralle": "オレンジ",
-          "ozean": "海",
           "violett": "バイオレット",
-          "limette": "緑"
+          "ozean": "海",
+          "feuer": "炎",
+          "smaragd": "エメラルド"
         }
       }
     },
     "ko": {
-      "name": "네온 해마",
-      "description": "해마가 해초 사이를 똑바로 선 채 마우스로 떠갑니다. 등지느러미가 파르르 떨리고 꼬리가 말립니다. 클릭하면 거품 구름 속에서 새끼 해마들이 태어나 함께 헤엄칩니다.",
+      "name": "네온 플라스마 볼",
+      "description": "유리구 안에서 번개가 중심에서 뻗어 나와 마우스가 유리에 닿는 곳으로 모입니다. 클릭하면 구가 방전되며 번개가 포인터까지 내리꽂힙니다.",
       "labels": {
         "color": "색",
         "size": "크기",
@@ -309,16 +309,16 @@
       },
       "options": {
         "color": {
-          "koralle": "주황",
-          "ozean": "바다",
           "violett": "보라색",
-          "limette": "녹색"
+          "ozean": "바다",
+          "feuer": "불",
+          "smaragd": "에메랄드"
         }
       }
     },
     "zh": {
-      "name": "霓虹海马",
-      "description": "一只海马直立着穿过海草,漂向你的鼠标,背鳍飞快颤动,尾巴卷起。点击后,小海马会在一团气泡中诞生并一同游动。",
+      "name": "霓虹等离子球",
+      "description": "玻璃球中,闪电从核心向外伸展,汇聚到鼠标触碰玻璃的地方。点击后球体放电,一道闪电直击指针。",
       "labels": {
         "color": "颜色",
         "size": "大小",
@@ -330,10 +330,10 @@
       },
       "options": {
         "color": {
-          "koralle": "橙色",
-          "ozean": "海洋",
           "violett": "紫罗兰",
-          "limette": "绿色"
+          "ozean": "海洋",
+          "feuer": "火",
+          "smaragd": "祖母绿"
         }
       }
     }

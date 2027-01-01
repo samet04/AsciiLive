@@ -1,0 +1,339 @@
+{
+  "name": "Neon Peacock",
+  "description": "A peacock fans out a wheel of glowing feathers and watches your mouse. Click and a wave of light runs through every eye in its train while little feathers drift down.",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "peacock",
+    "animal",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Color",
+      "default": "smaragd",
+      "options": [
+        {
+          "value": "smaragd",
+          "label": "Emerald"
+        },
+        {
+          "value": "saphir",
+          "label": "Blue"
+        },
+        {
+          "value": "amethyst",
+          "label": "Violet"
+        },
+        {
+          "value": "feuer",
+          "label": "Fire"
+        }
+      ]
+    },
+    "size": {
+      "type": "slider",
+      "label": "Size",
+      "min": 0.6,
+      "max": 1.4,
+      "step": 0.1,
+      "default": 1
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code in the background",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Character size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Glow",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Speed",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "i18n": {
+    "de": {
+      "name": "Neon-Pfau",
+      "description": "Ein Pfau schlägt ein Rad aus leuchtenden Federn und schaut deiner Maus nach. Bei einem Klick läuft eine Lichtwelle durch alle Federaugen, und kleine Federn segeln herab.",
+      "labels": {
+        "color": "Farbe",
+        "size": "Größe",
+        "code": "Code im Hintergrund",
+        "fontSize": "Zeichengröße (px)",
+        "glow": "Leuchten",
+        "speed": "Geschwindigkeit",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "smaragd": "Smaragd",
+          "saphir": "Blau",
+          "amethyst": "Violett",
+          "feuer": "Feuer"
+        }
+      }
+    },
+    "tr": {
+      "name": "Neon Tavus Kuşu",
+      "description": "Bir tavus kuşu parlayan tüylerinden bir yelpaze açar ve fareni izler. Tıklayınca ışık dalgası tüylerdeki tüm gözlerden geçer ve küçük tüyler süzülerek düşer.",
+      "labels": {
+        "color": "Renk",
+        "size": "Boyut",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "smaragd": "Zümrüt",
+          "saphir": "Mavi",
+          "amethyst": "Mor",
+          "feuer": "Ateş"
+        }
+      }
+    },
+    "es": {
+      "name": "Pavo real de neón",
+      "description": "Un pavo real abre una rueda de plumas luminosas y sigue tu ratón con la mirada. Con un clic, una ola de luz recorre todos los ojos de sus plumas y caen plumas pequeñas.",
+      "labels": {
+        "color": "Color",
+        "size": "Tamaño",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "smaragd": "Esmeralda",
+          "saphir": "Azul",
+          "amethyst": "Violeta",
+          "feuer": "Fuego"
+        }
+      }
+    },
+    "fr": {
+      "name": "Paon néon",
+      "description": "Un paon fait la roue avec ses plumes lumineuses et suit votre souris du regard. Un clic, et une vague de lumière parcourt tous les ocelles tandis que de petites plumes tombent doucement.",
+      "labels": {
+        "color": "Couleur",
+        "size": "Taille",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "smaragd": "Émeraude",
+          "saphir": "Bleu",
+          "amethyst": "Violet",
+          "feuer": "Feu"
+        }
+      }
+    },
+    "it": {
+      "name": "Pavone al neon",
+      "description": "Un pavone apre una ruota di piume luminose e segue il mouse con lo sguardo. Con un clic un'onda di luce attraversa tutti gli occhi delle piume e piccole piume scendono planando.",
+      "labels": {
+        "color": "Colore",
+        "size": "Dimensione",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "smaragd": "Smeraldo",
+          "saphir": "Blu",
+          "amethyst": "Viola",
+          "feuer": "Fuoco"
+        }
+      }
+    },
+    "pt": {
+      "name": "Pavão neon",
+      "description": "Um pavão abre um leque de penas luminosas e acompanha o mouse com o olhar. Com um clique, uma onda de luz percorre todos os olhos das penas e peninhas caem flutuando.",
+      "labels": {
+        "color": "Cor",
+        "size": "Tamanho",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "smaragd": "Esmeralda",
+          "saphir": "Azul",
+          "amethyst": "Violeta",
+          "feuer": "Fogo"
+        }
+      }
+    },
+    "nl": {
+      "name": "Neonpauw",
+      "description": "Een pauw zet een waaier van gloeiende veren op en kijkt je muis na. Klik en een golf van licht loopt door alle ogen in de veren, terwijl kleine veertjes neerdwarrelen.",
+      "labels": {
+        "color": "Kleur",
+        "size": "Grootte",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "smaragd": "Smaragd",
+          "saphir": "Blauw",
+          "amethyst": "Violet",
+          "feuer": "Vuur"
+        }
+      }
+    },
+    "pl": {
+      "name": "Neonowy paw",
+      "description": "Paw rozkłada wachlarz świecących piór i wodzi wzrokiem za myszą. Kliknij, a fala światła przebiegnie przez wszystkie pawie oka i opadną małe piórka.",
+      "labels": {
+        "color": "Kolor",
+        "size": "Rozmiar",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "smaragd": "Szmaragd",
+          "saphir": "Niebieski",
+          "amethyst": "Fioletowy",
+          "feuer": "Ogień"
+        }
+      }
+    },
+    "ru": {
+      "name": "Неоновый павлин",
+      "description": "Павлин распускает хвост из светящихся перьев и следит за мышью. Щёлкните, и волна света пробежит по всем глазкам на перьях, а маленькие пёрышки плавно опустятся вниз.",
+      "labels": {
+        "color": "Цвет",
+        "size": "Размер",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "smaragd": "Изумруд",
+          "saphir": "Синий",
+          "amethyst": "Фиолетовый",
+          "feuer": "Огонь"
+        }
+      }
+    },
+    "ja": {
+      "name": "ネオンピーコック",
+      "description": "クジャクが光る羽を大きく広げ、マウスを目で追います。クリックすると光の波が羽の目玉模様をすべて駆け抜け、小さな羽が舞い落ちます。",
+      "labels": {
+        "color": "色",
+        "size": "サイズ",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "smaragd": "エメラルド",
+          "saphir": "ブルー",
+          "amethyst": "バイオレット",
+          "feuer": "炎"
+        }
+      }
+    },
+    "ko": {
+      "name": "네온 공작",
+      "description": "공작이 빛나는 깃털을 부채처럼 펼치고 마우스를 바라봅니다. 클릭하면 빛의 물결이 깃털의 모든 눈무늬를 지나가고 작은 깃털이 내려앉습니다.",
+      "labels": {
+        "color": "색",
+        "size": "크기",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "smaragd": "에메랄드",
+          "saphir": "파랑",
+          "amethyst": "보라색",
+          "feuer": "불"
+        }
+      }
+    },
+    "zh": {
+      "name": "霓虹孔雀",
+      "description": "一只孔雀展开发光的尾屏,目光追随鼠标。点击后,光波会掠过每一个羽眼,细小的羽毛缓缓飘落。",
+      "labels": {
+        "color": "颜色",
+        "size": "大小",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "smaragd": "祖母绿",
+          "saphir": "蓝色",
+          "amethyst": "紫罗兰",
+          "feuer": "火"
+        }
+      }
+    }
+  }
+}

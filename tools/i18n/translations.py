@@ -339,6 +339,30 @@ CATEGORIES = {
 
 # slug: {lang: (name, description)}
 WALLPAPERS = {
+ 'neonsportwagen': {
+  'en': ('Neon Sports Car', 'A sports car glides along the wet city highway at night while the skyline and street lamps pass by and are mirrored in the asphalt. The mouse is the gas pedal, a click fires the boost.'),
+  'tr': ('Neon Spor Araba', 'Bir spor araba gece ıslak şehir otoyolunda süzülür; gökdelenler ve sokak lambaları akıp gider, asfalta yansır. Fare gaz verir, tıklama turboyu ateşler.'),
+  'es': ('Deportivo de neón', 'Un deportivo se desliza de noche por la autopista mojada mientras los rascacielos y las farolas pasan y se reflejan en el asfalto. El ratón acelera y un clic enciende el turbo.'),
+  'fr': ('Voiture de sport néon', "Une voiture de sport file la nuit sur l'autoroute mouillée, la ville et les réverbères défilent et se reflètent sur l'asphalte. La souris accélère, un clic déclenche le boost."),
+ },
+ 'neonplasma': {
+  'en': ('Neon Plasma Globe', 'Inside a glass globe, lightning reaches out from the core and gathers where your mouse touches the glass. Click and the globe discharges, sending a bolt right to the pointer.'),
+  'tr': ('Neon Plazma Küresi', 'Cam bir kürenin içinde şimşekler çekirdekten dışarı uzanır ve farenin cama dokunduğu yerde toplanır. Tıklayınca küre boşalır ve bir şimşek imlece kadar çakar.'),
+  'es': ('Esfera de plasma de neón', 'En una esfera de cristal, los rayos salen del núcleo y se reúnen donde el ratón toca el vidrio. Con un clic la esfera se descarga y un rayo salta hasta el puntero.'),
+  'fr': ('Boule à plasma néon', "Dans une boule de verre, des éclairs partent du cœur et se rassemblent là où la souris touche le verre. Un clic, et la boule se décharge : un éclair jaillit jusqu'au pointeur."),
+ },
+ 'neonsanduhr': {
+  'en': ('Neon Hourglass', 'Instead of sand, a galaxy of stars trickles through the glass. Your mouse tilts it and makes stars light up, and a click turns it over.'),
+  'tr': ('Neon Kum Saati', 'Camın içinden kum yerine yıldızlardan bir galaksi akar. Fare saati eğer ve yıldızları parlatır, tıklama onu ters çevirir.'),
+  'es': ('Reloj de arena de neón', 'En lugar de arena, una galaxia de estrellas cae por el cristal. El ratón lo inclina y enciende las estrellas, y un clic le da la vuelta.'),
+  'fr': ('Sablier néon', "À la place du sable, une galaxie d'étoiles s'écoule dans le verre. La souris l'incline et fait briller les étoiles, un clic le retourne."),
+ },
+ 'neonriesenrad': {
+  'en': ('Neon Ferris Wheel', 'A Ferris wheel turns above the harbor at night, patterns of light run through its spokes and the fair is mirrored in the water. Push the wheel with your mouse, and click to send up a firework.'),
+  'tr': ('Neon Dönme Dolap', 'Gece limanın üzerinde bir dönme dolap döner, ışık desenleri kollarında dolaşır ve lunapark suya yansır. Fareyle çarkı itersin, tıklama bir havai fişek gönderir.'),
+  'es': ('Noria de neón', 'Una noria gira de noche sobre el puerto, dibujos de luz recorren sus radios y la feria se refleja en el agua. Empújala con el ratón y haz clic para lanzar un fuego artificial.'),
+  'fr': ('Grande roue néon', "Une grande roue tourne la nuit au-dessus du port, des motifs de lumière parcourent ses rayons et la fête foraine se reflète dans l'eau. Poussez-la avec la souris, un clic lance un feu d'artifice."),
+ },
  'himmelsinseln': {
   'en': ('Sky Islands', 'Painted pixel art: green islands float above a sea of clouds, linked by rope bridges. A waterfall drops into the depths, the windmill turns and an airship drifts by. Seasons, day and night take turns.'),
   'tr': ('Gökyüzü Adaları', 'Boyama piksel sanatı: asma köprülerle birbirine bağlı yeşil adalar bulut denizinin üzerinde süzülür. Bir şelale derinliklere dökülür, yel değirmeni döner ve bir zeplin geçer. Mevsimler, gündüz ve gece değişir.'),
@@ -363,24 +387,9 @@ WALLPAPERS = {
   'es': ('Ciudad del canal', 'Pixel art pintado: casas de colores bordean un canal con un puente de piedra, una torre del reloj y una casa flotante, y pasa un barco turístico. Al anochecer se encienden ventanas y farolas y se reflejan en el agua. Se alternan las estaciones, el día y la noche.'),
   'fr': ('Ville au bord du canal', "Pixel art peint : des maisons à pignon colorées bordent un canal avec un pont de pierre, une tour de l'horloge et une péniche, et un bateau de promenade passe. Le soir, fenêtres et réverbères s'allument et se reflètent dans l'eau. Saisons, jour et nuit se succèdent."),
  },
- 'neonmanta': {
-  'en': ('Neon Manta', 'A manta ray sails after your mouse with soft wing beats. Click and it turns a somersault, light runs out to its wing tips and the plankton lights up.'),
-  'tr': ('Neon Manta', 'Bir manta vatozu yumuşak kanat vuruşlarıyla farenin peşinden süzülür. Tıklayınca takla atar, ışık kanat uçlarına kadar yayılır ve planktonlar parlar.'),
-  'es': ('Manta de neón', 'Una manta raya planea tras tu ratón con suaves aleteos. Con un clic da una voltereta, la luz corre hasta la punta de sus alas y el plancton se ilumina.'),
-  'fr': ('Raie manta néon', "Une raie manta plane derrière votre souris à doux battements d'ailes. Un clic, et elle fait une pirouette, la lumière court jusqu'au bout de ses ailes et le plancton s'illumine."),
- },
- 'neonpfau': {
-  'en': ('Neon Peacock', 'A peacock fans out a wheel of glowing feathers and watches your mouse. Click and a wave of light runs through every eye in its train while little feathers drift down.'),
-  'tr': ('Neon Tavus Kuşu', 'Bir tavus kuşu parlayan tüylerinden bir yelpaze açar ve fareni izler. Tıklayınca ışık dalgası tüylerdeki tüm gözlerden geçer ve küçük tüyler süzülerek düşer.'),
-  'es': ('Pavo real de neón', 'Un pavo real abre una rueda de plumas luminosas y sigue tu ratón con la mirada. Con un clic, una ola de luz recorre todos los ojos de sus plumas y caen plumas pequeñas.'),
-  'fr': ('Paon néon', 'Un paon fait la roue avec ses plumes lumineuses et suit votre souris du regard. Un clic, et une vague de lumière parcourt tous les ocelles tandis que de petites plumes tombent doucement.'),
- },
- 'neonseepferdchen': {
-  'en': ('Neon Seahorse', 'A seahorse floats upright through the seagrass to your mouse, its back fin whirring and its tail curling. Click and little seahorses hatch in a cloud of bubbles and swim along.'),
-  'tr': ('Neon Denizatı', 'Bir denizatı deniz çayırlarının arasından dik durarak farene süzülür; sırt yüzgeci titreşir, kuyruğu kıvrılır. Tıklayınca hava kabarcıkları içinde yavrular ortaya çıkar ve onunla yüzer.'),
-  'es': ('Caballito de neón', 'Un caballito de mar flota erguido entre la hierba marina hacia tu ratón, con la aleta vibrando y la cola enroscada. Con un clic nacen pequeños caballitos en una nube de burbujas y nadan con él.'),
-  'fr': ('Hippocampe néon', "Un hippocampe flotte debout entre les herbes marines vers votre souris, la nageoire frémissante et la queue enroulée. Un clic, et de petits hippocampes naissent dans un nuage de bulles et l'accompagnent."),
- },
+
+
+
  'wassermuehle': {
   'en': ('Watermill', 'Painted pixel art: an old half-timbered mill stands by a pond. Water runs along a wooden flume onto the wheel, which turns and is mirrored in the pond. Smoke rises from the chimney, windows and lanterns glow after dark. Seasons, day and night take turns.'),
   'tr': ('Su Değirmeni', 'Boyama piksel sanatı: göletin kenarında eski bir ahşap karkas değirmen durur. Su, ahşap oluktan çarka akar; çark döner ve gölete yansır. Bacadan duman yükselir, karanlıkta pencereler ve fenerler ışıldar. Mevsimler, gündüz ve gece değişir.'),

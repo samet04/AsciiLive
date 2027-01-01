@@ -1,13 +1,13 @@
 {
-  "name": "Neon-Pfau",
-  "description": "Ein Pfau schlägt ein Rad aus leuchtenden Federn und schaut deiner Maus nach. Bei einem Klick läuft eine Lichtwelle durch alle Federaugen, und kleine Federn segeln herab.",
+  "name": "Neon-Riesenrad",
+  "description": "Ein Riesenrad dreht sich über dem nächtlichen Hafen, Lichtmuster laufen durch die Speichen, und der Jahrmarkt spiegelt sich im Wasser. Mit der Maus schiebst du das Rad an, ein Klick schickt ein Feuerwerk hoch.",
   "category": "Neon",
   "author": "AsciiLive",
   "version": "1.0.0",
   "tags": [
-    "pfau",
-    "vogel",
-    "federn",
+    "riesenrad",
+    "jahrmarkt",
+    "feuerwerk",
     "neon"
   ],
   "entry": "index.html",
@@ -18,23 +18,23 @@
     "color": {
       "type": "select",
       "label": "Farbe",
-      "default": "smaragd",
+      "default": "magenta",
       "options": [
         {
-          "value": "smaragd",
-          "label": "Smaragd"
+          "value": "magenta",
+          "label": "Rosa"
         },
         {
-          "value": "saphir",
-          "label": "Blau"
-        },
-        {
-          "value": "amethyst",
-          "label": "Violett"
+          "value": "tuerkis",
+          "label": "Türkis"
         },
         {
           "value": "feuer",
           "label": "Feuer"
+        },
+        {
+          "value": "violett",
+          "label": "Violett"
         }
       ]
     },
@@ -86,8 +86,8 @@
   },
   "i18n": {
     "en": {
-      "name": "Neon Peacock",
-      "description": "A peacock fans out a wheel of glowing feathers and watches your mouse. Click and a wave of light runs through every eye in its train while little feathers drift down.",
+      "name": "Neon Ferris Wheel",
+      "description": "A Ferris wheel turns above the harbor at night, patterns of light run through its spokes and the fair is mirrored in the water. Push the wheel with your mouse, and click to send up a firework.",
       "labels": {
         "color": "Color",
         "size": "Size",
@@ -99,16 +99,16 @@
       },
       "options": {
         "color": {
-          "smaragd": "Emerald",
-          "saphir": "Blue",
-          "amethyst": "Violet",
-          "feuer": "Fire"
+          "magenta": "Pink",
+          "tuerkis": "Turquoise",
+          "feuer": "Fire",
+          "violett": "Violet"
         }
       }
     },
     "tr": {
-      "name": "Neon Tavus Kuşu",
-      "description": "Bir tavus kuşu parlayan tüylerinden bir yelpaze açar ve fareni izler. Tıklayınca ışık dalgası tüylerdeki tüm gözlerden geçer ve küçük tüyler süzülerek düşer.",
+      "name": "Neon Dönme Dolap",
+      "description": "Gece limanın üzerinde bir dönme dolap döner, ışık desenleri kollarında dolaşır ve lunapark suya yansır. Fareyle çarkı itersin, tıklama bir havai fişek gönderir.",
       "labels": {
         "color": "Renk",
         "size": "Boyut",
@@ -120,16 +120,16 @@
       },
       "options": {
         "color": {
-          "smaragd": "Zümrüt",
-          "saphir": "Mavi",
-          "amethyst": "Mor",
-          "feuer": "Ateş"
+          "magenta": "Pembe",
+          "tuerkis": "Turkuaz",
+          "feuer": "Ateş",
+          "violett": "Mor"
         }
       }
     },
     "es": {
-      "name": "Pavo real de neón",
-      "description": "Un pavo real abre una rueda de plumas luminosas y sigue tu ratón con la mirada. Con un clic, una ola de luz recorre todos los ojos de sus plumas y caen plumas pequeñas.",
+      "name": "Noria de neón",
+      "description": "Una noria gira de noche sobre el puerto, dibujos de luz recorren sus radios y la feria se refleja en el agua. Empújala con el ratón y haz clic para lanzar un fuego artificial.",
       "labels": {
         "color": "Color",
         "size": "Tamaño",
@@ -141,16 +141,16 @@
       },
       "options": {
         "color": {
-          "smaragd": "Esmeralda",
-          "saphir": "Azul",
-          "amethyst": "Violeta",
-          "feuer": "Fuego"
+          "magenta": "Rosa",
+          "tuerkis": "Turquesa",
+          "feuer": "Fuego",
+          "violett": "Violeta"
         }
       }
     },
     "fr": {
-      "name": "Paon néon",
-      "description": "Un paon fait la roue avec ses plumes lumineuses et suit votre souris du regard. Un clic, et une vague de lumière parcourt tous les ocelles tandis que de petites plumes tombent doucement.",
+      "name": "Grande roue néon",
+      "description": "Une grande roue tourne la nuit au-dessus du port, des motifs de lumière parcourent ses rayons et la fête foraine se reflète dans l'eau. Poussez-la avec la souris, un clic lance un feu d'artifice.",
       "labels": {
         "color": "Couleur",
         "size": "Taille",
@@ -162,16 +162,16 @@
       },
       "options": {
         "color": {
-          "smaragd": "Émeraude",
-          "saphir": "Bleu",
-          "amethyst": "Violet",
-          "feuer": "Feu"
+          "magenta": "Rose",
+          "tuerkis": "Turquoise",
+          "feuer": "Feu",
+          "violett": "Violet"
         }
       }
     },
     "it": {
-      "name": "Pavone al neon",
-      "description": "Un pavone apre una ruota di piume luminose e segue il mouse con lo sguardo. Con un clic un'onda di luce attraversa tutti gli occhi delle piume e piccole piume scendono planando.",
+      "name": "Ruota panoramica al neon",
+      "description": "Una ruota panoramica gira di notte sul porto, giochi di luce corrono tra i raggi e il luna park si specchia nell'acqua. Spingila con il mouse, un clic lancia un fuoco d'artificio.",
       "labels": {
         "color": "Colore",
         "size": "Dimensione",
@@ -183,16 +183,16 @@
       },
       "options": {
         "color": {
-          "smaragd": "Smeraldo",
-          "saphir": "Blu",
-          "amethyst": "Viola",
-          "feuer": "Fuoco"
+          "magenta": "Rosa",
+          "tuerkis": "Turchese",
+          "feuer": "Fuoco",
+          "violett": "Viola"
         }
       }
     },
     "pt": {
-      "name": "Pavão neon",
-      "description": "Um pavão abre um leque de penas luminosas e acompanha o mouse com o olhar. Com um clique, uma onda de luz percorre todos os olhos das penas e peninhas caem flutuando.",
+      "name": "Roda-gigante neon",
+      "description": "Uma roda-gigante gira à noite sobre o porto, desenhos de luz percorrem os raios e o parque se reflete na água. Empurre-a com o mouse, e um clique lança um fogo de artifício.",
       "labels": {
         "color": "Cor",
         "size": "Tamanho",
@@ -204,16 +204,16 @@
       },
       "options": {
         "color": {
-          "smaragd": "Esmeralda",
-          "saphir": "Azul",
-          "amethyst": "Violeta",
-          "feuer": "Fogo"
+          "magenta": "Rosa",
+          "tuerkis": "Turquesa",
+          "feuer": "Fogo",
+          "violett": "Violeta"
         }
       }
     },
     "nl": {
-      "name": "Neonpauw",
-      "description": "Een pauw zet een waaier van gloeiende veren op en kijkt je muis na. Klik en een golf van licht loopt door alle ogen in de veren, terwijl kleine veertjes neerdwarrelen.",
+      "name": "Neonreuzenrad",
+      "description": "Een reuzenrad draait 's nachts boven de haven, lichtpatronen lopen door de spaken en de kermis spiegelt in het water. Duw het rad aan met je muis, een klik schiet vuurwerk de lucht in.",
       "labels": {
         "color": "Kleur",
         "size": "Grootte",
@@ -225,16 +225,16 @@
       },
       "options": {
         "color": {
-          "smaragd": "Smaragd",
-          "saphir": "Blauw",
-          "amethyst": "Violet",
-          "feuer": "Vuur"
+          "magenta": "Roze",
+          "tuerkis": "Turquoise",
+          "feuer": "Vuur",
+          "violett": "Violet"
         }
       }
     },
     "pl": {
-      "name": "Neonowy paw",
-      "description": "Paw rozkłada wachlarz świecących piór i wodzi wzrokiem za myszą. Kliknij, a fala światła przebiegnie przez wszystkie pawie oka i opadną małe piórka.",
+      "name": "Neonowy diabelski młyn",
+      "description": "Diabelski młyn obraca się nocą nad portem, wzory światła biegną po szprychach, a wesołe miasteczko odbija się w wodzie. Popchnij koło myszą, a kliknięcie wystrzeli fajerwerk.",
       "labels": {
         "color": "Kolor",
         "size": "Rozmiar",
@@ -246,16 +246,16 @@
       },
       "options": {
         "color": {
-          "smaragd": "Szmaragd",
-          "saphir": "Niebieski",
-          "amethyst": "Fioletowy",
-          "feuer": "Ogień"
+          "magenta": "Różowy",
+          "tuerkis": "Turkus",
+          "feuer": "Ogień",
+          "violett": "Fioletowy"
         }
       }
     },
     "ru": {
-      "name": "Неоновый павлин",
-      "description": "Павлин распускает хвост из светящихся перьев и следит за мышью. Щёлкните, и волна света пробежит по всем глазкам на перьях, а маленькие пёрышки плавно опустятся вниз.",
+      "name": "Неоновое колесо обозрения",
+      "description": "Ночью над гаванью вращается колесо обозрения, по спицам бегут световые узоры, а ярмарка отражается в воде. Подтолкните колесо мышью, а щелчок запустит фейерверк.",
       "labels": {
         "color": "Цвет",
         "size": "Размер",
@@ -267,16 +267,16 @@
       },
       "options": {
         "color": {
-          "smaragd": "Изумруд",
-          "saphir": "Синий",
-          "amethyst": "Фиолетовый",
-          "feuer": "Огонь"
+          "magenta": "Розовый",
+          "tuerkis": "Бирюзовый",
+          "feuer": "Огонь",
+          "violett": "Фиолетовый"
         }
       }
     },
     "ja": {
-      "name": "ネオンピーコック",
-      "description": "クジャクが光る羽を大きく広げ、マウスを目で追います。クリックすると光の波が羽の目玉模様をすべて駆け抜け、小さな羽が舞い落ちます。",
+      "name": "ネオン観覧車",
+      "description": "夜の港の上で観覧車が回り、光の模様がスポークを駆け巡り、遊園地が水面に映ります。マウスで観覧車を押し、クリックすると花火が上がります。",
       "labels": {
         "color": "色",
         "size": "サイズ",
@@ -288,16 +288,16 @@
       },
       "options": {
         "color": {
-          "smaragd": "エメラルド",
-          "saphir": "ブルー",
-          "amethyst": "バイオレット",
-          "feuer": "炎"
+          "magenta": "ピンク",
+          "tuerkis": "ターコイズ",
+          "feuer": "炎",
+          "violett": "バイオレット"
         }
       }
     },
     "ko": {
-      "name": "네온 공작",
-      "description": "공작이 빛나는 깃털을 부채처럼 펼치고 마우스를 바라봅니다. 클릭하면 빛의 물결이 깃털의 모든 눈무늬를 지나가고 작은 깃털이 내려앉습니다.",
+      "name": "네온 대관람차",
+      "description": "밤의 항구 위로 대관람차가 돌고 빛의 무늬가 바큇살을 따라 흐르며 놀이공원이 물에 비칩니다. 마우스로 바퀴를 밀고, 클릭하면 불꽃놀이가 터집니다.",
       "labels": {
         "color": "색",
         "size": "크기",
@@ -309,16 +309,16 @@
       },
       "options": {
         "color": {
-          "smaragd": "에메랄드",
-          "saphir": "파랑",
-          "amethyst": "보라색",
-          "feuer": "불"
+          "magenta": "분홍",
+          "tuerkis": "청록",
+          "feuer": "불",
+          "violett": "보라색"
         }
       }
     },
     "zh": {
-      "name": "霓虹孔雀",
-      "description": "一只孔雀展开发光的尾屏,目光追随鼠标。点击后,光波会掠过每一个羽眼,细小的羽毛缓缓飘落。",
+      "name": "霓虹摩天轮",
+      "description": "夜晚的港口上空,摩天轮缓缓转动,灯光图案在辐条间流动,游乐场倒映在水中。用鼠标推动轮盘,点击可放出烟花。",
       "labels": {
         "color": "颜色",
         "size": "大小",
@@ -330,10 +330,10 @@
       },
       "options": {
         "color": {
-          "smaragd": "祖母绿",
-          "saphir": "蓝色",
-          "amethyst": "紫罗兰",
-          "feuer": "火"
+          "magenta": "粉色",
+          "tuerkis": "青绿",
+          "feuer": "火",
+          "violett": "紫罗兰"
         }
       }
     }

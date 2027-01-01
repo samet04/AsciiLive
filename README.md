@@ -2,7 +2,7 @@
 
 ![ascii//live – live wallpapers for Windows, Linux and Android, made entirely of ASCII characters](docs/title.jpg)
 
-147 live wallpapers for your desktop and your phone, built entirely from animated characters –<br>
+148 live wallpapers for your desktop and your phone, built entirely from animated characters –<br>
 and you can extend everything yourself.
 
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTMgM2g4LjV2OC41SDN6TTEyLjUgM0gyMXY4LjVoLTguNXpNMyAxMi41aDguNVYyMUgzek0xMi41IDEyLjVIMjFWMjFoLTguNXoiLz48L3N2Zz4%3D)](#windows)
@@ -16,7 +16,7 @@ and you can extend everything yourself.
 [![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)](docs/LINUX.md)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)](docs/ANDROID.md)
 <br>
-[![Wallpapers](https://img.shields.io/badge/Wallpapers-147-1f6feb)](#wallpapers)
+[![Wallpapers](https://img.shields.io/badge/Wallpapers-148-1f6feb)](#wallpapers)
 [![Renderer](https://img.shields.io/badge/Renderer-WebGL-0e7490?logo=webgl&logoColor=white)](#performance)
 [![Languages](https://img.shields.io/badge/Languages-13-1f6feb)](#translations)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
@@ -67,13 +67,13 @@ and you can extend everything yourself.
 
 ## Wallpapers
 
-![Some of the 147 wallpapers](docs/wallpapers.jpg)
+![Some of the 148 wallpapers](docs/wallpapers.jpg)
 
-147 built-in ASCII live wallpapers in fifteen categories:
+148 built-in ASCII live wallpapers in fifteen categories:
 
 | Category | Wallpapers |
 |---|---|
-| **Neon** | Neon Wolf (howls, and its pack answers) · Neon Axolotl · Neon Turtle · Neon Peacock (click and light runs through its feathers) · Neon Manta (turns a somersault where you click) · Neon Seahorse · Neon Samurai (cuts the screen where you click) · Tree of Time (grows with your clock) · Neon Hummingbird · Neon Cobra (strikes where you click) · Neon Stag · Neon Astronaut · Neon Octopus · Scorpion (follows the cursor, click and its stinger cracks the screen) · Butterfly of Light · Neon Dragon (breathes fire where you click) · Glowing Blossom Tree · Neon Koi · Neon Jellyfish · Neon Spider (runs to where you click) · Phoenix · Neon Owl (never takes its eyes off your cursor) · Neon Whale · Lighthouse in the Storm (click for lightning) · Neon Waterfall · Neon Galaxy · Dandelions · Night Lilies · White weeping cherry · Night walk along a canal (glowing scenes that react to the mouse) |
+| **Neon** | Neon Wolf (howls, and its pack answers) · Neon Axolotl · Neon Turtle · Neon Sports Car (click for the boost) · Neon Plasma Globe (lightning follows your mouse) · Neon Hourglass (filled with a galaxy) · Neon Ferris Wheel · Neon Samurai (cuts the screen where you click) · Tree of Time (grows with your clock) · Neon Hummingbird · Neon Cobra (strikes where you click) · Neon Stag · Neon Astronaut · Neon Octopus · Scorpion (follows the cursor, click and its stinger cracks the screen) · Butterfly of Light · Neon Dragon (breathes fire where you click) · Glowing Blossom Tree · Neon Koi · Neon Jellyfish · Neon Spider (runs to where you click) · Phoenix · Neon Owl (never takes its eyes off your cursor) · Neon Whale · Lighthouse in the Storm (click for lightning) · Neon Waterfall · Neon Galaxy · Dandelions · Night Lilies · White weeping cherry · Night walk along a canal (glowing scenes that react to the mouse) |
 | **Pixel art** | Cascades · Cabin by the lake · Mountain temple · Treehouse · Watermill (the wheel turns) · Viaduct (a steam train crosses it) · Mushroom village · Forest ruin · Fishing village · Sky Islands (with a windmill and an airship) · River Castle (a dragon circles it) · Witch's Cottage · Canal Town (painted scenes that go through all four seasons, day and night) |
 | **Landscapes** | Northern lights · Mountain lake at sunrise · Desert at night · Lighthouse on the coast · Rice terraces in the rain · Volcano at night · Jungle waterfall · Ocean at night · Caravan at sunset · Pirate ship in a storm · Dragon over the mountains · Hot-air balloons · Windmill in the tulip fields · Icebergs |
 | **Cozy** | Rainy window · Cabin in a snowstorm · Campfire under the stars · Candle · Fireplace · Aquarium · Rainy café · Rainy day in the mountains · Lava lamp |
