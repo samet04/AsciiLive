@@ -30,6 +30,7 @@ public sealed class TrayApp : ApplicationContext
     private readonly Audio.AudioSpectrum _audio = new();
     private readonly System.Windows.Forms.Timer _audioTimer = new() { Interval = 33 };
     private readonly System.Windows.Forms.Timer _mouseTimer = new() { Interval = 33 };
+    private readonly WheelListener _wheel = new();
     private readonly System.Windows.Forms.Timer _systemTimer = new() { Interval = 2000 };
     private readonly SystemStats _systemStats = new();
     private readonly System.Windows.Forms.Timer _updateTimer = new() { Interval = 15_000 }; // erste Prüfung 15 s nach dem Start
@@ -625,7 +626,7 @@ public sealed class TrayApp : ApplicationContext
         int interval = _hosts.Values.Any(h => !h.IsDisposed && !h.IsPaused && Library.Find(h.WallpaperId)?.IsGame == true) ? 15 : 33;
         if (_mouseTimer.Interval != interval) _mouseTimer.Interval = interval;
         if (needed && !_mouseTimer.Enabled) { _lastMouse.Clear(); _mouseTimer.Start(); }
-        else if (!needed && _mouseTimer.Enabled) _mouseTimer.Stop();
+        else if (!needed && _mouseTimer.Enabled) { _mouseTimer.Stop(); _wheel.Listen(false); }
     }
 
     /// <summary>Maus für Wallpaper, die darauf reagieren, und für das Haustier.</summary>
@@ -635,19 +636,22 @@ public sealed class TrayApp : ApplicationContext
     private void PumpMouse()
     {
         var m = MouseTracker.Read();
+        _wheel.Listen(m.OverDesktop && _hosts.Values.Any(h => !h.IsDisposed && !h.IsPaused && Library.Find(h.WallpaperId)?.UsesWheel == true));
+        int wheel = _wheel.Take();
         foreach (var (id, h) in _hosts)
         {
             if (h.IsDisposed || h.IsPaused || !NeedsMouse(h)) continue;
             var b = h.Area;
             bool inside = m.OverDesktop && b.Contains(m.X, m.Y);
+            int turned = inside && wheel != 0 && Library.Find(h.WallpaperId)?.UsesWheel == true ? wheel : 0;
             // Ein sehr kurzer Klick lag ganz zwischen zwei Abfragen: nachreichen, damit er nicht verloren geht
             if (inside && m.Tapped && !m.Down)
                 h.PostJson($"{{\"type\":\"mouse\",\"inside\":true,\"down\":true,\"x\":{m.X - b.X},\"y\":{m.Y - b.Y}}}");
             var json = inside
-                ? $"{{\"type\":\"mouse\",\"inside\":true,\"down\":{(m.Down ? "true" : "false")},\"x\":{m.X - b.X},\"y\":{m.Y - b.Y}}}"
+                ? $"{{\"type\":\"mouse\",\"inside\":true,\"down\":{(m.Down ? "true" : "false")},\"x\":{m.X - b.X},\"y\":{m.Y - b.Y}{(turned != 0 ? ",\"wheel\":" + turned : "")}}}"
                 : "{\"type\":\"mouse\",\"inside\":false,\"down\":false}";
             // nur bei Änderungen senden
-            if (_lastMouse.TryGetValue(id, out var last) && last == json && !(inside && m.Tapped)) continue;
+            if (_lastMouse.TryGetValue(id, out var last) && last == json && !(inside && m.Tapped) && turned == 0) continue;
             _lastMouse[id] = json;
             h.PostJson(json);
         }
@@ -1717,6 +1721,7 @@ public sealed class TrayApp : ApplicationContext
             _watcher.Dispose();
             _audioTimer.Dispose();
             _mouseTimer.Dispose();
+            _wheel.Dispose();
             _systemTimer.Dispose();
             _updateTimer.Dispose();
             _playlistTimer.Dispose();

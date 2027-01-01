@@ -2,7 +2,7 @@
   "name": "asciilive",
   "productName": "AsciiLive",
   "desktopName": "asciilive.desktop",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "description": "ASCII live wallpapers for the Linux desktop",
   "homepage": "https://samet04.github.io/AsciiLive/",
   "author": { "name": "Samet Azak", "email": "123873234+samet04@users.noreply.github.com" },

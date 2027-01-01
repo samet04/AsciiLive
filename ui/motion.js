@@ -29,15 +29,19 @@
     move(view, [{ opacity: 0, transform: `translateX(${46 * dir}px)` }, { opacity: 1, transform: "none" }], 380, SOFT);
     const s = view.querySelector(".settings"); if (s) [...s.children].slice(0, 5).forEach((c, i) => move(c, [{ opacity: 0, transform: `translateX(${22 * dir}px)` }, { opacity: 1, transform: "none" }], 380, SOFT, 40 + i * 30));
   }
-  /** Das Bild der Kachel fliegt in die große Vorschau und bleibt dort stehen, bis das Wallpaper läuft */
-  function hero(img, box, frame) {
-    box.querySelectorAll(".hero").forEach((e) => e.remove()); if (calm.matches || !img || !img.getAttribute("src") || !img.naturalWidth) return;
-    const a = img.getBoundingClientRect(), b = box.getBoundingClientRect(); if (!a.width || !b.width || a.bottom < 0 || a.top > innerHeight) return;
+  /**
+   * Neues Wallpaper gewählt: Sein Standbild blendet in der Vorschau weich über das alte und bleibt stehen, bis das neue läuft.
+   * go() lädt das neue erst, wenn das Standbild ganz da ist, sonst blitzt die Vorschau schwarz auf. Schnelles Weiterklicken blendet einfach weiter.
+   */
+  function hero(img, box, frame, go) {
+    const n = turn(box), old = [...box.querySelectorAll(".hero")];
+    if (calm.matches || document.hidden || !img || !img.getAttribute("src") || !img.naturalWidth) { old.forEach((e) => e.remove()); go(); return; }
     const cover = document.createElement("img"); cover.className = "hero"; cover.alt = ""; cover.src = img.src; box.append(cover);
-    const fly = cover.cloneNode(); fly.className = "fly"; Object.assign(fly.style, { left: b.left + "px", top: b.top + "px", width: b.width + "px", height: b.height + "px" }); document.body.append(fly); cover.style.visibility = "hidden";
-    let loaded = false, landed = false; const leave = () => { if (loaded && landed) move(cover, [{ opacity: 1 }, { opacity: 0 }], 260, "linear", 220).then(() => cover.remove()); };
-    frame.addEventListener("load", () => { loaded = true; leave(); }, { once: true }); setTimeout(() => { loaded = true; leave(); }, 2600);
-    move(fly, [{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`, borderRadius: "14px" }, { transform: "none", borderRadius: "10px" }], 400).then(() => { cover.style.visibility = ""; fly.remove(); landed = true; leave(); });
+    move(cover, [{ opacity: 0, transform: "scale(1.035)" }, { opacity: 1, transform: "none" }], 280, EASE).then(() => {
+      old.forEach((e) => e.remove()); if (box._turn !== n) return; let gone = false;
+      const leave = () => { if (gone || box._turn !== n) return; gone = true; setTimeout(() => { if (box._turn === n) move(cover, [{ opacity: 1 }, { opacity: 0 }], 320, "linear").then(() => { if (box._turn === n) cover.remove(); }); }, 240); };
+      frame.addEventListener("load", leave, { once: true }); setTimeout(leave, 2600); go();
+    });
   }
   /** Gruppen in den Reglern auf- und zuklappen */
   document.addEventListener("click", (e) => {

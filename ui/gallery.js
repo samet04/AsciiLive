@@ -547,7 +547,7 @@
    * Maus an eine Vorschau weiterreichen (Anteil 0..1), damit Wallpaper mit Maus-Interaktion
    * schon in der Galerie reagieren. Die Iframes selbst bleiben ohne Mausereignisse, damit Klicks die Kachel auswählen.
    */
-  function forwardMouse(el, getFrame) {
+  function forwardMouse(el, getFrame, wheel) {
     let down = false, pending = null;
     const send = (inside, e) => {
       const r = el.getBoundingClientRect();
@@ -562,6 +562,8 @@
     el.addEventListener("pointerdown", (e) => { down = true; send(true, e); });
     el.addEventListener("pointerup", (e) => { down = false; send(true, e); });
     el.addEventListener("pointerleave", () => { down = false; send(false, null); });
+    // Mausrad nur an Wallpaper, die es wollen; sonst scrollt wie gewohnt die Seite
+    if (wheel) el.addEventListener("wheel", (e) => { const f = getFrame(); if (!wheel() || !f || !f.contentWindow) return; e.preventDefault(); const r = el.getBoundingClientRect(); f.contentWindow.postMessage({ asciilive: "mouse", inside: true, down, fx: (e.clientX - r.left) / r.width, fy: (e.clientY - r.top) / r.height, wheel: -e.deltaY * (e.deltaMode ? 40 : 1.2) }, "*"); }, { passive: false });
   }
 
   function makeTile(w) {
@@ -636,7 +638,7 @@
     if (was && before !== $("btnApply").textContent) { M.pop($("btnApply")); if (!pill.hidden) M.move(pill, [{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "none" }], 300, M.SOFT); }
   }
 
-  function renderDetail() {
+  function renderDetail(hold) {
     const w = byId(state.selected);
     $("btnApply").disabled = !w;
     if (!w) { $("dName").textContent = ""; $("props").textContent = ""; return; }
@@ -646,7 +648,7 @@
     $("dDesc").textContent = wDesc(w);
     $("btnDelete").hidden = !removable(w);
     $("btnPlaylist").textContent = inPlaylist(w.id) ? t("plRemove") : t("plAdd");
-    $("bigPreview").src = previewUrl(w);
+    if (!hold) $("bigPreview").src = previewUrl(w);
     renderProps(w);
     renderDetailState();
   }
@@ -963,9 +965,10 @@
   // ------------------------------------------------------------------ Aktionen
   function select(id) {
     const changed = state.selected !== id, tile = tileOf(id); state.selected = id; renderTileStates();
-    if (changed && tile && state.view === "library") M.hero(tile.querySelector("img.still"), $("bigPreview").parentElement, $("bigPreview"));
-    renderDetail(); if (!changed) return;
-    [document.querySelector(".detail-head"), $("dMeta"), $("dDesc"), $("props")].forEach((e, i) => M.move(e, [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], 360, M.SOFT, 60 + i * 35));
+    const soft = changed && tile && state.view === "library"; renderDetail(soft);
+    if (soft) M.hero(tile.querySelector("img.still"), $("bigPreview").parentElement, $("bigPreview"), () => { const w = byId(id); if (w && state.selected === id) $("bigPreview").src = previewUrl(w); });
+    if (!changed) return;
+    [document.querySelector(".detail-head"), $("dMeta"), $("dDesc"), $("props")].forEach((e, i) => M.move(e, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 300, M.EASE, i * 25));
   }
 
   function setTarget(id) {
@@ -986,7 +989,7 @@
   $("btnApply").addEventListener("click", () => apply(state.selected));
   // Schnittstelle für den Editor (editor.js)
   window.AsciiGallery = { PLAYLIST, cat, sorted, diffValues, themeValue, renderNav, renderGrid, select, state, t, send, apply, defaults, renderProps, pushNow: (id) => send("values", { id, values: state.values[id] }), byId, previewUrl, setFill, fmt, wName, renderView, renderDetail, renderAll, toast, comboParts, inApp: !!host };
-  forwardMouse($("bigPreview").parentElement, () => $("bigPreview"));
+  forwardMouse($("bigPreview").parentElement, () => $("bigPreview"), () => { const w = byId(state.selected); return !!w && w.manifest.mouse === true && w.manifest.wheel === true; });
   playOnHover(document.querySelector(".now"), () => $("nowFrame"));
   $("btnReset").addEventListener("click", () => {
     const w = byId(state.selected);

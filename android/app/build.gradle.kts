@@ -21,8 +21,8 @@ android {
         applicationId = "io.github.samet04.asciilive"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "1.10.0"
+        versionCode = 7
+        versionName = "1.11.0"
     }
     signingConfigs {
         if (keys.isNotEmpty()) create("release") {

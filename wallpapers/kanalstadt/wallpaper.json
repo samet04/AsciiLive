@@ -1,0 +1,602 @@
+{
+  "name": "Altstadt am Kanal",
+  "description": "Gemalte Pixel-Art: Bunte Giebelhäuser stehen an einem Kanal mit Steinbrücke, Uhrturm und Hausboot, und ein Ausflugsboot fährt vorbei. Abends gehen Fenster und Laternen an und spiegeln sich im Wasser. Jahreszeiten, Tag und Nacht wechseln sich ab.",
+  "category": "Pixel-Art",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "stadt",
+    "kanal",
+    "gracht",
+    "pixel-art",
+    "jahreszeiten"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "properties": {
+    "season": {
+      "type": "select",
+      "label": "Jahreszeit",
+      "default": "wandel",
+      "options": [
+        {
+          "value": "wandel",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "echt",
+          "label": "Automatisch (heutiges Datum)"
+        },
+        {
+          "value": "fruehling",
+          "label": "Frühling"
+        },
+        {
+          "value": "sommer",
+          "label": "Sommer"
+        },
+        {
+          "value": "herbst",
+          "label": "Herbst"
+        },
+        {
+          "value": "winter",
+          "label": "Winter"
+        }
+      ]
+    },
+    "time": {
+      "type": "select",
+      "label": "Tageszeit",
+      "default": "wandel",
+      "options": [
+        {
+          "value": "wandel",
+          "label": "Wechselnd"
+        },
+        {
+          "value": "uhr",
+          "label": "Echte Uhrzeit"
+        },
+        {
+          "value": "morgen",
+          "label": "Morgen"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "abend",
+          "label": "Abend"
+        },
+        {
+          "value": "nacht",
+          "label": "Nacht"
+        }
+      ]
+    },
+    "weather": {
+      "type": "select",
+      "label": "Wetter",
+      "default": "schoen",
+      "options": [
+        {
+          "value": "schoen",
+          "label": "Klar"
+        },
+        {
+          "value": "nebel",
+          "label": "Nebel"
+        },
+        {
+          "value": "regen",
+          "label": "Regen"
+        },
+        {
+          "value": "gewitter",
+          "label": "Gewitter"
+        }
+      ]
+    },
+    "wind": {
+      "type": "slider",
+      "label": "Wind",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.5
+    },
+    "cell": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 4,
+      "max": 14,
+      "step": 1,
+      "default": 5
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.45
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Canal Town",
+      "description": "Painted pixel art: colorful gabled houses line a canal with a stone bridge, a clock tower and a houseboat, and a tour boat glides past. In the evening windows and street lamps light up and are mirrored in the water. Seasons, day and night take turns.",
+      "labels": {
+        "season": "Season",
+        "time": "Time of day",
+        "weather": "Weather",
+        "wind": "Wind",
+        "cell": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Changing",
+          "echt": "Automatic (today's date)",
+          "fruehling": "Spring",
+          "sommer": "Summer",
+          "herbst": "Autumn",
+          "winter": "Winter"
+        },
+        "time": {
+          "wandel": "Changing",
+          "uhr": "Real time of day",
+          "morgen": "Morning",
+          "tag": "Day",
+          "abend": "Evening",
+          "nacht": "Night"
+        },
+        "weather": {
+          "schoen": "Clear",
+          "nebel": "Fog",
+          "regen": "Rain",
+          "gewitter": "Thunderstorm"
+        }
+      }
+    },
+    "tr": {
+      "name": "Kanal Kasabası",
+      "description": "Boyama piksel sanatı: taş köprüsü, saat kulesi ve yüzen eviyle bir kanalın kıyısında renkli evler sıralanır, bir gezi teknesi geçer. Akşamları pencereler ve sokak lambaları yanar ve suya yansır. Mevsimler, gündüz ve gece değişir.",
+      "labels": {
+        "season": "Mevsim",
+        "time": "Günün saati",
+        "weather": "Hava durumu",
+        "wind": "Rüzgâr",
+        "cell": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Değişken",
+          "echt": "Otomatik (bugünün tarihi)",
+          "fruehling": "İlkbahar",
+          "sommer": "Yaz",
+          "herbst": "Sonbahar",
+          "winter": "Kış"
+        },
+        "time": {
+          "wandel": "Değişken",
+          "uhr": "Gerçek saat",
+          "morgen": "Sabah",
+          "tag": "Gündüz",
+          "abend": "Akşam",
+          "nacht": "Gece"
+        },
+        "weather": {
+          "schoen": "Açık",
+          "nebel": "Sis",
+          "regen": "Yağmur",
+          "gewitter": "Fırtına"
+        }
+      }
+    },
+    "es": {
+      "name": "Ciudad del canal",
+      "description": "Pixel art pintado: casas de colores bordean un canal con un puente de piedra, una torre del reloj y una casa flotante, y pasa un barco turístico. Al anochecer se encienden ventanas y farolas y se reflejan en el agua. Se alternan las estaciones, el día y la noche.",
+      "labels": {
+        "season": "Estación",
+        "time": "Hora del día",
+        "weather": "Tiempo",
+        "wind": "Viento",
+        "cell": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "season": {
+          "wandel": "Cambiante",
+          "echt": "Automático (fecha de hoy)",
+          "fruehling": "Primavera",
+          "sommer": "Verano",
+          "herbst": "Otoño",
+          "winter": "Invierno"
+        },
+        "time": {
+          "wandel": "Cambiante",
+          "uhr": "Hora real",
+          "morgen": "Mañana",
+          "tag": "Día",
+          "abend": "Tarde",
+          "nacht": "Noche"
+        },
+        "weather": {
+          "schoen": "Despejado",
+          "nebel": "Niebla",
+          "regen": "Lluvia",
+          "gewitter": "Tormenta"
+        }
+      }
+    },
+    "fr": {
+      "name": "Ville au bord du canal",
+      "description": "Pixel art peint : des maisons à pignon colorées bordent un canal avec un pont de pierre, une tour de l'horloge et une péniche, et un bateau de promenade passe. Le soir, fenêtres et réverbères s'allument et se reflètent dans l'eau. Saisons, jour et nuit se succèdent.",
+      "labels": {
+        "season": "Saison",
+        "time": "Moment de la journée",
+        "weather": "Météo",
+        "wind": "Vent",
+        "cell": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "season": {
+          "wandel": "Changeant",
+          "echt": "Automatique (date du jour)",
+          "fruehling": "Printemps",
+          "sommer": "Été",
+          "herbst": "Automne",
+          "winter": "Hiver"
+        },
+        "time": {
+          "wandel": "Changeant",
+          "uhr": "Heure réelle",
+          "morgen": "Matin",
+          "tag": "Jour",
+          "abend": "Soir",
+          "nacht": "Nuit"
+        },
+        "weather": {
+          "schoen": "Dégagé",
+          "nebel": "Brouillard",
+          "regen": "Pluie",
+          "gewitter": "Orage"
+        }
+      }
+    },
+    "it": {
+      "name": "Città sul canale",
+      "description": "Pixel art dipinta: case colorate si affacciano su un canale con un ponte di pietra, una torre dell'orologio e una casa galleggiante, mentre passa un battello. La sera finestre e lampioni si accendono e si specchiano nell'acqua. Si alternano le stagioni, il giorno e la notte.",
+      "labels": {
+        "season": "Stagione",
+        "time": "Ora del giorno",
+        "weather": "Meteo",
+        "wind": "Vento",
+        "cell": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "season": {
+          "wandel": "Variabile",
+          "echt": "Automatico (data di oggi)",
+          "fruehling": "Primavera",
+          "sommer": "Estate",
+          "herbst": "Autunno",
+          "winter": "Inverno"
+        },
+        "time": {
+          "wandel": "Variabile",
+          "uhr": "Ora reale",
+          "morgen": "Mattina",
+          "tag": "Giorno",
+          "abend": "Sera",
+          "nacht": "Notte"
+        },
+        "weather": {
+          "schoen": "Sereno",
+          "nebel": "Nebbia",
+          "regen": "Pioggia",
+          "gewitter": "Temporale"
+        }
+      }
+    },
+    "pt": {
+      "name": "Cidade do canal",
+      "description": "Pixel art pintada: casas coloridas margeiam um canal com uma ponte de pedra, uma torre do relógio e uma casa-barco, e um barco de passeio passa. À noite janelas e postes se acendem e se refletem na água. Estações, dia e noite se alternam.",
+      "labels": {
+        "season": "Estação do ano",
+        "time": "Hora do dia",
+        "weather": "Clima",
+        "wind": "Vento",
+        "cell": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "season": {
+          "wandel": "Variável",
+          "echt": "Automático (data de hoje)",
+          "fruehling": "Primavera",
+          "sommer": "Verão",
+          "herbst": "Outono",
+          "winter": "Inverno"
+        },
+        "time": {
+          "wandel": "Variável",
+          "uhr": "Hora real",
+          "morgen": "Manhã",
+          "tag": "Dia",
+          "abend": "Entardecer",
+          "nacht": "Noite"
+        },
+        "weather": {
+          "schoen": "Limpo",
+          "nebel": "Neblina",
+          "regen": "Chuva",
+          "gewitter": "Tempestade"
+        }
+      }
+    },
+    "nl": {
+      "name": "Grachtenstad",
+      "description": "Geschilderde pixelart: kleurige gevelhuizen staan langs een gracht met een stenen brug, een klokkentoren en een woonboot, en een rondvaartboot vaart voorbij. 's Avonds gaan ramen en lantaarns aan en spiegelen in het water. Seizoenen, dag en nacht wisselen elkaar af.",
+      "labels": {
+        "season": "Seizoen",
+        "time": "Tijd van de dag",
+        "weather": "Weer",
+        "wind": "Wind",
+        "cell": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Wisselend",
+          "echt": "Automatisch (datum van vandaag)",
+          "fruehling": "Lente",
+          "sommer": "Zomer",
+          "herbst": "Herfst",
+          "winter": "Winter"
+        },
+        "time": {
+          "wandel": "Wisselend",
+          "uhr": "Echte tijd",
+          "morgen": "Ochtend",
+          "tag": "Dag",
+          "abend": "Avond",
+          "nacht": "Nacht"
+        },
+        "weather": {
+          "schoen": "Helder",
+          "nebel": "Mist",
+          "regen": "Regen",
+          "gewitter": "Onweer"
+        }
+      }
+    },
+    "pl": {
+      "name": "Miasteczko nad kanałem",
+      "description": "Malowany pixel art: kolorowe kamienice stoją nad kanałem z kamiennym mostem, wieżą zegarową i barką mieszkalną, a obok przepływa statek wycieczkowy. Wieczorem zapalają się okna i latarnie, odbijając się w wodzie. Pory roku, dzień i noc się zmieniają.",
+      "labels": {
+        "season": "Pora roku",
+        "time": "Pora dnia",
+        "weather": "Pogoda",
+        "wind": "Wiatr",
+        "cell": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Zmienny",
+          "echt": "Automatycznie (dzisiejsza data)",
+          "fruehling": "Wiosna",
+          "sommer": "Lato",
+          "herbst": "Jesień",
+          "winter": "Zima"
+        },
+        "time": {
+          "wandel": "Zmienny",
+          "uhr": "Rzeczywista godzina",
+          "morgen": "Poranek",
+          "tag": "Dzień",
+          "abend": "Wieczór",
+          "nacht": "Noc"
+        },
+        "weather": {
+          "schoen": "Bezchmurnie",
+          "nebel": "Mgła",
+          "regen": "Deszcz",
+          "gewitter": "Burza"
+        }
+      }
+    },
+    "ru": {
+      "name": "Город у канала",
+      "description": "Рисованный пиксель-арт: разноцветные дома с фронтонами стоят вдоль канала с каменным мостом, часовой башней и плавучим домом, мимо проплывает прогулочный катер. Вечером загораются окна и фонари, отражаясь в воде. Сменяются времена года, день и ночь.",
+      "labels": {
+        "season": "Время года",
+        "time": "Время суток",
+        "weather": "Погода",
+        "wind": "Ветер",
+        "cell": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "Меняется",
+          "echt": "Автоматически (сегодняшняя дата)",
+          "fruehling": "Весна",
+          "sommer": "Лето",
+          "herbst": "Осень",
+          "winter": "Зима"
+        },
+        "time": {
+          "wandel": "Меняется",
+          "uhr": "Реальное время",
+          "morgen": "Утро",
+          "tag": "День",
+          "abend": "Вечер",
+          "nacht": "Ночь"
+        },
+        "weather": {
+          "schoen": "Ясно",
+          "nebel": "Туман",
+          "regen": "Дождь",
+          "gewitter": "Гроза"
+        }
+      }
+    },
+    "ja": {
+      "name": "運河の街",
+      "description": "描き込まれたピクセルアート。石橋と時計塔、ハウスボートのある運河に色とりどりの切妻の家が並び、遊覧船が通り過ぎます。夕方には窓と街灯がともり、水面に映ります。四季と昼夜が移り変わります。",
+      "labels": {
+        "season": "季節",
+        "time": "時間帯",
+        "weather": "天気",
+        "wind": "風",
+        "cell": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "変化",
+          "echt": "自動(今日の日付)",
+          "fruehling": "春",
+          "sommer": "夏",
+          "herbst": "秋",
+          "winter": "冬"
+        },
+        "time": {
+          "wandel": "変化",
+          "uhr": "実際の時刻",
+          "morgen": "朝",
+          "tag": "昼",
+          "abend": "夕方",
+          "nacht": "夜"
+        },
+        "weather": {
+          "schoen": "晴れ",
+          "nebel": "霧",
+          "regen": "雨",
+          "gewitter": "雷雨"
+        }
+      }
+    },
+    "ko": {
+      "name": "운하 마을",
+      "description": "그림 같은 픽셀 아트: 돌다리와 시계탑, 수상 가옥이 있는 운하를 따라 알록달록한 박공집이 늘어서 있고 유람선이 지나갑니다. 저녁이면 창문과 가로등이 켜져 물에 비칩니다. 계절과 낮밤이 바뀝니다.",
+      "labels": {
+        "season": "계절",
+        "time": "시간대",
+        "weather": "날씨",
+        "wind": "바람",
+        "cell": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "변화",
+          "echt": "자동 (오늘 날짜)",
+          "fruehling": "봄",
+          "sommer": "여름",
+          "herbst": "가을",
+          "winter": "겨울"
+        },
+        "time": {
+          "wandel": "변화",
+          "uhr": "실제 시각",
+          "morgen": "아침",
+          "tag": "낮",
+          "abend": "저녁",
+          "nacht": "밤"
+        },
+        "weather": {
+          "schoen": "맑음",
+          "nebel": "안개",
+          "regen": "비",
+          "gewitter": "뇌우"
+        }
+      }
+    },
+    "zh": {
+      "name": "运河老城",
+      "description": "手绘像素画:五彩的山墙小屋排列在运河边,有石桥、钟楼和船屋,游船缓缓驶过。傍晚窗户和路灯亮起,倒映在水中。四季与昼夜交替。",
+      "labels": {
+        "season": "季节",
+        "time": "时段",
+        "weather": "天气",
+        "wind": "风",
+        "cell": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "season": {
+          "wandel": "变化",
+          "echt": "自动(今天的日期)",
+          "fruehling": "春",
+          "sommer": "夏",
+          "herbst": "秋",
+          "winter": "冬"
+        },
+        "time": {
+          "wandel": "变化",
+          "uhr": "真实时间",
+          "morgen": "清晨",
+          "tag": "白天",
+          "abend": "傍晚",
+          "nacht": "夜晚"
+        },
+        "weather": {
+          "schoen": "晴朗",
+          "nebel": "雾",
+          "regen": "雨",
+          "gewitter": "雷暴"
+        }
+      }
+    }
+  }
+}

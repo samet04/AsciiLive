@@ -339,6 +339,48 @@ CATEGORIES = {
 
 # slug: {lang: (name, description)}
 WALLPAPERS = {
+ 'himmelsinseln': {
+  'en': ('Sky Islands', 'Painted pixel art: green islands float above a sea of clouds, linked by rope bridges. A waterfall drops into the depths, the windmill turns and an airship drifts by. Seasons, day and night take turns.'),
+  'tr': ('Gökyüzü Adaları', 'Boyama piksel sanatı: asma köprülerle birbirine bağlı yeşil adalar bulut denizinin üzerinde süzülür. Bir şelale derinliklere dökülür, yel değirmeni döner ve bir zeplin geçer. Mevsimler, gündüz ve gece değişir.'),
+  'es': ('Islas del cielo', 'Pixel art pintado: islas verdes flotan sobre un mar de nubes, unidas por puentes colgantes. Una cascada cae al vacío, el molino gira y pasa un dirigible. Se alternan las estaciones, el día y la noche.'),
+  'fr': ('Îles du ciel', "Pixel art peint : des îles vertes flottent au-dessus d'une mer de nuages, reliées par des ponts suspendus. Une cascade plonge dans le vide, le moulin tourne et un dirigeable passe. Saisons, jour et nuit se succèdent."),
+ },
+ 'burg': {
+  'en': ('River Castle', "Painted pixel art: a knights' castle with towers, flags and a drawbridge stands on a rock in the water while a dragon circles around it. At night the windows and the torches by the gate glow. Seasons, day and night take turns."),
+  'tr': ('Nehir Kalesi', 'Boyama piksel sanatı: kuleleri, bayrakları ve asma köprüsüyle bir şövalye kalesi sudaki kayanın üzerinde durur, çevresinde bir ejderha döner. Geceleri pencereler ve kapıdaki meşaleler ışıldar. Mevsimler, gündüz ve gece değişir.'),
+  'es': ('Castillo del río', 'Pixel art pintado: un castillo de caballeros con torres, banderas y puente levadizo se alza sobre una roca en el agua y un dragón vuela a su alrededor. De noche brillan las ventanas y las antorchas de la puerta. Se alternan las estaciones, el día y la noche.'),
+  'fr': ('Château de la rivière', "Pixel art peint : un château fort avec tours, drapeaux et pont-levis se dresse sur un rocher au milieu de l'eau, et un dragon tourne autour. La nuit, les fenêtres et les torches de la porte brillent. Saisons, jour et nuit se succèdent."),
+ },
+ 'hexenhaus': {
+  'en': ("Witch's Cottage", 'Painted pixel art: a crooked little house stands on stilts in the swamp, with a cauldron bubbling over the fire beside it. The witch flies past on her broom, and mushrooms, pumpkins and windows glow at night. Seasons, day and night take turns.'),
+  'tr': ('Cadı Evi', 'Boyama piksel sanatı: bataklıkta kazıkların üzerinde eğri büğrü küçük bir ev durur, yanında ateşin üstünde bir kazan kaynar. Cadı süpürgesiyle geçer; geceleri mantarlar, balkabakları ve pencereler parlar. Mevsimler, gündüz ve gece değişir.'),
+  'es': ('Casa de la bruja', 'Pixel art pintado: una casita torcida se alza sobre pilotes en el pantano y a su lado hierve un caldero al fuego. La bruja pasa volando en su escoba y de noche brillan setas, calabazas y ventanas. Se alternan las estaciones, el día y la noche.'),
+  'fr': ('Maison de la sorcière', 'Pixel art peint : une petite maison de travers se dresse sur pilotis dans le marais, un chaudron bouillonne sur le feu à côté. La sorcière passe sur son balai, et la nuit brillent champignons, citrouilles et fenêtres. Saisons, jour et nuit se succèdent.'),
+ },
+ 'kanalstadt': {
+  'en': ('Canal Town', 'Painted pixel art: colorful gabled houses line a canal with a stone bridge, a clock tower and a houseboat, and a tour boat glides past. In the evening windows and street lamps light up and are mirrored in the water. Seasons, day and night take turns.'),
+  'tr': ('Kanal Kasabası', 'Boyama piksel sanatı: taş köprüsü, saat kulesi ve yüzen eviyle bir kanalın kıyısında renkli evler sıralanır, bir gezi teknesi geçer. Akşamları pencereler ve sokak lambaları yanar ve suya yansır. Mevsimler, gündüz ve gece değişir.'),
+  'es': ('Ciudad del canal', 'Pixel art pintado: casas de colores bordean un canal con un puente de piedra, una torre del reloj y una casa flotante, y pasa un barco turístico. Al anochecer se encienden ventanas y farolas y se reflejan en el agua. Se alternan las estaciones, el día y la noche.'),
+  'fr': ('Ville au bord du canal', "Pixel art peint : des maisons à pignon colorées bordent un canal avec un pont de pierre, une tour de l'horloge et une péniche, et un bateau de promenade passe. Le soir, fenêtres et réverbères s'allument et se reflètent dans l'eau. Saisons, jour et nuit se succèdent."),
+ },
+ 'neonmanta': {
+  'en': ('Neon Manta', 'A manta ray sails after your mouse with soft wing beats. Click and it turns a somersault, light runs out to its wing tips and the plankton lights up.'),
+  'tr': ('Neon Manta', 'Bir manta vatozu yumuşak kanat vuruşlarıyla farenin peşinden süzülür. Tıklayınca takla atar, ışık kanat uçlarına kadar yayılır ve planktonlar parlar.'),
+  'es': ('Manta de neón', 'Una manta raya planea tras tu ratón con suaves aleteos. Con un clic da una voltereta, la luz corre hasta la punta de sus alas y el plancton se ilumina.'),
+  'fr': ('Raie manta néon', "Une raie manta plane derrière votre souris à doux battements d'ailes. Un clic, et elle fait une pirouette, la lumière court jusqu'au bout de ses ailes et le plancton s'illumine."),
+ },
+ 'neonpfau': {
+  'en': ('Neon Peacock', 'A peacock fans out a wheel of glowing feathers and watches your mouse. Click and a wave of light runs through every eye in its train while little feathers drift down.'),
+  'tr': ('Neon Tavus Kuşu', 'Bir tavus kuşu parlayan tüylerinden bir yelpaze açar ve fareni izler. Tıklayınca ışık dalgası tüylerdeki tüm gözlerden geçer ve küçük tüyler süzülerek düşer.'),
+  'es': ('Pavo real de neón', 'Un pavo real abre una rueda de plumas luminosas y sigue tu ratón con la mirada. Con un clic, una ola de luz recorre todos los ojos de sus plumas y caen plumas pequeñas.'),
+  'fr': ('Paon néon', 'Un paon fait la roue avec ses plumes lumineuses et suit votre souris du regard. Un clic, et une vague de lumière parcourt tous les ocelles tandis que de petites plumes tombent doucement.'),
+ },
+ 'neonseepferdchen': {
+  'en': ('Neon Seahorse', 'A seahorse floats upright through the seagrass to your mouse, its back fin whirring and its tail curling. Click and little seahorses hatch in a cloud of bubbles and swim along.'),
+  'tr': ('Neon Denizatı', 'Bir denizatı deniz çayırlarının arasından dik durarak farene süzülür; sırt yüzgeci titreşir, kuyruğu kıvrılır. Tıklayınca hava kabarcıkları içinde yavrular ortaya çıkar ve onunla yüzer.'),
+  'es': ('Caballito de neón', 'Un caballito de mar flota erguido entre la hierba marina hacia tu ratón, con la aleta vibrando y la cola enroscada. Con un clic nacen pequeños caballitos en una nube de burbujas y nadan con él.'),
+  'fr': ('Hippocampe néon', "Un hippocampe flotte debout entre les herbes marines vers votre souris, la nageoire frémissante et la queue enroulée. Un clic, et de petits hippocampes naissent dans un nuage de bulles et l'accompagnent."),
+ },
  'wassermuehle': {
   'en': ('Watermill', 'Painted pixel art: an old half-timbered mill stands by a pond. Water runs along a wooden flume onto the wheel, which turns and is mirrored in the pond. Smoke rises from the chimney, windows and lanterns glow after dark. Seasons, day and night take turns.'),
   'tr': ('Su Değirmeni', 'Boyama piksel sanatı: göletin kenarında eski bir ahşap karkas değirmen durur. Su, ahşap oluktan çarka akar; çark döner ve gölete yansır. Bacadan duman yükselir, karanlıkta pencereler ve fenerler ışıldar. Mevsimler, gündüz ve gece değişir.'),

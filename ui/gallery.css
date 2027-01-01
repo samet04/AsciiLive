@@ -397,7 +397,6 @@ iframe.shot { position: fixed; left: 0; top: 0; width: 320px; height: 180px; bor
 .toast.leaving[hidden], .ct-pop.leaving[hidden], .import-box.leaving[hidden] { display: block !important; }
 .ct-pop { animation: none; transform-origin: top right; }
 .preview .hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; pointer-events: none; }
-.fly { position: fixed; z-index: 50; object-fit: cover; transform-origin: 0 0; pointer-events: none; will-change: transform; }
 .btn, .icon-btn, .ct-btn, .side-link, .segmented button { transition: background-color .2s, color .2s, border-color .2s, opacity .2s, transform .25s cubic-bezier(.2, 0, 0, 1); }
 .btn:active:not(:disabled), .ct-btn:active { transform: scale(.97); } .icon-btn:active { transform: scale(.88); }
 @media (prefers-reduced-motion: reduce) { .btn:active, .icon-btn:active, .ct-btn:active { transform: none; } }

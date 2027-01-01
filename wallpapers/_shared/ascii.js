@@ -116,12 +116,13 @@
 
   // ---------------------------------------------------------------- Maus
   // Drei Quellen, ein Zustand:
-  //  - die Windows-App (Wallpaper hinter den Symbolen bekommt selbst keine Mausereignisse): {type:"mouse", x, y, inside, down} in Gerätepixeln
+  //  - die Windows-App (Wallpaper hinter den Symbolen bekommt selbst keine Mausereignisse): {type:"mouse", x, y, inside, down, wheel} in Gerätepixeln; wheel nur mit "wheel": true im Manifest, 120 je Raste
   //  - die Galerie (Vorschauen): {asciilive:"mouse", fx, fy, inside, down} als Anteil 0..1
   //  - normale Mausereignisse (Browser, Testfenster)
   // Im Wallpaper steht er als s.mouse bereit (siehe AsciiLive.run).
-  const M = (AW.mouse = { px: 0, py: 0, fx: 0.5, fy: 0.5, useF: false, inside: false, down: false, moved: -1e9, clicks: [] });
-  function mouseInput(inside, down, setPos) {
+  const M = (AW.mouse = { px: 0, py: 0, fx: 0.5, fy: 0.5, useF: false, inside: false, down: false, moved: -1e9, clicks: [], wheel: 0 });
+  function mouseInput(inside, down, setPos, wheel) {
+    if (inside && Number.isFinite(wheel)) M.wheel += wheel / 120; // in Rasten, nach oben positiv
     const wasDown = M.down;
     if (inside) { setPos(); M.moved = performance.now(); }
     M.inside = !!inside;
@@ -131,12 +132,12 @@
   if (window.chrome && window.chrome.webview) {
     window.chrome.webview.addEventListener("message", (e) => {
       const d = e.data;
-      if (d && d.type === "mouse") mouseInput(d.inside, d.down, () => { M.useF = false; M.px = d.x; M.py = d.y; });
+      if (d && d.type === "mouse") mouseInput(d.inside, d.down, () => { M.useF = false; M.px = d.x; M.py = d.y; }, d.wheel);
     });
   }
   window.addEventListener("message", (e) => {
     const d = e.data;
-    if (d && d.asciilive === "mouse") mouseInput(d.inside, d.down, () => { M.useF = true; M.fx = d.fx; M.fy = d.fy; });
+    if (d && d.asciilive === "mouse") mouseInput(d.inside, d.down, () => { M.useF = true; M.fx = d.fx; M.fy = d.fy; }, d.wheel);
   });
   const domPos = (e) => () => { const r = PREVIEW ? 1 : (window.devicePixelRatio || 1); M.useF = false; M.px = e.clientX * r; M.py = e.clientY * r; };
   window.addEventListener("pointermove", (e) => mouseInput(true, M.down, domPos(e)));
@@ -145,6 +146,7 @@
   let lift = 0;
   const lifted = (e) => { clearTimeout(lift); if (e.pointerType === "touch") lift = setTimeout(() => mouseInput(false, false), 2500); };
   window.addEventListener("pointerup", (e) => { mouseInput(true, false, domPos(e)); lifted(e); });
+  window.addEventListener("wheel", (e) => mouseInput(true, M.down, domPos(e), -e.deltaY * (e.deltaMode ? 40 : 1.2)), { passive: true });
   window.addEventListener("pointercancel", (e) => { M.down = false; lifted(e); });
   document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) mouseInput(false, false); });
   window.addEventListener("blur", () => { M.down = false; });
@@ -478,9 +480,9 @@ void main(){
       props, cols: 0, rows: 0, cw: 0, ch: 0, preview: PREVIEW,
       /**
        * Maus in Zellen: x, y; px, py in Gerätepixeln; inside (über dem Desktop / Fenster),
-       * active (in den letzten 4 s bewegt), down, vx/vy (Zellen pro Sekunde), clicks (Klicks seit dem letzten Frame, je {x, y}).
+       * active (in den letzten 4 s bewegt), down, vx/vy (Zellen pro Sekunde), clicks (Klicks seit dem letzten Frame, je {x, y}), wheel (Rasten des Mausrads seit dem letzten Frame, nach oben positiv).
        */
-      mouse: { x: 0, y: 0, px: 0, py: 0, inside: false, active: false, down: false, vx: 0, vy: 0, clicks: [] },
+      mouse: { x: 0, y: 0, px: 0, py: 0, inside: false, active: false, down: false, vx: 0, vy: 0, clicks: [], wheel: 0 },
       chars: null, fg: null, alpha: null,
       color,
       clear() { s.chars.fill(32); s.alpha.fill(0); },
@@ -713,13 +715,13 @@ void main(){
       const d = g.getImageData(0, 0, 24, 40).data; let a = 0; for (let i = 3; i < d.length; i += 4) a += d[i];
       v = Math.min(1, a / (24 * 40 * 255) / 0.36); inkOf.set(code, v); return v;
     }
-    const sorted = new Map();
+    const sorted = new Map(), lookSet = (name) => { let set = sorted.get(name); if (!set) { set = AW.looks[name].slice(); if (set[0] < 0xe100) set.sort((a, b) => ink(a) - ink(b)); sorted.set(name, set); } return set; };
+    /** für Engines mit eigener Zeichenfläche (paint.js): Zeichen eines Looks von licht nach dicht, und wie man eines malt */
+    AW._look = { set: lookSet, draw: drawGlyph };
     function relook(name) {
       const n = s.cols * s.rows, C = s.cols, { chars, fg, alpha, rgba } = s;
       if (!lookBuf || lookBuf.c.length !== n) lookBuf = { c: new Uint32Array(n), a: new Float32Array(n) };
-      let set = sorted.get(name);
-      if (!set) { set = AW.looks[name].slice(); if (set[0] < 0xe100) set.sort((a, b) => ink(a) - ink(b)); sorted.set(name, set); }
-      const oc = lookBuf.c, oa = lookBuf.a, m = set.length, tile = name === "mosaik", dith = name === "raster";
+      const set = lookSet(name), oc = lookBuf.c, oa = lookBuf.a, m = set.length, tile = name === "mosaik", dith = name === "raster";
       for (let i = 0; i < n; i++) {
         const a = alpha[i], c = chars[i];
         if (a <= 0.02 || c === 32) { oa[i] = 0; oc[i] = 32; continue; }
@@ -867,6 +869,7 @@ void main(){
       m.active = M.inside && now - M.moved < 4000;
       m.clicks = M.clicks.map(() => ({ x, y }));
       M.clicks.length = 0;
+      m.wheel = M.wheel; M.wheel = 0;
     }
 
     /** Ein Schritt des Wallpapers. Ein Haustier liegt darüber: vor dem nächsten Schritt kommt der alte Inhalt zurück. */
@@ -892,7 +895,7 @@ void main(){
         simT += dt;
         updateMouse(now, Math.max(0.001, dt));
         step(dt);
-        s.mouse.clicks = [];
+        s.mouse.clicks = []; s.mouse.wheel = 0;
         render();
         if (AW.extra) AW.extra.frame(real, s.mouse, W, H);
       }

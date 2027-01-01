@@ -24,6 +24,9 @@ public sealed class WallpaperInfo
     public bool IsGame => Manifest["game"] is JsonValue g && g.TryGetValue<bool>(out var gb) && gb;
     public bool UsesMouse => Manifest["mouse"] is JsonValue m && m.TryGetValue<bool>(out var mb) && mb;
 
+    /// <summary>Will das Wallpaper auch das Mausrad ("wheel": true, zusätzlich zu "mouse")?</summary>
+    public bool UsesWheel => UsesMouse && Manifest["wheel"] is JsonValue r && r.TryGetValue<bool>(out var rb) && rb;
+
     /// <summary>
     /// Braucht das Wallpaper eine Datenquelle nur, wenn eine bestimmte Kachel im Layout steckt?
     /// manifestKey: z. B. "audioTile" → Wert "spectrum"; geprüft wird die Eigenschaft "layout".

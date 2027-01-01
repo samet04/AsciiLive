@@ -1,0 +1,341 @@
+{
+  "name": "Neon-Manta",
+  "description": "Ein Mantarochen segelt mit weichen Flügelschlägen hinter deiner Maus her. Bei einem Klick schlägt er einen Salto, Licht läuft bis in die Flügelspitzen, und das Plankton leuchtet auf.",
+  "category": "Neon",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "manta",
+    "rochen",
+    "meer",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "tiefsee",
+      "options": [
+        {
+          "value": "tiefsee",
+          "label": "Ozean"
+        },
+        {
+          "value": "violett",
+          "label": "Violett"
+        },
+        {
+          "value": "lagune",
+          "label": "Türkis"
+        },
+        {
+          "value": "magenta",
+          "label": "Rosa"
+        }
+      ]
+    },
+    "size": {
+      "type": "slider",
+      "label": "Größe",
+      "min": 0.6,
+      "max": 1.4,
+      "step": 0.1,
+      "default": 1
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Neon Manta",
+      "description": "A manta ray sails after your mouse with soft wing beats. Click and it turns a somersault, light runs out to its wing tips and the plankton lights up.",
+      "labels": {
+        "color": "Color",
+        "size": "Size",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Ocean",
+          "violett": "Violet",
+          "lagune": "Turquoise",
+          "magenta": "Pink"
+        }
+      }
+    },
+    "tr": {
+      "name": "Neon Manta",
+      "description": "Bir manta vatozu yumuşak kanat vuruşlarıyla farenin peşinden süzülür. Tıklayınca takla atar, ışık kanat uçlarına kadar yayılır ve planktonlar parlar.",
+      "labels": {
+        "color": "Renk",
+        "size": "Boyut",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Okyanus",
+          "violett": "Mor",
+          "lagune": "Turkuaz",
+          "magenta": "Pembe"
+        }
+      }
+    },
+    "es": {
+      "name": "Manta de neón",
+      "description": "Una manta raya planea tras tu ratón con suaves aleteos. Con un clic da una voltereta, la luz corre hasta la punta de sus alas y el plancton se ilumina.",
+      "labels": {
+        "color": "Color",
+        "size": "Tamaño",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Océano",
+          "violett": "Violeta",
+          "lagune": "Turquesa",
+          "magenta": "Rosa"
+        }
+      }
+    },
+    "fr": {
+      "name": "Raie manta néon",
+      "description": "Une raie manta plane derrière votre souris à doux battements d'ailes. Un clic, et elle fait une pirouette, la lumière court jusqu'au bout de ses ailes et le plancton s'illumine.",
+      "labels": {
+        "color": "Couleur",
+        "size": "Taille",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Océan",
+          "violett": "Violet",
+          "lagune": "Turquoise",
+          "magenta": "Rose"
+        }
+      }
+    },
+    "it": {
+      "name": "Manta al neon",
+      "description": "Una manta plana dietro al mouse con morbidi battiti d'ali. Con un clic fa una capriola, la luce corre fino alla punta delle ali e il plancton si illumina.",
+      "labels": {
+        "color": "Colore",
+        "size": "Dimensione",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Oceano",
+          "violett": "Viola",
+          "lagune": "Turchese",
+          "magenta": "Rosa"
+        }
+      }
+    },
+    "pt": {
+      "name": "Manta neon",
+      "description": "Uma arraia-manta plana atrás do mouse com batidas suaves das asas. Com um clique ela dá uma cambalhota, a luz corre até a ponta das asas e o plâncton se ilumina.",
+      "labels": {
+        "color": "Cor",
+        "size": "Tamanho",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Oceano",
+          "violett": "Violeta",
+          "lagune": "Turquesa",
+          "magenta": "Rosa"
+        }
+      }
+    },
+    "nl": {
+      "name": "Neonmanta",
+      "description": "Een mantarog zweeft met zachte vleugelslagen achter je muis aan. Klik en hij maakt een salto, licht loopt tot in zijn vleugelpunten en het plankton licht op.",
+      "labels": {
+        "color": "Kleur",
+        "size": "Grootte",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Oceaan",
+          "violett": "Violet",
+          "lagune": "Turquoise",
+          "magenta": "Roze"
+        }
+      }
+    },
+    "pl": {
+      "name": "Neonowa manta",
+      "description": "Manta sunie za myszą miękkimi ruchami płetw. Kliknij, a zrobi salto, światło pobiegnie aż po końce płetw, a plankton rozbłyśnie.",
+      "labels": {
+        "color": "Kolor",
+        "size": "Rozmiar",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Ocean",
+          "violett": "Fioletowy",
+          "lagune": "Turkus",
+          "magenta": "Różowy"
+        }
+      }
+    },
+    "ru": {
+      "name": "Неоновая манта",
+      "description": "Скат манта парит за мышью, мягко взмахивая крыльями. Щёлкните, и он сделает сальто, свет пробежит до кончиков крыльев, а планктон засияет.",
+      "labels": {
+        "color": "Цвет",
+        "size": "Размер",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Океан",
+          "violett": "Фиолетовый",
+          "lagune": "Бирюзовый",
+          "magenta": "Розовый"
+        }
+      }
+    },
+    "ja": {
+      "name": "ネオンマンタ",
+      "description": "マンタがやわらかく羽ばたきながらマウスを追って泳ぎます。クリックすると宙返りし、光が翼の先まで走り、プランクトンが輝きます。",
+      "labels": {
+        "color": "色",
+        "size": "サイズ",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "海",
+          "violett": "バイオレット",
+          "lagune": "ターコイズ",
+          "magenta": "ピンク"
+        }
+      }
+    },
+    "ko": {
+      "name": "네온 만타",
+      "description": "만타가오리가 부드럽게 날갯짓하며 마우스를 따라 미끄러집니다. 클릭하면 공중제비를 돌고 빛이 날개 끝까지 퍼지며 플랑크톤이 빛납니다.",
+      "labels": {
+        "color": "색",
+        "size": "크기",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "바다",
+          "violett": "보라색",
+          "lagune": "청록",
+          "magenta": "분홍"
+        }
+      }
+    },
+    "zh": {
+      "name": "霓虹蝠鲼",
+      "description": "一只蝠鲼轻柔地扇动双翼,跟随鼠标滑翔。点击后它会翻一个筋斗,光芒流向翼尖,浮游生物随之亮起。",
+      "labels": {
+        "color": "颜色",
+        "size": "大小",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "海洋",
+          "violett": "紫罗兰",
+          "lagune": "青绿",
+          "magenta": "粉色"
+        }
+      }
+    }
+  }
+}

@@ -37,7 +37,7 @@ AsciiLive.run({
 | `put(x, y, char, colorIndex, alpha)` | set one character (`alpha` 0..1) |
 | `text(x, y, "Text", colorIndex, alpha)` | write text |
 | `color("#rrggbb")` | returns a color index (best created up front in `init`) |
-| `mouse` | `{ x, y }` in cells, `px`, `py` in pixels, `inside`, `active` (moved in the last 4 s), `down`, `vx`/`vy`, `clicks` (clicks since the last frame, each `{x, y}`) – only filled when `"mouse": true` is set |
+| `mouse` | `{ x, y }` in cells, `px`, `py` in pixels, `inside`, `active` (moved in the last 4 s), `down`, `vx`/`vy`, `clicks` (clicks since the last frame, each `{x, y}`), `wheel` (notches of the mouse wheel since the last frame, up is positive, needs `"wheel": true`) – only filled when `"mouse": true` is set |
 | `chars`, `fg`, `alpha` | raw buffers (`Uint32Array`/`Uint16Array`/`Float32Array`) for fast loops |
 
 Helpers on `AsciiLive.`: `rng(seed)`, `noise(seed)` (with `.fbm(x, y, octaves)`), `gradient([colors], n)`, `shade(color, ±amount)`, `clamp`, `lerp`, and `lang` (the app language: `de`, `en`, `tr`, `es` or `fr`).
@@ -104,6 +104,17 @@ Good examples to learn from: `polarlicht`, `bergsee`, `torii`.
 **Audio:** with `"audio": true` in `wallpaper.json`, the app sends 48 frequency bands (0..1) about 30 times per second. They are available as `AsciiLive.audio`; `AsciiLive.hasAudio()` tells whether data is currently arriving (see `musik/main.js`).
 
 **Mouse:** with `"mouse": true` in `wallpaper.json`, the app passes the cursor position on (see the README). `AsciiScene.pointer(s, t, dt)` returns a pointer that follows the real mouse and wanders on its own when there is none – use it so the wallpaper never stands still (see `teich/main.js` or `schwarm/main.js`).
+
+**Mouse wheel:** add `"wheel": true` next to `"mouse": true` if your wallpaper scrolls something. `s.mouse.wheel` then counts the notches since the last frame. Without `ascii.js`, listen for the message yourself:
+
+```js
+window.chrome.webview.addEventListener("message", (e) => {
+  const d = e.data;                                       // { type: "mouse", inside: true, down: false, x: 100, y: 200, wheel: -120 }
+  if (d.type === "mouse" && d.wheel) list.scrollTop -= d.wheel;
+});
+```
+
+`wheel` is 120 per notch, positive when you turn it up, and only part of the message when the wheel has moved while the cursor is over the desktop. On Linux, the wheel arrives as a normal browser event, as long as no icon window lies on top of the wallpaper.
 
 **Color themes:** they need no work on your side. The engine maps every color from `s.color()` (and the background) to the chosen theme by its brightness. To test one, add `?theme=amber` (`green`, `ice`, `rose`, `violet`, `mono`) or `?theme=%23ff8844`.
 
